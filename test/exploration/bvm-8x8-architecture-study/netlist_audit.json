@@ -1,0 +1,690 @@
+{
+  "schema": "bvm-8x8-netlist-audit-v1",
+  "source_head": "c9ad9c14adb46c8e57e6cd8136d1e0bc188a9506",
+  "working_head_at_audit": "c9ad9c14adb46c8e57e6cd8136d1e0bc188a9506",
+  "github_master_sha_at_start": "c9ad9c14adb46c8e57e6cd8136d1e0bc188a9506",
+  "evidence": "已由网表证实",
+  "template": "test/exploration/sfq_clock_two_read_v1/template/deck_v9_shared_row_se_bl.cir",
+  "sources": [
+    {
+      "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/00_jjmit.cir",
+      "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336",
+      "role": "JJ model",
+      "evidence": "已由网表证实"
+    },
+    {
+      "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir",
+      "sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489",
+      "role": "BVM with active B_SE and R_BSE",
+      "evidence": "已由网表证实"
+    },
+    {
+      "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/02_BQ_0928.cir",
+      "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a",
+      "role": "QB",
+      "evidence": "已由网表证实"
+    },
+    {
+      "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/03_sJTL_0923.cir",
+      "sha256": "3cbc6889f9b4cd6b7764efa4a591f9d4dcdb0b2b86ded1f265dadabda1040688",
+      "role": "array and carry sJTL",
+      "evidence": "已由网表证实"
+    },
+    {
+      "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/04_CB_0928.cir",
+      "sha256": "70a6af05acccb7c354799d5b1b7542c86c677970681473f559bbf0f7e4d6d370",
+      "role": "array and carry CB",
+      "evidence": "已由网表证实"
+    },
+    {
+      "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/05_MERGE.cir",
+      "sha256": "79b0d219db60ca41a03d732eaac82b436114b02436cf4dc8719e9b25d58940e0",
+      "role": "historically included library source; no active V9 merge instance",
+      "evidence": "已由网表证实"
+    },
+    {
+      "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/06_dcsfq2.cir",
+      "sha256": "76e9866ef32a73ac8bda2a4698ba1d39dc8e1c83312da168ba0aab8eee5fc280",
+      "role": "clock DCSFQ2",
+      "evidence": "已由网表证实"
+    },
+    {
+      "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/07_jtl2.cir",
+      "sha256": "9ec481453c5aa519dec18c07efc2c377b11f3ca0345c6e7971bd6806036455aa",
+      "role": "clock and Sum JTL2",
+      "evidence": "已由网表证实"
+    },
+    {
+      "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/08_t1_cell_tunable.cir",
+      "sha256": "da7f1c5065081caccbd6cbd698630a9cf94019840e39e3beb0839b99e5e7bcdb",
+      "role": "V9 T1 source snapshot",
+      "evidence": "已由网表证实"
+    },
+    {
+      "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/09_DFF.cir",
+      "sha256": "e63473b890b67bd968ee9891518e7b4f9b52560cb49e20fa18fa50f03b6bc6f0",
+      "role": "V9 DFF source snapshot",
+      "evidence": "已由网表证实"
+    },
+    {
+      "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/10_d0_jtl_tunable.cir",
+      "sha256": "b242741e4630a54411db48de649361e8daedfd6a083358d675d2fdf657314039",
+      "role": "V9 D0 JTL source snapshot",
+      "evidence": "已由网表证实"
+    }
+  ],
+  "definitions": {
+    "BVM": {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir",
+      "ports": [
+        "WL",
+        "BL",
+        "SE",
+        "SL"
+      ],
+      "jj_names": [
+        "B_JM1",
+        "B_JM2",
+        "B_JS1",
+        "B_SE",
+        "B_JS2"
+      ],
+      "jj_per_instance": 5,
+      "active_instance_count": 16,
+      "evidence": "已由网表证实"
+    },
+    "BQ": {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/02_BQ_0928.cir",
+      "ports": [
+        "IN",
+        "OUT"
+      ],
+      "jj_names": [
+        "BJ1",
+        "BJ2",
+        "BJ3"
+      ],
+      "jj_per_instance": 3,
+      "active_instance_count": 16,
+      "evidence": "已由网表证实"
+    },
+    "SJTL": {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/03_sJTL_0923.cir",
+      "ports": [
+        "IN",
+        "OUT"
+      ],
+      "jj_names": [
+        "BJ1"
+      ],
+      "jj_per_instance": 1,
+      "active_instance_count": 31,
+      "evidence": "已由网表证实"
+    },
+    "CB": {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/04_CB_0928.cir",
+      "ports": [
+        "IN",
+        "OUT"
+      ],
+      "jj_names": [
+        "BJ1",
+        "BJ2"
+      ],
+      "jj_per_instance": 2,
+      "active_instance_count": 22,
+      "evidence": "已由网表证实"
+    },
+    "THMITLL_MERGE": {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/05_MERGE.cir",
+      "ports": [
+        "a",
+        "b",
+        "q"
+      ],
+      "jj_names": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "jj_per_instance": 7,
+      "active_instance_count": 0,
+      "evidence": "已由网表证实"
+    },
+    "DCSFQ2": {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/06_dcsfq2.cir",
+      "ports": [
+        "a",
+        "q"
+      ],
+      "jj_names": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "jj_per_instance": 3,
+      "active_instance_count": 8,
+      "evidence": "已由网表证实"
+    },
+    "JTL2": {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/07_jtl2.cir",
+      "ports": [
+        "4",
+        "5"
+      ],
+      "jj_names": [
+        "B01",
+        "B02"
+      ],
+      "jj_per_instance": 2,
+      "active_instance_count": 22,
+      "evidence": "已由网表证实"
+    },
+    "T1": {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/08_t1_cell_tunable.cir",
+      "ports": [
+        "I",
+        "CLK",
+        "S",
+        "C",
+        "N_BIAS1",
+        "N_BIAS2",
+        "N_BIAS3"
+      ],
+      "jj_names": [
+        "B_J1",
+        "B_J6",
+        "B_J10",
+        "B_J11",
+        "B_J4",
+        "B_J5",
+        "B_J8",
+        "B_J7",
+        "B_J2",
+        "B_J3",
+        "B_J9"
+      ],
+      "jj_per_instance": 11,
+      "active_instance_count": 7,
+      "evidence": "已由网表证实"
+    },
+    "THMITLL_DFF": {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/09_DFF.cir",
+      "ports": [
+        "a",
+        "clk",
+        "q"
+      ],
+      "jj_names": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "jj_per_instance": 7,
+      "active_instance_count": 1,
+      "evidence": "已由网表证实"
+    },
+    "D0_JTL": {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/10_d0_jtl_tunable.cir",
+      "ports": [
+        "IN",
+        "OUT"
+      ],
+      "jj_names": [
+        "BJ1"
+      ],
+      "jj_per_instance": 1,
+      "active_instance_count": 1,
+      "evidence": "已由网表证实"
+    }
+  },
+  "top_level_counts": {
+    "BQ": 16,
+    "BVM": 16,
+    "CB": 22,
+    "D0_JTL": 1,
+    "DCSFQ2": 8,
+    "JTL2": 22,
+    "SJTL": 31,
+    "T1": 7,
+    "THMITLL_DFF": 1
+  },
+  "expanded_module_counts": {
+    "BQ": 16,
+    "BVM": 16,
+    "CB": 22,
+    "D0_JTL": 1,
+    "DCSFQ2": 8,
+    "JTL2": 22,
+    "SJTL": 31,
+    "T1": 7,
+    "THMITLL_DFF": 1
+  },
+  "expanded_JJ_count": 356,
+  "active_top_instances": 124,
+  "array_sjtl_per_diagonal": {
+    "0": 1,
+    "1": 2,
+    "2": 4,
+    "3": 6,
+    "4": 4,
+    "5": 2,
+    "6": 1
+  },
+  "carry_sjtl_per_destination": {
+    "1": 1,
+    "2": 1,
+    "3": 5,
+    "4": 2,
+    "5": 1,
+    "6": 1
+  },
+  "cells": [
+    {
+      "cell": "R1C1",
+      "A_bit": 0,
+      "B_bit": 3,
+      "diagonal": 3,
+      "BVM_pins": [
+        "WL_R1",
+        "BL_C1",
+        "SE_R1",
+        "SL_R1C1"
+      ],
+      "QB_pins": [
+        "SL_R1C1",
+        "MERGE_D3_L1"
+      ]
+    },
+    {
+      "cell": "R1C2",
+      "A_bit": 0,
+      "B_bit": 2,
+      "diagonal": 2,
+      "BVM_pins": [
+        "WL_R1",
+        "BL_C2",
+        "SE_R1",
+        "SL_R1C2"
+      ],
+      "QB_pins": [
+        "SL_R1C2",
+        "MERGE_D2_L1"
+      ]
+    },
+    {
+      "cell": "R1C3",
+      "A_bit": 0,
+      "B_bit": 1,
+      "diagonal": 1,
+      "BVM_pins": [
+        "WL_R1",
+        "BL_C3",
+        "SE_R1",
+        "SL_R1C3"
+      ],
+      "QB_pins": [
+        "SL_R1C3",
+        "MERGE_D1_L1"
+      ]
+    },
+    {
+      "cell": "R1C4",
+      "A_bit": 0,
+      "B_bit": 0,
+      "diagonal": 0,
+      "BVM_pins": [
+        "WL_R1",
+        "BL_C4",
+        "SE_R1",
+        "SL_R1C4"
+      ],
+      "QB_pins": [
+        "SL_R1C4",
+        "MERGE_D0_L1"
+      ]
+    },
+    {
+      "cell": "R2C1",
+      "A_bit": 1,
+      "B_bit": 3,
+      "diagonal": 4,
+      "BVM_pins": [
+        "WL_R2",
+        "BL_C1",
+        "SE_R2",
+        "SL_R2C1"
+      ],
+      "QB_pins": [
+        "SL_R2C1",
+        "MERGE_D4_L1"
+      ]
+    },
+    {
+      "cell": "R2C2",
+      "A_bit": 1,
+      "B_bit": 2,
+      "diagonal": 3,
+      "BVM_pins": [
+        "WL_R2",
+        "BL_C2",
+        "SE_R2",
+        "SL_R2C2"
+      ],
+      "QB_pins": [
+        "SL_R2C2",
+        "MERGE_D3_L2"
+      ]
+    },
+    {
+      "cell": "R2C3",
+      "A_bit": 1,
+      "B_bit": 1,
+      "diagonal": 2,
+      "BVM_pins": [
+        "WL_R2",
+        "BL_C3",
+        "SE_R2",
+        "SL_R2C3"
+      ],
+      "QB_pins": [
+        "SL_R2C3",
+        "MERGE_D2_L2"
+      ]
+    },
+    {
+      "cell": "R2C4",
+      "A_bit": 1,
+      "B_bit": 0,
+      "diagonal": 1,
+      "BVM_pins": [
+        "WL_R2",
+        "BL_C4",
+        "SE_R2",
+        "SL_R2C4"
+      ],
+      "QB_pins": [
+        "SL_R2C4",
+        "MERGE_D1_L2"
+      ]
+    },
+    {
+      "cell": "R3C1",
+      "A_bit": 2,
+      "B_bit": 3,
+      "diagonal": 5,
+      "BVM_pins": [
+        "WL_R3",
+        "BL_C1",
+        "SE_R3",
+        "SL_R3C1"
+      ],
+      "QB_pins": [
+        "SL_R3C1",
+        "MERGE_D5_L1"
+      ]
+    },
+    {
+      "cell": "R3C2",
+      "A_bit": 2,
+      "B_bit": 2,
+      "diagonal": 4,
+      "BVM_pins": [
+        "WL_R3",
+        "BL_C2",
+        "SE_R3",
+        "SL_R3C2"
+      ],
+      "QB_pins": [
+        "SL_R3C2",
+        "MERGE_D4_L2"
+      ]
+    },
+    {
+      "cell": "R3C3",
+      "A_bit": 2,
+      "B_bit": 1,
+      "diagonal": 3,
+      "BVM_pins": [
+        "WL_R3",
+        "BL_C3",
+        "SE_R3",
+        "SL_R3C3"
+      ],
+      "QB_pins": [
+        "SL_R3C3",
+        "MERGE_D3_L3"
+      ]
+    },
+    {
+      "cell": "R3C4",
+      "A_bit": 2,
+      "B_bit": 0,
+      "diagonal": 2,
+      "BVM_pins": [
+        "WL_R3",
+        "BL_C4",
+        "SE_R3",
+        "SL_R3C4"
+      ],
+      "QB_pins": [
+        "SL_R3C4",
+        "MERGE_D2_L3"
+      ]
+    },
+    {
+      "cell": "R4C1",
+      "A_bit": 3,
+      "B_bit": 3,
+      "diagonal": 6,
+      "BVM_pins": [
+        "WL_R4",
+        "BL_C1",
+        "SE_R4",
+        "SL_R4C1"
+      ],
+      "QB_pins": [
+        "SL_R4C1",
+        "MERGE_D6_L1"
+      ]
+    },
+    {
+      "cell": "R4C2",
+      "A_bit": 3,
+      "B_bit": 2,
+      "diagonal": 5,
+      "BVM_pins": [
+        "WL_R4",
+        "BL_C2",
+        "SE_R4",
+        "SL_R4C2"
+      ],
+      "QB_pins": [
+        "SL_R4C2",
+        "MERGE_D5_L2"
+      ]
+    },
+    {
+      "cell": "R4C3",
+      "A_bit": 3,
+      "B_bit": 1,
+      "diagonal": 4,
+      "BVM_pins": [
+        "WL_R4",
+        "BL_C3",
+        "SE_R4",
+        "SL_R4C3"
+      ],
+      "QB_pins": [
+        "SL_R4C3",
+        "MERGE_D4_L3"
+      ]
+    },
+    {
+      "cell": "R4C4",
+      "A_bit": 3,
+      "B_bit": 0,
+      "diagonal": 3,
+      "BVM_pins": [
+        "WL_R4",
+        "BL_C4",
+        "SE_R4",
+        "SL_R4C4"
+      ],
+      "QB_pins": [
+        "SL_R4C4",
+        "MERGE_D3_L4"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "bit": 0,
+      "node": "S_D0_OUT",
+      "path": "T1.S -> 2 x jtl2 -> 12 ohm",
+      "evidence": "已由网表证实"
+    },
+    {
+      "bit": 1,
+      "node": "S_D1_OUT",
+      "path": "T1.S -> 2 x jtl2 -> 12 ohm",
+      "evidence": "已由网表证实"
+    },
+    {
+      "bit": 2,
+      "node": "S_D2_OUT",
+      "path": "T1.S -> 2 x jtl2 -> 12 ohm",
+      "evidence": "已由网表证实"
+    },
+    {
+      "bit": 3,
+      "node": "S_D3_OUT",
+      "path": "T1.S -> 2 x jtl2 -> 12 ohm",
+      "evidence": "已由网表证实"
+    },
+    {
+      "bit": 4,
+      "node": "S_D4_OUT",
+      "path": "T1.S -> 2 x jtl2 -> 12 ohm",
+      "evidence": "已由网表证实"
+    },
+    {
+      "bit": 5,
+      "node": "S_D5_OUT",
+      "path": "T1.S -> 2 x jtl2 -> 12 ohm",
+      "evidence": "已由网表证实"
+    },
+    {
+      "bit": 6,
+      "node": "S_D6_OUT",
+      "path": "T1.S -> 2 x jtl2 -> 12 ohm",
+      "evidence": "已由网表证实"
+    },
+    {
+      "bit": 7,
+      "node": "DFF_O",
+      "path": "T1_D6.C -> THmitll_DFF -> 12 ohm",
+      "evidence": "已由网表证实"
+    }
+  ],
+  "model_definitions": [
+    {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/00_jjmit.cir",
+      "line": 12,
+      "definition": ".model jjmit jj(RTYPE=1, VG=2.8m, CAP=0.07p, r0=160, rn=16, icrit=0.1m)"
+    },
+    {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/02_BQ_0928.cir",
+      "line": 21,
+      "definition": ".model jjmit jj(rtype=1, vg=2.8mV, cap=0.07pF, r0=160, rN=16, icrit=0.1mA)"
+    },
+    {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/03_sJTL_0923.cir",
+      "line": 14,
+      "definition": ".model jjmit jj(rtype=1, vg=2.8mV, cap=0.07pF, r0=160, rN=16, icrit=0.1mA)"
+    },
+    {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/04_CB_0928.cir",
+      "line": 15,
+      "definition": ".model jjmit jj(rtype=1, vg=2.8mV, cap=0.07pF, r0=160, rN=16, icrit=0.1mA)"
+    },
+    {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/06_dcsfq2.cir",
+      "line": 8,
+      "definition": ".model jj0 jj(rtype=1, vg =2.8mV, cap =0.07pF, r0 =160, rn =16, icrit =0.1mA)"
+    },
+    {
+      "source": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/07_jtl2.cir",
+      "line": 19,
+      "definition": ".model jmitll jj(rtype=1, vg=2.8mV, cap=0.07pF, r0=160, rN=16, icrit=0.1mA)"
+    }
+  ],
+  "includes": [
+    "sources_frozen/00_jjmit.cir",
+    "sources_frozen/01_bvm_cell_0923.cir",
+    "sources_frozen/02_BQ_0928.cir",
+    "sources_frozen/03_sJTL_0923.cir",
+    "sources_frozen/04_CB_0928.cir",
+    "sources_frozen/05_MERGE.cir",
+    "sources_frozen/06_dcsfq2.cir",
+    "sources_frozen/07_jtl2.cir",
+    "stimulus.inc",
+    "sources_frozen/08_t1_cell_tunable.cir",
+    "sources_frozen/09_DFF.cir",
+    "sources_frozen/10_d0_jtl_tunable.cir"
+  ],
+  "existing_index_metadata": {
+    "FULL256_SE375_INDEX.csv": {
+      "rows": 256,
+      "sha256": "be2a83703c099914f1a907aa44264b355332af48cc320db6cc2b7457fec9f6ac",
+      "scientific_states": {
+        "NOT_ANALYZED": 256
+      },
+      "evidence": "已由网表证实",
+      "meaning": "index metadata only, no raw interpretation"
+    },
+    "SE375_90PS_8CASE_INDEX.csv": {
+      "rows": 8,
+      "sha256": "ae65c8482f7430f67a5689f808cef72b837d77c9cdfd703e47c813a76825f8ad",
+      "scientific_states": {
+        "NOT_ANALYZED": 8
+      },
+      "evidence": "已由网表证实",
+      "meaning": "index metadata only, no raw interpretation"
+    }
+  },
+  "reference_body_equivalent_ignoring_print_tran_comments": true,
+  "input_hashes": {
+    "test/exploration/sfq_clock_two_read_v1/README.md": "75dd3e943215ade27ae5c410381549534c132ed8d6314f4f862daa6f551e11a1",
+    "test/exploration/sfq_clock_two_read_v1/USER_CASE.env": "5e4b92281e3a9191b07619eaa7f0cbc08bfeb598b2ac4336d6a7716637961561",
+    "test/exploration/sfq_clock_two_read_v1/scripts/platform.py": "eb597d0e8d63913c0059445ca8e13107e44a82b8deed2ab983d900c8cb724233",
+    "scripts/bvm_stimulus.py": "7a9587d041baa6203930cdd49f9640fee09b8185611f38d48d4c9f9639b6fc7a",
+    "test/exploration/sfq_clock_two_read_v1/template/source_manifest.json": "3e1d6ba694aad927c4797e9282163c8a4d65e5f0527f3c01d99a77eb2b0346d4",
+    "test/exploration/sfq_clock_two_read_v1/final_runs/V9_analysis/deck.cir": "474a254f4511fb46bea6afd36500aa28111323f23f1be66b720170ee297ccb70",
+    "test/exploration/sfq_clock_two_read_v1/template/deck_v9_shared_row_se_bl.cir": "2ea1cee249ad8939003b1108fda41a65dda81e12afd43d53fefaecb4c529392b",
+    "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/00_jjmit.cir": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336",
+    "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489",
+    "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/02_BQ_0928.cir": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a",
+    "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/03_sJTL_0923.cir": "3cbc6889f9b4cd6b7764efa4a591f9d4dcdb0b2b86ded1f265dadabda1040688",
+    "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/04_CB_0928.cir": "70a6af05acccb7c354799d5b1b7542c86c677970681473f559bbf0f7e4d6d370",
+    "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/05_MERGE.cir": "79b0d219db60ca41a03d732eaac82b436114b02436cf4dc8719e9b25d58940e0",
+    "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/06_dcsfq2.cir": "76e9866ef32a73ac8bda2a4698ba1d39dc8e1c83312da168ba0aab8eee5fc280",
+    "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/07_jtl2.cir": "9ec481453c5aa519dec18c07efc2c377b11f3ca0345c6e7971bd6806036455aa",
+    "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/08_t1_cell_tunable.cir": "da7f1c5065081caccbd6cbd698630a9cf94019840e39e3beb0839b99e5e7bcdb",
+    "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/09_DFF.cir": "e63473b890b67bd968ee9891518e7b4f9b52560cb49e20fa18fa50f03b6bc6f0",
+    "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/10_d0_jtl_tunable.cir": "b242741e4630a54411db48de649361e8daedfd6a083358d675d2fdf657314039",
+    "test/exploration/sfq_clock_two_read_v1/runs/FULL256_SE375_INDEX.csv": "be2a83703c099914f1a907aa44264b355332af48cc320db6cc2b7457fec9f6ac",
+    "test/exploration/sfq_clock_two_read_v1/runs/SE375_90PS_8CASE_INDEX.csv": "ae65c8482f7430f67a5689f808cef72b837d77c9cdfd703e47c813a76825f8ad"
+  },
+  "new_peripheral_device_counts": "UNKNOWN: no physical implementation designed",
+  "solver_invoked": false,
+  "raw_analysis_performed": false
+}

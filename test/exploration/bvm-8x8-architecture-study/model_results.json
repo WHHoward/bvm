@@ -1,0 +1,540 @@
+{
+  "schema": "bvm-8x8-ideal-behavior-verification-v1",
+  "evidence": "已由数学模型验证",
+  "cases_per_architecture": 65536,
+  "architectural_evaluations": 196608,
+  "physical_solve_count": 0,
+  "solver_invoked": false,
+  "core_contract": {
+    "evidence": "设计假设",
+    "description": "ideal exact unsigned 4x4 word, perfect pulse-presence capture, explicit clear/valid/tag; no JJ or electrical state"
+  },
+  "oracle": "independent Python A*B plus separate 8-row bitwise ripple-add oracle",
+  "status": "MATHEMATICAL_MODEL_PASS",
+  "scientific_physical_status": "NOT_VALIDATED",
+  "architectures": {
+    "PARALLEL_4": {
+      "cases": 65536,
+      "mismatches": 0,
+      "result_digest_sha256": "e1ba92cc3024d06948d5300ee3ed75d0852acd4837a5cc6ccdae0de1c51d5741",
+      "core_count": 4,
+      "slots_per_transaction": 1,
+      "core_calls_per_transaction": 4,
+      "widths": {
+        "A": {
+          "declared_bits": 8,
+          "maximum": 255,
+          "witness": [
+            255,
+            0
+          ],
+          "checks": 65543
+        },
+        "B": {
+          "declared_bits": 8,
+          "maximum": 255,
+          "witness": [
+            0,
+            255
+          ],
+          "checks": 65543
+        },
+        "A_L": {
+          "declared_bits": 4,
+          "maximum": 15,
+          "witness": [
+            15,
+            0
+          ],
+          "checks": 65543
+        },
+        "A_H": {
+          "declared_bits": 4,
+          "maximum": 15,
+          "witness": [
+            240,
+            0
+          ],
+          "checks": 65543
+        },
+        "B_L": {
+          "declared_bits": 4,
+          "maximum": 15,
+          "witness": [
+            0,
+            15
+          ],
+          "checks": 65543
+        },
+        "B_H": {
+          "declared_bits": 4,
+          "maximum": 15,
+          "witness": [
+            0,
+            240
+          ],
+          "checks": 65543
+        },
+        "P00": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            15,
+            15
+          ],
+          "checks": 65543
+        },
+        "P01": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            15,
+            240
+          ],
+          "checks": 65543
+        },
+        "P10": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            240,
+            15
+          ],
+          "checks": 65543
+        },
+        "P11": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            240,
+            240
+          ],
+          "checks": 65543
+        },
+        "ROW_LOW": {
+          "declared_bits": 12,
+          "maximum": 3825,
+          "witness": [
+            15,
+            255
+          ],
+          "checks": 65543
+        },
+        "ROW_HIGH": {
+          "declared_bits": 12,
+          "maximum": 3825,
+          "witness": [
+            240,
+            255
+          ],
+          "checks": 65543
+        },
+        "ROW_HIGH_SHIFT4": {
+          "declared_bits": 16,
+          "maximum": 61200,
+          "witness": [
+            240,
+            255
+          ],
+          "checks": 65543
+        },
+        "PRODUCT": {
+          "declared_bits": 16,
+          "maximum": 65025,
+          "witness": [
+            255,
+            255
+          ],
+          "checks": 65543
+        },
+        "CROSS": {
+          "declared_bits": 9,
+          "maximum": 450,
+          "witness": [
+            255,
+            255
+          ],
+          "checks": 65543
+        },
+        "CROSS_SHIFT4": {
+          "declared_bits": 13,
+          "maximum": 7200,
+          "witness": [
+            255,
+            255
+          ],
+          "checks": 65543
+        },
+        "LOW_SUM": {
+          "declared_bits": 13,
+          "maximum": 7425,
+          "witness": [
+            255,
+            255
+          ],
+          "checks": 65543
+        },
+        "P11_SHIFT8": {
+          "declared_bits": 16,
+          "maximum": 57600,
+          "witness": [
+            240,
+            240
+          ],
+          "checks": 65543
+        }
+      }
+    },
+    "REUSE_2": {
+      "cases": 65536,
+      "mismatches": 0,
+      "result_digest_sha256": "e1ba92cc3024d06948d5300ee3ed75d0852acd4837a5cc6ccdae0de1c51d5741",
+      "core_count": 2,
+      "slots_per_transaction": 2,
+      "core_calls_per_transaction": 4,
+      "widths": {
+        "A": {
+          "declared_bits": 8,
+          "maximum": 255,
+          "witness": [
+            255,
+            0
+          ],
+          "checks": 65543
+        },
+        "B": {
+          "declared_bits": 8,
+          "maximum": 255,
+          "witness": [
+            0,
+            255
+          ],
+          "checks": 65543
+        },
+        "A_L": {
+          "declared_bits": 4,
+          "maximum": 15,
+          "witness": [
+            15,
+            0
+          ],
+          "checks": 65543
+        },
+        "A_H": {
+          "declared_bits": 4,
+          "maximum": 15,
+          "witness": [
+            240,
+            0
+          ],
+          "checks": 65543
+        },
+        "B_L": {
+          "declared_bits": 4,
+          "maximum": 15,
+          "witness": [
+            0,
+            15
+          ],
+          "checks": 65543
+        },
+        "B_H": {
+          "declared_bits": 4,
+          "maximum": 15,
+          "witness": [
+            0,
+            240
+          ],
+          "checks": 65543
+        },
+        "P00": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            15,
+            15
+          ],
+          "checks": 65543
+        },
+        "P01": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            15,
+            240
+          ],
+          "checks": 65543
+        },
+        "ROW_LOW": {
+          "declared_bits": 12,
+          "maximum": 3825,
+          "witness": [
+            15,
+            255
+          ],
+          "checks": 65543
+        },
+        "P10": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            240,
+            15
+          ],
+          "checks": 65543
+        },
+        "P11": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            240,
+            240
+          ],
+          "checks": 65543
+        },
+        "ROW_HIGH": {
+          "declared_bits": 12,
+          "maximum": 3825,
+          "witness": [
+            240,
+            255
+          ],
+          "checks": 65543
+        },
+        "ROW_HIGH_SHIFT4": {
+          "declared_bits": 16,
+          "maximum": 61200,
+          "witness": [
+            240,
+            255
+          ],
+          "checks": 65543
+        },
+        "PRODUCT": {
+          "declared_bits": 16,
+          "maximum": 65025,
+          "witness": [
+            255,
+            255
+          ],
+          "checks": 65543
+        }
+      }
+    },
+    "REUSE_1": {
+      "cases": 65536,
+      "mismatches": 0,
+      "result_digest_sha256": "e1ba92cc3024d06948d5300ee3ed75d0852acd4837a5cc6ccdae0de1c51d5741",
+      "core_count": 1,
+      "slots_per_transaction": 4,
+      "core_calls_per_transaction": 4,
+      "widths": {
+        "A": {
+          "declared_bits": 8,
+          "maximum": 255,
+          "witness": [
+            255,
+            0
+          ],
+          "checks": 65543
+        },
+        "B": {
+          "declared_bits": 8,
+          "maximum": 255,
+          "witness": [
+            0,
+            255
+          ],
+          "checks": 65543
+        },
+        "A_L": {
+          "declared_bits": 4,
+          "maximum": 15,
+          "witness": [
+            15,
+            0
+          ],
+          "checks": 65543
+        },
+        "A_H": {
+          "declared_bits": 4,
+          "maximum": 15,
+          "witness": [
+            240,
+            0
+          ],
+          "checks": 65543
+        },
+        "B_L": {
+          "declared_bits": 4,
+          "maximum": 15,
+          "witness": [
+            0,
+            15
+          ],
+          "checks": 65543
+        },
+        "B_H": {
+          "declared_bits": 4,
+          "maximum": 15,
+          "witness": [
+            0,
+            240
+          ],
+          "checks": 65543
+        },
+        "P00": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            15,
+            15
+          ],
+          "checks": 65543
+        },
+        "ACC_AFTER_P00": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            15,
+            15
+          ],
+          "checks": 65543
+        },
+        "P01": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            15,
+            240
+          ],
+          "checks": 65543
+        },
+        "P01_SHIFT4": {
+          "declared_bits": 12,
+          "maximum": 3600,
+          "witness": [
+            15,
+            240
+          ],
+          "checks": 65543
+        },
+        "ACC_AFTER_P01": {
+          "declared_bits": 12,
+          "maximum": 3825,
+          "witness": [
+            15,
+            255
+          ],
+          "checks": 65543
+        },
+        "P10": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            240,
+            15
+          ],
+          "checks": 65543
+        },
+        "P10_SHIFT4": {
+          "declared_bits": 12,
+          "maximum": 3600,
+          "witness": [
+            240,
+            15
+          ],
+          "checks": 65543
+        },
+        "ACC_AFTER_P10": {
+          "declared_bits": 13,
+          "maximum": 7425,
+          "witness": [
+            255,
+            255
+          ],
+          "checks": 65543
+        },
+        "P11": {
+          "declared_bits": 8,
+          "maximum": 225,
+          "witness": [
+            240,
+            240
+          ],
+          "checks": 65543
+        },
+        "P11_SHIFT8": {
+          "declared_bits": 16,
+          "maximum": 57600,
+          "witness": [
+            240,
+            240
+          ],
+          "checks": 65543
+        },
+        "ACC_AFTER_P11": {
+          "declared_bits": 16,
+          "maximum": 65025,
+          "witness": [
+            255,
+            255
+          ],
+          "checks": 65543
+        },
+        "PRODUCT": {
+          "declared_bits": 16,
+          "maximum": 65025,
+          "witness": [
+            255,
+            255
+          ],
+          "checks": 65543
+        }
+      }
+    }
+  },
+  "mutation_checks": {
+    "truncate_cross_to_8_bits": true,
+    "wrong_high_shift_7": true,
+    "reversed_column_mapping": true,
+    "stale_zero_capture": true,
+    "underwidth_cross_guard": true,
+    "underwidth_product_guard": true
+  },
+  "cross_transaction_stream": [
+    [
+      255,
+      255
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      18,
+      52
+    ],
+    [
+      171,
+      205
+    ],
+    [
+      0,
+      255
+    ],
+    [
+      128,
+      1
+    ],
+    [
+      1,
+      128
+    ]
+  ],
+  "notes": [
+    "No timing, analog current, SFQ event count, T1 truth table, reset dynamics, or load is modeled.",
+    "PARALLEL_4 primary reduction is two concurrent 12-bit row adds plus a 16-bit add; CROSS/LOW_SUM also verify an alternative three-stage reduction.",
+    "Integer guards reject overflow; computed results are not masked to fit their declared width."
+  ]
+}

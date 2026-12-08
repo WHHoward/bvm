@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 import yaml
-from cim import ROOT, REPO, RUN_ID, SOURCE, check, check_frozen, load, read_config, sha, write
+from cim import ROOT, REPO, RUN_ID, SOURCE, V9_BVM, V9_TEMPLATE, check, check_frozen, load, read_config, sha, write
 
 
 PROFILE = "RAW_ANALYSIS_ONLY"
@@ -85,6 +85,8 @@ def run_record(batch, entry):
         record["read_windows"] = windows
     tracked = {config_file, *(run / name for name in frozen),
                *(run / name for name in ("metadata.json", "manifest.json", "preflight.json", "run.log"))}
+    if cfg.get("BVM_VARIANT") == "5JJ":
+        tracked.update((V9_BVM, V9_TEMPLATE / "source_manifest.json"))
     return record, files, hashes, tracked
 
 

@@ -16,18 +16,28 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 REPO = ROOT.parent.parent.parent
 SOURCE = ROOT / "template/SOURCE_MANIFEST.json"
+V9_TEMPLATE = REPO / "test/exploration/sfq_clock_two_read_v1/template"
+V9_BVM = V9_TEMPLATE / "sources_frozen/01_bvm_cell_0923.cir"
 ZONE = ZoneInfo("Asia/Shanghai")
 ENV_KEYS = ("WEIGHTS", "SELECTION", "SJTL_COUNTS", "WRITE_START_PS", "FIRST_READ_PS",
             "DT_PS", "STOP_PS", "PROBE_PROFILE")
 MULTI_KEYS = ("READ_INTERVAL_PS", "SELECTION_SEQUENCE")
 ARRAY_LAYOUT = "E3_4X4"
 ARRAY_KEYS = ("LAYOUT", "ROW_SE_UA")
+GATING_LAYOUT = "E1_READ_GATING"
+GATING_KEYS = ("BVM_VARIANT", "WL_READ", "SE_READ")
 RUN_ID = re.compile(
-    r"(?:SJTL[0-9-]+_W[01]{4}|E3_SJTL[0-9-]+_W[0-9]{1,2}(?:-[0-9]{1,2}){3})_"
-    r"(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})(?:_SE[1-9][0-9]*)?_A[0-9]{2,}"
+    r"(?:(?:SJTL[0-9-]+_W[01]{4}|E3_SJTL[0-9-]+_W[0-9]{1,2}(?:-[0-9]{1,2}){3})_"
+    r"(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})(?:_SE[1-9][0-9]*)?"
+    r"|E1_GATING_[45]JJ_W[01]_WL[01]_SE[01])_A[0-9]{2,}"
 )
 FIELDS = ("signal", "positive_from", "negative_to", "unit", "role")
 FOCUS = [*(f"I(L3|XBQ_{i})" for i in range(4)), "V(OUT)"]
+GATING_FOCUS = ["I(R_WL|XBVM_0)", "I(R_SE|XBVM_0)", "I(L_M2|XBVM_0)",
+                "I(L_SL|XBVM_0)", "I(L3|XBQ_0)", "V(OUT)"]
+ATTEMPT_SCRIPT = ('#!/usr/bin/env bash\nset -euo pipefail\n'
+                  'here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"\n'
+                  'exec bash "$here/../../run.sh" --execute "${here##*/}"\n')
 
 
 def check(condition, message):
@@ -69,16 +79,7 @@ def read_windows(config):
                        for index, ((start, selection), end) in enumerate(zip(schedule, ends, strict=True), 1)]}
 
 
-def read_config(path):
-    config = {}
-    for line in path.read_text().splitlines():
-        line = line.split("#", 1)[0].strip()
-        if not line:
-            continue
-        key, value = line.split("=", 1)
-        check(key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS) and key not in config and value,
-              f"invalid or duplicate setting {key}")
-        config[key] = value
+def validate_column_inputs(config):
     required = set(ENV_KEYS) - {"SELECTION"}
     check(required.issubset(config), f"missing settings: {sorted(required - config.keys())}")
     mode = set(config) - required - set(ARRAY_KEYS)
@@ -103,10 +104,31 @@ def read_config(path):
               and Decimal(config["READ_INTERVAL_PS"]) > 11, "READ_INTERVAL_PS must exceed the 11 ps read pulse")
     check(re.fullmatch(r"[1-9][0-9]*(,[1-9][0-9]*){3}", config["SJTL_COUNTS"]), "invalid sJTL counts")
     check(config["PROBE_PROFILE"] in {"STANDARD", "DEBUG"}, "invalid probe profile")
+
+
+def read_config(path):
+    config = {}
+    for line in path.read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        key, value = line.split("=", 1)
+        check(key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS) and key not in config and value,
+              f"invalid or duplicate setting {key}")
+        config[key] = value
+    if config.get("LAYOUT") == GATING_LAYOUT:
+        required = (set(ENV_KEYS) - {"SELECTION", "SJTL_COUNTS"}) | {"LAYOUT", *GATING_KEYS}
+        check(set(config) == required, "unexpected or missing single-cell gating settings")
+        check(config["BVM_VARIANT"] in {"4JJ", "5JJ"} and config["PROBE_PROFILE"] == "STANDARD",
+              "E1 gating requires a frozen 4JJ or 5JJ BVM and the STANDARD profile")
+        check(all(config[key] in {"0", "1"} for key in ("WEIGHTS", "WL_READ", "SE_READ")),
+              "E1 gating requires one bit each for WEIGHTS, WL_READ, SE_READ")
+    else:
+        validate_column_inputs(config)
     for key in ("WRITE_START_PS", "FIRST_READ_PS", "DT_PS", "STOP_PS"):
         check(re.fullmatch(r"\d+(?:\.\d+)?", config[key]), f"invalid numeric setting {key}")
     w, r, dt, stop = (Decimal(config[key]) for key in ("WRITE_START_PS", "FIRST_READ_PS", "DT_PS", "STOP_PS"))
-    last_start = read_schedule(config)[-1][0]
+    last_start = read_schedule(config)[-1][0] if "SELECTION_SEQUENCE" in config else r
     check(w > 0 and w + 11 < r and last_start + 11 < stop and 0 < dt < 1,
           "overlapping pulses, insufficient stop time, or invalid step")
     return config
@@ -114,6 +136,9 @@ def read_config(path):
 
 def run_name(config, attempt):
     check(re.fullmatch(r"A[0-9]{2,}", attempt), "attempt must be A01, A02, ...")
+    if config.get("LAYOUT") == GATING_LAYOUT:
+        return (f"E1_GATING_{config['BVM_VARIANT']}_W{config['WEIGHTS']}"
+                f"_WL{config['WL_READ']}_SE{config['SE_READ']}_{attempt}")
     counts = config["SJTL_COUNTS"].split(",")
     pattern = ("" if all(len(n) == 1 for n in counts) else "-").join(counts)
     if "SELECTION" in config:
@@ -138,7 +163,8 @@ def pwl(pin, i, pulses, stop):
 
 
 def encode_config(config):
-    return "".join(f"{key}={config[key]}\n" for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS) if key in config)
+    return "".join(f"{key}={config[key]}\n"
+                   for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS) if key in config)
 
 
 def encode_probes(probes):
@@ -210,7 +236,7 @@ def render_column(config):
         "probe_manifest.csv": encode_probes(probes),
         "config.snapshot.env": encode_config(config),
         "plot_signals.txt": "\n".join(FOCUS) + "\n",
-        "run.sh": '#!/usr/bin/env bash\nset -euo pipefail\nhere="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"\nexec bash "$here/../../run.sh" --execute "${here##*/}"\n',
+        "run.sh": ATTEMPT_SCRIPT,
     }
     if multi:
         rendered["read_windows.json"] = json.dumps(read_windows(config), indent=2) + "\n"
@@ -291,8 +317,83 @@ def render_array(config):
             "plot_signals.txt": ("\n".join(focus) + "\n").encode()}, signals
 
 
+def render_gating(config):
+    model, bvm, qb = ("sources_frozen/00_jjmit.cir", "sources_frozen/01_bvm_cell_0923.cir",
+                      "sources_frozen/02_BQ_0928.cir")
+    source_hashes = load(SOURCE)["template_files"]
+    frozen = {}
+    for name in (model, bvm, qb):
+        path = ROOT / "template" / name
+        checksum = source_hashes[f"template/{name}"]
+        if name == bvm and config["BVM_VARIANT"] == "5JJ":
+            path = V9_BVM
+            v9_sources = load(V9_TEMPLATE / "source_manifest.json")["source_closure"]
+            checksum = next(entry["sha256"] for entry in v9_sources if entry["file"] == path.name)
+        contents = path.read_bytes()
+        check(hashlib.sha256(contents).hexdigest() == checksum, f"frozen source hash mismatch: {path}")
+        frozen[name] = contents
+
+    instances = {
+        "XBVM_0": (bvm, {"WL": "WL_0", "BL": "BL_0", "SE": "SE_0", "SL": "SL_0"}),
+        "XBQ_0": (qb, {"IN": "SL_0", "OUT": "OUT"}),
+    }
+    devices = {}
+    for instance, (source, _) in instances.items():
+        branches = [line.split() for line in frozen[source].decode().splitlines() if line[:1] in ("B", "L", "R")]
+        devices[instance] = {name.upper(): (a, b) for name, a, b, *_ in branches}
+    probes = []
+
+    def branch(instance, device, kinds, role):
+        ports = instances[instance][1]
+        a, b = [ports.get(node, f"{node}|{instance}" if node != "0" else node)
+                for node in devices[instance][device]]
+        for kind in kinds:
+            probes.append(dict(zip(FIELDS, (f"{kind}({device}|{instance})", a, b,
+                                          {"I": "A", "V": "V", "P": "rad"}[kind], role), strict=True)))
+
+    for pin in ("WL", "BL", "SE"):
+        branch("XBVM_0", f"R_{pin}", "I", f"{pin} actual BVM branch current")
+    for coil in ("L_M1", "L_M2", "L_M3"):
+        branch("XBVM_0", coil, "I", "BVM storage loop branch")
+    branch("XBVM_0", "L_SL", "I", "BVM SL output")
+    probes.append(dict(zip(FIELDS, ("V(SL_0)", "SL_0", "0", "V", "BVM SL / QB IN"), strict=True)))
+    for coil, role in (("LIN", "QB input"), ("L3", "QB output")):
+        branch("XBQ_0", coil, "I", role)
+    for instance in instances:
+        for junction in devices[instance]:
+            if junction.startswith("B"):
+                branch(instance, junction, "VP", f"{instance} junction {junction}")
+    if config["BVM_VARIANT"] == "5JJ":
+        branch("XBVM_0", "B_SE", "I", "SE junction branch")
+        branch("XBVM_0", "R_BSE", "IV", "SE junction parallel resistor")
+    probes.append(dict(zip(FIELDS, ("V(OUT)", "OUT", "0", "V", "QB output / 2 ohm terminal"), strict=True)))
+    signals = [probe["signal"] for probe in probes]
+    expected = 30 if config["BVM_VARIANT"] == "5JJ" else 25
+    check(len(signals) == len(set(signals)) == expected and set(GATING_FOCUS).issubset(signals),
+          "invalid E1 gating probe set")
+
+    write_start, read_start, stop = map(Decimal, (config["WRITE_START_PS"], config["FIRST_READ_PS"], config["STOP_PS"]))
+    write_pulse = [(write_start, "100u" if config["WEIGHTS"] == "1" else "-100u")]
+    wl_read = [(read_start, "100u")] if config["WL_READ"] == "1" else []
+    se_read = [(read_start, "100u")] if config["SE_READ"] == "1" else []
+    stimulus = [pwl(pin, 0, pulses, stop)
+                for pin, pulses in (("WL", write_pulse + wl_read), ("BL", write_pulse), ("SE", se_read))]
+    deck = ["* CIM E1 single-cell read gating", *(f".include {name}" for name in frozen), ".include stimulus.inc",
+            "XBVM_0 WL_0 BL_0 SE_0 SL_0 BVM", "XBQ_0 SL_0 OUT BQ", "R_TERM OUT 0 2",
+            f".tran {config['DT_PS']}p {stop:f}p", *(f".print {sig}" for sig in signals), ".end", ""]
+    files = {"deck.cir": "\n".join(deck), "stimulus.inc": "\n".join(stimulus) + "\n",
+             "probe_manifest.csv": encode_probes(probes), "config.snapshot.env": encode_config(config),
+             "plot_signals.txt": "\n".join(GATING_FOCUS) + "\n", "run.sh": ATTEMPT_SCRIPT}
+    return {**{name: text.encode() for name, text in files.items()}, **frozen}, signals
+
+
 def render(config):
-    return render_array(config) if "LAYOUT" in config else render_column(config)
+    layout = config.get("LAYOUT")
+    if layout == GATING_LAYOUT:
+        return render_gating(config)
+    if layout == ARRAY_LAYOUT:
+        return render_array(config)
+    return render_column(config)
 
 
 def prepare(config_path, attempt):
@@ -424,8 +525,9 @@ def execute(run):
     try:
         check(result.returncode == 0 and not metadata["model_warning"], "solver exit/warning check failed")
         raw, tail = inspect_raw(raw_path, signals, config)
-        active_start = next((start for start, pattern in read_schedule(config) if "1" in pattern),
-                            Decimal(config["FIRST_READ_PS"]))
+        active_start = Decimal(config["FIRST_READ_PS"])
+        if "SELECTION_SEQUENCE" in config:
+            active_start = next((start for start, pattern in read_schedule(config) if "1" in pattern), active_start)
         plot_config = {"read_slots": [{"start_ps": float(active_start)}], "timestep_ps": config["DT_PS"]}
         focus = (run / "plot_signals.txt").read_text().splitlines()
         viz = plotter.plot_and_check(run, plot_config, focus, raw_sha, raw)

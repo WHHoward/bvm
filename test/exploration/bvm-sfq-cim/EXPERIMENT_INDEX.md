@@ -11,3 +11,5 @@
 | E5 累加 | [E5 目录](experiments/E5_accumulation/README.md) | [E5_Accumulation](https://drive.google.com/drive/folders/1a8oCkX3mNDvBnKAwcdUhRsJzdhXxRXKZ) |
 
 E1 与 E2 初始共用同一文件 ID。旧回执保存在原目录，现行路径、原路径、文件 ID、大小和 SHA-256 见 [Drive 路径迁移记录](DRIVE_MIGRATION.json)。
+
+100 ps DEBUG 批次含 4 例。 [Drive ZIP](https://drive.google.com/file/d/10Ssx3iM370b_5tBVQFNBwdWJ9lmvncra/view?usp=drivesdk) · [归档回执](experiments/E2_column_chain/03_Functional/timing_100ps/handoff/archive_receipt.json)

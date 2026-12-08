@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+"""Render, seal, and execute one manual CIM column case."""
+import argparse
+import csv
+from datetime import datetime
+from decimal import Decimal
+import hashlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+REPO = ROOT.parent.parent.parent
+SOURCE = ROOT / "template/SOURCE_MANIFEST.json"
+ZONE = ZoneInfo("Asia/Shanghai")
+ENV_KEYS = ("WEIGHTS", "SELECTION", "SJTL_COUNTS", "WRITE_START_PS", "FIRST_READ_PS",
+            "DT_PS", "STOP_PS", "PROBE_PROFILE")
+FIELDS = ("signal", "positive_from", "negative_to", "unit", "role")
+FOCUS = [*(f"I(L3|XBQ_{i})" for i in range(4)), "V(OUT)"]
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def sha(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def write(path, data):
+    with path.open("x") as stream:
+        json.dump(data, stream, indent=2)
+        stream.write("\n")
+
+
+def read_config(path):
+    config = {}
+    for line in path.read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        key, value = line.split("=", 1)
+        check(key in ENV_KEYS and key not in config and value, f"invalid or duplicate setting {key}")
+        config[key] = value
+    check(set(config) == set(ENV_KEYS), f"missing settings: {sorted(set(ENV_KEYS) - config.keys())}")
+    for key in ("WEIGHTS", "SELECTION"):
+        check(re.fullmatch(r"[01]{4}", config[key]), f"{key} must contain four bits")
+    check(re.fullmatch(r"[1-9][0-9]*(,[1-9][0-9]*){3}", config["SJTL_COUNTS"]), "invalid sJTL counts")
+    check(config["PROBE_PROFILE"] in {"STANDARD", "DEBUG"}, "invalid probe profile")
+    for key in ("WRITE_START_PS", "FIRST_READ_PS", "DT_PS", "STOP_PS"):
+        check(re.fullmatch(r"\d+(?:\.\d+)?", config[key]), f"invalid numeric setting {key}")
+    w, r, dt, stop = (Decimal(config[key]) for key in ("WRITE_START_PS", "FIRST_READ_PS", "DT_PS", "STOP_PS"))
+    check(w > 0 and w + 11 < r and r + 11 < stop and 0 < dt < 1, "overlapping pulses or invalid step")
+    return config
+
+
+def run_name(config, attempt):
+    check(re.fullmatch(r"A[0-9]{2,}", attempt), "attempt must be A01, A02, ...")
+    counts = config["SJTL_COUNTS"].split(",")
+    pattern = ("" if all(len(n) == 1 for n in counts) else "-").join(counts)
+    return f"SJTL{pattern}_W{config['WEIGHTS']}_X{config['SELECTION']}_{attempt}"
+
+
+def pwl(pin, i, pulses, stop):
+    points = ["0 0"]
+    for start, amp in pulses:
+        points.extend(f"{start + offset:f}p {value}" for offset, value in ((0, "0"), (1, amp), (10, amp), (11, "0")))
+    return f"I_{pin}_{i} 0 {pin}_{i} PWL({' '.join(points)} {stop:f}p 0)"
+
+
+def render(config):
+    source = load(SOURCE)
+    check(all(sha(ROOT / name) == digest for name, digest in source["template_files"].items()), "template hash mismatch")
+    counts = [int(n) for n in config["SJTL_COUNTS"].split(",")]
+    template = ROOT / "template"
+    deck = (template / "column_base.cir").read_text().splitlines()
+    body = [line for line in deck if line and not line.startswith(("*", ".tran", ".print", ".end"))]
+    with (template / "probes_debug.csv").open(newline="") as stream:
+        probes = list(csv.DictReader(stream))
+    check(len(probes) == 98, "phase 1 probe basis mismatch")
+    extras = []
+    for i, count in enumerate(counts):
+        if count == 1:
+            continue
+        merge, link, mid = f"MERGE_{i}", f"LINK_{i}", f"SJTL_MID_{i}"
+        idx = body.index(f"XSJTL_{i} {merge} {link} sJTL")
+        chain = [f"XSJTL_{i} {merge} {mid} sJTL"]
+        original_exit = next(p for p in probes if p["signal"] == f"I(L2|XSJTL_{i})")
+        original_exit.update(negative_to=mid, role=f"C{i} first sJTL output to second stage")
+        for stage in range(2, count + 1):
+            inst = f"XSJTL_{i}_S{stage}"
+            dest = link if stage == count else f"SJTL_MID_{i}_S{stage}"
+            chain.append(f"{inst} {mid} {dest} sJTL")
+            for signal, a, b, unit, role in (
+                (f"I(L1|{inst})", mid, f"1|{inst}", "A", "input current"),
+                (f"I(L2|{inst})", f"1|{inst}", dest, "A", "output current"),
+                (f"V({mid})", mid, "0", "V", "input voltage"),
+                (f"V(BJ1|{inst})", f"1|{inst}", "0", "V", "BJ1 voltage"),
+                (f"P(BJ1|{inst})", f"1|{inst}", "0", "rad", "BJ1 phase"),
+            ):
+                extras.append(dict(zip(FIELDS, (signal, a, b, unit, f"C{i} sJTL {stage} {role}"), strict=True)))
+            mid = dest
+        body[idx:idx+1] = chain
+    probes.extend(extras)
+    if config["PROBE_PROFILE"] == "STANDARD":
+        selected = set(FOCUS) | {"I(R_TERM)"}
+        for i in range(4):
+            selected.update((f"I(R_SE|XBVM_{i})", f"I(L_M2|XBVM_{i})", f"V(MERGE_{i})",
+                             f"P(BJ1|XSJTL_{i})", f"P(BJ2|XCB_{i})"))
+            selected.update(f"P(BJ1|XSJTL_{i}_S{s})" for s in range(2, counts[i] + 1))
+        probes = [p for p in probes if p["signal"] in selected]
+        check({p["signal"] for p in probes} == selected, "STANDARD probe missing")
+    signals = [p["signal"] for p in probes]
+    check(len(set(signals)) == len(signals) and set(FOCUS).issubset(signals), "invalid probe set")
+    w, r, stop = (Decimal(config[key]) for key in ("WRITE_START_PS", "FIRST_READ_PS", "STOP_PS"))
+    stimulus = []
+    for i, (weight, selected) in enumerate(zip(config["WEIGHTS"], config["SELECTION"], strict=True)):
+        write_pulse = [(w, "100u" if weight == "1" else "-100u")]
+        read_pulse = [(r, "100u")] if selected == "1" else []
+        for pin, pulses in (("WL", write_pulse + read_pulse), ("BL", write_pulse), ("SE", read_pulse)):
+            stimulus.append(pwl(pin, i, pulses, stop))
+    manifest = io.StringIO()
+    writer = csv.DictWriter(manifest, FIELDS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(probes)
+    rendered = {
+        "deck.cir": "\n".join(["* CIM E2 column single read", *body, f".tran {config['DT_PS']}p {stop:f}p",
+                               *(f".print {name}" for name in signals), ".end", ""]),
+        "stimulus.inc": "\n".join(stimulus) + "\n",
+        "probe_manifest.csv": manifest.getvalue(),
+        "config.snapshot.env": "".join(f"{key}={config[key]}\n" for key in ENV_KEYS),
+        "plot_signals.txt": "\n".join(FOCUS) + "\n",
+        "run.sh": '#!/usr/bin/env bash\nset -euo pipefail\nhere="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"\nexec bash "$here/../../run.sh" --execute "${here##*/}"\n',
+    }
+    files = {f"template/{entry['snapshot']}": entry for entry in source["executed_sources"]}
+    return {**{name: value.encode() for name, value in rendered.items()},
+            **{entry["snapshot"]: (ROOT / name).read_bytes() for name, entry in files.items()}}, signals
+
+
+def prepare(config_path, attempt):
+    config = read_config(config_path)
+    files, _ = render(config)
+    run = ROOT / "runs" / run_name(config, attempt)
+    run.mkdir()
+    for name, data in files.items():
+        path = run / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    (run / "run.sh").chmod(0o755)
+    write(run / "preflight.json", {"status": "PASS", "run_id": run.name,
+          "template_manifest_sha256": sha(SOURCE),
+          "frozen_sha256": {name: sha(run / name) for name in files}})
+    return run
+
+
+def binaries():
+    source = load(SOURCE)
+    archive = ROOT / "fixture"
+    if archive.is_dir():
+        solver, qa, plotter = [archive / f for f in ("josim-cli", "reference_plot_qa.py", "josim-plot2.py")]
+    else:
+        solver = REPO / source["solver"]["path"]
+        qa = REPO / source["reference_plot_qa"]["path"]
+        plotter = qa.parent / "fixture/josim-plot2.py"
+    for path, key in ((solver, "solver"), (qa, "reference_plot_qa"), (plotter, "plotter")):
+        check(sha(path) == source[key]["sha256"], f"tool hash mismatch: {path}")
+    spec = importlib.util.spec_from_file_location("reference_plot_qa", qa)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.ROOT = plotter.parent.parent
+    return solver, module
+
+
+def inspect_raw(path, signals, config):
+    import numpy as np
+
+    with path.open(newline="") as stream:
+        header = next(csv.reader(stream))
+        check(header == ["time", *signals], "unexpected raw header")
+        data = np.loadtxt(stream, delimiter=",", ndmin=2)
+    check(data.shape[1] == len(header) and len(data) > 1 and np.isfinite(data).all(), "invalid raw dimensions or values")
+    times = data[:, 0]
+    dt = float(config["DT_PS"]) / 1e12
+    stop = float(config["STOP_PS"]) / 1e12
+    step = np.diff(times)
+    grid = np.rint(times / dt)
+    check(abs(times[0]) <= 2e-16 and np.all(step > 0) and np.all(np.abs(times - grid * dt) <= 2e-16)
+          and 0 < stop - times[-1] <= dt + 2e-16, "unexpected raw time grid")
+    gaps = [[float(times[i]), float(times[i+1])] for i in np.flatnonzero(np.diff(grid) > 1)]
+    raw = {"rows": len(times), "columns": header, "start_s": float(times[0]), "end_s": float(times[-1]),
+           "nominal_dt_s": dt, "stored_dt_min_s": float(step.min()), "stored_dt_max_s": float(step.max()),
+           "irregular_intervals_s": gaps, "grid_absolute_tolerance_s": 2e-16}
+    first = float(config["FIRST_READ_PS"])
+    end = float(config["STOP_PS"])
+    ref_start = max(first-10, float(config["WRITE_START_PS"])+11)
+    base = (times >= ref_start/1e12) & (times < first/1e12)
+    tail = (times >= (end-10)/1e12) & (times < stop)
+    limit = 10e-6
+    check(base.any() and tail.any(), "missing recorded samples in descriptive windows")
+    waves = {}
+    for i, name in enumerate(signals, 1):
+        voltage = name.startswith("V(")
+        storage = name.startswith(("I(L_M1|XBVM_", "I(L_M2|XBVM_", "I(L_M3|XBVM_", "I(L_PM|XBVM_"))
+        if not voltage and not storage:
+            continue
+        values = data[:, i]
+        before = float(values[base].mean())
+        samples = values[tail]
+        record = {"unit": "V" if voltage else "A", "pre_read_mean": before,
+                  "tail_min": float(samples.min()), "tail_max": float(samples.max()),
+                  "last_sample": float(values[-1]),
+                  "tail_peak_abs_deviation": float(np.abs(samples - before).max())}
+        if voltage:
+            excursions = times[(times >= first/1e12) & (np.abs(values) > limit)]
+            record["last_stored_abs_above_10uV_ps"] = float(excursions[-1]*1e12) if excursions.size else None
+        waves[name] = record
+    tail_record = {"reference_ps": [ref_start, first], "tail_ps": [end-10, end], "interval": "left_closed_right_open",
+                   "reference_rows": int(base.sum()), "tail_rows": int(tail.sum()), "voltage_marker_V": limit,
+                   "signals": waves}
+    return raw, tail_record
+
+
+def check_frozen(run):
+    config = read_config(run / "config.snapshot.env")
+    files, signals = render(config)
+    before = load(run / "preflight.json")
+    check(before["run_id"] == run.name and before["template_manifest_sha256"] == sha(SOURCE), "preflight identity mismatch")
+    hashes = {name: sha(run / name) for name in files}
+    check(hashes == before["frozen_sha256"] and all((run / name).read_bytes() == data for name, data in files.items()),
+          "sealed deck, stimulus or probes differ from the registered configuration")
+    return config, signals, hashes
+
+
+def execute(run):
+    config, signals, hashes = check_frozen(run)
+    solver, plotter = binaries()
+    head = None
+    if (REPO / ".git").exists() and not (ROOT / "fixture").is_dir():
+        check(not subprocess.check_output(["git", "status", "--porcelain"], cwd=REPO, text=True).strip(),
+              "commit registered inputs before solving")
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+    check(not any((run / name).exists() for name in ("raw.csv", "res.html", "run.log", "metadata.json", "manifest.json")),
+          "attempt already has output")
+    version = subprocess.check_output([str(solver), "--version"], text=True).strip().splitlines()[-1]
+    (run / ".attempt.lock").touch(exist_ok=False)
+    argv = [str(solver), "-m", "-o", "raw.csv", "deck.cir"]
+    start = datetime.now(ZONE)
+    result = subprocess.run(argv, cwd=run, capture_output=True, check=False)
+    end = datetime.now(ZONE)
+    with (run / "run.log").open("xb") as stream:
+        stream.write(f"command={argv!r}\nstarted={start.isoformat()}\nfinished={end.isoformat()}\nexit_code={result.returncode}\n[stdout]\n".encode())
+        stream.write(result.stdout + b"\n[stderr]\n" + result.stderr)
+    warnings = result.stderr.decode(errors="replace").splitlines()
+    warnings.extend(re.findall(r"(?im)^\s*(?:W:|Warning|Error|E:).*$", result.stdout.decode(errors="replace")))
+    raw_path = run / "raw.csv"
+    raw_sha = sha(raw_path) if raw_path.is_file() else None
+    metadata = {"schema": "bvm-sfq-cim-run-v1", "condition": run.name, "created_at": start.isoformat(),
+                "state": "SOLVER_EXECUTED", "source_class": "frozen_source_snapshot",
+                "git_commit_before_run": head, "duration_seconds": (end-start).total_seconds(),
+                "solver": {"path": str(solver), "version": version, "sha256": sha(solver)},
+                "command": {"argv": argv, "exit_code": result.returncode}, "model_warning": [w for w in warnings if w.strip()],
+                "paths": {"deck": "deck.cir", "raw": "raw.csv", "log": "run.log"},
+                "hashes": {"raw_sha256": raw_sha, "deck_sha256": hashes["deck.cir"], "log_sha256": sha(run / "run.log")},
+                "numerics": {"timestep_ps": config["DT_PS"], "stop_ps": config["STOP_PS"], "save_start_ps": 0},
+                "artifact_status": "ARTIFACT_INVALID"}
+    try:
+        check(result.returncode == 0 and not metadata["model_warning"], "solver exit/warning check failed")
+        raw, tail = inspect_raw(raw_path, signals, config)
+        plot_config = {"read_slots": [{"start_ps": float(config["FIRST_READ_PS"])}], "timestep_ps": config["DT_PS"]}
+        viz = plotter.plot_and_check(run, plot_config, FOCUS, raw_sha, raw)
+        check(sha(raw_path) == raw_sha, "raw changed during QA")
+        write(run / "manifest.json", {"mechanical_qa": "PASS", "frozen_sha256": hashes,
+              "raw": {**raw, "sha256": raw_sha, "bytes": raw_path.stat().st_size},
+              "visualization": viz, "tail_record": tail, "raw_hash_unchanged": True,
+              "scientific_interpretation_performed": False})
+        metadata["artifact_status"] = "VALID"
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        metadata["qa_error"] = str(error)
+        raise
+    finally:
+        write(run / "metadata.json", metadata)
+    print(f"{run.name}: JoSIM exit 0, mechanical and visualization QA PASS")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true")
+    mode.add_argument("--prepare", action="store_true")
+    mode.add_argument("--check", metavar="RUN_ID")
+    mode.add_argument("--execute", metavar="RUN_ID")
+    parser.add_argument("--config", type=Path, default=ROOT / "USER_CASE.env")
+    parser.add_argument("--attempt", default="A01")
+    args = parser.parse_args()
+    selected = args.execute or args.check
+    if selected:
+        check(re.fullmatch(r"SJTL[0-9-]+_W[01]{4}_X[01]{4}_A[0-9]{2,}", selected), "invalid run ID")
+        run = ROOT / "runs" / selected
+        if args.execute:
+            execute(run)
+        else:
+            config, signals, _ = check_frozen(run)
+            binaries()
+            print(f"{run.name}: static preflight PASS ({config['PROBE_PROFILE']}, {len(signals)} probes)")
+    elif args.prepare:
+        print(prepare(args.config, args.attempt))
+    else:
+        config = read_config(args.config)
+        files, signals = render(config)
+        print(json.dumps({"run": run_name(config, args.attempt), "config": config, "signals": signals,
+                          "deck": files["deck.cir"].decode(), "stimulus": files["stimulus.inc"].decode()}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

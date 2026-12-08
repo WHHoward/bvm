@@ -1,0 +1,61 @@
+id: bvm-sfq-cim-e2-functional-timing-100ps
+experiment_risk_level: NORMAL
+research_tier: Exploration
+write_start_ps: 15
+first_read_ps: 50
+timestep_ps: '0.01'
+stop_ps: 100
+run_matrix:
+- id: SJTL1211_W1111_X1110_A01
+  config: configs/SJTL1211_W1111_X1110.env
+  weights: '1111'
+  selection: '1110'
+  sjtl_count_C0_to_C3:
+  - 1
+  - 2
+  - 1
+  - 1
+  probe_profile: DEBUG
+- id: SJTL1211_W1111_X1111_A01
+  config: configs/SJTL1211_W1111_X1111.env
+  weights: '1111'
+  selection: '1111'
+  sjtl_count_C0_to_C3:
+  - 1
+  - 2
+  - 1
+  - 1
+  probe_profile: DEBUG
+- id: SJTL1121_W1111_X1110_A01
+  config: configs/SJTL1121_W1111_X1110.env
+  weights: '1111'
+  selection: '1110'
+  sjtl_count_C0_to_C3:
+  - 1
+  - 1
+  - 2
+  - 1
+  probe_profile: DEBUG
+- id: SJTL1121_W1111_X1111_A01
+  config: configs/SJTL1121_W1111_X1111.env
+  weights: '1111'
+  selection: '1111'
+  sjtl_count_C0_to_C3:
+  - 1
+  - 1
+  - 2
+  - 1
+  probe_profile: DEBUG
+visualization:
+  navigation_path: README.md
+package:
+  additional_paths:
+  - README.md
+  - USER_CASE.env
+  - run.sh
+  - scripts
+  - template
+  - fixture
+  - configs
+  - FUNCTIONAL_MATRIX.csv
+  - analysis/tail_record.json

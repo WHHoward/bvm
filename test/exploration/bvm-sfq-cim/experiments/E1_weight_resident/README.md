@@ -1,0 +1,3 @@
+# E1 权重驻留
+
+原目录保留在 [bvm-sfq-cim-resident-phase1](../../../bvm-sfq-cim-resident-phase1/README.md)。E1 与 E2 初始数据共享同一 ZIP，归档位于 E2 的 01_Initial。 [Drive 归档](https://drive.google.com/file/d/1I5ShHaPiDj22w-LjfSIh5jc7NOk6sTmS/view)

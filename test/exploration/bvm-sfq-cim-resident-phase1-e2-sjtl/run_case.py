@@ -282,7 +282,7 @@ def plot_and_check(run, config, selected, raw_digest, data):
 
 def git_before_run(new_attempt):
     # An extracted ZIP runs independently of a checkout.
-    source_repo = ROOT.parents[2]
+    source_repo = ROOT.parent.parent.parent
     if not (source_repo / ".git").exists():
         return None
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source_repo, text=True).strip()
@@ -322,7 +322,7 @@ def main():
         pass
     require(not any((run / name).exists() for name in ("raw.csv", "run.log", "metadata.json", "res.html")),
             "attempt contains output")
-    repo_solver = ROOT.parents[2] / "build/josim-cli"
+    repo_solver = ROOT.parent.parent.parent / "build/josim-cli"
     solver = repo_solver if repo_solver.is_file() else ROOT / "fixture/josim-cli"
     solver_hash = sha(solver)
     require(solver_hash == load(ROOT / "SOURCE_MANIFEST.json")["fixture"]["fixture/josim-cli"], "solver binary mismatch")

@@ -353,6 +353,14 @@ ZIP 默认直接提交 Git，并记录 package bytes、repository-relative path 
 SHA-256。ZIP 提交后 immutable；后续 scientific review 只引用相同 package SHA。
 历史实验、历史 ZIP 和 legacy protocol 不批量迁移。
 
+### 12.1 CIM Drive 分层归档
+
+CIM 用户授权的 `RAW_ANALYSIS_ONLY` 适用于 E2 混合权重批次及其后的 CIM Drive 归档。Drive ZIP 的成员为一个 `RAW_ANALYSIS_HANDOFF_MANIFEST.json` 和每个登记运行的 `raw.csv`、`probe_manifest.csv`、`manifest.json`。总 manifest 绑定实验 ID、GitHub 复现 commit、运行路径、配置、原始数据大小与 SHA-256、采样信息、探针端点和单位。
+
+GitHub 复现 commit 包含实验定义、网表、激励、冻结源、执行脚本、配置、日志、机械 QA 与索引。原始文件和 HTML 保留在本地。重新打开 ZIP 核验严格成员清单、CRC、成员哈希、原始数据哈希链和整包 SHA-256，并检查复现文件在所绑定 Git commit 中；ZIP 外保存 detached PACKAGE_QA。实际上传后读回文件 ID、父目录、大小及 SHA-256，归档回执随索引提交。
+
+这是 CIM Drive 交付方式的用户授权覆盖。其他工作流继续使用其既有合同。历史自包含包和历史回执各自保留原记录。
+
 ## 13. 提交纪律与非目标
 
 预注册和流程改动应先形成独立、可审阅的 commit；在 clean worktree 上才

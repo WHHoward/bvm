@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,6 +25,9 @@ ENV_KEYS = ("WEIGHTS", "SELECTION", "SJTL_COUNTS", "WRITE_START_PS", "FIRST_READ
 MULTI_KEYS = ("READ_INTERVAL_PS", "SELECTION_SEQUENCE")
 ARRAY_LAYOUT = "E3_4X4"
 ARRAY_KEYS = ("LAYOUT", "ROW_SE_UA")
+SHARED_ROW_LAYOUT = "E3_SE_ONLY_SHARED_1X4"
+SHARED_ROW_KEYS = ("SE_ROW_CURRENT", "SE_PULSE_PROFILE")
+SHARED_ROW_PULSES = {"P1": ("420", 9), "P2": ("440", 5), "SILENT": ("0", None)}
 GATING_LAYOUT = "E1_READ_GATING"
 GATING_KEYS = ("BVM_VARIANT", "WL_READ", "SE_READ")
 READ_JUNCTION_KEY = "READ_JUNCTION_VARIANT"
@@ -36,6 +40,7 @@ GATING_AMPLITUDES = ("WL_READ_AMPLITUDE", "SE_READ_AMPLITUDE") # microamps
 RUN_ID = re.compile(
     r"(?:(?:SJTL[0-9-]+_W[01]{4}|E3_SJTL[0-9-]+_W[0-9]{1,2}(?:-[0-9]{1,2}){3})_"
     r"(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})(?:_SE[1-9][0-9]*)?"
+    r"|E3_SHARED1X4_(?:4JJ|5JJ)_(?:P1|P2|SILENT)_W[01]{4}"
     r"|E1_GATING_(?:4JJ(?:_B[123])?|5JJ)_W[01]_WL[01]_SE[01](?:_WLA[0-9]+(?:p[0-9]+)?_SEA[0-9]+(?:p[0-9]+)?)?(?:_SEH[357])?)_A[0-9]{2,}"
 )
 FIELDS = ("signal", "positive_from", "negative_to", "unit", "role")
@@ -120,10 +125,21 @@ def read_config(path):
         if not line:
             continue
         key, value = line.split("=", 1)
-        check(key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY) and key not in config and value,
+        check(key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS) and key not in config and value,
               f"invalid or duplicate setting {key}")
         config[key] = value
-    if config.get("LAYOUT") == GATING_LAYOUT:
+    if config.get("LAYOUT") == SHARED_ROW_LAYOUT:
+        required = (set(ENV_KEYS) - {"SELECTION", "SJTL_COUNTS"}) | {
+            "LAYOUT", "BVM_VARIANT", *SHARED_ROW_KEYS}
+        check(set(config) == required, "unexpected or missing shared-row baseline settings")
+        check(config["BVM_VARIANT"] in {"4JJ", "5JJ"} and config["PROBE_PROFILE"] == "STANDARD",
+              "shared-row baseline needs a frozen BVM variant and STANDARD probes")
+        mode = config["SE_PULSE_PROFILE"]
+        check(mode in SHARED_ROW_PULSES and config["SE_ROW_CURRENT"] == SHARED_ROW_PULSES[mode][0],
+              "invalid shared-row profile/current combination")
+        weights = {"1010"} if mode == "SILENT" else {"0000", "1000", "1100", "1010", "1110", "1111"}
+        check(config["WEIGHTS"] in weights, "unregistered shared-row weight")
+    elif config.get("LAYOUT") == GATING_LAYOUT:
         required = (set(ENV_KEYS) - {"SELECTION", "SJTL_COUNTS"}) | {"LAYOUT", *GATING_KEYS}
         check(required <= set(config) <= required.union(GATING_AMPLITUDES, {READ_JUNCTION_KEY, SE_READ_HOLD_KEY}),
               "unexpected or missing single-cell gating settings")
@@ -141,7 +157,7 @@ def read_config(path):
         check(all(config[key] in {"0", "1"} for key in ("WEIGHTS", "WL_READ", "SE_READ")),
               "E1 gating requires one bit each for WEIGHTS, WL_READ, SE_READ")
     else:
-        check(not any(key in config for key in (*GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY)),
+        check(not any(key in config for key in (*GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS)),
               "read overrides are only supported for single-cell gating")
         validate_column_inputs(config)
     for key in ("WRITE_START_PS", "FIRST_READ_PS", "DT_PS", "STOP_PS"):
@@ -155,6 +171,9 @@ def read_config(path):
 
 def run_name(config, attempt):
     check(re.fullmatch(r"A[0-9]{2,}", attempt), "attempt must be A01, A02, ...")
+    if config.get("LAYOUT") == SHARED_ROW_LAYOUT:
+        return (f"E3_SHARED1X4_{config['BVM_VARIANT']}_{config['SE_PULSE_PROFILE']}"
+                f"_W{config['WEIGHTS']}_{attempt}")
     if config.get("LAYOUT") == GATING_LAYOUT:
         suffix = ""
         if any(key in config for key in GATING_AMPLITUDES):
@@ -193,7 +212,7 @@ def pwl(pin, i, pulses, stop, *, hold_ps=DEFAULT_PULSE_HOLD_PS):
 
 def encode_config(config):
     return "".join(f"{key}={config[key]}\n"
-                   for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY) if key in config)
+                   for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS) if key in config)
 
 
 def encode_probes(probes):
@@ -435,10 +454,78 @@ def render_gating(config):
     return {**{name: text.encode() for name, text in files.items()}, **frozen}, signals
 
 
+def render_shared_row(config):
+    # Reuse the E1 byte-verified source selection and physical pin names.
+    single, _ = render_gating(dict(config, WEIGHTS="0", WL_READ="0", SE_READ="0"))
+    sources = {k: v for k, v in single.items() if k.startswith("sources_frozen/")}
+    mapping = list(csv.DictReader(io.StringIO(single["probe_manifest.csv"].decode())))
+    bvm = {"R_WL": "I", "R_BL": "I", "R_SE": "I", "L_M2": "I", "L_SL": "I",
+           "B_JS1": "VP", "B_JS2": "VP"}
+    if config["BVM_VARIANT"] == "5JJ":
+        bvm.update(B_SE="IVP", R_BSE="I")
+    qb = {"BJ1": "P", "BJ2": "P", "BJ3": "P", "L3": "I"}
+    body, probes, stimulus = [], [], []
+    start, read, stop = map(Decimal, (config["WRITE_START_PS"], config["FIRST_READ_PS"], config["STOP_PS"]))
+    for col, weight in enumerate(config["WEIGHTS"]):
+        body.extend((f"XBVM_{col} WL_{col} BL_{col} SE_ROW SL_{col} BVM",
+                     f"XBQ_{col} SL_{col} OUT_{col} BQ", f"R_TERM_{col} OUT_{col} 0 2"))
+        stimulus.extend(pwl(pin, col, [(start, "100u" if weight == "1" else "-100u")], stop)
+                        for pin in ("WL", "BL"))
+        for row in mapping:
+            sig = row["signal"]
+            if sig == "V(OUT)":
+                probes.append(dict(row, signal=f"V(OUT_{col})", positive_from=f"OUT_{col}"))
+                continue
+            if "|" not in sig:
+                continue
+            expr, _, right = sig.partition("(")
+            device, instance = right[:-1].split("|")
+            accepted = bvm if instance == "XBVM_0" else qb
+            if expr not in accepted.get(device, ""):
+                continue
+            def endpoint(node):
+                if node == "SE_0":
+                    return "SE_ROW"
+                if node in {"WL_0", "BL_0", "SL_0"}:
+                    return node[:-1] + str(col)
+                if node == "OUT":
+                    return f"OUT_{col}"
+                if "|" in node:
+                    return node[:-1] + str(col)
+                return node
+            probes.append(dict(row, signal=f"{expr}({device}|{instance[:-1]}{col})",
+                               positive_from=endpoint(row["positive_from"]),
+                               negative_to=endpoint(row["negative_to"])))
+    amplitude, hold = SHARED_ROW_PULSES[config["SE_PULSE_PROFILE"]]
+    events = [] if hold is None else [(read, f"{amplitude}u")]
+    stimulus.append(pwl("SE", "ROW", events, stop, hold_ps=hold or DEFAULT_PULSE_HOLD_PS))
+    for fields in (("V(SE_ROW)", "SE_ROW", "0", "V", "shared SE bus voltage relative to ground"),
+                   ("I(I_SE_ROW)", "0", "SE_ROW", "A", "positive ideal source current injected into shared SE bus")):
+        probes.append(dict(zip(FIELDS, fields, strict=True)))
+    signals = [probe["signal"] for probe in probes]
+    focus = [f"V(OUT_{col})" for col in range(4)]
+    se_focus = [f"I(R_SE|XBVM_{col})" for col in range(4)]
+    expected = 74 if config["BVM_VARIANT"] == "5JJ" else 58
+    check(len(signals) == len(set(signals)) == expected and set(focus + se_focus) <= set(signals),
+          "invalid shared-row baseline probes")
+    deck = ["* CIM E3 1x4 SE-only shared row baseline", *(f".include {name}" for name in sources),
+            ".include stimulus.inc", *body, f".tran {config['DT_PS']}p {stop:f}p",
+            *(f".print {sig}" for sig in signals), ".end", ""]
+    files = {"deck.cir": "\n".join(deck),
+             "stimulus.inc": "\n".join(stimulus) + "\n",
+             "probe_manifest.csv": encode_probes(probes),
+             "config.snapshot.env": encode_config(config),
+             "plot_signals.txt": "\n".join(focus) + "\n",
+             "plot_se_current_signals.txt": "\n".join(se_focus) + "\n", "run.sh": ATTEMPT_SCRIPT}
+    return {**{name: value.encode() for name, value in files.items()}, **sources}, signals
+
+
 def render(config):
     layout = config.get("LAYOUT")
     if layout == GATING_LAYOUT:
         return render_gating(config)
+    if layout == SHARED_ROW_LAYOUT:
+        return render_shared_row(config)
     if layout == ARRAY_LAYOUT:
         return render_array(config)
     return render_column(config)
@@ -543,10 +630,18 @@ def execute(run):
     solver, plotter = binaries()
     head = None
     if (REPO / ".git").exists() and not (ROOT / "fixture").is_dir():
-        check(not subprocess.check_output(["git", "status", "--porcelain"], cwd=REPO, text=True).strip(),
+        status = ["git", "status", "--porcelain"]
+        if config.get("LAYOUT") == SHARED_ROW_LAYOUT:
+            # Prior private, untracked handoffs do not belong in the public repository.
+            # Still require all current run inputs to be tracked at the registration commit.
+            status.append("--untracked-files=no")
+            subprocess.run(["git", "ls-files", "--error-unmatch", "--",
+                            *[str(run / name) for name in (*hashes, "preflight.json")]],
+                           cwd=REPO, check=True, stdout=subprocess.DEVNULL)
+        check(not subprocess.check_output(status, cwd=REPO, text=True).strip(),
               "commit registered inputs before solving")
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
-    check(not any((run / name).exists() for name in ("raw.csv", "res.html", "run.log", "metadata.json", "manifest.json")),
+    check(not any((run / name).exists() for name in ("raw.csv", "res.html", "res_se_currents.html", "run.log", "metadata.json", "manifest.json")),
           "attempt already has output")
     version = subprocess.check_output([str(solver), "--version"], text=True).strip().splitlines()[-1]
     (run / ".attempt.lock").touch(exist_ok=False)
@@ -584,6 +679,17 @@ def execute(run):
               "raw": {**raw, "sha256": raw_sha, "bytes": raw_path.stat().st_size},
               "visualization": viz, "tail_record": tail, "raw_hash_unchanged": True,
               "scientific_interpretation_performed": False}
+        if "plot_se_current_signals.txt" in hashes:
+            se_focus = (run / "plot_se_current_signals.txt").read_text().splitlines()
+            with TemporaryDirectory(prefix=".se-plot-", dir=run) as temporary:
+                diagnostic = Path(temporary) / run.name
+                diagnostic.mkdir()
+                (diagnostic / "raw.csv").hardlink_to(raw_path)
+                secondary = plotter.plot_and_check(diagnostic, plot_config, se_focus, raw_sha, raw)
+                (diagnostic / "res.html").rename(run / "res_se_currents.html")
+            check(sha(run / "res_se_currents.html") == secondary["html_sha256"] and sha(raw_path) == raw_sha,
+                  "diagnostic artifact hash mismatch")
+            manifest["diagnostic_visualization"] = dict(secondary, output_file="res_se_currents.html")
         if "read_windows.json" in hashes:
             manifest["read_windows"] = load(run / "read_windows.json")
         write(run / "manifest.json", manifest)

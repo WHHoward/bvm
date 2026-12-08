@@ -1,0 +1,696 @@
+{
+  "id": "bvm-sfq-cim-e3-1x4-shared-se-baseline",
+  "stage": "E3.04.01",
+  "archive_profile": "RAW_ANALYSIS_ONLY",
+  "base_commit": "44526acc109d190b04b6e01aa099fa3d1375f084",
+  "topology": "1x4 independent BVM->QB pairs with one shared SE bus",
+  "write_start_ps": 15,
+  "first_read_ps": 50,
+  "dt_ps": "0.01",
+  "stop_ps": 100,
+  "write_pulse_ps": [
+    1,
+    9,
+    1
+  ],
+  "write_source_ua": [
+    -100,
+    100
+  ],
+  "termination_ohm": 2,
+  "source_versions": {
+    "4JJ": {
+      "sources_frozen/00_jjmit.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir",
+        "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336"
+      },
+      "sources_frozen/01_bvm_cell_0923.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/01_bvm_cell_0923.cir",
+        "sha256": "bbb741ba572924f018749d1fa0cf888876e4e0e352635614b9aeec14fb8cdb16"
+      },
+      "sources_frozen/02_BQ_0928.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir",
+        "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+      }
+    },
+    "5JJ": {
+      "sources_frozen/00_jjmit.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir",
+        "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336"
+      },
+      "sources_frozen/01_bvm_cell_0923.cir": {
+        "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir",
+        "sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "sources_frozen/02_BQ_0928.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir",
+        "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+      }
+    }
+  },
+  "run_matrix": [
+    {
+      "id": "E3_SHARED1X4_4JJ_P1_W0000_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_P1_W0000.env",
+      "source_version": "4JJ",
+      "se_profile": "P1",
+      "weights": "0000",
+      "se_row_current_ua": 420,
+      "se_rise_hold_fall_ps": [
+        1,
+        9,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 60p 420u 61p 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_4JJ_P1_W1000_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_P1_W1000.env",
+      "source_version": "4JJ",
+      "se_profile": "P1",
+      "weights": "1000",
+      "se_row_current_ua": 420,
+      "se_rise_hold_fall_ps": [
+        1,
+        9,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 60p 420u 61p 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_4JJ_P1_W1100_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_P1_W1100.env",
+      "source_version": "4JJ",
+      "se_profile": "P1",
+      "weights": "1100",
+      "se_row_current_ua": 420,
+      "se_rise_hold_fall_ps": [
+        1,
+        9,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 60p 420u 61p 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_4JJ_P1_W1010_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_P1_W1010.env",
+      "source_version": "4JJ",
+      "se_profile": "P1",
+      "weights": "1010",
+      "se_row_current_ua": 420,
+      "se_rise_hold_fall_ps": [
+        1,
+        9,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 60p 420u 61p 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_4JJ_P1_W1110_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_P1_W1110.env",
+      "source_version": "4JJ",
+      "se_profile": "P1",
+      "weights": "1110",
+      "se_row_current_ua": 420,
+      "se_rise_hold_fall_ps": [
+        1,
+        9,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 60p 420u 61p 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_4JJ_P1_W1111_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_P1_W1111.env",
+      "source_version": "4JJ",
+      "se_profile": "P1",
+      "weights": "1111",
+      "se_row_current_ua": 420,
+      "se_rise_hold_fall_ps": [
+        1,
+        9,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 60p 420u 61p 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_4JJ_P2_W0000_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_P2_W0000.env",
+      "source_version": "4JJ",
+      "se_profile": "P2",
+      "weights": "0000",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_4JJ_P2_W1000_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_P2_W1000.env",
+      "source_version": "4JJ",
+      "se_profile": "P2",
+      "weights": "1000",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_4JJ_P2_W1100_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_P2_W1100.env",
+      "source_version": "4JJ",
+      "se_profile": "P2",
+      "weights": "1100",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_4JJ_P2_W1010_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_P2_W1010.env",
+      "source_version": "4JJ",
+      "se_profile": "P2",
+      "weights": "1010",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_4JJ_P2_W1110_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_P2_W1110.env",
+      "source_version": "4JJ",
+      "se_profile": "P2",
+      "weights": "1110",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_4JJ_P2_W1111_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_P2_W1111.env",
+      "source_version": "4JJ",
+      "se_profile": "P2",
+      "weights": "1111",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_4JJ_SILENT_W1010_A01",
+      "config": "configs/E3_SHARED1X4_4JJ_SILENT_W1010.env",
+      "source_version": "4JJ",
+      "se_profile": "SILENT",
+      "weights": "1010",
+      "se_row_current_ua": 0,
+      "se_rise_hold_fall_ps": null,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 100p 0)"
+      ],
+      "probe_count": 58
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_P1_W0000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_P1_W0000.env",
+      "source_version": "5JJ",
+      "se_profile": "P1",
+      "weights": "0000",
+      "se_row_current_ua": 420,
+      "se_rise_hold_fall_ps": [
+        1,
+        9,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 60p 420u 61p 0 100p 0)"
+      ],
+      "probe_count": 74
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_P1_W1000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_P1_W1000.env",
+      "source_version": "5JJ",
+      "se_profile": "P1",
+      "weights": "1000",
+      "se_row_current_ua": 420,
+      "se_rise_hold_fall_ps": [
+        1,
+        9,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 60p 420u 61p 0 100p 0)"
+      ],
+      "probe_count": 74
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_P1_W1100_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_P1_W1100.env",
+      "source_version": "5JJ",
+      "se_profile": "P1",
+      "weights": "1100",
+      "se_row_current_ua": 420,
+      "se_rise_hold_fall_ps": [
+        1,
+        9,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 60p 420u 61p 0 100p 0)"
+      ],
+      "probe_count": 74
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_P1_W1010_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_P1_W1010.env",
+      "source_version": "5JJ",
+      "se_profile": "P1",
+      "weights": "1010",
+      "se_row_current_ua": 420,
+      "se_rise_hold_fall_ps": [
+        1,
+        9,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 60p 420u 61p 0 100p 0)"
+      ],
+      "probe_count": 74
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_P1_W1110_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_P1_W1110.env",
+      "source_version": "5JJ",
+      "se_profile": "P1",
+      "weights": "1110",
+      "se_row_current_ua": 420,
+      "se_rise_hold_fall_ps": [
+        1,
+        9,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 60p 420u 61p 0 100p 0)"
+      ],
+      "probe_count": 74
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_P1_W1111_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_P1_W1111.env",
+      "source_version": "5JJ",
+      "se_profile": "P1",
+      "weights": "1111",
+      "se_row_current_ua": 420,
+      "se_rise_hold_fall_ps": [
+        1,
+        9,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 60p 420u 61p 0 100p 0)"
+      ],
+      "probe_count": 74
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_P2_W0000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_P2_W0000.env",
+      "source_version": "5JJ",
+      "se_profile": "P2",
+      "weights": "0000",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ],
+      "probe_count": 74
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_P2_W1000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_P2_W1000.env",
+      "source_version": "5JJ",
+      "se_profile": "P2",
+      "weights": "1000",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ],
+      "probe_count": 74
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_P2_W1100_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_P2_W1100.env",
+      "source_version": "5JJ",
+      "se_profile": "P2",
+      "weights": "1100",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ],
+      "probe_count": 74
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_P2_W1010_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_P2_W1010.env",
+      "source_version": "5JJ",
+      "se_profile": "P2",
+      "weights": "1010",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ],
+      "probe_count": 74
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_P2_W1110_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_P2_W1110.env",
+      "source_version": "5JJ",
+      "se_profile": "P2",
+      "weights": "1110",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ],
+      "probe_count": 74
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_P2_W1111_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_P2_W1111.env",
+      "source_version": "5JJ",
+      "se_profile": "P2",
+      "weights": "1111",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ],
+      "probe_count": 74
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_SILENT_W1010_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_SILENT_W1010.env",
+      "source_version": "5JJ",
+      "se_profile": "SILENT",
+      "weights": "1010",
+      "se_row_current_ua": 0,
+      "se_rise_hold_fall_ps": null,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 100p 0)"
+      ],
+      "probe_count": 74
+    }
+  ],
+  "qa_scope": "MECHANICAL_ONLY"
+}

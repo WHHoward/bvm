@@ -1,0 +1,195 @@
+{
+  "mechanical_qa": "PASS",
+  "frozen_sha256": {
+    "deck.cir": "ddaa019676ed45bfa3df4d871fc94df714a41cb9e358858add8c030b8c2c1182",
+    "stimulus.inc": "ed21108051770d1f031111426ec80e24bfc49e1ac4296db0958a98a162c12afa",
+    "probe_manifest.csv": "e1f268b925a32caa7beaa1bc60649594e086d52901f7927b92badc8bf0faafa8",
+    "config.snapshot.env": "bd584de00bdb738a6824c2b2d4421b7ab1814568d45b5a2ac0f0d1f3962623a6",
+    "plot_signals.txt": "b728ce0050c68784ae27af29fff1cd98b83ec3b924b73153f250db3fdd62339a",
+    "run.sh": "c9b2c7a9bb41ff444a7bd1441af0b345fec5185bd6a2c592c746ecf0332f5a4f",
+    "sources_frozen/00_jjmit.cir": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336",
+    "sources_frozen/01_bvm_cell_0923.cir": "bbb741ba572924f018749d1fa0cf888876e4e0e352635614b9aeec14fb8cdb16",
+    "sources_frozen/02_BQ_0928.cir": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a",
+    "sources_frozen/03_sJTL_0923.cir": "3cbc6889f9b4cd6b7764efa4a591f9d4dcdb0b2b86ded1f265dadabda1040688",
+    "sources_frozen/04_CB_0928.cir": "70a6af05acccb7c354799d5b1b7542c86c677970681473f559bbf0f7e4d6d370"
+  },
+  "raw": {
+    "rows": 9999,
+    "columns": [
+      "time",
+      "I(R_SE|XBVM_0)",
+      "I(L_M2|XBVM_0)",
+      "I(L3|XBQ_0)",
+      "V(MERGE_0)",
+      "P(BJ1|XSJTL_0)",
+      "P(BJ2|XCB_0)",
+      "I(R_SE|XBVM_1)",
+      "I(L_M2|XBVM_1)",
+      "I(L3|XBQ_1)",
+      "V(MERGE_1)",
+      "P(BJ1|XSJTL_1)",
+      "P(BJ2|XCB_1)",
+      "I(R_SE|XBVM_2)",
+      "I(L_M2|XBVM_2)",
+      "I(L3|XBQ_2)",
+      "V(MERGE_2)",
+      "P(BJ1|XSJTL_2)",
+      "P(BJ2|XCB_2)",
+      "I(R_SE|XBVM_3)",
+      "I(L_M2|XBVM_3)",
+      "I(L3|XBQ_3)",
+      "V(MERGE_3)",
+      "P(BJ1|XSJTL_3)",
+      "P(BJ2|XCB_3)",
+      "I(R_TERM)",
+      "V(OUT)",
+      "P(BJ1|XSJTL_2_S2)"
+    ],
+    "start_s": 0.0,
+    "end_s": 9.999e-11,
+    "nominal_dt_s": 1e-14,
+    "stored_dt_min_s": 9.999999999995313e-15,
+    "stored_dt_max_s": 1.999999999999999e-14,
+    "irregular_intervals_s": [
+      [
+        1.7e-13,
+        1.9e-13
+      ]
+    ],
+    "grid_absolute_tolerance_s": 2e-16,
+    "sha256": "26433053314aa5497bd3989ddea851ec5e127ceb81ae2ddc73ceb7c46e6d7369",
+    "bytes": 3702539
+  },
+  "visualization": {
+    "status": "PASS",
+    "layout": "stacked",
+    "theme": "dark",
+    "plot_signals": [
+      "I(L3|XBQ_0)",
+      "I(L3|XBQ_1)",
+      "I(L3|XBQ_2)",
+      "I(L3|XBQ_3)",
+      "V(OUT)"
+    ],
+    "spot_check_zero_based_row": 5500,
+    "html_sha256": "d70369c0172b62bba8a7975bb342ed194735cac0801cc2bd255412f729907f20",
+    "input_raw_sha256": "26433053314aa5497bd3989ddea851ec5e127ceb81ae2ddc73ceb7c46e6d7369",
+    "renderer_sha256": "0aaf0b4bfd148e073d318c9a0762ec13995045abd88cad28336fb8128c33a1d6",
+    "subprocess_argv": [
+      "/home/howard/anaconda3/bin/python3",
+      "/home/howard/JoSIM/test/exploration/bvm-sfq-cim-resident-phase1-e2-sjtl/fixture/josim-plot2.py",
+      "raw.csv",
+      "-t",
+      "stacked",
+      "-c",
+      "dark",
+      "-j",
+      "2pi",
+      "-w",
+      "SJTL1121_W1111_X0011_A01 | raw.csv | SHA-256 26433053314aa5497bd3989ddea851ec5e127ceb81ae2ddc73ceb7c46e6d7369 | currents in A",
+      "-s",
+      "I(L3|XBQ_0)",
+      "I(L3|XBQ_1)",
+      "I(L3|XBQ_2)",
+      "I(L3|XBQ_3)",
+      "V(OUT)",
+      "-x",
+      "res.html"
+    ]
+  },
+  "tail_record": {
+    "reference_ps": [
+      40.0,
+      50.0
+    ],
+    "tail_ps": [
+      90.0,
+      100.0
+    ],
+    "interval": "left_closed_right_open",
+    "reference_rows": 1000,
+    "tail_rows": 1000,
+    "voltage_marker_V": 1e-05,
+    "signals": {
+      "I(L_M2|XBVM_0)": {
+        "unit": "A",
+        "pre_read_mean": 4.3539293970000006e-05,
+        "tail_min": 4.353141e-05,
+        "tail_max": 4.373542e-05,
+        "last_sample": 4.366229e-05,
+        "tail_peak_abs_deviation": 1.9612602999999692e-07
+      },
+      "V(MERGE_0)": {
+        "unit": "V",
+        "pre_read_mean": 1.2444796350800005e-08,
+        "tail_min": -1.016675e-08,
+        "tail_max": 9.415208e-09,
+        "last_sample": -5.947969e-09,
+        "tail_peak_abs_deviation": 2.2611546350800004e-08,
+        "last_stored_abs_above_10uV_ps": null
+      },
+      "I(L_M2|XBVM_1)": {
+        "unit": "A",
+        "pre_read_mean": 4.3539320520000004e-05,
+        "tail_min": 4.353035e-05,
+        "tail_max": 4.373661e-05,
+        "last_sample": 4.366256e-05,
+        "tail_peak_abs_deviation": 1.9728947999999381e-07
+      },
+      "V(MERGE_1)": {
+        "unit": "V",
+        "pre_read_mean": 7.516745975589998e-09,
+        "tail_min": -1.011232e-08,
+        "tail_max": 9.547792e-09,
+        "last_sample": -5.686185e-09,
+        "tail_peak_abs_deviation": 1.762906597559e-08,
+        "last_stored_abs_above_10uV_ps": 66.46
+      },
+      "I(L_M2|XBVM_2)": {
+        "unit": "A",
+        "pre_read_mean": 4.353932023e-05,
+        "tail_min": 4.194444e-05,
+        "tail_max": 4.515894e-05,
+        "last_sample": 4.365127e-05,
+        "tail_peak_abs_deviation": 1.6196197700000026e-06
+      },
+      "V(MERGE_2)": {
+        "unit": "V",
+        "pre_read_mean": 8.122190585200003e-09,
+        "tail_min": -8.710586e-08,
+        "tail_max": 8.883575e-08,
+        "last_sample": 5.120224e-08,
+        "tail_peak_abs_deviation": 9.52280505852e-08,
+        "last_stored_abs_above_10uV_ps": 66.58
+      },
+      "I(L_M2|XBVM_3)": {
+        "unit": "A",
+        "pre_read_mean": 4.353930541e-05,
+        "tail_min": 4.193168e-05,
+        "tail_max": 4.516831e-05,
+        "last_sample": 4.362557e-05,
+        "tail_peak_abs_deviation": 1.6290045899999982e-06
+      },
+      "V(MERGE_3)": {
+        "unit": "V",
+        "pre_read_mean": 1.1408624107600002e-08,
+        "tail_min": -3.364236e-08,
+        "tail_max": 2.696226e-07,
+        "last_sample": 8.070416e-08,
+        "tail_peak_abs_deviation": 2.5821397589240003e-07,
+        "last_stored_abs_above_10uV_ps": 73.53999999999999
+      },
+      "V(OUT)": {
+        "unit": "V",
+        "pre_read_mean": 5.592197351e-08,
+        "tail_min": 7.545544e-07,
+        "tail_max": 4.907789e-06,
+        "last_sample": 7.545544e-07,
+        "tail_peak_abs_deviation": 4.85186702649e-06,
+        "last_stored_abs_above_10uV_ps": 86.3
+      }
+    }
+  },
+  "raw_hash_unchanged": true,
+  "scientific_interpretation_performed": false
+}

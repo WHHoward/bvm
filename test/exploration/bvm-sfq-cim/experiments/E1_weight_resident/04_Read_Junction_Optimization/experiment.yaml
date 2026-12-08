@@ -1,0 +1,330 @@
+{
+  "id": "bvm-sfq-cim-e1-read-junction-optimization",
+  "stage": "04_Read_Junction_Optimization",
+  "archive_profile": "RAW_ANALYSIS_ONLY",
+  "variant": "4JJ",
+  "reference_run": "E1_GATING_4JJ_W1_WL1_SE1_WLA100_SEA85_A01",
+  "baseline_commit": "a3367e5585352ba328c60ea36830c494b6429acc",
+  "versions": {
+    "B1": {
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B1.cir",
+      "source_sha256": "cf23db750a698a5f5c7e41a37a426920abbc1af910a33197000d498420e5c868",
+      "original_source_sha256": "bbb741ba572924f018749d1fa0cf888876e4e0e352635614b9aeec14fb8cdb16",
+      "parameters": {
+        "JS1": "0.80",
+        "JS2": "0.80"
+      },
+      "area_differences": {
+        "JS1": {
+          "from": "0.74",
+          "to": "0.80"
+        },
+        "JS2": {
+          "from": "0.74",
+          "to": "0.80"
+        }
+      }
+    },
+    "B2": {
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B2.cir",
+      "source_sha256": "c32c87b33ea2afdbea5bc1982e1244d520c869a68467315437809119d5aa457b",
+      "original_source_sha256": "bbb741ba572924f018749d1fa0cf888876e4e0e352635614b9aeec14fb8cdb16",
+      "parameters": {
+        "JS1": "0.85",
+        "JS2": "0.74"
+      },
+      "area_differences": {
+        "JS1": {
+          "from": "0.74",
+          "to": "0.85"
+        }
+      }
+    },
+    "B3": {
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B3.cir",
+      "source_sha256": "2dda84297faa86b0989746272d191147edabd6e7b784e52c9b2f1103bd60b5a9",
+      "original_source_sha256": "bbb741ba572924f018749d1fa0cf888876e4e0e352635614b9aeec14fb8cdb16",
+      "parameters": {
+        "JS1": "0.74",
+        "JS2": "0.85"
+      },
+      "area_differences": {
+        "JS2": {
+          "from": "0.74",
+          "to": "0.85"
+        }
+      }
+    }
+  },
+  "run_matrix": [
+    {
+      "id": "E1_GATING_4JJ_B1_W1_WL1_SE1_WLA100_SEA85_A01",
+      "config": "configs/E1_GATING_4JJ_B1_W1_WL1_SE1_WLA100_SEA85.env",
+      "source_version": "B1",
+      "weight": 1,
+      "wl_read": 1,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 100,
+      "se_read_amplitude_ua": 85,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B1.cir",
+      "source_sha256": "cf23db750a698a5f5c7e41a37a426920abbc1af910a33197000d498420e5c868"
+    },
+    {
+      "id": "E1_GATING_4JJ_B1_W1_WL0_SE1_WLA100_SEA100_A01",
+      "config": "configs/E1_GATING_4JJ_B1_W1_WL0_SE1_WLA100_SEA100.env",
+      "source_version": "B1",
+      "weight": 1,
+      "wl_read": 0,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 0,
+      "se_read_amplitude_ua": 100,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B1.cir",
+      "source_sha256": "cf23db750a698a5f5c7e41a37a426920abbc1af910a33197000d498420e5c868"
+    },
+    {
+      "id": "E1_GATING_4JJ_B1_W1_WL1_SE1_WLA100_SEA100_A01",
+      "config": "configs/E1_GATING_4JJ_B1_W1_WL1_SE1_WLA100_SEA100.env",
+      "source_version": "B1",
+      "weight": 1,
+      "wl_read": 1,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 100,
+      "se_read_amplitude_ua": 100,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B1.cir",
+      "source_sha256": "cf23db750a698a5f5c7e41a37a426920abbc1af910a33197000d498420e5c868"
+    },
+    {
+      "id": "E1_GATING_4JJ_B1_W0_WL0_SE1_WLA100_SEA100_A01",
+      "config": "configs/E1_GATING_4JJ_B1_W0_WL0_SE1_WLA100_SEA100.env",
+      "source_version": "B1",
+      "weight": 0,
+      "wl_read": 0,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 0,
+      "se_read_amplitude_ua": 100,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B1.cir",
+      "source_sha256": "cf23db750a698a5f5c7e41a37a426920abbc1af910a33197000d498420e5c868"
+    },
+    {
+      "id": "E1_GATING_4JJ_B1_W0_WL1_SE1_WLA100_SEA100_A01",
+      "config": "configs/E1_GATING_4JJ_B1_W0_WL1_SE1_WLA100_SEA100.env",
+      "source_version": "B1",
+      "weight": 0,
+      "wl_read": 1,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 100,
+      "se_read_amplitude_ua": 100,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B1.cir",
+      "source_sha256": "cf23db750a698a5f5c7e41a37a426920abbc1af910a33197000d498420e5c868"
+    },
+    {
+      "id": "E1_GATING_4JJ_B2_W1_WL1_SE1_WLA100_SEA85_A01",
+      "config": "configs/E1_GATING_4JJ_B2_W1_WL1_SE1_WLA100_SEA85.env",
+      "source_version": "B2",
+      "weight": 1,
+      "wl_read": 1,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 100,
+      "se_read_amplitude_ua": 85,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B2.cir",
+      "source_sha256": "c32c87b33ea2afdbea5bc1982e1244d520c869a68467315437809119d5aa457b"
+    },
+    {
+      "id": "E1_GATING_4JJ_B2_W1_WL0_SE1_WLA100_SEA100_A01",
+      "config": "configs/E1_GATING_4JJ_B2_W1_WL0_SE1_WLA100_SEA100.env",
+      "source_version": "B2",
+      "weight": 1,
+      "wl_read": 0,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 0,
+      "se_read_amplitude_ua": 100,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B2.cir",
+      "source_sha256": "c32c87b33ea2afdbea5bc1982e1244d520c869a68467315437809119d5aa457b"
+    },
+    {
+      "id": "E1_GATING_4JJ_B2_W1_WL1_SE1_WLA100_SEA100_A01",
+      "config": "configs/E1_GATING_4JJ_B2_W1_WL1_SE1_WLA100_SEA100.env",
+      "source_version": "B2",
+      "weight": 1,
+      "wl_read": 1,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 100,
+      "se_read_amplitude_ua": 100,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B2.cir",
+      "source_sha256": "c32c87b33ea2afdbea5bc1982e1244d520c869a68467315437809119d5aa457b"
+    },
+    {
+      "id": "E1_GATING_4JJ_B2_W0_WL0_SE1_WLA100_SEA100_A01",
+      "config": "configs/E1_GATING_4JJ_B2_W0_WL0_SE1_WLA100_SEA100.env",
+      "source_version": "B2",
+      "weight": 0,
+      "wl_read": 0,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 0,
+      "se_read_amplitude_ua": 100,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B2.cir",
+      "source_sha256": "c32c87b33ea2afdbea5bc1982e1244d520c869a68467315437809119d5aa457b"
+    },
+    {
+      "id": "E1_GATING_4JJ_B2_W0_WL1_SE1_WLA100_SEA100_A01",
+      "config": "configs/E1_GATING_4JJ_B2_W0_WL1_SE1_WLA100_SEA100.env",
+      "source_version": "B2",
+      "weight": 0,
+      "wl_read": 1,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 100,
+      "se_read_amplitude_ua": 100,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B2.cir",
+      "source_sha256": "c32c87b33ea2afdbea5bc1982e1244d520c869a68467315437809119d5aa457b"
+    },
+    {
+      "id": "E1_GATING_4JJ_B3_W1_WL1_SE1_WLA100_SEA85_A01",
+      "config": "configs/E1_GATING_4JJ_B3_W1_WL1_SE1_WLA100_SEA85.env",
+      "source_version": "B3",
+      "weight": 1,
+      "wl_read": 1,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 100,
+      "se_read_amplitude_ua": 85,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B3.cir",
+      "source_sha256": "2dda84297faa86b0989746272d191147edabd6e7b784e52c9b2f1103bd60b5a9"
+    },
+    {
+      "id": "E1_GATING_4JJ_B3_W1_WL0_SE1_WLA100_SEA100_A01",
+      "config": "configs/E1_GATING_4JJ_B3_W1_WL0_SE1_WLA100_SEA100.env",
+      "source_version": "B3",
+      "weight": 1,
+      "wl_read": 0,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 0,
+      "se_read_amplitude_ua": 100,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B3.cir",
+      "source_sha256": "2dda84297faa86b0989746272d191147edabd6e7b784e52c9b2f1103bd60b5a9"
+    },
+    {
+      "id": "E1_GATING_4JJ_B3_W1_WL1_SE1_WLA100_SEA100_A01",
+      "config": "configs/E1_GATING_4JJ_B3_W1_WL1_SE1_WLA100_SEA100.env",
+      "source_version": "B3",
+      "weight": 1,
+      "wl_read": 1,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 100,
+      "se_read_amplitude_ua": 100,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B3.cir",
+      "source_sha256": "2dda84297faa86b0989746272d191147edabd6e7b784e52c9b2f1103bd60b5a9"
+    },
+    {
+      "id": "E1_GATING_4JJ_B3_W0_WL0_SE1_WLA100_SEA100_A01",
+      "config": "configs/E1_GATING_4JJ_B3_W0_WL0_SE1_WLA100_SEA100.env",
+      "source_version": "B3",
+      "weight": 0,
+      "wl_read": 0,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 0,
+      "se_read_amplitude_ua": 100,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B3.cir",
+      "source_sha256": "2dda84297faa86b0989746272d191147edabd6e7b784e52c9b2f1103bd60b5a9"
+    },
+    {
+      "id": "E1_GATING_4JJ_B3_W0_WL1_SE1_WLA100_SEA100_A01",
+      "config": "configs/E1_GATING_4JJ_B3_W0_WL1_SE1_WLA100_SEA100.env",
+      "source_version": "B3",
+      "weight": 0,
+      "wl_read": 1,
+      "bl_read": 0,
+      "se_read": 1,
+      "wl_read_amplitude_ua": 100,
+      "se_read_amplitude_ua": 100,
+      "read_window_ps": [
+        50,
+        100
+      ],
+      "source_file": "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources/B3.cir",
+      "source_sha256": "2dda84297faa86b0989746272d191147edabd6e7b784e52c9b2f1103bd60b5a9"
+    }
+  ],
+  "timing_ps": {
+    "write_start": 15,
+    "read_start": 50,
+    "step": 0.01,
+    "stop": 100,
+    "rise_hold_fall": [
+      1,
+      9,
+      1
+    ]
+  },
+  "write_amplitude_magnitude_ua": 100,
+  "termination_ohm": 2,
+  "qa_scope": "mechanical only"
+}

@@ -26,11 +26,14 @@ ARRAY_LAYOUT = "E3_4X4"
 ARRAY_KEYS = ("LAYOUT", "ROW_SE_UA")
 GATING_LAYOUT = "E1_READ_GATING"
 GATING_KEYS = ("BVM_VARIANT", "WL_READ", "SE_READ")
+READ_JUNCTION_KEY = "READ_JUNCTION_VARIANT"
+READ_JUNCTION_SOURCES = ROOT / "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources"
+READ_JUNCTION_AREAS = {"B1": ("0.80", "0.80"), "B2": ("0.85", "0.74"), "B3": ("0.74", "0.85")}
 GATING_AMPLITUDES = ("WL_READ_AMPLITUDE", "SE_READ_AMPLITUDE") # microamps
 RUN_ID = re.compile(
     r"(?:(?:SJTL[0-9-]+_W[01]{4}|E3_SJTL[0-9-]+_W[0-9]{1,2}(?:-[0-9]{1,2}){3})_"
     r"(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})(?:_SE[1-9][0-9]*)?"
-    r"|E1_GATING_[45]JJ_W[01]_WL[01]_SE[01](?:_WLA[0-9]+(?:p[0-9]+)?_SEA[0-9]+(?:p[0-9]+)?)?)_A[0-9]{2,}"
+    r"|E1_GATING_(?:4JJ(?:_B[123])?|5JJ)_W[01]_WL[01]_SE[01](?:_WLA[0-9]+(?:p[0-9]+)?_SEA[0-9]+(?:p[0-9]+)?)?)_A[0-9]{2,}"
 )
 FIELDS = ("signal", "positive_from", "negative_to", "unit", "role")
 FOCUS = [*(f"I(L3|XBQ_{i})" for i in range(4)), "V(OUT)"]
@@ -114,13 +117,16 @@ def read_config(path):
         if not line:
             continue
         key, value = line.split("=", 1)
-        check(key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES) and key not in config and value,
+        check(key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY) and key not in config and value,
               f"invalid or duplicate setting {key}")
         config[key] = value
     if config.get("LAYOUT") == GATING_LAYOUT:
         required = (set(ENV_KEYS) - {"SELECTION", "SJTL_COUNTS"}) | {"LAYOUT", *GATING_KEYS}
-        check(required <= set(config) <= required.union(GATING_AMPLITUDES),
+        check(required <= set(config) <= required.union(GATING_AMPLITUDES, {READ_JUNCTION_KEY}),
               "unexpected or missing single-cell gating settings")
+        if READ_JUNCTION_KEY in config:
+            check(config["BVM_VARIANT"] == "4JJ" and config[READ_JUNCTION_KEY] in READ_JUNCTION_AREAS,
+                  "READ_JUNCTION_VARIANT requires 4JJ and one of B1, B2, B3")
         for key in GATING_AMPLITUDES:
             if key in config:
                 check(re.fullmatch(r"[0-9]+(?:[.][0-9]+)?", config[key]) and Decimal(config[key]) > 0,
@@ -130,8 +136,8 @@ def read_config(path):
         check(all(config[key] in {"0", "1"} for key in ("WEIGHTS", "WL_READ", "SE_READ")),
               "E1 gating requires one bit each for WEIGHTS, WL_READ, SE_READ")
     else:
-        check(not any(key in config for key in GATING_AMPLITUDES),
-              "read amplitude overrides are only supported for single-cell gating")
+        check(not any(key in config for key in (*GATING_AMPLITUDES, READ_JUNCTION_KEY)),
+              "read overrides are only supported for single-cell gating")
         validate_column_inputs(config)
     for key in ("WRITE_START_PS", "FIRST_READ_PS", "DT_PS", "STOP_PS"):
         check(re.fullmatch(r"\d+(?:\.\d+)?", config[key]), f"invalid numeric setting {key}")
@@ -150,7 +156,10 @@ def run_name(config, attempt):
             wl, se = [format(Decimal(config.get(key, "100")).normalize(), "f").replace(".", "p")
                       for key in GATING_AMPLITUDES]
             suffix = f"_WLA{wl}_SEA{se}"
-        return (f"E1_GATING_{config['BVM_VARIANT']}_W{config['WEIGHTS']}"
+        variant = config["BVM_VARIANT"]
+        if READ_JUNCTION_KEY in config:
+            variant += "_" + config[READ_JUNCTION_KEY]
+        return (f"E1_GATING_{variant}_W{config['WEIGHTS']}"
                 f"_WL{config['WL_READ']}_SE{config['SE_READ']}{suffix}_{attempt}")
     counts = config["SJTL_COUNTS"].split(",")
     pattern = ("" if all(len(n) == 1 for n in counts) else "-").join(counts)
@@ -177,7 +186,7 @@ def pwl(pin, i, pulses, stop):
 
 def encode_config(config):
     return "".join(f"{key}={config[key]}\n"
-                   for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES) if key in config)
+                   for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY) if key in config)
 
 
 def encode_probes(probes):
@@ -330,6 +339,19 @@ def render_array(config):
             "plot_signals.txt": ("\n".join(focus) + "\n").encode()}, signals
 
 
+def read_junction_source(original, variant):
+    """Load the named source only if its complete bytes match the two allowed substitutions."""
+    expected = original
+    for device, area in zip((b"B_JS1", b"B_JS2"), READ_JUNCTION_AREAS[variant], strict=True):
+        pattern = rb"(?m)^(" + device + rb"[^\r\n]*[ \t]area=)0[.]74(?=[ \t]*\r?$)"
+        expected, count = re.subn(pattern, lambda match: match[1] + area.encode("ascii"), expected)
+        check(count == 1, f"expected one frozen 4JJ area declaration for {device.decode()}")
+    path = READ_JUNCTION_SOURCES / f"{variant}.cir"
+    actual = path.read_bytes()
+    check(actual == expected, f"candidate source differs outside authorized JS1/JS2 areas: {path}")
+    return actual
+
+
 def render_gating(config):
     model, bvm, qb = ("sources_frozen/00_jjmit.cir", "sources_frozen/01_bvm_cell_0923.cir",
                       "sources_frozen/02_BQ_0928.cir")
@@ -344,6 +366,8 @@ def render_gating(config):
             checksum = next(entry["sha256"] for entry in v9_sources if entry["file"] == path.name)
         contents = path.read_bytes()
         check(hashlib.sha256(contents).hexdigest() == checksum, f"frozen source hash mismatch: {path}")
+        if name == bvm and READ_JUNCTION_KEY in config:
+            contents = read_junction_source(contents, config[READ_JUNCTION_KEY])
         frozen[name] = contents
 
     instances = {

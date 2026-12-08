@@ -97,7 +97,8 @@ def run_record(batch, entry):
             candidate = batch.parent / "sources" / f"{variant}.cir"
         candidate_digest = frozen["sources_frozen/01_bvm_cell_0923.cir"]
         check(entry.get("source_version") == variant and candidate.is_file()
-              and candidate.relative_to(ROOT).as_posix() == entry.get("source_file")
+              and entry.get("source_file") in (candidate.relative_to(ROOT).as_posix(),
+                                               candidate.relative_to(REPO).as_posix())
               and sha(candidate) == candidate_digest == entry.get("source_sha256"),
               f"{run_id} candidate source provenance mismatch")
         record["candidate_source"] = {"repository_path": relative(candidate), "sha256": candidate_digest}
@@ -107,7 +108,8 @@ def run_record(batch, entry):
         candidate = se_network_source_path(variant)
         candidate_digest = frozen["sources_frozen/01_bvm_cell_0923.cir"]
         check(entry.get("source_version") == variant and candidate.is_file()
-              and candidate.relative_to(ROOT).as_posix() == entry.get("source_file")
+              and entry.get("source_file") in (candidate.relative_to(ROOT).as_posix(),
+                                               candidate.relative_to(REPO).as_posix())
               and sha(candidate) == candidate_digest == entry.get("source_sha256"),
               f"{run_id} SE network candidate provenance mismatch")
         record["candidate_source"] = {"repository_path": relative(candidate), "sha256": candidate_digest}

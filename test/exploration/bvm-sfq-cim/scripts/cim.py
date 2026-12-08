@@ -903,8 +903,7 @@ def recover_rewrite_qa(run):
                                     "deck_sha256": hashes["deck.cir"], "log_sha256": sha(run / "run.log")}
           and not any((run / f).exists() for f in ("manifest.json", "res.html", "res_se_currents.html", "metadata.original_qa.json")),
           "recovery requires original isolated endpoint rejection with no completed artifacts")
-    with (run / "metadata.original_qa.json").open("xb") as f:
-        f.write((run / "metadata.json").read_bytes())
+    (run / "metadata.json").rename(run / "metadata.original_qa.json")
     metadata["qa_recovery"] = {"original_metadata_sha256": sha(run / "metadata.original_qa.json"),
                                "original_error": metadata.pop("qa_error"), "solver_rerun": False}
     finalize(run, config, signals, hashes, plotter, metadata)

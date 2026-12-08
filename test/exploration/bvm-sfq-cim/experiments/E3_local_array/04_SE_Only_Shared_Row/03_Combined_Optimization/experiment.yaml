@@ -1,0 +1,397 @@
+id: bvm-sfq-cim-e3-1x4-se-combined-optimization
+stage: E3.04.03
+archive_profile: RAW_ANALYSIS_ONLY
+experiment_risk_level: NORMAL
+research_tier: Exploration
+base_commit: 25d0a4f2445b5e22b711ed63d93bb39a3a97d02b
+baseline_source_files:
+  sources_frozen/00_jjmit.cir:
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir
+    sha256: 19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336
+  sources_frozen/01_bvm_cell_0923.cir:
+    path: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+    sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  sources_frozen/02_BQ_0928.cir:
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir
+    sha256: 82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a
+candidate_source_files:
+  C1:
+    path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+    sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+    baseline_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+    parameter_differences:
+      B_SE:
+        old_deck_token: area=1.0
+        new_deck_token: area=1.2
+        unit: dimensionless
+      L_PSE:
+        old_deck_token: 0.5P
+        new_deck_token: 5P
+        unit: pH
+  C2:
+    path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+    sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+    baseline_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+    parameter_differences:
+      R_BSE:
+        old_deck_token: '15'
+        new_deck_token: '5'
+        unit: ohm
+      L_PSE:
+        old_deck_token: 0.5P
+        new_deck_token: 5P
+        unit: pH
+  C3:
+    path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+    sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+    baseline_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+    parameter_differences:
+      B_SE:
+        old_deck_token: area=1.0
+        new_deck_token: area=0.8
+        unit: dimensionless
+      L_PSE:
+        old_deck_token: 0.5P
+        new_deck_token: 5P
+        unit: pH
+parameter_order:
+- B_SE area
+- R_BSE ohm
+- R_SE ohm
+- L_PSE pH
+parameter_values:
+  V9_5JJ:
+  - '1.0'
+  - '15'
+  - '20'
+  - '0.5'
+  C1:
+  - '1.2'
+  - '15'
+  - '20'
+  - '5'
+  C2:
+  - '1.0'
+  - '5'
+  - '20'
+  - '5'
+  C3:
+  - '0.8'
+  - '15'
+  - '20'
+  - '5'
+retained_single_parameter_attempts_checked: 28
+se_source_pwl_abs_tolerance_A: 1.0e-09
+run_matrix:
+- id: E3_SHARED1X4_5JJ_C1_P2_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_W0000.env
+  weight: '0000'
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  baseline_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_pwl: 'I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+
+    '
+- id: E3_SHARED1X4_5JJ_C1_P2_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_W1000.env
+  weight: '1000'
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  baseline_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_pwl: 'I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+
+    '
+- id: E3_SHARED1X4_5JJ_C1_P2_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_W1110.env
+  weight: '1110'
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  baseline_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_pwl: 'I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+
+    '
+- id: E3_SHARED1X4_5JJ_C1_P2_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_W1111.env
+  weight: '1111'
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  baseline_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_pwl: 'I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+
+    '
+- id: E3_SHARED1X4_5JJ_C2_P2_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_W0000.env
+  weight: '0000'
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  baseline_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_pwl: 'I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+
+    '
+- id: E3_SHARED1X4_5JJ_C2_P2_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_W1000.env
+  weight: '1000'
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  baseline_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_pwl: 'I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+
+    '
+- id: E3_SHARED1X4_5JJ_C2_P2_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_W1110.env
+  weight: '1110'
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  baseline_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_pwl: 'I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+
+    '
+- id: E3_SHARED1X4_5JJ_C2_P2_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_W1111.env
+  weight: '1111'
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  baseline_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_pwl: 'I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+
+    '
+- id: E3_SHARED1X4_5JJ_C3_P2_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_W0000.env
+  weight: '0000'
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  baseline_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_pwl: 'I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+
+    '
+- id: E3_SHARED1X4_5JJ_C3_P2_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_W1000.env
+  weight: '1000'
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  baseline_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_pwl: 'I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+
+    '
+- id: E3_SHARED1X4_5JJ_C3_P2_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_W1110.env
+  weight: '1110'
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  baseline_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_pwl: 'I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+
+    I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+
+    '
+- id: E3_SHARED1X4_5JJ_C3_P2_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_W1111.env
+  weight: '1111'
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  baseline_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_pwl: 'I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+
+    I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+
+    '

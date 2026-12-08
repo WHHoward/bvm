@@ -1,0 +1,28 @@
+signal,positive_from,negative_to,unit,role
+I(R_SE|XBVM_0),SE_0,14|XBVM_0,A,C0 SE input branch
+I(L_M2|XBVM_0),2|XBVM_0,3|XBVM_0,A,C0 S-loop branch
+I(L3|XBQ_0),4|XBQ_0,MERGE_0,A,C0 QB output
+V(MERGE_0),MERGE_0,0,V,C0 QB output / sJTL IN
+P(BJ1|XSJTL_0),1|XSJTL_0,0,rad,C0 sJTL BJ1
+P(BJ2|XCB_0),2|XCB_0,3|XCB_0,rad,C0 CB BJ2
+I(R_SE|XBVM_1),SE_1,14|XBVM_1,A,C1 SE input branch
+I(L_M2|XBVM_1),2|XBVM_1,3|XBVM_1,A,C1 S-loop branch
+I(L3|XBQ_1),4|XBQ_1,MERGE_1,A,C1 QB output
+V(MERGE_1),MERGE_1,0,V,C1 QB output / sJTL IN
+P(BJ1|XSJTL_1),1|XSJTL_1,0,rad,C1 sJTL BJ1
+P(BJ2|XCB_1),2|XCB_1,3|XCB_1,rad,C1 CB BJ2
+I(R_SE|XBVM_2),SE_2,14|XBVM_2,A,C2 SE input branch
+I(L_M2|XBVM_2),2|XBVM_2,3|XBVM_2,A,C2 S-loop branch
+I(L3|XBQ_2),4|XBQ_2,MERGE_2,A,C2 QB output
+V(MERGE_2),MERGE_2,0,V,C2 QB output / sJTL IN
+P(BJ1|XSJTL_2),1|XSJTL_2,0,rad,C2 sJTL BJ1
+P(BJ2|XCB_2),2|XCB_2,3|XCB_2,rad,C2 CB BJ2
+I(R_SE|XBVM_3),SE_3,14|XBVM_3,A,C3 SE input branch
+I(L_M2|XBVM_3),2|XBVM_3,3|XBVM_3,A,C3 S-loop branch
+I(L3|XBQ_3),4|XBQ_3,MERGE_3,A,C3 QB output
+V(MERGE_3),MERGE_3,0,V,C3 QB output / sJTL IN
+P(BJ1|XSJTL_3),1|XSJTL_3,0,rad,C3 sJTL BJ1
+P(BJ2|XCB_3),2|XCB_3,3|XCB_3,rad,C3 CB BJ2
+I(R_TERM),OUT,0,A,terminal load
+V(OUT),OUT,0,V,final column output / last CB OUT
+P(BJ1|XSJTL_1_S2),1|XSJTL_1_S2,0,rad,C1 sJTL 2 BJ1 phase

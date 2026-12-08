@@ -1,0 +1,54 @@
+* CIM E2 column single read
+.include sources_frozen/00_jjmit.cir
+.include sources_frozen/01_bvm_cell_0923.cir
+.include sources_frozen/02_BQ_0928.cir
+.include sources_frozen/03_sJTL_0923.cir
+.include sources_frozen/04_CB_0928.cir
+.include stimulus.inc
+XBVM_0 WL_0 BL_0 SE_0 SL_0 BVM
+XBQ_0 SL_0 MERGE_0 BQ
+XSJTL_0 MERGE_0 LINK_0 sJTL
+XCB_0 LINK_0 MERGE_1 CB
+XBVM_1 WL_1 BL_1 SE_1 SL_1 BVM
+XBQ_1 SL_1 MERGE_1 BQ
+XSJTL_1 MERGE_1 LINK_1 sJTL
+XCB_1 LINK_1 MERGE_2 CB
+XBVM_2 WL_2 BL_2 SE_2 SL_2 BVM
+XBQ_2 SL_2 MERGE_2 BQ
+XSJTL_2 MERGE_2 SJTL_MID_2 sJTL
+XSJTL_2_S2 SJTL_MID_2 LINK_2 sJTL
+XCB_2 LINK_2 MERGE_3 CB
+XBVM_3 WL_3 BL_3 SE_3 SL_3 BVM
+XBQ_3 SL_3 MERGE_3 BQ
+XSJTL_3 MERGE_3 LINK_3 sJTL
+XCB_3 LINK_3 OUT CB
+R_TERM OUT 0 2
+.tran 0.01p 100p
+.print I(R_SE|XBVM_0)
+.print I(L_M2|XBVM_0)
+.print I(L3|XBQ_0)
+.print V(MERGE_0)
+.print P(BJ1|XSJTL_0)
+.print P(BJ2|XCB_0)
+.print I(R_SE|XBVM_1)
+.print I(L_M2|XBVM_1)
+.print I(L3|XBQ_1)
+.print V(MERGE_1)
+.print P(BJ1|XSJTL_1)
+.print P(BJ2|XCB_1)
+.print I(R_SE|XBVM_2)
+.print I(L_M2|XBVM_2)
+.print I(L3|XBQ_2)
+.print V(MERGE_2)
+.print P(BJ1|XSJTL_2)
+.print P(BJ2|XCB_2)
+.print I(R_SE|XBVM_3)
+.print I(L_M2|XBVM_3)
+.print I(L3|XBQ_3)
+.print V(MERGE_3)
+.print P(BJ1|XSJTL_3)
+.print P(BJ2|XCB_3)
+.print I(R_TERM)
+.print V(OUT)
+.print P(BJ1|XSJTL_2_S2)
+.end

@@ -29,11 +29,14 @@ GATING_KEYS = ("BVM_VARIANT", "WL_READ", "SE_READ")
 READ_JUNCTION_KEY = "READ_JUNCTION_VARIANT"
 READ_JUNCTION_SOURCES = ROOT / "experiments/E1_weight_resident/04_Read_Junction_Optimization/sources"
 READ_JUNCTION_AREAS = {"B1": ("0.80", "0.80"), "B2": ("0.85", "0.74"), "B3": ("0.74", "0.85")}
+SE_READ_HOLD_KEY = "SE_READ_HOLD_PS"
+SE_READ_HOLD_OPTIONS = {"3", "5", "7"}
+DEFAULT_PULSE_HOLD_PS = 9
 GATING_AMPLITUDES = ("WL_READ_AMPLITUDE", "SE_READ_AMPLITUDE") # microamps
 RUN_ID = re.compile(
     r"(?:(?:SJTL[0-9-]+_W[01]{4}|E3_SJTL[0-9-]+_W[0-9]{1,2}(?:-[0-9]{1,2}){3})_"
     r"(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})(?:_SE[1-9][0-9]*)?"
-    r"|E1_GATING_(?:4JJ(?:_B[123])?|5JJ)_W[01]_WL[01]_SE[01](?:_WLA[0-9]+(?:p[0-9]+)?_SEA[0-9]+(?:p[0-9]+)?)?)_A[0-9]{2,}"
+    r"|E1_GATING_(?:4JJ(?:_B[123])?|5JJ)_W[01]_WL[01]_SE[01](?:_WLA[0-9]+(?:p[0-9]+)?_SEA[0-9]+(?:p[0-9]+)?)?(?:_SEH[357])?)_A[0-9]{2,}"
 )
 FIELDS = ("signal", "positive_from", "negative_to", "unit", "role")
 FOCUS = [*(f"I(L3|XBQ_{i})" for i in range(4)), "V(OUT)"]
@@ -117,16 +120,18 @@ def read_config(path):
         if not line:
             continue
         key, value = line.split("=", 1)
-        check(key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY) and key not in config and value,
+        check(key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY) and key not in config and value,
               f"invalid or duplicate setting {key}")
         config[key] = value
     if config.get("LAYOUT") == GATING_LAYOUT:
         required = (set(ENV_KEYS) - {"SELECTION", "SJTL_COUNTS"}) | {"LAYOUT", *GATING_KEYS}
-        check(required <= set(config) <= required.union(GATING_AMPLITUDES, {READ_JUNCTION_KEY}),
+        check(required <= set(config) <= required.union(GATING_AMPLITUDES, {READ_JUNCTION_KEY, SE_READ_HOLD_KEY}),
               "unexpected or missing single-cell gating settings")
         if READ_JUNCTION_KEY in config:
             check(config["BVM_VARIANT"] == "4JJ" and config[READ_JUNCTION_KEY] in READ_JUNCTION_AREAS,
                   "READ_JUNCTION_VARIANT requires 4JJ and one of B1, B2, B3")
+        if SE_READ_HOLD_KEY in config:
+            check(config[SE_READ_HOLD_KEY] in SE_READ_HOLD_OPTIONS, "SE_READ_HOLD_PS must be 3, 5, or 7")
         for key in GATING_AMPLITUDES:
             if key in config:
                 check(re.fullmatch(r"[0-9]+(?:[.][0-9]+)?", config[key]) and Decimal(config[key]) > 0,
@@ -136,7 +141,7 @@ def read_config(path):
         check(all(config[key] in {"0", "1"} for key in ("WEIGHTS", "WL_READ", "SE_READ")),
               "E1 gating requires one bit each for WEIGHTS, WL_READ, SE_READ")
     else:
-        check(not any(key in config for key in (*GATING_AMPLITUDES, READ_JUNCTION_KEY)),
+        check(not any(key in config for key in (*GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY)),
               "read overrides are only supported for single-cell gating")
         validate_column_inputs(config)
     for key in ("WRITE_START_PS", "FIRST_READ_PS", "DT_PS", "STOP_PS"):
@@ -156,6 +161,8 @@ def run_name(config, attempt):
             wl, se = [format(Decimal(config.get(key, "100")).normalize(), "f").replace(".", "p")
                       for key in GATING_AMPLITUDES]
             suffix = f"_WLA{wl}_SEA{se}"
+        if SE_READ_HOLD_KEY in config:
+            suffix += f"_SEH{config[SE_READ_HOLD_KEY]}"
         variant = config["BVM_VARIANT"]
         if READ_JUNCTION_KEY in config:
             variant += "_" + config[READ_JUNCTION_KEY]
@@ -177,16 +184,16 @@ def run_name(config, attempt):
     return f"{prefix}SJTL{pattern}_W{weights}_{suffix}_{attempt}"
 
 
-def pwl(pin, i, pulses, stop):
+def pwl(pin, i, pulses, stop, *, hold_ps=DEFAULT_PULSE_HOLD_PS):
     points = ["0 0"]
     for start, amp in pulses:
-        points.extend(f"{start + offset:f}p {value}" for offset, value in ((0, "0"), (1, amp), (10, amp), (11, "0")))
+        points.extend(f"{start + offset:f}p {value}" for offset, value in ((0, "0"), (1, amp), (1 + hold_ps, amp), (2 + hold_ps, "0")))
     return f"I_{pin}_{i} 0 {pin}_{i} PWL({' '.join(points)} {stop:f}p 0)"
 
 
 def encode_config(config):
     return "".join(f"{key}={config[key]}\n"
-                   for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY) if key in config)
+                   for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY) if key in config)
 
 
 def encode_probes(probes):
@@ -415,8 +422,10 @@ def render_gating(config):
     se_amp = config.get("SE_READ_AMPLITUDE", "100")
     wl_read = [(read_start, f"{wl_amp}u")] if config["WL_READ"] == "1" else []
     se_read = [(read_start, f"{se_amp}u")] if config["SE_READ"] == "1" else []
-    stimulus = [pwl(pin, 0, pulses, stop)
-                for pin, pulses in (("WL", write_pulse + wl_read), ("BL", write_pulse), ("SE", se_read))]
+    se_hold = int(config.get(SE_READ_HOLD_KEY, DEFAULT_PULSE_HOLD_PS))
+    stimulus = [pwl("WL", 0, write_pulse + wl_read, stop),
+                pwl("BL", 0, write_pulse, stop),
+                pwl("SE", 0, se_read, stop, hold_ps=se_hold)]
     deck = ["* CIM E1 single-cell read gating", *(f".include {name}" for name in frozen), ".include stimulus.inc",
             "XBVM_0 WL_0 BL_0 SE_0 SL_0 BVM", "XBQ_0 SL_0 OUT BQ", "R_TERM OUT 0 2",
             f".tran {config['DT_PS']}p {stop:f}p", *(f".print {sig}" for sig in signals), ".end", ""]

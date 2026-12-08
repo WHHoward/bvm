@@ -88,6 +88,8 @@ def run_record(batch, entry):
     if "READ_JUNCTION_VARIANT" in cfg:
         variant = cfg["READ_JUNCTION_VARIANT"]
         candidate = batch / "sources" / f"{variant}.cir"
+        if not candidate.is_file():
+            candidate = batch.parent / "sources" / f"{variant}.cir"
         candidate_digest = frozen["sources_frozen/01_bvm_cell_0923.cir"]
         check(entry.get("source_version") == variant and candidate.is_file()
               and candidate.relative_to(ROOT).as_posix() == entry.get("source_file")

@@ -7,7 +7,7 @@
 | E2 sJTL 对照 | [02_sJTL_Contrast](experiments/E2_column_chain/02_sJTL_Contrast/README.md) | [02_sJTL_Contrast](https://drive.google.com/drive/folders/1YnRxt2E3Rdb7QTdzWi24dcuUYqR-AalA) |
 | E2 功能验证 | [03_Functional](experiments/E2_column_chain/03_Functional/README.md) | [03_Functional](https://drive.google.com/drive/folders/1-VX6xN2K3dcX3IJpRRQjGjYKDgkY7iCW) |
 | E2 连续读取 | [04_Continuous_Read](experiments/E2_column_chain/04_Continuous_Read/README.md) | [04_Continuous_Read](https://drive.google.com/drive/folders/1_p8j51uOVbTl68zGDP8kwAjz5Dek0RAv) |
-| E3 局部阵列 | [E3 目录](experiments/E3_local_array/README.md) | [E3_Local_Array](https://drive.google.com/drive/folders/1HKYvdT7M_rK3174am8dAU9CIxY3pyc2F) |
+| E3.1 4×4 独立驱动 | [01_Independent_Drive](experiments/E3_local_array/01_Independent_Drive/README.md) | [01_Independent_Drive](https://drive.google.com/drive/folders/1YVxZSnVZAfNNV-FRkhw3987ebW2cWg4k) |
 | E4 归约 | [E4 目录](experiments/E4_reduction/README.md) | [E4_Reduction](https://drive.google.com/drive/folders/1JYT8jzIasiv4NCi2SbGEXEPzEgylw3Iv) |
 | E5 累加 | [E5 目录](experiments/E5_accumulation/README.md) | [E5_Accumulation](https://drive.google.com/drive/folders/1a8oCkX3mNDvBnKAwcdUhRsJzdhXxRXKZ) |
 

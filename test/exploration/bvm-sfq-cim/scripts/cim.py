@@ -63,6 +63,7 @@ RUN_ID = re.compile(
     r"|E3_SHARED1X4_5JJ_(?:L[12]|J[12]|D[12]|R1|C[123])_P2_W[01]{4}"
     r"|E3_SHARED1X4_5JJ_(?:V9|L2|C[123])_P2_SE(?:420|440|460)_W[01]{4}"
     r"|E3_SHARED1X4_5JJ_(?:V9|C[12])_P2_SE(?:440|460)_(?:CONT_W[01]{4}|REWRITE)_S[0-9a-f]{12}"
+    r"|E1_GATING_5JJ_W[01]_WL0_SE1_WLA100_SEA(?:90|95|100|105|110|115|120|125|130)_SEH[579]_SESRC"
     r"|E1_GATING_(?:4JJ(?:_B[123])?|5JJ)_W[01]_WL[01]_SE[01](?:_WLA[0-9]+(?:p[0-9]+)?_SEA[0-9]+(?:p[0-9]+)?)?(?:_SEH[357])?)_A[0-9]{2,}"
 )
 FIELDS = ("signal", "positive_from", "negative_to", "unit", "role")

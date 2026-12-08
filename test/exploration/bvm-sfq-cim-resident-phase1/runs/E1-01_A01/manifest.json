@@ -1,0 +1,90 @@
+{
+  "metadata_file": "metadata.json",
+  "frozen_sha256": {
+    "config.snapshot.json": "a2cfdf35825212d3720827aec2fa31740d1616bfb11fe9f4aaf80a92defe63d9",
+    "deck.cir": "26a3f241bc43a671bc9d1c3f2bbad7a638656f13d394b5b674c86825e492beda",
+    "plot_signals.txt": "437b4d0aca769d96c95bae8bcf028edf3aa1d214d491adeaa169825a8d934473",
+    "probe_manifest.csv": "7de8352fcfc065bf36c0b16abc0fee17df69df6098685446a4ce8a630f23b2e3",
+    "run.sh": "12552971a90740b40709b8f4d72932eac13a6d4983277831f961109bbce72445",
+    "sources_frozen/00_jjmit.cir": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336",
+    "sources_frozen/01_bvm_cell_0923.cir": "bbb741ba572924f018749d1fa0cf888876e4e0e352635614b9aeec14fb8cdb16",
+    "sources_frozen/02_BQ_0928.cir": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a",
+    "stimulus.inc": "b49c4a8ed1bb362b3d2b7b64bcac1c681c09d7de72876707a9cd17f9be7c7fde"
+  },
+  "mechanical_qa": "PASS",
+  "raw": {
+    "rows": 17999,
+    "columns": [
+      "time",
+      "I(R_WL|XBVM_0)",
+      "I(R_BL|XBVM_0)",
+      "I(R_SE|XBVM_0)",
+      "I(L_M1|XBVM_0)",
+      "I(L_M2|XBVM_0)",
+      "I(L_M3|XBVM_0)",
+      "I(L_PM|XBVM_0)",
+      "V(B_JM1|XBVM_0)",
+      "P(B_JM1|XBVM_0)",
+      "I(L_SL|XBVM_0)",
+      "V(SL_0)",
+      "I(L3|XBQ_0)",
+      "V(MERGE_0)",
+      "V(BJ2|XBQ_0)",
+      "P(BJ2|XBQ_0)",
+      "I(R_TERM)"
+    ],
+    "start_s": 0.0,
+    "end_s": 1.7999e-09,
+    "dt_min_s": 9.999999999982388e-14,
+    "dt_max_s": 1.9999999999999996e-13,
+    "irregular_intervals": [
+      {
+        "previous_s": 1.47e-11,
+        "next_s": 1.49e-11
+      }
+    ],
+    "nominal_dt_s": 1e-13,
+    "grid_absolute_tolerance_s": 2e-15,
+    "bytes": 4127900,
+    "sha256": "f18520730c5f6ef70c98fd99e8bebb23c3d0fdc841513c6a66a7e8a1bacd98a8"
+  },
+  "visualization": {
+    "status": "PASS",
+    "layout": "stacked",
+    "theme": "dark",
+    "plot_signals": [
+      "I(R_SE|XBVM_0)",
+      "I(L_M1|XBVM_0)",
+      "I(L3|XBQ_0)",
+      "V(MERGE_0)",
+      "I(R_TERM)"
+    ],
+    "spot_check_zero_based_row": 2050,
+    "html_sha256": "5216923cb98e727ec8d8786d580835a2b8643a2d50528b6c7526b464b291eab3",
+    "input_raw_sha256": "f18520730c5f6ef70c98fd99e8bebb23c3d0fdc841513c6a66a7e8a1bacd98a8",
+    "renderer_sha256": "0aaf0b4bfd148e073d318c9a0762ec13995045abd88cad28336fb8128c33a1d6",
+    "subprocess_argv": [
+      "/home/howard/anaconda3/bin/python3",
+      "/home/howard/JoSIM/test/exploration/bvm-sfq-cim-resident-phase1/fixture/josim-plot2.py",
+      "raw.csv",
+      "-t",
+      "stacked",
+      "-c",
+      "dark",
+      "-j",
+      "2pi",
+      "-w",
+      "E1-01_A01 | raw.csv | SHA-256 f18520730c5f6ef70c98fd99e8bebb23c3d0fdc841513c6a66a7e8a1bacd98a8 | currents in A",
+      "-s",
+      "I(R_SE|XBVM_0)",
+      "I(L_M1|XBVM_0)",
+      "I(L3|XBQ_0)",
+      "V(MERGE_0)",
+      "I(R_TERM)",
+      "-x",
+      "res.html"
+    ]
+  },
+  "raw_hash_unchanged": true,
+  "scientific_interpretation_performed": false
+}

@@ -26,6 +26,14 @@ MULTI_KEYS = ("READ_INTERVAL_PS", "SELECTION_SEQUENCE")
 ARRAY_LAYOUT = "E3_4X4"
 ARRAY_KEYS = ("LAYOUT", "ROW_SE_UA")
 SHARED_ROW_LAYOUT = "E3_SE_ONLY_SHARED_1X4"
+SE_NETWORK_KEY = "SE_NETWORK_VARIANT"
+SE_NETWORK_SOURCES = ROOT / "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources"
+SE_NETWORK_CHANGES = {
+    "L1": ("L_PSE", "0.5P", "2P"), "L2": ("L_PSE", "0.5P", "5P"),
+    "J1": ("B_SE", "area=1.0", "area=0.8"), "J2": ("B_SE", "area=1.0", "area=1.2"),
+    "D1": ("R_BSE", "15", "5"), "D2": ("R_BSE", "15", "30"),
+    "R1": ("R_SE", "20.0", "40"),
+}
 SHARED_ROW_KEYS = ("SE_ROW_CURRENT", "SE_PULSE_PROFILE")
 SHARED_ROW_PULSES = {"P1": ("420", 9), "P2": ("440", 5), "SILENT": ("0", None)}
 GATING_LAYOUT = "E1_READ_GATING"
@@ -41,6 +49,7 @@ RUN_ID = re.compile(
     r"(?:(?:SJTL[0-9-]+_W[01]{4}|E3_SJTL[0-9-]+_W[0-9]{1,2}(?:-[0-9]{1,2}){3})_"
     r"(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})(?:_SE[1-9][0-9]*)?"
     r"|E3_SHARED1X4_(?:4JJ|5JJ)_(?:P1|P2|SILENT)_W[01]{4}"
+    r"|E3_SHARED1X4_5JJ_(?:L[12]|J[12]|D[12]|R1)_P2_W[01]{4}"
     r"|E1_GATING_(?:4JJ(?:_B[123])?|5JJ)_W[01]_WL[01]_SE[01](?:_WLA[0-9]+(?:p[0-9]+)?_SEA[0-9]+(?:p[0-9]+)?)?(?:_SEH[357])?)_A[0-9]{2,}"
 )
 FIELDS = ("signal", "positive_from", "negative_to", "unit", "role")
@@ -125,19 +134,23 @@ def read_config(path):
         if not line:
             continue
         key, value = line.split("=", 1)
-        check(key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS) and key not in config and value,
+        check(key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS, SE_NETWORK_KEY) and key not in config and value,
               f"invalid or duplicate setting {key}")
         config[key] = value
     if config.get("LAYOUT") == SHARED_ROW_LAYOUT:
         required = (set(ENV_KEYS) - {"SELECTION", "SJTL_COUNTS"}) | {
             "LAYOUT", "BVM_VARIANT", *SHARED_ROW_KEYS}
-        check(set(config) == required, "unexpected or missing shared-row baseline settings")
+        check(required <= set(config) <= required | {SE_NETWORK_KEY}, "unexpected or missing shared-row settings")
         check(config["BVM_VARIANT"] in {"4JJ", "5JJ"} and config["PROBE_PROFILE"] == "STANDARD",
               "shared-row baseline needs a frozen BVM variant and STANDARD probes")
         mode = config["SE_PULSE_PROFILE"]
         check(mode in SHARED_ROW_PULSES and config["SE_ROW_CURRENT"] == SHARED_ROW_PULSES[mode][0],
               "invalid shared-row profile/current combination")
         weights = {"1010"} if mode == "SILENT" else {"0000", "1000", "1100", "1010", "1110", "1111"}
+        if SE_NETWORK_KEY in config:
+            check(config[SE_NETWORK_KEY] in SE_NETWORK_CHANGES and config["BVM_VARIANT"] == "5JJ" and mode == "P2",
+                  "SE network candidate requires frozen 5JJ/P2 and a registered version")
+            weights = {"0000", "1000", "1110", "1111"}
         check(config["WEIGHTS"] in weights, "unregistered shared-row weight")
     elif config.get("LAYOUT") == GATING_LAYOUT:
         required = (set(ENV_KEYS) - {"SELECTION", "SJTL_COUNTS"}) | {"LAYOUT", *GATING_KEYS}
@@ -157,7 +170,7 @@ def read_config(path):
         check(all(config[key] in {"0", "1"} for key in ("WEIGHTS", "WL_READ", "SE_READ")),
               "E1 gating requires one bit each for WEIGHTS, WL_READ, SE_READ")
     else:
-        check(not any(key in config for key in (*GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS)),
+        check(not any(key in config for key in (*GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS, SE_NETWORK_KEY)),
               "read overrides are only supported for single-cell gating")
         validate_column_inputs(config)
     for key in ("WRITE_START_PS", "FIRST_READ_PS", "DT_PS", "STOP_PS"):
@@ -172,8 +185,10 @@ def read_config(path):
 def run_name(config, attempt):
     check(re.fullmatch(r"A[0-9]{2,}", attempt), "attempt must be A01, A02, ...")
     if config.get("LAYOUT") == SHARED_ROW_LAYOUT:
-        return (f"E3_SHARED1X4_{config['BVM_VARIANT']}_{config['SE_PULSE_PROFILE']}"
-                f"_W{config['WEIGHTS']}_{attempt}")
+        label = config["BVM_VARIANT"]
+        if SE_NETWORK_KEY in config:
+            label += "_" + config[SE_NETWORK_KEY]
+        return f"E3_SHARED1X4_{label}_{config['SE_PULSE_PROFILE']}_W{config['WEIGHTS']}_{attempt}"
     if config.get("LAYOUT") == GATING_LAYOUT:
         suffix = ""
         if any(key in config for key in GATING_AMPLITUDES):
@@ -212,7 +227,7 @@ def pwl(pin, i, pulses, stop, *, hold_ps=DEFAULT_PULSE_HOLD_PS):
 
 def encode_config(config):
     return "".join(f"{key}={config[key]}\n"
-                   for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS) if key in config)
+                   for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS, SE_NETWORK_KEY) if key in config)
 
 
 def encode_probes(probes):
@@ -454,10 +469,26 @@ def render_gating(config):
     return {**{name: text.encode() for name, text in files.items()}, **frozen}, signals
 
 
+def expected_se_network_source(original, variant):
+    device, old, new = (field.encode("ascii") for field in SE_NETWORK_CHANGES[variant])
+    pattern = rb"(?m)^(" + device + rb"[ \t]+[^\r\n]*[ \t])" + re.escape(old) + rb"(?=[ \t]*\r?$)"
+    expected, count = re.subn(pattern, lambda match: match[1] + new, original)
+    check(count == 1, f"expected one frozen V9 declaration for {device.decode()}")
+    return expected
+
+
 def render_shared_row(config):
     # Reuse the E1 byte-verified source selection and physical pin names.
     single, _ = render_gating(dict(config, WEIGHTS="0", WL_READ="0", SE_READ="0"))
     sources = {k: v for k, v in single.items() if k.startswith("sources_frozen/")}
+    if SE_NETWORK_KEY in config:
+        variant = config[SE_NETWORK_KEY]
+        bvm_source = "sources_frozen/01_bvm_cell_0923.cir"
+        path = SE_NETWORK_SOURCES / f"{variant}.cir"
+        actual = path.read_bytes()
+        check(actual == expected_se_network_source(sources[bvm_source], variant),
+              f"unapproved change in SE-network candidate: {path}")
+        sources[bvm_source] = actual
     mapping = list(csv.DictReader(io.StringIO(single["probe_manifest.csv"].decode())))
     bvm = {"R_WL": "I", "R_BL": "I", "R_SE": "I", "L_M2": "I", "L_SL": "I",
            "B_JS1": "VP", "B_JS2": "VP"}

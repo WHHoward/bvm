@@ -1,0 +1,1165 @@
+{
+  "id": "bvm-sfq-cim-e3-1x4-se-input-network-optimization",
+  "stage": "E3.04.02",
+  "archive_profile": "RAW_ANALYSIS_ONLY",
+  "base_commit": "36137e64b85285a3193771c6988cedc22382caf8",
+  "baseline_source_files": {
+    "sources_frozen/00_jjmit.cir": {
+      "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir",
+      "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336"
+    },
+    "sources_frozen/01_bvm_cell_0923.cir": {
+      "path": "test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir",
+      "sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+    },
+    "sources_frozen/02_BQ_0928.cir": {
+      "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir",
+      "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+    }
+  },
+  "candidate_differences": {
+    "L1": {
+      "device": "L_PSE",
+      "old_deck_token": "0.5P",
+      "new_deck_token": "2P",
+      "unit": "pH",
+      "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+    },
+    "L2": {
+      "device": "L_PSE",
+      "old_deck_token": "0.5P",
+      "new_deck_token": "5P",
+      "unit": "pH",
+      "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+    },
+    "J1": {
+      "device": "B_SE",
+      "old_deck_token": "area=1.0",
+      "new_deck_token": "area=0.8",
+      "unit": "dimensionless",
+      "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+    },
+    "J2": {
+      "device": "B_SE",
+      "old_deck_token": "area=1.0",
+      "new_deck_token": "area=1.2",
+      "unit": "dimensionless",
+      "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+    },
+    "D1": {
+      "device": "R_BSE",
+      "old_deck_token": "15",
+      "new_deck_token": "5",
+      "unit": "ohm",
+      "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+    },
+    "D2": {
+      "device": "R_BSE",
+      "old_deck_token": "15",
+      "new_deck_token": "30",
+      "unit": "ohm",
+      "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+    },
+    "R1": {
+      "device": "R_SE",
+      "old_deck_token": "20.0",
+      "new_deck_token": "40",
+      "unit": "ohm",
+      "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+    }
+  },
+  "source_versions": {
+    "L1": {
+      "sources_frozen/00_jjmit.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir",
+        "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336"
+      },
+      "sources_frozen/01_bvm_cell_0923.cir": {
+        "path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L1.cir",
+        "sha256": "3f61e0b3d40818bd1ddf2bdb3f14ba8321816f1d474fe1aacb42945648091a47"
+      },
+      "sources_frozen/02_BQ_0928.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir",
+        "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+      }
+    },
+    "L2": {
+      "sources_frozen/00_jjmit.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir",
+        "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336"
+      },
+      "sources_frozen/01_bvm_cell_0923.cir": {
+        "path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir",
+        "sha256": "54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964"
+      },
+      "sources_frozen/02_BQ_0928.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir",
+        "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+      }
+    },
+    "J1": {
+      "sources_frozen/00_jjmit.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir",
+        "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336"
+      },
+      "sources_frozen/01_bvm_cell_0923.cir": {
+        "path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/J1.cir",
+        "sha256": "3b46a13d2e9b774fc36767b80bba35a44bb8d79f46211d973ef934821b143e22"
+      },
+      "sources_frozen/02_BQ_0928.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir",
+        "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+      }
+    },
+    "J2": {
+      "sources_frozen/00_jjmit.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir",
+        "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336"
+      },
+      "sources_frozen/01_bvm_cell_0923.cir": {
+        "path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/J2.cir",
+        "sha256": "c3b3c067d5366b27dd5d40ca6e4c43fe4ed4e1ce5b7517fc97c1126429460880"
+      },
+      "sources_frozen/02_BQ_0928.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir",
+        "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+      }
+    },
+    "D1": {
+      "sources_frozen/00_jjmit.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir",
+        "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336"
+      },
+      "sources_frozen/01_bvm_cell_0923.cir": {
+        "path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/D1.cir",
+        "sha256": "049e6e063eb50aed1e5dc1ec7e7024795cb8690cd873f6108205aaf8449f68ac"
+      },
+      "sources_frozen/02_BQ_0928.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir",
+        "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+      }
+    },
+    "D2": {
+      "sources_frozen/00_jjmit.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir",
+        "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336"
+      },
+      "sources_frozen/01_bvm_cell_0923.cir": {
+        "path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/D2.cir",
+        "sha256": "f3d1f8d95102d7c0ef3b893367109e27369b3109962edb5b7d105c1a893474c7"
+      },
+      "sources_frozen/02_BQ_0928.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir",
+        "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+      }
+    },
+    "R1": {
+      "sources_frozen/00_jjmit.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir",
+        "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336"
+      },
+      "sources_frozen/01_bvm_cell_0923.cir": {
+        "path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/R1.cir",
+        "sha256": "0623e7c16975e780fdee9267ed48a2a72de8efac585420b143e261e044fb7ec7"
+      },
+      "sources_frozen/02_BQ_0928.cir": {
+        "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir",
+        "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+      }
+    }
+  },
+  "run_matrix": [
+    {
+      "id": "E3_SHARED1X4_5JJ_L1_P2_W0000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_L1_P2_W0000.env",
+      "source_version": "L1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L1.cir",
+      "source_sha256": "3f61e0b3d40818bd1ddf2bdb3f14ba8321816f1d474fe1aacb42945648091a47",
+      "parameter_difference": {
+        "device": "L_PSE",
+        "old_deck_token": "0.5P",
+        "new_deck_token": "2P",
+        "unit": "pH",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W0000_A01",
+      "weights": "0000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_L1_P2_W1000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_L1_P2_W1000.env",
+      "source_version": "L1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L1.cir",
+      "source_sha256": "3f61e0b3d40818bd1ddf2bdb3f14ba8321816f1d474fe1aacb42945648091a47",
+      "parameter_difference": {
+        "device": "L_PSE",
+        "old_deck_token": "0.5P",
+        "new_deck_token": "2P",
+        "unit": "pH",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1000_A01",
+      "weights": "1000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_L1_P2_W1110_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_L1_P2_W1110.env",
+      "source_version": "L1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L1.cir",
+      "source_sha256": "3f61e0b3d40818bd1ddf2bdb3f14ba8321816f1d474fe1aacb42945648091a47",
+      "parameter_difference": {
+        "device": "L_PSE",
+        "old_deck_token": "0.5P",
+        "new_deck_token": "2P",
+        "unit": "pH",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1110_A01",
+      "weights": "1110",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_L1_P2_W1111_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_L1_P2_W1111.env",
+      "source_version": "L1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L1.cir",
+      "source_sha256": "3f61e0b3d40818bd1ddf2bdb3f14ba8321816f1d474fe1aacb42945648091a47",
+      "parameter_difference": {
+        "device": "L_PSE",
+        "old_deck_token": "0.5P",
+        "new_deck_token": "2P",
+        "unit": "pH",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1111_A01",
+      "weights": "1111",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_L2_P2_W0000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_L2_P2_W0000.env",
+      "source_version": "L2",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir",
+      "source_sha256": "54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964",
+      "parameter_difference": {
+        "device": "L_PSE",
+        "old_deck_token": "0.5P",
+        "new_deck_token": "5P",
+        "unit": "pH",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W0000_A01",
+      "weights": "0000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_L2_P2_W1000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_L2_P2_W1000.env",
+      "source_version": "L2",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir",
+      "source_sha256": "54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964",
+      "parameter_difference": {
+        "device": "L_PSE",
+        "old_deck_token": "0.5P",
+        "new_deck_token": "5P",
+        "unit": "pH",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1000_A01",
+      "weights": "1000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_L2_P2_W1110_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_L2_P2_W1110.env",
+      "source_version": "L2",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir",
+      "source_sha256": "54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964",
+      "parameter_difference": {
+        "device": "L_PSE",
+        "old_deck_token": "0.5P",
+        "new_deck_token": "5P",
+        "unit": "pH",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1110_A01",
+      "weights": "1110",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_L2_P2_W1111_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_L2_P2_W1111.env",
+      "source_version": "L2",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir",
+      "source_sha256": "54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964",
+      "parameter_difference": {
+        "device": "L_PSE",
+        "old_deck_token": "0.5P",
+        "new_deck_token": "5P",
+        "unit": "pH",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1111_A01",
+      "weights": "1111",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_J1_P2_W0000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_J1_P2_W0000.env",
+      "source_version": "J1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/J1.cir",
+      "source_sha256": "3b46a13d2e9b774fc36767b80bba35a44bb8d79f46211d973ef934821b143e22",
+      "parameter_difference": {
+        "device": "B_SE",
+        "old_deck_token": "area=1.0",
+        "new_deck_token": "area=0.8",
+        "unit": "dimensionless",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W0000_A01",
+      "weights": "0000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_J1_P2_W1000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_J1_P2_W1000.env",
+      "source_version": "J1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/J1.cir",
+      "source_sha256": "3b46a13d2e9b774fc36767b80bba35a44bb8d79f46211d973ef934821b143e22",
+      "parameter_difference": {
+        "device": "B_SE",
+        "old_deck_token": "area=1.0",
+        "new_deck_token": "area=0.8",
+        "unit": "dimensionless",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1000_A01",
+      "weights": "1000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_J1_P2_W1110_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_J1_P2_W1110.env",
+      "source_version": "J1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/J1.cir",
+      "source_sha256": "3b46a13d2e9b774fc36767b80bba35a44bb8d79f46211d973ef934821b143e22",
+      "parameter_difference": {
+        "device": "B_SE",
+        "old_deck_token": "area=1.0",
+        "new_deck_token": "area=0.8",
+        "unit": "dimensionless",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1110_A01",
+      "weights": "1110",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_J1_P2_W1111_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_J1_P2_W1111.env",
+      "source_version": "J1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/J1.cir",
+      "source_sha256": "3b46a13d2e9b774fc36767b80bba35a44bb8d79f46211d973ef934821b143e22",
+      "parameter_difference": {
+        "device": "B_SE",
+        "old_deck_token": "area=1.0",
+        "new_deck_token": "area=0.8",
+        "unit": "dimensionless",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1111_A01",
+      "weights": "1111",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_J2_P2_W0000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_J2_P2_W0000.env",
+      "source_version": "J2",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/J2.cir",
+      "source_sha256": "c3b3c067d5366b27dd5d40ca6e4c43fe4ed4e1ce5b7517fc97c1126429460880",
+      "parameter_difference": {
+        "device": "B_SE",
+        "old_deck_token": "area=1.0",
+        "new_deck_token": "area=1.2",
+        "unit": "dimensionless",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W0000_A01",
+      "weights": "0000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_J2_P2_W1000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_J2_P2_W1000.env",
+      "source_version": "J2",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/J2.cir",
+      "source_sha256": "c3b3c067d5366b27dd5d40ca6e4c43fe4ed4e1ce5b7517fc97c1126429460880",
+      "parameter_difference": {
+        "device": "B_SE",
+        "old_deck_token": "area=1.0",
+        "new_deck_token": "area=1.2",
+        "unit": "dimensionless",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1000_A01",
+      "weights": "1000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_J2_P2_W1110_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_J2_P2_W1110.env",
+      "source_version": "J2",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/J2.cir",
+      "source_sha256": "c3b3c067d5366b27dd5d40ca6e4c43fe4ed4e1ce5b7517fc97c1126429460880",
+      "parameter_difference": {
+        "device": "B_SE",
+        "old_deck_token": "area=1.0",
+        "new_deck_token": "area=1.2",
+        "unit": "dimensionless",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1110_A01",
+      "weights": "1110",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_J2_P2_W1111_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_J2_P2_W1111.env",
+      "source_version": "J2",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/J2.cir",
+      "source_sha256": "c3b3c067d5366b27dd5d40ca6e4c43fe4ed4e1ce5b7517fc97c1126429460880",
+      "parameter_difference": {
+        "device": "B_SE",
+        "old_deck_token": "area=1.0",
+        "new_deck_token": "area=1.2",
+        "unit": "dimensionless",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1111_A01",
+      "weights": "1111",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_D1_P2_W0000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_D1_P2_W0000.env",
+      "source_version": "D1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/D1.cir",
+      "source_sha256": "049e6e063eb50aed1e5dc1ec7e7024795cb8690cd873f6108205aaf8449f68ac",
+      "parameter_difference": {
+        "device": "R_BSE",
+        "old_deck_token": "15",
+        "new_deck_token": "5",
+        "unit": "ohm",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W0000_A01",
+      "weights": "0000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_D1_P2_W1000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_D1_P2_W1000.env",
+      "source_version": "D1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/D1.cir",
+      "source_sha256": "049e6e063eb50aed1e5dc1ec7e7024795cb8690cd873f6108205aaf8449f68ac",
+      "parameter_difference": {
+        "device": "R_BSE",
+        "old_deck_token": "15",
+        "new_deck_token": "5",
+        "unit": "ohm",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1000_A01",
+      "weights": "1000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_D1_P2_W1110_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_D1_P2_W1110.env",
+      "source_version": "D1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/D1.cir",
+      "source_sha256": "049e6e063eb50aed1e5dc1ec7e7024795cb8690cd873f6108205aaf8449f68ac",
+      "parameter_difference": {
+        "device": "R_BSE",
+        "old_deck_token": "15",
+        "new_deck_token": "5",
+        "unit": "ohm",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1110_A01",
+      "weights": "1110",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_D1_P2_W1111_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_D1_P2_W1111.env",
+      "source_version": "D1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/D1.cir",
+      "source_sha256": "049e6e063eb50aed1e5dc1ec7e7024795cb8690cd873f6108205aaf8449f68ac",
+      "parameter_difference": {
+        "device": "R_BSE",
+        "old_deck_token": "15",
+        "new_deck_token": "5",
+        "unit": "ohm",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1111_A01",
+      "weights": "1111",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_D2_P2_W0000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_D2_P2_W0000.env",
+      "source_version": "D2",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/D2.cir",
+      "source_sha256": "f3d1f8d95102d7c0ef3b893367109e27369b3109962edb5b7d105c1a893474c7",
+      "parameter_difference": {
+        "device": "R_BSE",
+        "old_deck_token": "15",
+        "new_deck_token": "30",
+        "unit": "ohm",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W0000_A01",
+      "weights": "0000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_D2_P2_W1000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_D2_P2_W1000.env",
+      "source_version": "D2",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/D2.cir",
+      "source_sha256": "f3d1f8d95102d7c0ef3b893367109e27369b3109962edb5b7d105c1a893474c7",
+      "parameter_difference": {
+        "device": "R_BSE",
+        "old_deck_token": "15",
+        "new_deck_token": "30",
+        "unit": "ohm",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1000_A01",
+      "weights": "1000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_D2_P2_W1110_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_D2_P2_W1110.env",
+      "source_version": "D2",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/D2.cir",
+      "source_sha256": "f3d1f8d95102d7c0ef3b893367109e27369b3109962edb5b7d105c1a893474c7",
+      "parameter_difference": {
+        "device": "R_BSE",
+        "old_deck_token": "15",
+        "new_deck_token": "30",
+        "unit": "ohm",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1110_A01",
+      "weights": "1110",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_D2_P2_W1111_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_D2_P2_W1111.env",
+      "source_version": "D2",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/D2.cir",
+      "source_sha256": "f3d1f8d95102d7c0ef3b893367109e27369b3109962edb5b7d105c1a893474c7",
+      "parameter_difference": {
+        "device": "R_BSE",
+        "old_deck_token": "15",
+        "new_deck_token": "30",
+        "unit": "ohm",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1111_A01",
+      "weights": "1111",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_R1_P2_W0000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_R1_P2_W0000.env",
+      "source_version": "R1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/R1.cir",
+      "source_sha256": "0623e7c16975e780fdee9267ed48a2a72de8efac585420b143e261e044fb7ec7",
+      "parameter_difference": {
+        "device": "R_SE",
+        "old_deck_token": "20.0",
+        "new_deck_token": "40",
+        "unit": "ohm",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W0000_A01",
+      "weights": "0000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_R1_P2_W1000_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_R1_P2_W1000.env",
+      "source_version": "R1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/R1.cir",
+      "source_sha256": "0623e7c16975e780fdee9267ed48a2a72de8efac585420b143e261e044fb7ec7",
+      "parameter_difference": {
+        "device": "R_SE",
+        "old_deck_token": "20.0",
+        "new_deck_token": "40",
+        "unit": "ohm",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1000_A01",
+      "weights": "1000",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_R1_P2_W1110_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_R1_P2_W1110.env",
+      "source_version": "R1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/R1.cir",
+      "source_sha256": "0623e7c16975e780fdee9267ed48a2a72de8efac585420b143e261e044fb7ec7",
+      "parameter_difference": {
+        "device": "R_SE",
+        "old_deck_token": "20.0",
+        "new_deck_token": "40",
+        "unit": "ohm",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1110_A01",
+      "weights": "1110",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    },
+    {
+      "id": "E3_SHARED1X4_5JJ_R1_P2_W1111_A01",
+      "config": "configs/E3_SHARED1X4_5JJ_R1_P2_W1111.env",
+      "source_version": "R1",
+      "source_file": "experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/R1.cir",
+      "source_sha256": "0623e7c16975e780fdee9267ed48a2a72de8efac585420b143e261e044fb7ec7",
+      "parameter_difference": {
+        "device": "R_SE",
+        "old_deck_token": "20.0",
+        "new_deck_token": "40",
+        "unit": "ohm",
+        "baseline_source_sha256": "76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489"
+      },
+      "matching_baseline_run": "E3_SHARED1X4_5JJ_P2_W1111_A01",
+      "weights": "1111",
+      "se_profile": "P2",
+      "se_row_current_ua": 440,
+      "se_rise_hold_fall_ps": [
+        1,
+        5,
+        1
+      ],
+      "probe_count": 74,
+      "actual_pwl": [
+        "I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)",
+        "I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)"
+      ]
+    }
+  ],
+  "qa_scope": "MECHANICAL_ONLY",
+  "write_rise_hold_fall_ps": [
+    1,
+    9,
+    1
+  ],
+  "write_current_abs_ua": 100,
+  "write_start_ps": 15,
+  "first_read_ps": 50,
+  "dt_ps": "0.01",
+  "stop_ps": 100,
+  "termination_ohm": 2
+}

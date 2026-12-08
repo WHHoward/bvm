@@ -97,6 +97,16 @@ def run_record(batch, entry):
               f"{run_id} candidate source provenance mismatch")
         record["candidate_source"] = {"repository_path": relative(candidate), "sha256": candidate_digest}
         tracked.add(candidate)
+    if "SE_NETWORK_VARIANT" in cfg:
+        variant = cfg["SE_NETWORK_VARIANT"]
+        candidate = batch / "sources" / f"{variant}.cir"
+        candidate_digest = frozen["sources_frozen/01_bvm_cell_0923.cir"]
+        check(entry.get("source_version") == variant and candidate.is_file()
+              and candidate.relative_to(ROOT).as_posix() == entry.get("source_file")
+              and sha(candidate) == candidate_digest == entry.get("source_sha256"),
+              f"{run_id} SE network candidate provenance mismatch")
+        record["candidate_source"] = {"repository_path": relative(candidate), "sha256": candidate_digest}
+        tracked.add(candidate)
     if cfg.get("BVM_VARIANT") == "5JJ":
         tracked.update((V9_BVM, V9_TEMPLATE / "source_manifest.json"))
     return record, files, hashes, tracked

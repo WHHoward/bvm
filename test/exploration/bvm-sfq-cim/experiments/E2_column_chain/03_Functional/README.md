@@ -1,5 +1,8 @@
 # E2 单列功能验证
 
-[32 组输入矩阵](FUNCTIONAL_MATRIX.csv) · [100 ps 时序验证预注册](timing_100ps/PREFLIGHT.md) · [本批记录](timing_100ps/RESULT_BRIEF.md)
+两种 sJTL 配置各覆盖 16 个输入。当前证据为 28 个 STANDARD A01 和 4 个历史 DEBUG A01。
 
-100 ps 时序验证包含 4 个 DEBUG 工况。全一权重下其余 28 个输入组合已登记为待授权，后续常规运行使用 STANDARD。
+- [32 组逐工况证据索引](FUNCTIONAL_EVIDENCE.md)
+- [原始预注册矩阵](FUNCTIONAL_MATRIX.csv)
+- [28 组 STANDARD 执行记录](functional_standard/RESULT_BRIEF.md)
+- [4 组 DEBUG 执行记录](timing_100ps/RESULT_BRIEF.md)

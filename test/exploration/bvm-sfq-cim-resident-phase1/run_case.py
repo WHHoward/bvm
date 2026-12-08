@@ -133,6 +133,9 @@ def inspect_raw(run, signals, config):
     previous = None
     minimum = math.inf
     maximum = 0
+    dt = float(config["timestep_ps"]) * 1e-12
+    tolerance = 2e-15
+    gaps = []
     with (run / "raw.csv").open(newline="") as stream:
         reader = csv.reader(stream)
         header = [token.strip() for token in next(reader)]
@@ -148,15 +151,18 @@ def inspect_raw(run, signals, config):
                 require(step > 0, f"non-monotonic timestamp at row {count}")
                 minimum = min(step, minimum)
                 maximum = max(step, maximum)
+                if abs(step - dt) > tolerance:
+                    require(not gaps and abs(previous - 14.7e-12) <= tolerance
+                            and abs(t - 14.9e-12) <= tolerance, f"unexpected stored-grid gap at row {count}")
+                    gaps.append({"previous_s": previous, "next_s": t})
             previous = t
     require(previous is not None, "missing raw samples")
-    dt = float(config["timestep_ps"]) * 1e-12
     stop = config["stop_ps"] * 1e-12
-    tolerance = 2e-15
-    require(abs(start) <= dt + tolerance and abs(previous - stop) <= dt + tolerance
-            and abs(minimum - dt) <= tolerance and abs(maximum - dt) <= tolerance, "stored grid outside registration")
+    require(abs(start) <= tolerance and abs(previous - (stop - dt)) <= tolerance
+            and count + len(gaps) == round(stop / dt), "stored endpoints/count outside registration")
     return {"rows": count, "columns": header, "start_s": start, "end_s": previous,
             "dt_min_s": minimum, "dt_max_s": maximum,
+            "irregular_intervals": gaps,
             "nominal_dt_s": dt, "grid_absolute_tolerance_s": tolerance}
 
 

@@ -11,3 +11,7 @@
 - JoSIM 步长 0.1 ps，保存从 0 ps 开始。步长沿用 `CLOSED_N4_1111/actual_deck.cir`。E1 与 E2-03 终点 1800 ps，其余 E2 终点 400 ps。沿用子电路内的偏置参数。收敛和敏感性均为 UNKNOWN。
 - 静态检查核验已登记输入、端口拓扑、PWL、include、探针目标/端点与求解器身份。运行后的机械检查覆盖退出码、警告、表头、有限值、时间单调性、采样间隔和终点、哈希链及 HTML 值对照。CSV 网格以已存时间为准，数值容差为 2 fs（包含端点量化）；HTML spot-check 使用 Python 数值比较，relative tolerance 1e-12，absolute tolerance 1e-18。记录显示和原始单位，保留原始相位为 rad。积分、事件识别、物理判定均未注册。
 - 每次求解写入自己的 `runs/<condition>_A01/raw.csv` 和 `run.log`。用户指定的可视化使用原始时间和所列核心通道，生成一个 classic stacked/dark 的 `res.html`，随云端 ZIP 交付。Git 保存配置、索引和哈希回执。本批 raw/HTML 与 ZIP 放入 Google Drive，采用用户指定的归档策略。
+
+## 存盘网格检查修订
+
+E1-01 首次机械检查报告间隔超限。比对 `CLOSED_N4_1111/raw.csv` 后，确认同样的 0.1 ps 配置在 14.7→14.9 ps 处已有相同间隔。检查器登记这一确切区间，要求其余间隔符合 0.1 ps，并检查首尾时间及总行数。每个 manifest 保留实际区间和行数；raw 原样保存。E1-01 保留初次 QA 记录，用既有 raw 重新检查。网表、求解命令和矩阵采用预注册版本。

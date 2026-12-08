@@ -30,3 +30,7 @@ E3 配置使用 `LAYOUT=E3_4X4`、`PROBE_PROFILE=STANDARD`，`WEIGHTS` 按行填
 网表、激励、冻结源、脚本、配置、日志、机械 QA 和索引由总 manifest 指定的 GitHub 提交定位。完整运行文件和 `res.html` 保存在本地。历史自包含 ZIP 使用各自原有回执和归档标识。
 
 如超过 100 MiB，用 `--part <编号> --run-id <ID>` 指定本批一个分组，可重复提供 `--run-id`。提交时逐包登记成员范围、云端文件 ID、大小和校验值。 [归档规范](../../../docs/research/EXPERIMENT_WORKFLOW_V1.md)
+
+## E3 共享行 SE
+
+在 E3 阵列配置设置 `ROW_SE_UA` 后，同行四格 SE 使用一个行源，配置数值单位为 µA。WL 和 BL 仍按格给定。共享 SE 的 STANDARD 为 68 路，包括 16 路 R_SE 支路电流。默认 HTML 仍显示四列 OUT。按需绘制 R_SE 时，使用 `probe_manifest.csv` 中的精确列名调用现有绘图工具。

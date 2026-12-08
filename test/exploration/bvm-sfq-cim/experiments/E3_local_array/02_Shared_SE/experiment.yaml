@@ -1,0 +1,206 @@
+id: bvm-sfq-cim-e3-shared-se
+experiment_risk_level: NORMAL
+research_tier: Exploration
+stage: E3.2a
+archive_profile: RAW_ANALYSIS_ONLY
+layout: E3_4X4
+write_start_ps: 15
+first_read_ps: 50
+timestep_ps: '0.01'
+sjtl_counts_per_column:
+- 1
+- 2
+- 1
+- 1
+output_termination_ohm: 2
+active_bvm_junctions:
+- B_JM1
+- B_JM2
+- B_JS1
+- B_JS2
+reference_e31_run: E3_SJTL1211_W13-6-9-3_X1011_A01
+reference_e31_deck_sha256: bdbe8b7f90bc4f100692945a52d731321f1ecc29507da1d0ccb97a9af007ccdf
+validated_prior_runs: 59
+run_matrix:
+- id: E3_SJTL1211_W15-15-15-15_X1111_SE400_A01
+  config: configs/E3_SJTL1211_W15-15-15-15_X1111_SE400.env
+  weights_decimal: &id001
+  - 15
+  - 15
+  - 15
+  - 15
+  selection: '1111'
+  row_se_ua: 400
+  stop_ps: 100
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '1111'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 100.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+- id: E3_SJTL1211_W15-15-15-15_X1111_SE375_A01
+  config: configs/E3_SJTL1211_W15-15-15-15_X1111_SE375.env
+  weights_decimal: *id001
+  selection: '1111'
+  row_se_ua: 375
+  stop_ps: 100
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '1111'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 100.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+- id: E3_SJTL1211_W13-6-9-3_X1111_SE400_A01
+  config: configs/E3_SJTL1211_W13-6-9-3_X1111_SE400.env
+  weights_decimal: &id002
+  - 13
+  - 6
+  - 9
+  - 3
+  selection: '1111'
+  row_se_ua: 400
+  stop_ps: 100
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '1111'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 100.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+- id: E3_SJTL1211_W13-6-9-3_X1111_SE375_A01
+  config: configs/E3_SJTL1211_W13-6-9-3_X1111_SE375.env
+  weights_decimal: *id002
+  selection: '1111'
+  row_se_ua: 375
+  stop_ps: 100
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '1111'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 100.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+- id: E3_SJTL1211_W13-6-9-3_X1011_SE400_A01
+  config: configs/E3_SJTL1211_W13-6-9-3_X1011_SE400.env
+  weights_decimal: &id003
+  - 13
+  - 6
+  - 9
+  - 3
+  selection: '1011'
+  row_se_ua: 400
+  stop_ps: 100
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '1011'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 100.0
+      selected_cells:
+      - C0
+      - C2
+      - C3
+- id: E3_SJTL1211_W13-6-9-3_X1011_SE375_A01
+  config: configs/E3_SJTL1211_W13-6-9-3_X1011_SE375.env
+  weights_decimal: *id003
+  selection: '1011'
+  row_se_ua: 375
+  stop_ps: 100
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '1011'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 100.0
+      selected_cells:
+      - C0
+      - C2
+      - C3
+- id: E3_SJTL1211_W0-0-0-0_X1111_SE400_A01
+  config: configs/E3_SJTL1211_W0-0-0-0_X1111_SE400.env
+  weights_decimal: &id004
+  - 0
+  - 0
+  - 0
+  - 0
+  selection: '1111'
+  row_se_ua: 400
+  stop_ps: 100
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '1111'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 100.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+- id: E3_SJTL1211_W0-0-0-0_X1111_SE375_A01
+  config: configs/E3_SJTL1211_W0-0-0-0_X1111_SE375.env
+  weights_decimal: *id004
+  selection: '1111'
+  row_se_ua: 375
+  stop_ps: 100
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '1111'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 100.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3

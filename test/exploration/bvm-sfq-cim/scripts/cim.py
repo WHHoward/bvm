@@ -21,9 +21,10 @@ ENV_KEYS = ("WEIGHTS", "SELECTION", "SJTL_COUNTS", "WRITE_START_PS", "FIRST_READ
             "DT_PS", "STOP_PS", "PROBE_PROFILE")
 MULTI_KEYS = ("READ_INTERVAL_PS", "SELECTION_SEQUENCE")
 ARRAY_LAYOUT = "E3_4X4"
+ARRAY_KEYS = ("LAYOUT", "ROW_SE_UA")
 RUN_ID = re.compile(
     r"(?:SJTL[0-9-]+_W[01]{4}|E3_SJTL[0-9-]+_W[0-9]{1,2}(?:-[0-9]{1,2}){3})_"
-    r"(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})_A[0-9]{2,}"
+    r"(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})(?:_SE[1-9][0-9]*)?_A[0-9]{2,}"
 )
 FIELDS = ("signal", "positive_from", "negative_to", "unit", "role")
 FOCUS = [*(f"I(L3|XBQ_{i})" for i in range(4)), "V(OUT)"]
@@ -75,12 +76,12 @@ def read_config(path):
         if not line:
             continue
         key, value = line.split("=", 1)
-        check(key in (*ENV_KEYS, *MULTI_KEYS, "LAYOUT") and key not in config and value,
+        check(key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS) and key not in config and value,
               f"invalid or duplicate setting {key}")
         config[key] = value
     required = set(ENV_KEYS) - {"SELECTION"}
     check(required.issubset(config), f"missing settings: {sorted(required - config.keys())}")
-    mode = set(config) - required - {"LAYOUT"}
+    mode = set(config) - required - set(ARRAY_KEYS)
     check(mode in ({"SELECTION"}, set(MULTI_KEYS)),
           "set either SELECTION or READ_INTERVAL_PS with SELECTION_SEQUENCE")
     if "LAYOUT" in config:
@@ -91,6 +92,9 @@ def read_config(path):
         check(config["PROBE_PROFILE"] == "STANDARD", "E3 requires the STANDARD array probes")
     else:
         check(re.fullmatch(r"[01]{4}", config["WEIGHTS"]), "WEIGHTS must contain four bits")
+    if "ROW_SE_UA" in config:
+        check(config.get("LAYOUT") == ARRAY_LAYOUT and re.fullmatch(r"[1-9][0-9]*", config["ROW_SE_UA"]),
+              "ROW_SE_UA requires LAYOUT=E3_4X4 and a positive integer row-source amplitude")
     if "SELECTION" in config:
         check(re.fullmatch(r"[01]{4}", config["SELECTION"]), "SELECTION must contain four bits")
     else:
@@ -121,6 +125,8 @@ def run_name(config, attempt):
         suffix = f"R{interval}_N{sequence.count(',') + 1}_S{digest}"
     prefix = "E3_" if "LAYOUT" in config else ""
     weights = config["WEIGHTS"].replace(",", "-")
+    if "ROW_SE_UA" in config:
+        suffix += f"_SE{config['ROW_SE_UA']}"
     return f"{prefix}SJTL{pattern}_W{weights}_{suffix}_{attempt}"
 
 
@@ -132,7 +138,7 @@ def pwl(pin, i, pulses, stop):
 
 
 def encode_config(config):
-    return "".join(f"{key}={config[key]}\n" for key in (*ENV_KEYS, *MULTI_KEYS, "LAYOUT") if key in config)
+    return "".join(f"{key}={config[key]}\n" for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS) if key in config)
 
 
 def encode_probes(probes):
@@ -215,7 +221,8 @@ def render_column(config):
 
 def render_array(config):
     weights = [int(value) for value in config["WEIGHTS"].split(",")]
-    column_config = {key: value for key, value in config.items() if key != "LAYOUT"}
+    row_se = config.get("ROW_SE_UA")
+    column_config = {key: value for key, value in config.items() if key not in ARRAY_KEYS}
     columns = []
     for bit in range(4):
         bits = "".join(str((weight >> bit) & 1) for weight in weights)
@@ -225,6 +232,7 @@ def render_array(config):
     first_deck = columns[0]["deck.cir"].decode().splitlines()
     includes = [line for line in first_deck if line.startswith(".include ")]
     body, stimulus, probes = [], [], []
+    se_probes = []
     for col, files in enumerate(columns):
         def in_column(name):
             return name if name == "0" else f"{name}_C{col}"
@@ -234,10 +242,15 @@ def render_array(config):
                 continue
             name, *nodes, model = line.split()
             check(name.startswith(("X", "R")), f"unsupported E2 column element: {name}")
-            body.append(" ".join((in_column(name), *map(in_column, nodes), model)))
+            ports = list(map(in_column, nodes))
+            if row_se and model == "BVM":
+                row = name.removeprefix("XBVM_")
+                ports[2] = f"SE_R{row}"
+            body.append(" ".join((in_column(name), *ports, model)))
         for line in files["stimulus.inc"].decode().splitlines():
             source, ground, node, pulse = line.split(maxsplit=3)
-            stimulus.append(f"{in_column(source)} {ground} {in_column(node)} {pulse}")
+            if not (row_se and source.startswith("I_SE_")):
+                stimulus.append(f"{in_column(source)} {ground} {in_column(node)} {pulse}")
         for probe in csv.DictReader(io.StringIO(files["probe_manifest.csv"].decode())):
             signal = probe["signal"]
             if signal.startswith(("I(L_M2|", "I(L3|", "V(MERGE_")) or signal == "V(OUT)":
@@ -250,11 +263,26 @@ def render_array(config):
                                    positive_from=in_column(probe["positive_from"]),
                                    negative_to=in_column(probe["negative_to"]),
                                    role=role))
+            if row_se and signal.startswith("I(R_SE|"):
+                row = probe["positive_from"].removeprefix("SE_")
+                se_probes.append(dict(probe, signal=signal[:-1] + f"_C{col})",
+                                      positive_from=f"SE_R{row}",
+                                      negative_to=in_column(probe["negative_to"]),
+                                      role=f"R{row}C{col} R_SE branch current"))
+    if row_se:
+        schedule = read_schedule(config)
+        stop = Decimal(config["STOP_PS"])
+        for row in range(4):
+            pulses = [(start, f"{row_se}u") for start, pattern in schedule if pattern[row] == "1"]
+            stimulus.append(pwl("SE", f"R{row}", pulses, stop))
+        probes.extend(se_probes)
     signals = [probe["signal"] for probe in probes]
     focus = [f"V(OUT_C{col})" for col in range(4)]
-    check(len(signals) == len(set(signals)) == 52 and set(focus).issubset(signals), "invalid E3 probe set")
+    expected_count = 68 if row_se else 52
+    check(len(signals) == len(set(signals)) == expected_count and set(focus).issubset(signals), "invalid E3 probe set")
     tran, = [line for line in first_deck if line.startswith(".tran ")]
-    deck = ["* CIM E3 4x4 independent drive", *includes, *body, tran,
+    title = "* CIM E3 4x4 shared row SE" if row_se else "* CIM E3 4x4 independent drive"
+    deck = [title, *includes, *body, tran,
             *(f".print {signal}" for signal in signals), ".end", ""]
     return {**columns[0], "deck.cir": "\n".join(deck).encode(),
             "stimulus.inc": ("\n".join(stimulus) + "\n").encode(),

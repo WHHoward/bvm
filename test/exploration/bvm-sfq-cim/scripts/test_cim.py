@@ -1,4 +1,6 @@
 """Static regression checks for CIM single and continuous input rendering."""
+import csv
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -65,6 +67,31 @@ class ReadScheduleTest(unittest.TestCase):
                     expected = "100u" if row == col else "-100u"
                     self.assertIn(f"16p {expected} 25p {expected}", sources[f"I_BL_{row}_C{col}"])
                     self.assertEqual("51p 100u" in sources[f"I_SE_{row}_C{col}"], row != 1)
+
+    def test_shared_se_adds_one_source_per_row_and_keeps_wl_bl(self):
+        config = dict(read_config(ROOT / "USER_CASE.env"), LAYOUT="E3_4X4",
+                      WEIGHTS="13,6,9,3", SELECTION="1011")
+        baseline, base_signals = render(config)
+        config["ROW_SE_UA"] = "375"
+        files, signals = render(config)
+        self.assertEqual(signals[:52], base_signals)
+        self.assertEqual(len(signals), 68)
+        self.assertEqual(files["plot_signals.txt"], baseline["plot_signals.txt"])
+        pulses = files["stimulus.inc"].decode().splitlines()
+        self.assertEqual([line for line in pulses if not line.startswith("I_SE_")],
+                         [line for line in baseline["stimulus.inc"].decode().splitlines()
+                          if not line.startswith("I_SE_")])
+        self.assertEqual([line.split()[0] for line in pulses if line.startswith("I_SE_")],
+                         [f"I_SE_R{row}" for row in range(4)])
+        self.assertIn("I_SE_R1 0 SE_R1 PWL(0 0 100p 0)", pulses)
+        self.assertIn("I_SE_R0 0 SE_R0 PWL(0 0 50p 0 51p 375u 60p 375u 61p 0 100p 0)", pulses)
+        deck = files["deck.cir"].decode().splitlines()
+        probes = {probe["signal"]: probe for probe in csv.DictReader(io.StringIO(files["probe_manifest.csv"].decode()))}
+        for row in range(4):
+            for col in range(4):
+                self.assertIn(f"XBVM_{row}_C{col} WL_{row}_C{col} BL_{row}_C{col} SE_R{row} SL_{row}_C{col} BVM", deck)
+                self.assertEqual(probes[f"I(R_SE|XBVM_{row}_C{col})"]["positive_from"], f"SE_R{row}")
+        self.assertIsNotNone(RUN_ID.fullmatch(run_name(config, "A01")))
 
 
 if __name__ == "__main__":

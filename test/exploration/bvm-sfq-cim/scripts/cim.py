@@ -739,12 +739,28 @@ def inspect_raw(path, signals, config):
     stop = float(config["STOP_PS"]) / 1e12
     step = np.diff(times)
     grid = np.rint(times / dt)
-    check(abs(times[0]) <= 2e-16 and np.all(step > 0) and np.all(np.abs(times - grid * dt) <= 2e-16)
-          and 0 < stop - times[-1] <= dt + 2e-16, "unexpected raw time grid")
+    grid_ok = abs(times[0]) <= 2e-16 and np.all(step > 0) and np.all(np.abs(times - grid * dt) <= 2e-16)
+    policy = "legacy_endpoint_1dt"
+    if (config.get("SE_PULSE_PROFILE"), config["STOP_PS"], config["DT_PS"]) == (REWRITE_PROFILE, "1050", "0.01"):
+        # Frozen JoSIM binary: Transient::simsize truncates the scaled
+        # floating point quotient. Output::write_output then advances its
+        # print clock by repeated addition, unlike Simulation's i * step.
+        fixed_step = float(config["DT_PS"]) * 1e-12
+        fixed_stop = float(config["STOP_PS"]) * 1e-12
+        next_print = fixed_step
+        expected = [0]
+        for i in range(1, int(fixed_stop / fixed_step)):
+            if i * fixed_step >= next_print:
+                expected.append(i)
+                next_print += fixed_step
+        check(grid_ok and np.array_equal(grid, expected), "unexpected JoSIM rewrite output index sequence")
+        policy = "josim_truncated_steps_accumulated_print_clock"
+    else:
+        check(grid_ok and 0 < stop - times[-1] <= dt + 2e-16, "unexpected raw time grid")
     gaps = [[float(times[i]), float(times[i+1])] for i in np.flatnonzero(np.diff(grid) > 1)]
     raw = {"rows": len(times), "columns": header, "start_s": float(times[0]), "end_s": float(times[-1]),
            "nominal_dt_s": dt, "stored_dt_min_s": float(step.min()), "stored_dt_max_s": float(step.max()),
-           "irregular_intervals_s": gaps, "grid_absolute_tolerance_s": 2e-16}
+           "irregular_intervals_s": gaps, "grid_absolute_tolerance_s": 2e-16, "grid_policy": policy}
     first = float(config["FIRST_READ_PS"])
     end = float(config["STOP_PS"])
     ref_start = max(first-10, float(config["WRITE_START_PS"])+11)
@@ -826,8 +842,14 @@ def execute(run):
                 "hashes": {"raw_sha256": raw_sha, "deck_sha256": hashes["deck.cir"], "log_sha256": sha(run / "run.log")},
                 "numerics": {"timestep_ps": config["DT_PS"], "stop_ps": config["STOP_PS"], "save_start_ps": 0},
                 "artifact_status": "ARTIFACT_INVALID"}
+    finalize(run, config, signals, hashes, plotter, metadata)
+
+
+def finalize(run, config, signals, hashes, plotter, metadata):
+    raw_path = run / "raw.csv"
+    raw_sha = metadata["hashes"]["raw_sha256"]
     try:
-        check(result.returncode == 0 and not metadata["model_warning"], "solver exit/warning check failed")
+        check(metadata["command"]["exit_code"] == 0 and not metadata["model_warning"], "solver exit/warning check failed")
         raw, tail = inspect_raw(raw_path, signals, config)
         active_start = Decimal(config["FIRST_READ_PS"])
         if "SELECTION_SEQUENCE" in config:
@@ -868,6 +890,26 @@ def execute(run):
     print(f"{run.name}: JoSIM exit 0, mechanical and visualization QA PASS")
 
 
+def recover_rewrite_qa(run):
+    """Finish QA of the original, byte-identical solver output after the endpoint false rejection."""
+    config, signals, hashes = check_frozen(run)
+    solver, plotter = binaries()
+    metadata = load(run / "metadata.json")
+    check(config.get("SE_PULSE_PROFILE") == REWRITE_PROFILE and metadata["condition"] == run.name
+          and metadata["artifact_status"] == "ARTIFACT_INVALID"
+          and metadata.get("qa_error") == "unexpected raw time grid"
+          and metadata["solver"]["sha256"] == sha(solver)
+          and metadata["hashes"] == {"raw_sha256": sha(run / "raw.csv"),
+                                    "deck_sha256": hashes["deck.cir"], "log_sha256": sha(run / "run.log")}
+          and not any((run / f).exists() for f in ("manifest.json", "res.html", "res_se_currents.html", "metadata.original_qa.json")),
+          "recovery requires original isolated endpoint rejection with no completed artifacts")
+    with (run / "metadata.original_qa.json").open("xb") as f:
+        f.write((run / "metadata.json").read_bytes())
+    metadata["qa_recovery"] = {"original_metadata_sha256": sha(run / "metadata.original_qa.json"),
+                               "original_error": metadata.pop("qa_error"), "solver_rerun": False}
+    finalize(run, config, signals, hashes, plotter, metadata)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -875,15 +917,18 @@ def main():
     mode.add_argument("--prepare", action="store_true")
     mode.add_argument("--check", metavar="RUN_ID")
     mode.add_argument("--execute", metavar="RUN_ID")
+    mode.add_argument("--recover-rewrite-qa", metavar="RUN_ID")
     parser.add_argument("--config", type=Path, default=ROOT / "USER_CASE.env")
     parser.add_argument("--attempt", default="A01")
     args = parser.parse_args()
-    selected = args.execute or args.check
+    selected = args.execute or args.check or args.recover_rewrite_qa
     if selected:
         check(RUN_ID.fullmatch(selected), "invalid run ID")
         run = ROOT / "runs" / selected
         if args.execute:
             execute(run)
+        elif args.recover_rewrite_qa:
+            recover_rewrite_qa(run)
         else:
             config, signals, _ = check_frozen(run)
             binaries()

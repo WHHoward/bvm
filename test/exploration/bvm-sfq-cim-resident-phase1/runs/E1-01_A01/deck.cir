@@ -1,0 +1,26 @@
+* E1-01_A01 | frozen BVM-SFQ CIM phase 1
+.include sources_frozen/00_jjmit.cir
+.include sources_frozen/01_bvm_cell_0923.cir
+.include sources_frozen/02_BQ_0928.cir
+.include stimulus.inc
+XBVM_0 WL_0 BL_0 SE_0 SL_0 BVM
+XBQ_0 SL_0 MERGE_0 BQ
+R_TERM MERGE_0 0 2
+.tran 0.1p 1800p
+.print I(R_WL|XBVM_0)
+.print I(R_BL|XBVM_0)
+.print I(R_SE|XBVM_0)
+.print I(L_M1|XBVM_0)
+.print I(L_M2|XBVM_0)
+.print I(L_M3|XBVM_0)
+.print I(L_PM|XBVM_0)
+.print V(B_JM1|XBVM_0)
+.print P(B_JM1|XBVM_0)
+.print I(L_SL|XBVM_0)
+.print V(SL_0)
+.print I(L3|XBQ_0)
+.print V(MERGE_0)
+.print V(BJ2|XBQ_0)
+.print P(BJ2|XBQ_0)
+.print I(R_TERM)
+.end

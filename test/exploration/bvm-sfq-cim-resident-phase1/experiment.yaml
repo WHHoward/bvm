@@ -1,0 +1,115 @@
+id: bvm-sfq-cim-resident-phase1
+experiment_risk_level: NORMAL
+research_tier: Exploration
+run_matrix:
+- id: E1-01_A01
+  weights: '0'
+  selection:
+  - '1'
+  - '1'
+  - '1'
+  - '1'
+  - '1'
+  - '1'
+  - '1'
+  - '1'
+  stop_ps: 1800
+- id: E1-02_A01
+  weights: '1'
+  selection:
+  - '1'
+  - '1'
+  - '1'
+  - '1'
+  - '1'
+  - '1'
+  - '1'
+  - '1'
+  stop_ps: 1800
+- id: E1-03_A01
+  weights: '1'
+  selection:
+  - '1'
+  - '0'
+  - '1'
+  - '1'
+  - '0'
+  - '0'
+  - '1'
+  - '0'
+  stop_ps: 1800
+- id: E2-01_W1111_X0000_A01
+  weights: '1111'
+  selection:
+  - '0000'
+  stop_ps: 400
+- id: E2-01_W1111_X1000_A01
+  weights: '1111'
+  selection:
+  - '1000'
+  stop_ps: 400
+- id: E2-01_W1111_X1100_A01
+  weights: '1111'
+  selection:
+  - '1100'
+  stop_ps: 400
+- id: E2-01_W1111_X1110_A01
+  weights: '1111'
+  selection:
+  - '1110'
+  stop_ps: 400
+- id: E2-01_W1111_X1111_A01
+  weights: '1111'
+  selection:
+  - '1111'
+  stop_ps: 400
+- id: E2-02_W1111_X0001_A01
+  weights: '1111'
+  selection:
+  - '0001'
+  stop_ps: 400
+- id: E2-02_W1111_X0101_A01
+  weights: '1111'
+  selection:
+  - '0101'
+  stop_ps: 400
+- id: E2-02_W1010_X1111_A01
+  weights: '1010'
+  selection:
+  - '1111'
+  stop_ps: 400
+- id: E2-02_W1010_X1010_A01
+  weights: '1010'
+  selection:
+  - '1010'
+  stop_ps: 400
+- id: E2-02_W1010_X0101_A01
+  weights: '1010'
+  selection:
+  - '0101'
+  stop_ps: 400
+- id: E2-02_W0000_X1111_A01
+  weights: '0000'
+  selection:
+  - '1111'
+  stop_ps: 400
+- id: E2-03_A01
+  weights: '1111'
+  selection:
+  - '0000'
+  - '1000'
+  - '0101'
+  - '1111'
+  - '0010'
+  - '0000'
+  - '1111'
+  - '0000'
+  stop_ps: 1800
+package:
+  additional_paths:
+  - README.md
+  - run_case.py
+  - fixture
+visualization:
+  navigation_path: README.md
+  comparison_required: false

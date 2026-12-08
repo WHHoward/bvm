@@ -1,0 +1,17 @@
+signal,positive_from,negative_to,unit,role
+I(R_WL|XBVM_0),WL_0,13|XBVM_0,A,C0 WL input branch
+I(R_BL|XBVM_0),BL_0,1|XBVM_0,A,C0 BL input branch
+I(R_SE|XBVM_0),SE_0,14|XBVM_0,A,C0 SE input branch
+I(L_M1|XBVM_0),7|XBVM_0,0,A,C0 S-loop branch
+I(L_M2|XBVM_0),2|XBVM_0,3|XBVM_0,A,C0 S-loop branch
+I(L_M3|XBVM_0),4|XBVM_0,8|XBVM_0,A,C0 S-loop branch
+I(L_PM|XBVM_0),8|XBVM_0,0,A,C0 S-loop branch
+V(B_JM1|XBVM_0),2|XBVM_0,7|XBVM_0,V,C0 S-loop JM1
+P(B_JM1|XBVM_0),2|XBVM_0,7|XBVM_0,rad,C0 S-loop JM1
+I(L_SL|XBVM_0),12|XBVM_0,SL_0,A,C0 BVM sense output
+V(SL_0),SL_0,0,V,C0 BVM SL / QB IN
+I(L3|XBQ_0),4|XBQ_0,MERGE_0,A,C0 QB output
+V(MERGE_0),MERGE_0,0,V,C0 QB output / terminal
+V(BJ2|XBQ_0),1|XBQ_0,2|XBQ_0,V,C0 QB BJ2
+P(BJ2|XBQ_0),1|XBQ_0,2|XBQ_0,rad,C0 QB BJ2
+I(R_TERM),MERGE_0,0,A,terminal load

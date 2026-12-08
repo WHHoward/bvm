@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 import yaml
-from cim import ROOT, REPO, SOURCE, check, check_frozen, load, read_config, sha, write
+from cim import ROOT, REPO, RUN_ID, SOURCE, check, check_frozen, load, read_config, sha, write
 
 
 PROFILE = "RAW_ANALYSIS_ONLY"
@@ -37,7 +37,7 @@ def verify_commit(head, paths):
 
 def run_record(batch, entry):
     run_id = entry["id"]
-    check(re.fullmatch(r"SJTL[0-9-]+_W[01]{4}_X[01]{4}_A[0-9]{2,}", run_id), "invalid run ID")
+    check(RUN_ID.fullmatch(run_id), "invalid run ID")
     run = ROOT / "runs" / run_id
     cfg, signals, frozen = check_frozen(run)
     config_file = (batch / entry["config"]).resolve()
@@ -79,6 +79,10 @@ def run_record(batch, entry):
         "probe_manifest": {"member_path": probe_key, "sha256": hashes[probe_key], "signals": mapping},
         "run_manifest": {"member_path": manifest_key, "sha256": hashes[manifest_key]},
     }
+    if "read_windows.json" in frozen:
+        windows = load(run / "read_windows.json")
+        check(manifest.get("read_windows") == windows, f"{run_id} round windows mismatch")
+        record["read_windows"] = windows
     tracked = {config_file, *(run / name for name in frozen),
                *(run / name for name in ("metadata.json", "manifest.json", "preflight.json", "run.log"))}
     return record, files, hashes, tracked

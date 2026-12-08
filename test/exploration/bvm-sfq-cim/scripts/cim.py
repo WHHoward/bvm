@@ -19,6 +19,8 @@ SOURCE = ROOT / "template/SOURCE_MANIFEST.json"
 ZONE = ZoneInfo("Asia/Shanghai")
 ENV_KEYS = ("WEIGHTS", "SELECTION", "SJTL_COUNTS", "WRITE_START_PS", "FIRST_READ_PS",
             "DT_PS", "STOP_PS", "PROBE_PROFILE")
+MULTI_KEYS = ("READ_INTERVAL_PS", "SELECTION_SEQUENCE")
+RUN_ID = re.compile(r"SJTL[0-9-]+_W[01]{4}_(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})_A[0-9]{2,}")
 FIELDS = ("signal", "positive_from", "negative_to", "unit", "role")
 FOCUS = [*(f"I(L3|XBQ_{i})" for i in range(4)), "V(OUT)"]
 
@@ -43,6 +45,25 @@ def write(path, data):
         stream.write("\n")
 
 
+def read_schedule(config):
+    first = Decimal(config["FIRST_READ_PS"])
+    if "SELECTION" in config:
+        return [(first, config["SELECTION"])]
+    interval = Decimal(config["READ_INTERVAL_PS"])
+    return [(first + index * interval, selection)
+            for index, selection in enumerate(config["SELECTION_SEQUENCE"].split(","))]
+
+
+def read_windows(config):
+    schedule = read_schedule(config)
+    ends = [start for start, _ in schedule[1:]] + [Decimal(config["STOP_PS"])]
+    return {"unit": "ps", "window_interval": "left_closed_right_open",
+            "rounds": [{"round": index, "selection": selection, "source_start_ps": float(start),
+                        "window_ps": [float(start), float(end)],
+                        "selected_cells": [f"C{i}" for i, bit in enumerate(selection) if bit == "1"]}
+                       for index, ((start, selection), end) in enumerate(zip(schedule, ends, strict=True), 1)]}
+
+
 def read_config(path):
     config = {}
     for line in path.read_text().splitlines():
@@ -50,17 +71,28 @@ def read_config(path):
         if not line:
             continue
         key, value = line.split("=", 1)
-        check(key in ENV_KEYS and key not in config and value, f"invalid or duplicate setting {key}")
+        check(key in (*ENV_KEYS, *MULTI_KEYS) and key not in config and value, f"invalid or duplicate setting {key}")
         config[key] = value
-    check(set(config) == set(ENV_KEYS), f"missing settings: {sorted(set(ENV_KEYS) - config.keys())}")
-    for key in ("WEIGHTS", "SELECTION"):
-        check(re.fullmatch(r"[01]{4}", config[key]), f"{key} must contain four bits")
+    required = set(ENV_KEYS) - {"SELECTION"}
+    check(required.issubset(config), f"missing settings: {sorted(required - config.keys())}")
+    mode = set(config) - required
+    check(mode in ({"SELECTION"}, set(MULTI_KEYS)),
+          "set either SELECTION or READ_INTERVAL_PS with SELECTION_SEQUENCE")
+    check(re.fullmatch(r"[01]{4}", config["WEIGHTS"]), "WEIGHTS must contain four bits")
+    if "SELECTION" in config:
+        check(re.fullmatch(r"[01]{4}", config["SELECTION"]), "SELECTION must contain four bits")
+    else:
+        check(re.fullmatch(r"[01]{4}(,[01]{4})*", config["SELECTION_SEQUENCE"]), "invalid SELECTION_SEQUENCE")
+        check(re.fullmatch(r"\d+(?:\.\d+)?", config["READ_INTERVAL_PS"])
+              and Decimal(config["READ_INTERVAL_PS"]) > 11, "READ_INTERVAL_PS must exceed the 11 ps read pulse")
     check(re.fullmatch(r"[1-9][0-9]*(,[1-9][0-9]*){3}", config["SJTL_COUNTS"]), "invalid sJTL counts")
     check(config["PROBE_PROFILE"] in {"STANDARD", "DEBUG"}, "invalid probe profile")
     for key in ("WRITE_START_PS", "FIRST_READ_PS", "DT_PS", "STOP_PS"):
         check(re.fullmatch(r"\d+(?:\.\d+)?", config[key]), f"invalid numeric setting {key}")
     w, r, dt, stop = (Decimal(config[key]) for key in ("WRITE_START_PS", "FIRST_READ_PS", "DT_PS", "STOP_PS"))
-    check(w > 0 and w + 11 < r and r + 11 < stop and 0 < dt < 1, "overlapping pulses or invalid step")
+    last_start = read_schedule(config)[-1][0]
+    check(w > 0 and w + 11 < r and last_start + 11 < stop and 0 < dt < 1,
+          "overlapping pulses, insufficient stop time, or invalid step")
     return config
 
 
@@ -68,7 +100,14 @@ def run_name(config, attempt):
     check(re.fullmatch(r"A[0-9]{2,}", attempt), "attempt must be A01, A02, ...")
     counts = config["SJTL_COUNTS"].split(",")
     pattern = ("" if all(len(n) == 1 for n in counts) else "-").join(counts)
-    return f"SJTL{pattern}_W{config['WEIGHTS']}_X{config['SELECTION']}_{attempt}"
+    if "SELECTION" in config:
+        suffix = f"X{config['SELECTION']}"
+    else:
+        interval = format(Decimal(config["READ_INTERVAL_PS"]).normalize(), "f").replace(".", "p")
+        sequence = config["SELECTION_SEQUENCE"]
+        digest = hashlib.sha256(sequence.encode()).hexdigest()[:12]
+        suffix = f"R{interval}_N{sequence.count(',') + 1}_S{digest}"
+    return f"SJTL{pattern}_W{config['WEIGHTS']}_{suffix}_{attempt}"
 
 
 def pwl(pin, i, pulses, stop):
@@ -122,26 +161,31 @@ def render(config):
         check({p["signal"] for p in probes} == selected, "STANDARD probe missing")
     signals = [p["signal"] for p in probes]
     check(len(set(signals)) == len(signals) and set(FOCUS).issubset(signals), "invalid probe set")
-    w, r, stop = (Decimal(config[key]) for key in ("WRITE_START_PS", "FIRST_READ_PS", "STOP_PS"))
+    w, stop = (Decimal(config[key]) for key in ("WRITE_START_PS", "STOP_PS"))
+    schedule = read_schedule(config)
     stimulus = []
-    for i, (weight, selected) in enumerate(zip(config["WEIGHTS"], config["SELECTION"], strict=True)):
+    for i, weight in enumerate(config["WEIGHTS"]):
         write_pulse = [(w, "100u" if weight == "1" else "-100u")]
-        read_pulse = [(r, "100u")] if selected == "1" else []
+        read_pulse = [(start, "100u") for start, selection in schedule if selection[i] == "1"]
         for pin, pulses in (("WL", write_pulse + read_pulse), ("BL", write_pulse), ("SE", read_pulse)):
             stimulus.append(pwl(pin, i, pulses, stop))
     manifest = io.StringIO()
     writer = csv.DictWriter(manifest, FIELDS, lineterminator="\n")
     writer.writeheader()
     writer.writerows(probes)
+    multi = "SELECTION_SEQUENCE" in config
+    title = "* CIM E2 column continuous read" if multi else "* CIM E2 column single read"
     rendered = {
-        "deck.cir": "\n".join(["* CIM E2 column single read", *body, f".tran {config['DT_PS']}p {stop:f}p",
+        "deck.cir": "\n".join([title, *body, f".tran {config['DT_PS']}p {stop:f}p",
                                *(f".print {name}" for name in signals), ".end", ""]),
         "stimulus.inc": "\n".join(stimulus) + "\n",
         "probe_manifest.csv": manifest.getvalue(),
-        "config.snapshot.env": "".join(f"{key}={config[key]}\n" for key in ENV_KEYS),
+        "config.snapshot.env": "".join(f"{key}={config[key]}\n" for key in (*ENV_KEYS, *MULTI_KEYS) if key in config),
         "plot_signals.txt": "\n".join(FOCUS) + "\n",
         "run.sh": '#!/usr/bin/env bash\nset -euo pipefail\nhere="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"\nexec bash "$here/../../run.sh" --execute "${here##*/}"\n',
     }
+    if multi:
+        rendered["read_windows.json"] = json.dumps(read_windows(config), indent=2) + "\n"
     files = {f"template/{entry['snapshot']}": entry for entry in source["executed_sources"]}
     return {**{name: value.encode() for name, value in rendered.items()},
             **{entry["snapshot"]: (ROOT / name).read_bytes() for name, entry in files.items()}}, signals
@@ -276,13 +320,18 @@ def execute(run):
     try:
         check(result.returncode == 0 and not metadata["model_warning"], "solver exit/warning check failed")
         raw, tail = inspect_raw(raw_path, signals, config)
-        plot_config = {"read_slots": [{"start_ps": float(config["FIRST_READ_PS"])}], "timestep_ps": config["DT_PS"]}
+        active_start = next((start for start, pattern in read_schedule(config) if "1" in pattern),
+                            Decimal(config["FIRST_READ_PS"]))
+        plot_config = {"read_slots": [{"start_ps": float(active_start)}], "timestep_ps": config["DT_PS"]}
         viz = plotter.plot_and_check(run, plot_config, FOCUS, raw_sha, raw)
         check(sha(raw_path) == raw_sha, "raw changed during QA")
-        write(run / "manifest.json", {"mechanical_qa": "PASS", "frozen_sha256": hashes,
+        manifest = {"mechanical_qa": "PASS", "frozen_sha256": hashes,
               "raw": {**raw, "sha256": raw_sha, "bytes": raw_path.stat().st_size},
               "visualization": viz, "tail_record": tail, "raw_hash_unchanged": True,
-              "scientific_interpretation_performed": False})
+              "scientific_interpretation_performed": False}
+        if "read_windows.json" in hashes:
+            manifest["read_windows"] = load(run / "read_windows.json")
+        write(run / "manifest.json", manifest)
         metadata["artifact_status"] = "VALID"
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         metadata["qa_error"] = str(error)
@@ -304,7 +353,7 @@ def main():
     args = parser.parse_args()
     selected = args.execute or args.check
     if selected:
-        check(re.fullmatch(r"SJTL[0-9-]+_W[01]{4}_X[01]{4}_A[0-9]{2,}", selected), "invalid run ID")
+        check(RUN_ID.fullmatch(selected), "invalid run ID")
         run = ROOT / "runs" / selected
         if args.execute:
             execute(run)
@@ -317,8 +366,11 @@ def main():
     else:
         config = read_config(args.config)
         files, signals = render(config)
-        print(json.dumps({"run": run_name(config, args.attempt), "config": config, "signals": signals,
-                          "deck": files["deck.cir"].decode(), "stimulus": files["stimulus.inc"].decode()}, indent=2))
+        preview = {"run": run_name(config, args.attempt), "config": config, "signals": signals,
+                   "deck": files["deck.cir"].decode(), "stimulus": files["stimulus.inc"].decode()}
+        if "read_windows.json" in files:
+            preview["read_windows"] = json.loads(files["read_windows.json"])
+        print(json.dumps(preview, indent=2))
 
 
 if __name__ == "__main__":

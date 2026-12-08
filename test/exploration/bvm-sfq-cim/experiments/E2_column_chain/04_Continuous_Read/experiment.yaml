@@ -1,0 +1,500 @@
+id: bvm-sfq-cim-e2-continuous-read
+experiment_risk_level: NORMAL
+research_tier: Exploration
+archive_profile: RAW_ANALYSIS_ONLY
+write_start_ps: 15
+first_read_ps: 50
+timestep_ps: '0.01'
+sjtl_counts:
+- 1
+- 2
+- 1
+- 1
+probe_profile: STANDARD
+selection_sequence:
+- '0000'
+- '1111'
+- '1111'
+- '1000'
+- '0001'
+- '1010'
+- '0101'
+- '0000'
+reference_run: SJTL1211_W1010_X1111_A01
+reference_raw_sha256: 032f3bad75243ce8e15f514d5121e419e97ef606bb55f3b897a356bca06fcc56
+validated_single_round_runs: 48
+run_matrix:
+- id: SJTL1211_W1111_R60_N8_Sff7567aa1ceb_A01
+  config: configs/SJTL1211_W1111_R60_N8_Sff7567aa1ceb.env
+  weights: '1111'
+  read_interval_ps: 60
+  stop_ps: 530
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '0000'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 110.0
+      selected_cells: []
+    - round: 2
+      selection: '1111'
+      source_start_ps: 110.0
+      window_ps:
+      - 110.0
+      - 170.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+    - round: 3
+      selection: '1111'
+      source_start_ps: 170.0
+      window_ps:
+      - 170.0
+      - 230.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+    - round: 4
+      selection: '1000'
+      source_start_ps: 230.0
+      window_ps:
+      - 230.0
+      - 290.0
+      selected_cells:
+      - C0
+    - round: 5
+      selection: '0001'
+      source_start_ps: 290.0
+      window_ps:
+      - 290.0
+      - 350.0
+      selected_cells:
+      - C3
+    - round: 6
+      selection: '1010'
+      source_start_ps: 350.0
+      window_ps:
+      - 350.0
+      - 410.0
+      selected_cells:
+      - C0
+      - C2
+    - round: 7
+      selection: '0101'
+      source_start_ps: 410.0
+      window_ps:
+      - 410.0
+      - 470.0
+      selected_cells:
+      - C1
+      - C3
+    - round: 8
+      selection: '0000'
+      source_start_ps: 470.0
+      window_ps:
+      - 470.0
+      - 530.0
+      selected_cells: []
+- id: SJTL1211_W1111_R50_N8_Sff7567aa1ceb_A01
+  config: configs/SJTL1211_W1111_R50_N8_Sff7567aa1ceb.env
+  weights: '1111'
+  read_interval_ps: 50
+  stop_ps: 450
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '0000'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 100.0
+      selected_cells: []
+    - round: 2
+      selection: '1111'
+      source_start_ps: 100.0
+      window_ps:
+      - 100.0
+      - 150.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+    - round: 3
+      selection: '1111'
+      source_start_ps: 150.0
+      window_ps:
+      - 150.0
+      - 200.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+    - round: 4
+      selection: '1000'
+      source_start_ps: 200.0
+      window_ps:
+      - 200.0
+      - 250.0
+      selected_cells:
+      - C0
+    - round: 5
+      selection: '0001'
+      source_start_ps: 250.0
+      window_ps:
+      - 250.0
+      - 300.0
+      selected_cells:
+      - C3
+    - round: 6
+      selection: '1010'
+      source_start_ps: 300.0
+      window_ps:
+      - 300.0
+      - 350.0
+      selected_cells:
+      - C0
+      - C2
+    - round: 7
+      selection: '0101'
+      source_start_ps: 350.0
+      window_ps:
+      - 350.0
+      - 400.0
+      selected_cells:
+      - C1
+      - C3
+    - round: 8
+      selection: '0000'
+      source_start_ps: 400.0
+      window_ps:
+      - 400.0
+      - 450.0
+      selected_cells: []
+- id: SJTL1211_W1010_R60_N8_Sff7567aa1ceb_A01
+  config: configs/SJTL1211_W1010_R60_N8_Sff7567aa1ceb.env
+  weights: '1010'
+  read_interval_ps: 60
+  stop_ps: 530
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '0000'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 110.0
+      selected_cells: []
+    - round: 2
+      selection: '1111'
+      source_start_ps: 110.0
+      window_ps:
+      - 110.0
+      - 170.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+    - round: 3
+      selection: '1111'
+      source_start_ps: 170.0
+      window_ps:
+      - 170.0
+      - 230.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+    - round: 4
+      selection: '1000'
+      source_start_ps: 230.0
+      window_ps:
+      - 230.0
+      - 290.0
+      selected_cells:
+      - C0
+    - round: 5
+      selection: '0001'
+      source_start_ps: 290.0
+      window_ps:
+      - 290.0
+      - 350.0
+      selected_cells:
+      - C3
+    - round: 6
+      selection: '1010'
+      source_start_ps: 350.0
+      window_ps:
+      - 350.0
+      - 410.0
+      selected_cells:
+      - C0
+      - C2
+    - round: 7
+      selection: '0101'
+      source_start_ps: 410.0
+      window_ps:
+      - 410.0
+      - 470.0
+      selected_cells:
+      - C1
+      - C3
+    - round: 8
+      selection: '0000'
+      source_start_ps: 470.0
+      window_ps:
+      - 470.0
+      - 530.0
+      selected_cells: []
+- id: SJTL1211_W1010_R50_N8_Sff7567aa1ceb_A01
+  config: configs/SJTL1211_W1010_R50_N8_Sff7567aa1ceb.env
+  weights: '1010'
+  read_interval_ps: 50
+  stop_ps: 450
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '0000'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 100.0
+      selected_cells: []
+    - round: 2
+      selection: '1111'
+      source_start_ps: 100.0
+      window_ps:
+      - 100.0
+      - 150.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+    - round: 3
+      selection: '1111'
+      source_start_ps: 150.0
+      window_ps:
+      - 150.0
+      - 200.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+    - round: 4
+      selection: '1000'
+      source_start_ps: 200.0
+      window_ps:
+      - 200.0
+      - 250.0
+      selected_cells:
+      - C0
+    - round: 5
+      selection: '0001'
+      source_start_ps: 250.0
+      window_ps:
+      - 250.0
+      - 300.0
+      selected_cells:
+      - C3
+    - round: 6
+      selection: '1010'
+      source_start_ps: 300.0
+      window_ps:
+      - 300.0
+      - 350.0
+      selected_cells:
+      - C0
+      - C2
+    - round: 7
+      selection: '0101'
+      source_start_ps: 350.0
+      window_ps:
+      - 350.0
+      - 400.0
+      selected_cells:
+      - C1
+      - C3
+    - round: 8
+      selection: '0000'
+      source_start_ps: 400.0
+      window_ps:
+      - 400.0
+      - 450.0
+      selected_cells: []
+- id: SJTL1211_W0101_R60_N8_Sff7567aa1ceb_A01
+  config: configs/SJTL1211_W0101_R60_N8_Sff7567aa1ceb.env
+  weights: '0101'
+  read_interval_ps: 60
+  stop_ps: 530
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '0000'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 110.0
+      selected_cells: []
+    - round: 2
+      selection: '1111'
+      source_start_ps: 110.0
+      window_ps:
+      - 110.0
+      - 170.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+    - round: 3
+      selection: '1111'
+      source_start_ps: 170.0
+      window_ps:
+      - 170.0
+      - 230.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+    - round: 4
+      selection: '1000'
+      source_start_ps: 230.0
+      window_ps:
+      - 230.0
+      - 290.0
+      selected_cells:
+      - C0
+    - round: 5
+      selection: '0001'
+      source_start_ps: 290.0
+      window_ps:
+      - 290.0
+      - 350.0
+      selected_cells:
+      - C3
+    - round: 6
+      selection: '1010'
+      source_start_ps: 350.0
+      window_ps:
+      - 350.0
+      - 410.0
+      selected_cells:
+      - C0
+      - C2
+    - round: 7
+      selection: '0101'
+      source_start_ps: 410.0
+      window_ps:
+      - 410.0
+      - 470.0
+      selected_cells:
+      - C1
+      - C3
+    - round: 8
+      selection: '0000'
+      source_start_ps: 470.0
+      window_ps:
+      - 470.0
+      - 530.0
+      selected_cells: []
+- id: SJTL1211_W0101_R50_N8_Sff7567aa1ceb_A01
+  config: configs/SJTL1211_W0101_R50_N8_Sff7567aa1ceb.env
+  weights: '0101'
+  read_interval_ps: 50
+  stop_ps: 450
+  read_windows:
+    unit: ps
+    window_interval: left_closed_right_open
+    rounds:
+    - round: 1
+      selection: '0000'
+      source_start_ps: 50.0
+      window_ps:
+      - 50.0
+      - 100.0
+      selected_cells: []
+    - round: 2
+      selection: '1111'
+      source_start_ps: 100.0
+      window_ps:
+      - 100.0
+      - 150.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+    - round: 3
+      selection: '1111'
+      source_start_ps: 150.0
+      window_ps:
+      - 150.0
+      - 200.0
+      selected_cells:
+      - C0
+      - C1
+      - C2
+      - C3
+    - round: 4
+      selection: '1000'
+      source_start_ps: 200.0
+      window_ps:
+      - 200.0
+      - 250.0
+      selected_cells:
+      - C0
+    - round: 5
+      selection: '0001'
+      source_start_ps: 250.0
+      window_ps:
+      - 250.0
+      - 300.0
+      selected_cells:
+      - C3
+    - round: 6
+      selection: '1010'
+      source_start_ps: 300.0
+      window_ps:
+      - 300.0
+      - 350.0
+      selected_cells:
+      - C0
+      - C2
+    - round: 7
+      selection: '0101'
+      source_start_ps: 350.0
+      window_ps:
+      - 350.0
+      - 400.0
+      selected_cells:
+      - C1
+      - C3
+    - round: 8
+      selection: '0000'
+      source_start_ps: 400.0
+      window_ps:
+      - 400.0
+      - 450.0
+      selected_cells: []

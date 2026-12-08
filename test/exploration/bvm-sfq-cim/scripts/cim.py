@@ -43,6 +43,10 @@ SE_NETWORK_CHANGES = {
 SHARED_ROW_KEYS = ("SE_ROW_CURRENT", "SE_PULSE_PROFILE")
 SHARED_ROW_PULSES = {"P1": ("420", 9), "P2": ("440", 5), "SILENT": ("0", None)}
 CURRENT_MARGIN_PROFILE = "P2_MARGIN"
+CONTINUOUS_PROFILE = "P2_CONTINUOUS"
+REWRITE_PROFILE = "P2_REWRITE"
+SHARED_ROW_TIMELINES = {CONTINUOUS_PROFILE, REWRITE_PROFILE}
+SHARED_ROW_EVENT_KEYS = ("READ_SEQUENCE", "ROUNDS", "WEIGHT_SEQUENCE", "WRITE_INTERVAL_PS")
 GATING_LAYOUT = "E1_READ_GATING"
 GATING_KEYS = ("BVM_VARIANT", "WL_READ", "SE_READ")
 READ_JUNCTION_KEY = "READ_JUNCTION_VARIANT"
@@ -58,6 +62,7 @@ RUN_ID = re.compile(
     r"|E3_SHARED1X4_(?:4JJ|5JJ)_(?:P1|P2|SILENT)_W[01]{4}"
     r"|E3_SHARED1X4_5JJ_(?:L[12]|J[12]|D[12]|R1|C[123])_P2_W[01]{4}"
     r"|E3_SHARED1X4_5JJ_(?:V9|L2|C[123])_P2_SE(?:420|440|460)_W[01]{4}"
+    r"|E3_SHARED1X4_5JJ_(?:V9|C[12])_P2_SE(?:440|460)_(?:CONT_W[01]{4}|REWRITE)_S[0-9a-f]{12}"
     r"|E1_GATING_(?:4JJ(?:_B[123])?|5JJ)_W[01]_WL[01]_SE[01](?:_WLA[0-9]+(?:p[0-9]+)?_SEA[0-9]+(?:p[0-9]+)?)?(?:_SEH[357])?)_A[0-9]{2,}"
 )
 FIELDS = ("signal", "positive_from", "negative_to", "unit", "role")
@@ -142,23 +147,33 @@ def read_config(path):
         if not line:
             continue
         key, value = line.split("=", 1)
-        check(key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS, SE_NETWORK_KEY) and key not in config and value,
+        keys = (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES,
+                READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS, *SHARED_ROW_EVENT_KEYS, SE_NETWORK_KEY)
+        check(key in keys and key not in config and value,
               f"invalid or duplicate setting {key}")
         config[key] = value
     if config.get("LAYOUT") == SHARED_ROW_LAYOUT:
         required = (set(ENV_KEYS) - {"SELECTION", "SJTL_COUNTS"}) | {
             "LAYOUT", "BVM_VARIANT", *SHARED_ROW_KEYS}
+        mode = config.get("SE_PULSE_PROFILE")
+        if mode == CONTINUOUS_PROFILE:
+            required.update(("READ_INTERVAL_PS", "READ_SEQUENCE", "ROUNDS"))
+        elif mode == REWRITE_PROFILE:
+            required.remove("WEIGHTS")
+            required.update(("READ_INTERVAL_PS", "WEIGHT_SEQUENCE", "WRITE_INTERVAL_PS"))
         check(required <= set(config) <= required | {SE_NETWORK_KEY}, "unexpected or missing shared-row settings")
         check(config["BVM_VARIANT"] in {"4JJ", "5JJ"} and config["PROBE_PROFILE"] == "STANDARD",
               "shared-row baseline needs a frozen BVM variant and STANDARD probes")
-        mode = config["SE_PULSE_PROFILE"]
-        if mode == CURRENT_MARGIN_PROFILE:
+        if mode in SHARED_ROW_TIMELINES:
+            validate_shared_row_timeline(config)
+        elif mode == CURRENT_MARGIN_PROFILE:
             current = config["SE_ROW_CURRENT"]
             variant = config.get(SE_NETWORK_KEY)
             check(config["BVM_VARIANT"] == "5JJ" and variant in {None, "L2", "C1", "C2", "C3"}
                   and current in {"420", "440", "460"}, "invalid frozen version or current for P2 margin")
             check(current != "440" or variant is not None, "original V9 already has a 440 uA baseline")
             weights = {"1100"} if current == "440" else {"0000", "1000", "1100", "1110", "1111"}
+            check(config["WEIGHTS"] in weights, "unregistered shared-row weight")
         else:
             check(mode in SHARED_ROW_PULSES and config["SE_ROW_CURRENT"] == SHARED_ROW_PULSES[mode][0],
                   "invalid shared-row profile/current combination")
@@ -167,7 +182,7 @@ def read_config(path):
                 check(config[SE_NETWORK_KEY] in SE_NETWORK_CHANGES and config["BVM_VARIANT"] == "5JJ" and mode == "P2",
                       "SE network candidate requires frozen 5JJ/P2 and a registered version")
                 weights = {"0000", "1000", "1110", "1111"}
-        check(config["WEIGHTS"] in weights, "unregistered shared-row weight")
+            check(config["WEIGHTS"] in weights, "unregistered shared-row weight")
     elif config.get("LAYOUT") == GATING_LAYOUT:
         required = (set(ENV_KEYS) - {"SELECTION", "SJTL_COUNTS"}) | {"LAYOUT", *GATING_KEYS}
         check(required <= set(config) <= required.union(GATING_AMPLITUDES, {READ_JUNCTION_KEY, SE_READ_HOLD_KEY}),
@@ -186,14 +201,25 @@ def read_config(path):
         check(all(config[key] in {"0", "1"} for key in ("WEIGHTS", "WL_READ", "SE_READ")),
               "E1 gating requires one bit each for WEIGHTS, WL_READ, SE_READ")
     else:
-        check(not any(key in config for key in (*GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS, SE_NETWORK_KEY)),
+        check(not any(key in config for key in (*GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY,
+                                                *SHARED_ROW_KEYS, *SHARED_ROW_EVENT_KEYS, SE_NETWORK_KEY)),
               "read overrides are only supported for single-cell gating")
         validate_column_inputs(config)
     for key in ("WRITE_START_PS", "FIRST_READ_PS", "DT_PS", "STOP_PS"):
         check(re.fullmatch(r"\d+(?:\.\d+)?", config[key]), f"invalid numeric setting {key}")
     w, r, dt, stop = (Decimal(config[key]) for key in ("WRITE_START_PS", "FIRST_READ_PS", "DT_PS", "STOP_PS"))
     last_start = read_schedule(config)[-1][0] if "SELECTION_SEQUENCE" in config else r
-    check(w > 0 and w + 11 < r and last_start + 11 < stop and 0 < dt < 1,
+    pulse_length = 11
+    if config.get("SE_PULSE_PROFILE") in SHARED_ROW_TIMELINES:
+        _, reads = shared_row_schedule(config)
+        last_start = reads[-1][0]
+        pulse_length = 7
+        if config["SE_PULSE_PROFILE"] == REWRITE_PROFILE:
+            period = Decimal(config["WRITE_INTERVAL_PS"])
+            check(r + Decimal(config["READ_INTERVAL_PS"]) + pulse_length < period
+                  and period * len(config["WEIGHT_SEQUENCE"].split(",")) == stop,
+                  "each rewrite stage must contain two complete reads and the full schedule")
+    check(w > 0 and w + 11 < r and last_start + pulse_length < stop and 0 < dt < 1,
           "overlapping pulses, insufficient stop time, or invalid step")
     return config
 
@@ -201,6 +227,12 @@ def read_config(path):
 def run_name(config, attempt):
     check(re.fullmatch(r"A[0-9]{2,}", attempt), "attempt must be A01, A02, ...")
     if config.get("LAYOUT") == SHARED_ROW_LAYOUT:
+        if config["SE_PULSE_PROFILE"] in SHARED_ROW_TIMELINES:
+            version = config.get(SE_NETWORK_KEY, "V9")
+            mode = f"CONT_W{config['WEIGHTS']}" if config["SE_PULSE_PROFILE"] == CONTINUOUS_PROFILE else "REWRITE"
+            signature = hashlib.sha256(encode_config(config).encode()).hexdigest()[:12]
+            return (f"E3_SHARED1X4_5JJ_{version}_P2_SE{config['SE_ROW_CURRENT']}"
+                    f"_{mode}_S{signature}_{attempt}")
         if config["SE_PULSE_PROFILE"] == CURRENT_MARGIN_PROFILE:
             version = config.get(SE_NETWORK_KEY, "V9")
             return (f"E3_SHARED1X4_5JJ_{version}_P2_SE{config['SE_ROW_CURRENT']}"
@@ -247,7 +279,9 @@ def pwl(pin, i, pulses, stop, *, hold_ps=DEFAULT_PULSE_HOLD_PS):
 
 def encode_config(config):
     return "".join(f"{key}={config[key]}\n"
-                   for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES, READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS, SE_NETWORK_KEY) if key in config)
+                   for key in (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES,
+                               READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS, SE_NETWORK_KEY,
+                               *SHARED_ROW_EVENT_KEYS) if key in config)
 
 
 def encode_probes(probes):
@@ -504,11 +538,58 @@ def expected_se_network_source(original, variant):
     return expected
 
 
+def validate_shared_row_timeline(config):
+    check(config["BVM_VARIANT"] == "5JJ" and config.get(SE_NETWORK_KEY) in {None, "C1", "C2"}
+          and config["SE_ROW_CURRENT"] in {"440", "460"}, "invalid version or current for the shared-row timeline")
+    interval = config["READ_INTERVAL_PS"]
+    check(re.fullmatch(r"\d+(?:\.\d+)?", interval) and Decimal(interval) > 7,
+          "read intervals must exceed the 7 ps P2 pulse")
+    if config["SE_PULSE_PROFILE"] == CONTINUOUS_PROFILE:
+        check(re.fullmatch(r"[01]{4}", config["WEIGHTS"])
+              and re.fullmatch(r"[01]+", config["READ_SEQUENCE"])
+              and config["ROUNDS"] == str(len(config["READ_SEQUENCE"])),
+              "continuous read requires one weight and one bit per registered slot")
+    else:
+        check(re.fullmatch(r"[01]{4}(,[01]{4})+", config["WEIGHT_SEQUENCE"])
+              and re.fullmatch(r"\d+(?:\.\d+)?", config["WRITE_INTERVAL_PS"])
+              and Decimal(config["WRITE_INTERVAL_PS"]) > 0, "invalid rewrite-stage sequence or interval")
+
+
+def shared_row_schedule(config):
+    write, read = map(Decimal, (config["WRITE_START_PS"], config["FIRST_READ_PS"]))
+    if config["SE_PULSE_PROFILE"] == CONTINUOUS_PROFILE:
+        interval = Decimal(config["READ_INTERVAL_PS"])
+        return [(write, config["WEIGHTS"])], [(read + i * interval, bit == "1")
+                                             for i, bit in enumerate(config["READ_SEQUENCE"])]
+    if config["SE_PULSE_PROFILE"] == REWRITE_PROFILE:
+        period = Decimal(config["WRITE_INTERVAL_PS"])
+        interval = Decimal(config["READ_INTERVAL_PS"])
+        sequence = config["WEIGHT_SEQUENCE"].split(",")
+        return ([(write + i * period, weight) for i, weight in enumerate(sequence)],
+                [(read + i * period + j * interval, True) for i in range(len(sequence)) for j in range(2)])
+    return [(write, config["WEIGHTS"])], [(read, config["SE_PULSE_PROFILE"] != "SILENT")]
+
+
+def shared_row_event_manifest(config, writes, reads):
+    rewrite = config["SE_PULSE_PROFILE"] == REWRITE_PROFILE
+    return {
+        "unit": "ps",
+        "write_pulse_shape_ps": [1, 9, 1],
+        "read_pulse_shape_ps": [1, 5, 1],
+        "writes": [{"stage": i, "weights": weight, "start_ps": float(start),
+                    "end_ps": float(start + 11)} for i, (start, weight) in enumerate(writes)],
+        "reads": [{"slot": i, "stage": i // 2 if rewrite else 0, "start_ps": float(start),
+                   "enabled": enabled, "pulse_end_ps": float(start + 7) if enabled else None}
+                  for i, (start, enabled) in enumerate(reads)],
+    }
+
+
 def render_shared_row(config):
     # Reuse the E1 byte-verified source selection and physical pin names.
     single, _ = render_gating(dict(config, WEIGHTS="0", WL_READ="0", SE_READ="0"))
     sources = {k: v for k, v in single.items() if k.startswith("sources_frozen/")}
     margin = config["SE_PULSE_PROFILE"] == CURRENT_MARGIN_PROFILE
+    timeline = config["SE_PULSE_PROFILE"] in SHARED_ROW_TIMELINES
     if SE_NETWORK_KEY in config:
         variant = config[SE_NETWORK_KEY]
         bvm_source = "sources_frozen/01_bvm_cell_0923.cir"
@@ -524,12 +605,13 @@ def render_shared_row(config):
         bvm.update(B_SE="IVP", R_BSE="I")
     qb = {"BJ1": "P", "BJ2": "P", "BJ3": "P", "L3": "I"}
     body, probes, stimulus = [], [], []
-    start, read, stop = map(Decimal, (config["WRITE_START_PS"], config["FIRST_READ_PS"], config["STOP_PS"]))
-    for col, weight in enumerate(config["WEIGHTS"]):
+    stop = Decimal(config["STOP_PS"])
+    writes, reads = shared_row_schedule(config)
+    for col in range(4):
         body.extend((f"XBVM_{col} WL_{col} BL_{col} SE_ROW SL_{col} BVM",
                      f"XBQ_{col} SL_{col} OUT_{col} BQ", f"R_TERM_{col} OUT_{col} 0 2"))
-        stimulus.extend(pwl(pin, col, [(start, "100u" if weight == "1" else "-100u")], stop)
-                        for pin in ("WL", "BL"))
+        pulses = [(start, "100u" if weight[col] == "1" else "-100u") for start, weight in writes]
+        stimulus.extend(pwl(pin, col, pulses, stop) for pin in ("WL", "BL"))
         for row in mapping:
             sig = row["signal"]
             if sig == "V(OUT)":
@@ -553,21 +635,36 @@ def render_shared_row(config):
                     return node[:-1] + str(col)
                 return node
             target = instance[:-1] + str(col)
-            role = row["role"].replace(instance, target) if margin else row["role"]
+            role = row["role"].replace(instance, target) if margin or timeline else row["role"]
             probes.append(dict(row, signal=f"{expr}({device}|{target})",
                                positive_from=endpoint(row["positive_from"]),
                                negative_to=endpoint(row["negative_to"]), role=role))
-    _, hold = SHARED_ROW_PULSES["P2" if margin else config["SE_PULSE_PROFILE"]]
+    _, hold = SHARED_ROW_PULSES["P2" if margin or timeline else config["SE_PULSE_PROFILE"]]
     amplitude = config["SE_ROW_CURRENT"]
-    events = [] if hold is None else [(read, f"{amplitude}u")]
+    events = [(read, f"{amplitude}u") for read, enabled in reads if enabled]
     stimulus.append(pwl("SE", "ROW", events, stop, hold_ps=hold or DEFAULT_PULSE_HOLD_PS))
     for fields in (("V(SE_ROW)", "SE_ROW", "0", "V", "shared SE bus voltage relative to ground"),
                    ("I(I_SE_ROW)", "0", "SE_ROW", "A", "positive ideal source current injected into shared SE bus")):
         probes.append(dict(zip(FIELDS, fields, strict=True)))
+    if timeline:
+        active_elements = {parts[0]: parts[1:3]
+                           for line in sources["sources_frozen/01_bvm_cell_0923.cir"].decode().splitlines()
+                           if (parts := line.split()) and parts[0][0] in "BLR"}
+        for col in range(4):
+            instance = f"XBVM_{col}"
+            for device, kinds in (("B_JM1", "VP"), ("B_JM2", "VP"), ("L_M1", "I"),
+                                  ("L_M3", "I"), ("R_S", "I"), ("L_S3", "I")):
+                a, b = [f"{node}|{instance}" if node != "0" else node for node in active_elements[device]]
+                for kind in kinds:
+                    fields = (f"{kind}({device}|{instance})", a, b, {"I": "A", "V": "V", "P": "rad"}[kind],
+                              f"{instance} {device}")
+                    probes.append(dict(zip(FIELDS, fields, strict=True)))
     signals = [probe["signal"] for probe in probes]
     focus = [f"V(OUT_{col})" for col in range(4)]
     se_focus = [f"I(R_SE|XBVM_{col})" for col in range(4)]
     expected = 74 if config["BVM_VARIANT"] == "5JJ" else 58
+    if timeline:
+        expected += 32
     check(len(signals) == len(set(signals)) == expected and set(focus + se_focus) <= set(signals),
           "invalid shared-row baseline probes")
     deck = ["* CIM E3 1x4 SE-only shared row baseline", *(f".include {name}" for name in sources),
@@ -579,6 +676,8 @@ def render_shared_row(config):
              "config.snapshot.env": encode_config(config),
              "plot_signals.txt": "\n".join(focus) + "\n",
              "plot_se_current_signals.txt": "\n".join(se_focus) + "\n", "run.sh": ATTEMPT_SCRIPT}
+    if timeline:
+        files["event_schedule.json"] = json.dumps(shared_row_event_manifest(config, writes, reads), indent=2) + "\n"
     return {**{name: value.encode() for name, value in files.items()}, **sources}, signals
 
 
@@ -733,6 +832,9 @@ def execute(run):
         active_start = Decimal(config["FIRST_READ_PS"])
         if "SELECTION_SEQUENCE" in config:
             active_start = next((start for start, pattern in read_schedule(config) if "1" in pattern), active_start)
+        if "event_schedule.json" in hashes:
+            event_schedule = load(run / "event_schedule.json")
+            active_start = next((event["start_ps"] for event in event_schedule["reads"] if event["enabled"]), active_start)
         plot_config = {"read_slots": [{"start_ps": float(active_start)}], "timestep_ps": config["DT_PS"]}
         focus = (run / "plot_signals.txt").read_text().splitlines()
         viz = plotter.plot_and_check(run, plot_config, focus, raw_sha, raw)
@@ -754,6 +856,8 @@ def execute(run):
             manifest["diagnostic_visualization"] = dict(secondary, output_file="res_se_currents.html")
         if "read_windows.json" in hashes:
             manifest["read_windows"] = load(run / "read_windows.json")
+        if "event_schedule.json" in hashes:
+            manifest["event_schedule"] = event_schedule
         write(run / "manifest.json", manifest)
         metadata["artifact_status"] = "VALID"
     except (OSError, ValueError, subprocess.CalledProcessError) as error:

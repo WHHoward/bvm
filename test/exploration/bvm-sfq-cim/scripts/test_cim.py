@@ -108,6 +108,37 @@ class ReadScheduleTest(unittest.TestCase):
         self.assertEqual(probes["P(B_SE|XBVM_3)"]["negative_to"], "SE_IN|XBVM_3")
         self.assertEqual(check_frozen(old)[2], initial)
 
+    def test_shared_row_timelines_preserve_74_probes_and_write_schedule(self):
+        old = ROOT / "runs/E3_SHARED1X4_5JJ_C2_P2_SE460_W1000_A01"
+        cfg, original, _ = check_frozen(old)
+        cfg.update(SE_PULSE_PROFILE="P2_CONTINUOUS", READ_INTERVAL_PS="50",
+                   READ_SEQUENCE="01110110", ROUNDS="8", STOP_PS="450")
+        continuous, signals = render(cfg)
+        timeline = json.loads(continuous["event_schedule.json"])
+        self.assertEqual([entry["start_ps"] for entry in timeline["reads"] if entry["enabled"]],
+                         [100, 150, 200, 300, 350])
+        self.assertEqual(len(timeline["writes"]), 1)
+        self.assertEqual(signals[:74], original)
+        self.assertEqual(len(signals), 106)
+        probes = {p["signal"]: p for p in csv.DictReader(io.StringIO(continuous["probe_manifest.csv"].decode()))}
+        self.assertEqual(probes["I(R_S|XBVM_3)"]["negative_to"], "10|XBVM_3")
+        self.assertEqual(probes["P(B_JM1|XBVM_2)"]["unit"], "rad")
+
+        for field in ("WEIGHTS", "READ_SEQUENCE", "ROUNDS"):
+            cfg.pop(field)
+        cfg.update(SE_PULSE_PROFILE="P2_REWRITE", WEIGHT_SEQUENCE="1000,0111,0000,1111,1010,0101,1000",
+                   WRITE_INTERVAL_PS="150", STOP_PS="1050")
+        rewrite, signals = render(cfg)
+        timeline = json.loads(rewrite["event_schedule.json"])
+        self.assertEqual([entry["start_ps"] for entry in timeline["writes"]], list(range(15, 1050, 150)))
+        self.assertEqual([entry["start_ps"] for entry in timeline["reads"]],
+                         [i + 150 * k for k in range(7) for i in (50, 100)])
+        stimulus = rewrite["stimulus.inc"].decode().splitlines()
+        first_wl = next(line for line in stimulus if line.startswith("I_WL_0 "))
+        self.assertIn("165p 0 166p -100u 175p -100u 176p 0", first_wl)
+        self.assertNotIn("51p 100u", first_wl)
+        self.assertIsNotNone(RUN_ID.fullmatch(run_name(cfg, "A01")))
+
 
 if __name__ == "__main__":
     unittest.main()

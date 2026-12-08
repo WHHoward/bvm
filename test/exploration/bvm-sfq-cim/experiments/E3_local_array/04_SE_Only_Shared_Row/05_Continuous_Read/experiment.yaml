@@ -1,0 +1,2364 @@
+id: bvm-sfq-cim-e3-1x4-se-continuous-read
+experiment_risk_level: NORMAL
+research_tier: Exploration
+archive_profile: RAW_ANALYSIS_ONLY
+base_commit: f817a7216f28baf8fac585f0710d6d14ae0dda40
+frozen_versions:
+  V9:
+    path: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+    sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  C1:
+    path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+    sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  C2:
+    path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+    sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+common_sources:
+  sources_frozen/00_jjmit.cir:
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir
+    sha256: 19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336
+  sources_frozen/02_BQ_0928.cir:
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir
+    sha256: 82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a
+se_source_pwl_abs_tolerance_A: 1.0e-09
+run_matrix:
+- id: E3_SHARED1X4_5JJ_V9_P2_SE440_CONT_W0000_S9a09534278b6_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE440_CONT_W0000_S9a09534278b6.env
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  se_current_ua: 440
+  initial_weight: '0000'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_V9_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '0000'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE440_CONT_W1000_Se76b9d1f80ab_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE440_CONT_W1000_Se76b9d1f80ab.env
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  se_current_ua: 440
+  initial_weight: '1000'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_V9_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1000'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE440_CONT_W1100_Saffd2f908c4b_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE440_CONT_W1100_Saffd2f908c4b.env
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  se_current_ua: 440
+  initial_weight: '1100'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_V9_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1100'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE440_CONT_W1110_S7edaece2a25a_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE440_CONT_W1110_S7edaece2a25a.env
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  se_current_ua: 440
+  initial_weight: '1110'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_V9_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1110'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE440_CONT_W1111_S278ec0e7b3a5_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE440_CONT_W1111_S278ec0e7b3a5.env
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  se_current_ua: 440
+  initial_weight: '1111'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_V9_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1111'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE460_CONT_W0000_Sade6d83545a2_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE460_CONT_W0000_Sade6d83545a2.env
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  se_current_ua: 460
+  initial_weight: '0000'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_V9_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '0000'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE460_CONT_W1000_S53e81454537c_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE460_CONT_W1000_S53e81454537c.env
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  se_current_ua: 460
+  initial_weight: '1000'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_V9_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1000'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE460_CONT_W1100_S07358e0f053a_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE460_CONT_W1100_S07358e0f053a.env
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  se_current_ua: 460
+  initial_weight: '1100'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_V9_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1100'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE460_CONT_W1110_S2e05125a22be_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE460_CONT_W1110_S2e05125a22be.env
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  se_current_ua: 460
+  initial_weight: '1110'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_V9_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1110'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE460_CONT_W1111_Sa142e61287d8_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE460_CONT_W1111_Sa142e61287d8.env
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  se_current_ua: 460
+  initial_weight: '1111'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_V9_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1111'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE440_CONT_W0000_S39fec3c283f7_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE440_CONT_W0000_S39fec3c283f7.env
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  se_current_ua: 440
+  initial_weight: '0000'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C1_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '0000'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE440_CONT_W1000_See2729ad8f2b_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE440_CONT_W1000_See2729ad8f2b.env
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  se_current_ua: 440
+  initial_weight: '1000'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C1_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1000'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE440_CONT_W1100_S36bc0cd71fd7_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE440_CONT_W1100_S36bc0cd71fd7.env
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  se_current_ua: 440
+  initial_weight: '1100'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C1_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1100'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE440_CONT_W1110_S5b819ae49fe3_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE440_CONT_W1110_S5b819ae49fe3.env
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  se_current_ua: 440
+  initial_weight: '1110'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C1_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1110'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE440_CONT_W1111_S705ffd1430b0_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE440_CONT_W1111_S705ffd1430b0.env
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  se_current_ua: 440
+  initial_weight: '1111'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C1_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1111'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE460_CONT_W0000_S766c2b36b53c_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE460_CONT_W0000_S766c2b36b53c.env
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  se_current_ua: 460
+  initial_weight: '0000'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C1_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '0000'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE460_CONT_W1000_S2136ebda793f_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE460_CONT_W1000_S2136ebda793f.env
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  se_current_ua: 460
+  initial_weight: '1000'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C1_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1000'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE460_CONT_W1100_Se68f3283d62a_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE460_CONT_W1100_Se68f3283d62a.env
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  se_current_ua: 460
+  initial_weight: '1100'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C1_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1100'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE460_CONT_W1110_S888d4a63232b_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE460_CONT_W1110_S888d4a63232b.env
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  se_current_ua: 460
+  initial_weight: '1110'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C1_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1110'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE460_CONT_W1111_S86dc231a4b2d_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE460_CONT_W1111_S86dc231a4b2d.env
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  se_current_ua: 460
+  initial_weight: '1111'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C1_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1111'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE440_CONT_W0000_S78f72c92c921_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE440_CONT_W0000_S78f72c92c921.env
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  se_current_ua: 440
+  initial_weight: '0000'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C2_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '0000'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE440_CONT_W1000_S42841bcd6e98_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE440_CONT_W1000_S42841bcd6e98.env
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  se_current_ua: 440
+  initial_weight: '1000'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C2_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1000'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE440_CONT_W1100_S143c4c400483_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE440_CONT_W1100_S143c4c400483.env
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  se_current_ua: 440
+  initial_weight: '1100'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C2_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1100'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE440_CONT_W1110_S5690954a6c14_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE440_CONT_W1110_S5690954a6c14.env
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  se_current_ua: 440
+  initial_weight: '1110'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C2_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1110'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE440_CONT_W1111_S4baeb14472ae_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE440_CONT_W1111_S4baeb14472ae.env
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  se_current_ua: 440
+  initial_weight: '1111'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C2_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1111'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 440u 106p 440u 107p 0 150p 0 151p 440u 156p
+    440u 157p 0 200p 0 201p 440u 206p 440u 207p 0 300p 0 301p 440u 306p 440u 307p
+    0 350p 0 351p 440u 356p 440u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE460_CONT_W0000_Sc47b1ed5b7a9_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE460_CONT_W0000_Sc47b1ed5b7a9.env
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  se_current_ua: 460
+  initial_weight: '0000'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C2_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '0000'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE460_CONT_W1000_S694bc644f691_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE460_CONT_W1000_S694bc644f691.env
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  se_current_ua: 460
+  initial_weight: '1000'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C2_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1000'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE460_CONT_W1100_S0c37320af30a_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE460_CONT_W1100_S0c37320af30a.env
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  se_current_ua: 460
+  initial_weight: '1100'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C2_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1100'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE460_CONT_W1110_S01f141445409_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE460_CONT_W1110_S01f141445409.env
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  se_current_ua: 460
+  initial_weight: '1110'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C2_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1110'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE460_CONT_W1111_S33d2ef92c979_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE460_CONT_W1111_S33d2ef92c979.env
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  se_current_ua: 460
+  initial_weight: '1111'
+  stop_ps: 450
+  read_sequence: '01110110'
+  reference_run: E3_SHARED1X4_5JJ_C2_P2_SE460_W1000_A01
+  event_schedule:
+    unit: ps
+    write_pulse_shape_ps:
+    - 1
+    - 9
+    - 1
+    read_pulse_shape_ps:
+    - 1
+    - 5
+    - 1
+    writes:
+    - stage: 0
+      weights: '1111'
+      start_ps: 15.0
+      end_ps: 26.0
+    reads:
+    - slot: 0
+      stage: 0
+      start_ps: 50.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 1
+      stage: 0
+      start_ps: 100.0
+      enabled: true
+      pulse_end_ps: 107.0
+    - slot: 2
+      stage: 0
+      start_ps: 150.0
+      enabled: true
+      pulse_end_ps: 157.0
+    - slot: 3
+      stage: 0
+      start_ps: 200.0
+      enabled: true
+      pulse_end_ps: 207.0
+    - slot: 4
+      stage: 0
+      start_ps: 250.0
+      enabled: false
+      pulse_end_ps: null
+    - slot: 5
+      stage: 0
+      start_ps: 300.0
+      enabled: true
+      pulse_end_ps: 307.0
+    - slot: 6
+      stage: 0
+      start_ps: 350.0
+      enabled: true
+      pulse_end_ps: 357.0
+    - slot: 7
+      stage: 0
+      start_ps: 400.0
+      enabled: false
+      pulse_end_ps: null
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_1 0 WL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_1 0 BL_1 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_2 0 WL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_2 0 BL_2 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_WL_3 0 WL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_BL_3 0 BL_3 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 450p 0)
+  - I_SE_ROW 0 SE_ROW PWL(0 0 100p 0 101p 460u 106p 460u 107p 0 150p 0 151p 460u 156p
+    460u 157p 0 200p 0 201p 460u 206p 460u 207p 0 300p 0 301p 460u 306p 460u 307p
+    0 350p 0 351p 460u 356p 460u 357p 0 450p 0)

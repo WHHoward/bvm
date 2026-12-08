@@ -84,6 +84,10 @@ def run_record(batch, entry):
         windows = load(run / "read_windows.json")
         check(manifest.get("read_windows") == windows, f"{run_id} round windows mismatch")
         record["read_windows"] = windows
+    if "event_schedule.json" in frozen:
+        events = load(run / "event_schedule.json")
+        check(manifest.get("event_schedule") == events, f"{run_id} event schedule mismatch")
+        record["event_schedule"] = events
     tracked = {config_file, *(run / name for name in frozen),
                *(run / name for name in ("metadata.json", "manifest.json", "preflight.json", "run.log"))}
     if "READ_JUNCTION_VARIANT" in cfg:

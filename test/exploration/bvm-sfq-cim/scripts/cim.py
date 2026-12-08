@@ -196,8 +196,12 @@ def read_config(path):
             if key in config:
                 check(re.fullmatch(r"[0-9]+(?:[.][0-9]+)?", config[key]) and Decimal(config[key]) > 0,
                       f"{key} must be a positive amplitude in microamps")
-        check(config["BVM_VARIANT"] in {"4JJ", "5JJ"} and config["PROBE_PROFILE"] == "STANDARD",
-              "E1 gating requires a frozen 4JJ or 5JJ BVM and the STANDARD profile")
+        if config["PROBE_PROFILE"] == "SE_SOURCE":
+            check(config["BVM_VARIANT"] == "5JJ" and config["WL_READ"] == "0" and config["SE_READ"] == "1"
+                  and config.get(SE_READ_HOLD_KEY, "9") in {"5", "7", "9"}, "SE_SOURCE requires frozen 5JJ SE-only with 5/7/9 ps hold")
+        else:
+            check(config["BVM_VARIANT"] in {"4JJ", "5JJ"} and config["PROBE_PROFILE"] == "STANDARD",
+                  "E1 gating requires a frozen 4JJ or 5JJ BVM and the STANDARD profile")
         check(all(config[key] in {"0", "1"} for key in ("WEIGHTS", "WL_READ", "SE_READ")),
               "E1 gating requires one bit each for WEIGHTS, WL_READ, SE_READ")
     else:
@@ -249,6 +253,10 @@ def run_name(config, attempt):
             suffix = f"_WLA{wl}_SEA{se}"
         if SE_READ_HOLD_KEY in config:
             suffix += f"_SEH{config[SE_READ_HOLD_KEY]}"
+        if config["PROBE_PROFILE"] == "SE_SOURCE":
+            if SE_READ_HOLD_KEY not in config:
+                suffix += "_SEH9"
+            suffix += "_SESRC"
         variant = config["BVM_VARIANT"]
         if READ_JUNCTION_KEY in config:
             variant += "_" + config[READ_JUNCTION_KEY]
@@ -501,6 +509,12 @@ def render_gating(config):
     probes.append(dict(zip(FIELDS, ("V(OUT)", "OUT", "0", "V", "QB output / 2 ohm terminal"), strict=True)))
     signals = [probe["signal"] for probe in probes]
     expected = 30 if config["BVM_VARIANT"] == "5JJ" else 25
+    if config["PROBE_PROFILE"] == "SE_SOURCE":
+        for fields in (("I(I_SE_0)", "0", "SE_0", "A", "positive ideal-source current injected into SE port"),
+                       ("V(SE_0)", "SE_0", "0", "V", "SE-port voltage relative to ground")):
+            probes.append(dict(zip(FIELDS, fields, strict=True)))
+        signals = [probe["signal"] for probe in probes]
+        expected += 2
     check(len(signals) == len(set(signals)) == expected and set(GATING_FOCUS).issubset(signals),
           "invalid E1 gating probe set")
 
@@ -808,7 +822,7 @@ def execute(run):
     head = None
     if (REPO / ".git").exists() and not (ROOT / "fixture").is_dir():
         status = ["git", "status", "--porcelain"]
-        if config.get("LAYOUT") == SHARED_ROW_LAYOUT:
+        if config.get("LAYOUT") == SHARED_ROW_LAYOUT or config.get("PROBE_PROFILE") == "SE_SOURCE":
             # Prior private, untracked handoffs do not belong in the public repository.
             # Still require all current run inputs to be tracked at the registration commit.
             status.append("--untracked-files=no")

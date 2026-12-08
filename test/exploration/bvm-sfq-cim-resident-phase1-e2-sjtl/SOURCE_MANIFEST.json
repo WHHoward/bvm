@@ -1,0 +1,88 @@
+{
+  "upstream_head": "91e5e03ae107bf7739f67c3e107a771a4412a22e",
+  "phase1_source_head": "60de8af6567bea245e978835f1c79142991ef453",
+  "phase1_archive_sha256": "6cd43ee1b583ba8da709108bb8331ecd892e8aabeafb1444741be9bd7acec752",
+  "phase1_reference_runs": {
+    "1110": {
+      "run_path": "test/exploration/bvm-sfq-cim-resident-phase1/runs/E2-01_W1111_X1110_A01",
+      "raw_sha256": "82d01870c737f83fe5065f5b6f56ab68498dd49121b5a376bab21186763b3c61",
+      "frozen_input_sha256": {
+        "deck.cir": "400904ef5dce8e84bfea7406626e6b914283374e27749182cf4785a612cfbb39",
+        "stimulus.inc": "cf6e19fae7ade5fb350ac285688705735b2c0ffc4aab43864425c620439e426e",
+        "config.snapshot.json": "9f92e156f9ed217e69cc327a077aee1eb753ecd7e4794c544931c845a051fffc",
+        "probe_manifest.csv": "3a912ce67497bb4673fae47338f3778f87d0f6d00a53ae1ed2efe674d86dc5f9"
+      }
+    },
+    "1111": {
+      "run_path": "test/exploration/bvm-sfq-cim-resident-phase1/runs/E2-01_W1111_X1111_A01",
+      "raw_sha256": "f95215114ca017a670a609f21727085472ff0f2fe39ee372a21c58fd21434e47",
+      "frozen_input_sha256": {
+        "deck.cir": "6dd26d4526929e836ca5671d80006f82f31ea8d3b1da0b8ae24282a3a7ea32b6",
+        "stimulus.inc": "d4d2746f5cbc524330afaef0953088b18b1ff573daaa11a0db22316f919df5e6",
+        "config.snapshot.json": "ceab1daddb2518706b5238a983ce9e7bb5acb662750dea9c0048dc3e13cf9b7e",
+        "probe_manifest.csv": "3a912ce67497bb4673fae47338f3778f87d0f6d00a53ae1ed2efe674d86dc5f9"
+      }
+    }
+  },
+  "phase1_runner": {
+    "path": "test/exploration/bvm-sfq-cim-resident-phase1/run_case.py",
+    "sha256": "caef0d032c5c14b5f46a17dadde2478b42e27c63f6d4aa70c374d647df36a3e7"
+  },
+  "v9_d3_reference": {
+    "path": "test/exploration/sfq_clock_two_read_v1/template/deck_v9_shared_row_se_bl.cir",
+    "sha256": "2ea1cee249ad8939003b1108fda41a65dda81e12afd43d53fefaecb4c529392b",
+    "sjtl_counts": [
+      1,
+      2,
+      2,
+      1
+    ]
+  },
+  "v9_grid_reference": {
+    "path": "test/exploration/sfq_clock_two_read_v1/runs/V9R003_SE375_G1_A0_B15/raw.csv",
+    "sha256": "070dbd4e6f553676723be75026b25e03a51f3bf036be4b4d00ac73da411dcdd4",
+    "observed_gap_ps": [
+      0.17,
+      0.19
+    ]
+  },
+  "executed_sources": [
+    {
+      "path": "circuits/models/jjmit.cir",
+      "snapshot": "sources_frozen/00_jjmit.cir",
+      "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336"
+    },
+    {
+      "path": "circuits/bvm/bvm_cell_0923.cir",
+      "snapshot": "sources_frozen/01_bvm_cell_0923.cir",
+      "sha256": "bbb741ba572924f018749d1fa0cf888876e4e0e352635614b9aeec14fb8cdb16"
+    },
+    {
+      "path": "circuits/qb/BQ_0928.cir",
+      "snapshot": "sources_frozen/02_BQ_0928.cir",
+      "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+    },
+    {
+      "path": "circuits/sJTL_0923.cir",
+      "snapshot": "sources_frozen/03_sJTL_0923.cir",
+      "sha256": "3cbc6889f9b4cd6b7764efa4a591f9d4dcdb0b2b86ded1f265dadabda1040688"
+    },
+    {
+      "path": "circuits/CB/CB_0928.cir",
+      "snapshot": "sources_frozen/04_CB_0928.cir",
+      "sha256": "70a6af05acccb7c354799d5b1b7542c86c677970681473f559bbf0f7e4d6d370"
+    }
+  ],
+  "fixture": {
+    "fixture/josim-cli": "48655cb31d6297ba571a300c3c7e0b5665d11c8cc1f02b5b4f6e9b0db50440b2",
+    "fixture/josim-plot2.py": "0aaf0b4bfd148e073d318c9a0762ec13995045abd88cad28336fb8128c33a1d6",
+    "fixture/phase1_reference/1110/config.snapshot.json": "9f92e156f9ed217e69cc327a077aee1eb753ecd7e4794c544931c845a051fffc",
+    "fixture/phase1_reference/1110/deck.cir": "400904ef5dce8e84bfea7406626e6b914283374e27749182cf4785a612cfbb39",
+    "fixture/phase1_reference/1110/probe_manifest.csv": "3a912ce67497bb4673fae47338f3778f87d0f6d00a53ae1ed2efe674d86dc5f9",
+    "fixture/phase1_reference/1110/stimulus.inc": "cf6e19fae7ade5fb350ac285688705735b2c0ffc4aab43864425c620439e426e",
+    "fixture/phase1_reference/1111/config.snapshot.json": "ceab1daddb2518706b5238a983ce9e7bb5acb662750dea9c0048dc3e13cf9b7e",
+    "fixture/phase1_reference/1111/deck.cir": "6dd26d4526929e836ca5671d80006f82f31ea8d3b1da0b8ae24282a3a7ea32b6",
+    "fixture/phase1_reference/1111/probe_manifest.csv": "3a912ce67497bb4673fae47338f3778f87d0f6d00a53ae1ed2efe674d86dc5f9",
+    "fixture/phase1_reference/1111/stimulus.inc": "d4d2746f5cbc524330afaef0953088b18b1ff573daaa11a0db22316f919df5e6"
+  }
+}

@@ -1,0 +1,22 @@
+# BVM-SFQ CIM 第一阶段 E2 sJTL 数量对照
+
+[预注册](PREFLIGHT.md) · [实验矩阵](experiment.yaml) · [源文件清单](SOURCE_MANIFEST.json) · [执行记录](RESULT_BRIEF.md)
+
+四位输入与级数均从左到右映射 C0→C3。上一轮两份 A01 仅作为冻结输入与历史基线。完整的原始波形、日志、配置、探针映射及每例九通道 HTML 随本批证据 ZIP 归档。
+
+| 工况 | 运行目录 |
+| --- | --- |
+| E2_REF_110PS_W1111_X1111 | [E2_REF_110PS_W1111_X1111_A01](runs/E2_REF_110PS_W1111_X1111_A01/) |
+| E2_REF_200PS_W1111_X1111 | [E2_REF_200PS_W1111_X1111_A01](runs/E2_REF_200PS_W1111_X1111_A01/) |
+| E2_SJTL_1121_W1111_X1110 | [E2_SJTL_1121_W1111_X1110_A01](runs/E2_SJTL_1121_W1111_X1110_A01/) |
+| E2_SJTL_1121_W1111_X1111 | [E2_SJTL_1121_W1111_X1111_A01](runs/E2_SJTL_1121_W1111_X1111_A01/) |
+| E2_SJTL_1211_W1111_X1110 | [E2_SJTL_1211_W1111_X1110_A01](runs/E2_SJTL_1211_W1111_X1110_A01/) |
+| E2_SJTL_1211_W1111_X1111 | [E2_SJTL_1211_W1111_X1111_A01](runs/E2_SJTL_1211_W1111_X1111_A01/) |
+| E2_SJTL_1221_W1111_X1110 | [E2_SJTL_1221_W1111_X1110_A01](runs/E2_SJTL_1221_W1111_X1110_A01/) |
+| E2_SJTL_1221_W1111_X1111 | [E2_SJTL_1221_W1111_X1111_A01](runs/E2_SJTL_1221_W1111_X1111_A01/) |
+| E2_SJTL_1222_W1111_X1110 | [E2_SJTL_1222_W1111_X1110_A01](runs/E2_SJTL_1222_W1111_X1110_A01/) |
+| E2_SJTL_1222_W1111_X1111 | [E2_SJTL_1222_W1111_X1111_A01](runs/E2_SJTL_1222_W1111_X1111_A01/) |
+
+## 手动操作
+
+ZIP 内含固定哈希的 Linux x86-64 JoSIM 和既有绘图脚本。使用 Python 3.11 或更新版，并安装 NumPy、pandas、Plotly。解包后执行 `chmod +x fixture/josim-cli runs/*/run.sh`。可以对任一登记目录运行 `bash runs/<run-id>/run.sh --check` 校验冻结输入。手动重放可使用相同命令附带 `--new-attempt A02` 代替 `--check`，生成一个独立 attempt。科研审阅状态为 AWAITING_SCIENTIFIC_REVIEW。

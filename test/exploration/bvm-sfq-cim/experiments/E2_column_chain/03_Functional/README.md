@@ -6,3 +6,7 @@
 - [原始预注册矩阵](FUNCTIONAL_MATRIX.csv)
 - [28 组 STANDARD 执行记录](functional_standard/RESULT_BRIEF.md)
 - [4 组 DEBUG 执行记录](timing_100ps/RESULT_BRIEF.md)
+
+## 混合权重
+
+- [1211 混合权重 16 例](mixed_weight/README.md)

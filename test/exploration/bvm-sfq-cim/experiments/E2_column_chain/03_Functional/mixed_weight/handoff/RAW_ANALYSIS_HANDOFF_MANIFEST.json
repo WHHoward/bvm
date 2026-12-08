@@ -1,0 +1,3739 @@
+{
+  "schema": "cim-raw-analysis-handoff-v1",
+  "archive_profile": "RAW_ANALYSIS_ONLY",
+  "experiment_id": "bvm-sfq-cim-e2-mixed-weight",
+  "repository_url": "https://github.com/WHHoward/bvm",
+  "github_commit": "00f7bce3319e8071fe22d06662a116e9c55f4064",
+  "experiment_repository_path": "test/exploration/bvm-sfq-cim/experiments/E2_column_chain/03_Functional/mixed_weight",
+  "archive_name": "bvm-sfq-cim-e2-mixed-weight_raw_analysis.zip",
+  "runs": {
+    "SJTL1211_W0000_X1111_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W0000_X1111_A01",
+      "configuration": {
+        "WEIGHTS": "0000",
+        "SELECTION": "1111",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W0000_X1111_A01/raw.csv",
+        "bytes": 3745448,
+        "sha256": "468a19d9e36279e3e10f6cecc3b2d59923de31f3938445a249ddda8d1e06a4b0",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W0000_X1111_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W0000_X1111_A01/manifest.json",
+        "sha256": "f72107d0f634487a5bd3b153676a52cac72226c7b54b01e33f485e07fbc2450c"
+      }
+    },
+    "SJTL1211_W1000_X1111_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W1000_X1111_A01",
+      "configuration": {
+        "WEIGHTS": "1000",
+        "SELECTION": "1111",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W1000_X1111_A01/raw.csv",
+        "bytes": 3732007,
+        "sha256": "bde5647b0e9ad94f88e46b3758ceac96c9caa0d2d7c64ee6791b8c4308c80111",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W1000_X1111_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W1000_X1111_A01/manifest.json",
+        "sha256": "badcf044ddd6c46d31c816ce0589740de38030b85210192a74652b3e9bb14ed1"
+      }
+    },
+    "SJTL1211_W0100_X1111_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W0100_X1111_A01",
+      "configuration": {
+        "WEIGHTS": "0100",
+        "SELECTION": "1111",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W0100_X1111_A01/raw.csv",
+        "bytes": 3730687,
+        "sha256": "a30ceba9b0a713d66e2e91f06dfd331bb66a7e127abf2747a37ecab83d1fbbb8",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W0100_X1111_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W0100_X1111_A01/manifest.json",
+        "sha256": "6062c2b7d219a5f10c2476ef36eeb9891d546ae86ab33857a644af92bf1f37fe"
+      }
+    },
+    "SJTL1211_W0010_X1111_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W0010_X1111_A01",
+      "configuration": {
+        "WEIGHTS": "0010",
+        "SELECTION": "1111",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W0010_X1111_A01/raw.csv",
+        "bytes": 3730385,
+        "sha256": "ddc28e24d30dbda828fc72f08a46c8ca66626c2ba4791cec3d0a9a3ebe5ed4d7",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W0010_X1111_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W0010_X1111_A01/manifest.json",
+        "sha256": "8473ecf2b8dc99bdb4c79a8098efd70e02301dfad5d5ae6495ede4f69035a21e"
+      }
+    },
+    "SJTL1211_W0001_X1111_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W0001_X1111_A01",
+      "configuration": {
+        "WEIGHTS": "0001",
+        "SELECTION": "1111",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W0001_X1111_A01/raw.csv",
+        "bytes": 3730184,
+        "sha256": "e24d1d04faa98a83495aae7288184baaaa0027845d57d38bad0c0d8a3208fc7c",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W0001_X1111_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W0001_X1111_A01/manifest.json",
+        "sha256": "5d67fe29255c612f2d4ac4be1356753791ed8de00500b077f0eb5609d7fc72f0"
+      }
+    },
+    "SJTL1211_W1100_X1111_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W1100_X1111_A01",
+      "configuration": {
+        "WEIGHTS": "1100",
+        "SELECTION": "1111",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W1100_X1111_A01/raw.csv",
+        "bytes": 3721318,
+        "sha256": "277105ccefba94e58b821a4a6dde9ecb08068843b0ccebc25a9fb024856939d5",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W1100_X1111_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W1100_X1111_A01/manifest.json",
+        "sha256": "98a2e0159a4627f9fd9075050d3603806a971822ab1cee09845c1c8a348be93c"
+      }
+    },
+    "SJTL1211_W0011_X1111_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W0011_X1111_A01",
+      "configuration": {
+        "WEIGHTS": "0011",
+        "SELECTION": "1111",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W0011_X1111_A01/raw.csv",
+        "bytes": 3720215,
+        "sha256": "8ec101772741fa5f6e6aa09de30971b3fdc7f6b1b99487a285279bafb688710a",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W0011_X1111_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W0011_X1111_A01/manifest.json",
+        "sha256": "c85796f57392e63e51bc9b24c388874299012cbe2a18da4e09f8da2db6467f1f"
+      }
+    },
+    "SJTL1211_W1010_X1111_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W1010_X1111_A01",
+      "configuration": {
+        "WEIGHTS": "1010",
+        "SELECTION": "1111",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W1010_X1111_A01/raw.csv",
+        "bytes": 3721330,
+        "sha256": "032f3bad75243ce8e15f514d5121e419e97ef606bb55f3b897a356bca06fcc56",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W1010_X1111_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W1010_X1111_A01/manifest.json",
+        "sha256": "5d27095879b7e8d729e595b47ded3daae9047f5ae86374884fd2ba4b0d57adeb"
+      }
+    },
+    "SJTL1211_W0101_X1111_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W0101_X1111_A01",
+      "configuration": {
+        "WEIGHTS": "0101",
+        "SELECTION": "1111",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W0101_X1111_A01/raw.csv",
+        "bytes": 3719632,
+        "sha256": "b46622e7038ae76dfa141bfb33906d1036728d4fa9b9021444bb892fe0ac0a48",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W0101_X1111_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W0101_X1111_A01/manifest.json",
+        "sha256": "89ec192d2c80836f0d75bfc257e5912accda3f0094376a44a1084929744d05dd"
+      }
+    },
+    "SJTL1211_W1110_X1111_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W1110_X1111_A01",
+      "configuration": {
+        "WEIGHTS": "1110",
+        "SELECTION": "1111",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W1110_X1111_A01/raw.csv",
+        "bytes": 3711106,
+        "sha256": "9d9a85c9eb1b1fc3efd65cc6eebe90b6654dc6c154a4604bfec0d6273fb5c01e",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W1110_X1111_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W1110_X1111_A01/manifest.json",
+        "sha256": "9dbeae7790bae7471fe1b59139da1114754f3fb4e76c56737596dbe93af4e95a"
+      }
+    },
+    "SJTL1211_W0111_X1111_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W0111_X1111_A01",
+      "configuration": {
+        "WEIGHTS": "0111",
+        "SELECTION": "1111",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W0111_X1111_A01/raw.csv",
+        "bytes": 3710141,
+        "sha256": "67598e67e6ccf0404e5afc443e23d195eb109a9359e18c61185f93d9e2bb4c44",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W0111_X1111_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W0111_X1111_A01/manifest.json",
+        "sha256": "a78cc0b3fd419a76f83a61a15ab0f725bfa67325e3d794cbeb342af0f7c449aa"
+      }
+    },
+    "SJTL1211_W1010_X0101_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W1010_X0101_A01",
+      "configuration": {
+        "WEIGHTS": "1010",
+        "SELECTION": "0101",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W1010_X0101_A01/raw.csv",
+        "bytes": 3728060,
+        "sha256": "395997fb17e0e1ef26e0583e99e030b60d36c510b977f286d511a78a17276b48",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W1010_X0101_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W1010_X0101_A01/manifest.json",
+        "sha256": "6f42634fd456b594c1fb3ff84c006d2f544a764ffed50ad61f91be9a61fd7552"
+      }
+    },
+    "SJTL1211_W0101_X1010_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W0101_X1010_A01",
+      "configuration": {
+        "WEIGHTS": "0101",
+        "SELECTION": "1010",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W0101_X1010_A01/raw.csv",
+        "bytes": 3727142,
+        "sha256": "79ceed8c8014a166c9133d87e48093bf406e898395e1b37eaa9f2cab3f113141",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W0101_X1010_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W0101_X1010_A01/manifest.json",
+        "sha256": "bcdb90dab3abc715f421b40cdb0cb09ad6fe142269f391b804a7ab9a9fc65f4e"
+      }
+    },
+    "SJTL1211_W1010_X1010_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W1010_X1010_A01",
+      "configuration": {
+        "WEIGHTS": "1010",
+        "SELECTION": "1010",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W1010_X1010_A01/raw.csv",
+        "bytes": 3719688,
+        "sha256": "b7be398d4d9da75229fd7ae930d5e63cfbb86b42f4fdb0fbfd72f361a827a308",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W1010_X1010_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W1010_X1010_A01/manifest.json",
+        "sha256": "6ad57642bdf402a0856558635f81483a87ffeab8fbdda49ba475fb3485ff93ad"
+      }
+    },
+    "SJTL1211_W0101_X0101_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W0101_X0101_A01",
+      "configuration": {
+        "WEIGHTS": "0101",
+        "SELECTION": "0101",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W0101_X0101_A01/raw.csv",
+        "bytes": 3718778,
+        "sha256": "ef0332ae431161a2d85a21282800a11f681c24a0c6d065c7bc9d9e7844a7c134",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W0101_X0101_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W0101_X0101_A01/manifest.json",
+        "sha256": "560a782bc73413ffaaf929819e2b90501ad07719e2d453ea90a2d1f5f0920fda"
+      }
+    },
+    "SJTL1211_W1010_X1100_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/SJTL1211_W1010_X1100_A01",
+      "configuration": {
+        "WEIGHTS": "1010",
+        "SELECTION": "1100",
+        "SJTL_COUNTS": "1,2,1,1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "STANDARD"
+      },
+      "raw": {
+        "member_path": "runs/SJTL1211_W1010_X1100_A01/raw.csv",
+        "bytes": 3720664,
+        "sha256": "46c2e263172262d0be9b9d30f5378045100295e0cb512f6feb9415390bd2dcfc",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/SJTL1211_W1010_X1100_A01/probe_manifest.csv",
+        "sha256": "ef2fbf9a92518f188ca53b8c3580d85a4edf4c0345c2b9bc8a121759f10a3c3b",
+        "signals": [
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "C0 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "C0 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "MERGE_0",
+            "unit": "A",
+            "role": "C0 QB output"
+          },
+          {
+            "signal": "V(MERGE_0)",
+            "positive_from": "MERGE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C0 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_0)",
+            "positive_from": "1|XSJTL_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C0 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_0)",
+            "positive_from": "2|XCB_0",
+            "negative_to": "3|XCB_0",
+            "unit": "rad",
+            "role": "C0 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_1)",
+            "positive_from": "SE_1",
+            "negative_to": "14|XBVM_1",
+            "unit": "A",
+            "role": "C1 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_1)",
+            "positive_from": "2|XBVM_1",
+            "negative_to": "3|XBVM_1",
+            "unit": "A",
+            "role": "C1 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_1)",
+            "positive_from": "4|XBQ_1",
+            "negative_to": "MERGE_1",
+            "unit": "A",
+            "role": "C1 QB output"
+          },
+          {
+            "signal": "V(MERGE_1)",
+            "positive_from": "MERGE_1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C1 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1)",
+            "positive_from": "1|XSJTL_1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_1)",
+            "positive_from": "2|XCB_1",
+            "negative_to": "3|XCB_1",
+            "unit": "rad",
+            "role": "C1 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_2)",
+            "positive_from": "SE_2",
+            "negative_to": "14|XBVM_2",
+            "unit": "A",
+            "role": "C2 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_2)",
+            "positive_from": "2|XBVM_2",
+            "negative_to": "3|XBVM_2",
+            "unit": "A",
+            "role": "C2 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_2)",
+            "positive_from": "4|XBQ_2",
+            "negative_to": "MERGE_2",
+            "unit": "A",
+            "role": "C2 QB output"
+          },
+          {
+            "signal": "V(MERGE_2)",
+            "positive_from": "MERGE_2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C2 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_2)",
+            "positive_from": "1|XSJTL_2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C2 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_2)",
+            "positive_from": "2|XCB_2",
+            "negative_to": "3|XCB_2",
+            "unit": "rad",
+            "role": "C2 CB BJ2"
+          },
+          {
+            "signal": "I(R_SE|XBVM_3)",
+            "positive_from": "SE_3",
+            "negative_to": "14|XBVM_3",
+            "unit": "A",
+            "role": "C3 SE input branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_3)",
+            "positive_from": "2|XBVM_3",
+            "negative_to": "3|XBVM_3",
+            "unit": "A",
+            "role": "C3 S-loop branch"
+          },
+          {
+            "signal": "I(L3|XBQ_3)",
+            "positive_from": "4|XBQ_3",
+            "negative_to": "MERGE_3",
+            "unit": "A",
+            "role": "C3 QB output"
+          },
+          {
+            "signal": "V(MERGE_3)",
+            "positive_from": "MERGE_3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "C3 QB output / sJTL IN"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_3)",
+            "positive_from": "1|XSJTL_3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C3 sJTL BJ1"
+          },
+          {
+            "signal": "P(BJ2|XCB_3)",
+            "positive_from": "2|XCB_3",
+            "negative_to": "3|XCB_3",
+            "unit": "rad",
+            "role": "C3 CB BJ2"
+          },
+          {
+            "signal": "I(R_TERM)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "terminal load"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "final column output / last CB OUT"
+          },
+          {
+            "signal": "P(BJ1|XSJTL_1_S2)",
+            "positive_from": "1|XSJTL_1_S2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "C1 sJTL 2 BJ1 phase"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/SJTL1211_W1010_X1100_A01/manifest.json",
+        "sha256": "649a22226772a2af1407415077faae64d66f5da715f1d79c2b1adbbed6e7e61c"
+      }
+    }
+  }
+}

@@ -15,3 +15,5 @@ E1 与 E2 初始共用同一文件 ID。旧回执保存在原目录，现行路�
 100 ps DEBUG 批次含 4 例。 [Drive ZIP](https://drive.google.com/file/d/10Ssx3iM370b_5tBVQFNBwdWJ9lmvncra/view?usp=drivesdk) · [归档回执](experiments/E2_column_chain/03_Functional/timing_100ps/handoff/archive_receipt.json)
 
 E2 单列功能矩阵已覆盖全部 32 个组合。 [逐工况证据索引](experiments/E2_column_chain/03_Functional/FUNCTIONAL_EVIDENCE.md) · [28 例 STANDARD 归档回执](experiments/E2_column_chain/03_Functional/functional_standard/handoff/archive_receipt.json)
+
+E2 混合权重 16 例已交付。 [混合权重索引](experiments/E2_column_chain/03_Functional/mixed_weight/README.md) · [RAW_ANALYSIS_ONLY Drive ZIP](https://drive.google.com/file/d/11bCQQtYEvIiF5K17nRRVDvjFZuIZtKoN/view?usp=drivesdk)

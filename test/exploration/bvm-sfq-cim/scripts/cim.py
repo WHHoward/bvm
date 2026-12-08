@@ -42,6 +42,7 @@ SE_NETWORK_CHANGES = {
 }
 SHARED_ROW_KEYS = ("SE_ROW_CURRENT", "SE_PULSE_PROFILE")
 SHARED_ROW_PULSES = {"P1": ("420", 9), "P2": ("440", 5), "SILENT": ("0", None)}
+CURRENT_MARGIN_PROFILE = "P2_MARGIN"
 GATING_LAYOUT = "E1_READ_GATING"
 GATING_KEYS = ("BVM_VARIANT", "WL_READ", "SE_READ")
 READ_JUNCTION_KEY = "READ_JUNCTION_VARIANT"
@@ -56,6 +57,7 @@ RUN_ID = re.compile(
     r"(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})(?:_SE[1-9][0-9]*)?"
     r"|E3_SHARED1X4_(?:4JJ|5JJ)_(?:P1|P2|SILENT)_W[01]{4}"
     r"|E3_SHARED1X4_5JJ_(?:L[12]|J[12]|D[12]|R1|C[123])_P2_W[01]{4}"
+    r"|E3_SHARED1X4_5JJ_(?:V9|L2|C[123])_P2_SE(?:420|440|460)_W[01]{4}"
     r"|E1_GATING_(?:4JJ(?:_B[123])?|5JJ)_W[01]_WL[01]_SE[01](?:_WLA[0-9]+(?:p[0-9]+)?_SEA[0-9]+(?:p[0-9]+)?)?(?:_SEH[357])?)_A[0-9]{2,}"
 )
 FIELDS = ("signal", "positive_from", "negative_to", "unit", "role")
@@ -150,13 +152,21 @@ def read_config(path):
         check(config["BVM_VARIANT"] in {"4JJ", "5JJ"} and config["PROBE_PROFILE"] == "STANDARD",
               "shared-row baseline needs a frozen BVM variant and STANDARD probes")
         mode = config["SE_PULSE_PROFILE"]
-        check(mode in SHARED_ROW_PULSES and config["SE_ROW_CURRENT"] == SHARED_ROW_PULSES[mode][0],
-              "invalid shared-row profile/current combination")
-        weights = {"1010"} if mode == "SILENT" else {"0000", "1000", "1100", "1010", "1110", "1111"}
-        if SE_NETWORK_KEY in config:
-            check(config[SE_NETWORK_KEY] in SE_NETWORK_CHANGES and config["BVM_VARIANT"] == "5JJ" and mode == "P2",
-                  "SE network candidate requires frozen 5JJ/P2 and a registered version")
-            weights = {"0000", "1000", "1110", "1111"}
+        if mode == CURRENT_MARGIN_PROFILE:
+            current = config["SE_ROW_CURRENT"]
+            variant = config.get(SE_NETWORK_KEY)
+            check(config["BVM_VARIANT"] == "5JJ" and variant in {None, "L2", "C1", "C2", "C3"}
+                  and current in {"420", "440", "460"}, "invalid frozen version or current for P2 margin")
+            check(current != "440" or variant is not None, "original V9 already has a 440 uA baseline")
+            weights = {"1100"} if current == "440" else {"0000", "1000", "1100", "1110", "1111"}
+        else:
+            check(mode in SHARED_ROW_PULSES and config["SE_ROW_CURRENT"] == SHARED_ROW_PULSES[mode][0],
+                  "invalid shared-row profile/current combination")
+            weights = {"1010"} if mode == "SILENT" else {"0000", "1000", "1100", "1010", "1110", "1111"}
+            if SE_NETWORK_KEY in config:
+                check(config[SE_NETWORK_KEY] in SE_NETWORK_CHANGES and config["BVM_VARIANT"] == "5JJ" and mode == "P2",
+                      "SE network candidate requires frozen 5JJ/P2 and a registered version")
+                weights = {"0000", "1000", "1110", "1111"}
         check(config["WEIGHTS"] in weights, "unregistered shared-row weight")
     elif config.get("LAYOUT") == GATING_LAYOUT:
         required = (set(ENV_KEYS) - {"SELECTION", "SJTL_COUNTS"}) | {"LAYOUT", *GATING_KEYS}
@@ -191,6 +201,10 @@ def read_config(path):
 def run_name(config, attempt):
     check(re.fullmatch(r"A[0-9]{2,}", attempt), "attempt must be A01, A02, ...")
     if config.get("LAYOUT") == SHARED_ROW_LAYOUT:
+        if config["SE_PULSE_PROFILE"] == CURRENT_MARGIN_PROFILE:
+            version = config.get(SE_NETWORK_KEY, "V9")
+            return (f"E3_SHARED1X4_5JJ_{version}_P2_SE{config['SE_ROW_CURRENT']}"
+                    f"_W{config['WEIGHTS']}_{attempt}")
         label = config["BVM_VARIANT"]
         if SE_NETWORK_KEY in config:
             label += "_" + config[SE_NETWORK_KEY]
@@ -475,6 +489,11 @@ def render_gating(config):
     return {**{name: text.encode() for name, text in files.items()}, **frozen}, signals
 
 
+def se_network_source_path(variant):
+    stage = "03_Combined_Optimization" if variant in {"C1", "C2", "C3"} else "02_Input_Network_Optimization"
+    return SE_NETWORK_ROOT / stage / "sources" / f"{variant}.cir"
+
+
 def expected_se_network_source(original, variant):
     expected = original
     for change in SE_NETWORK_CHANGES[variant]:
@@ -489,11 +508,11 @@ def render_shared_row(config):
     # Reuse the E1 byte-verified source selection and physical pin names.
     single, _ = render_gating(dict(config, WEIGHTS="0", WL_READ="0", SE_READ="0"))
     sources = {k: v for k, v in single.items() if k.startswith("sources_frozen/")}
+    margin = config["SE_PULSE_PROFILE"] == CURRENT_MARGIN_PROFILE
     if SE_NETWORK_KEY in config:
         variant = config[SE_NETWORK_KEY]
         bvm_source = "sources_frozen/01_bvm_cell_0923.cir"
-        stage = "03_Combined_Optimization" if variant in {"C1", "C2", "C3"} else "02_Input_Network_Optimization"
-        path = SE_NETWORK_ROOT / stage / "sources" / f"{variant}.cir"
+        path = se_network_source_path(variant)
         actual = path.read_bytes()
         check(actual == expected_se_network_source(sources[bvm_source], variant),
               f"unapproved change in SE-network candidate: {path}")
@@ -533,10 +552,13 @@ def render_shared_row(config):
                 if "|" in node:
                     return node[:-1] + str(col)
                 return node
-            probes.append(dict(row, signal=f"{expr}({device}|{instance[:-1]}{col})",
+            target = instance[:-1] + str(col)
+            role = row["role"].replace(instance, target) if margin else row["role"]
+            probes.append(dict(row, signal=f"{expr}({device}|{target})",
                                positive_from=endpoint(row["positive_from"]),
-                               negative_to=endpoint(row["negative_to"])))
-    amplitude, hold = SHARED_ROW_PULSES[config["SE_PULSE_PROFILE"]]
+                               negative_to=endpoint(row["negative_to"]), role=role))
+    _, hold = SHARED_ROW_PULSES["P2" if margin else config["SE_PULSE_PROFILE"]]
+    amplitude = config["SE_ROW_CURRENT"]
     events = [] if hold is None else [(read, f"{amplitude}u")]
     stimulus.append(pwl("SE", "ROW", events, stop, hold_ps=hold or DEFAULT_PULSE_HOLD_PS))
     for fields in (("V(SE_ROW)", "SE_ROW", "0", "V", "shared SE bus voltage relative to ground"),

@@ -12,7 +12,8 @@ import tempfile
 import zipfile
 
 import yaml
-from cim import ROOT, REPO, RUN_ID, SOURCE, V9_BVM, V9_TEMPLATE, check, check_frozen, load, read_config, sha, write
+from cim import (ROOT, REPO, RUN_ID, SOURCE, V9_BVM, V9_TEMPLATE, check, check_frozen,
+                 load, read_config, se_network_source_path, sha, write)
 
 
 PROFILE = "RAW_ANALYSIS_ONLY"
@@ -99,7 +100,7 @@ def run_record(batch, entry):
         tracked.add(candidate)
     if "SE_NETWORK_VARIANT" in cfg:
         variant = cfg["SE_NETWORK_VARIANT"]
-        candidate = batch / "sources" / f"{variant}.cir"
+        candidate = se_network_source_path(variant)
         candidate_digest = frozen["sources_frozen/01_bvm_cell_0923.cir"]
         check(entry.get("source_version") == variant and candidate.is_file()
               and candidate.relative_to(ROOT).as_posix() == entry.get("source_file")

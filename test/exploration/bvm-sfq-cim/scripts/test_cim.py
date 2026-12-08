@@ -93,6 +93,21 @@ class ReadScheduleTest(unittest.TestCase):
                 self.assertEqual(probes[f"I(R_SE|XBVM_{row}_C{col})"]["positive_from"], f"SE_R{row}")
         self.assertIsNotNone(RUN_ID.fullmatch(run_name(config, "A01")))
 
+    def test_p2_margin_reuses_frozen_source_and_corrects_probe_role(self):
+        old = ROOT / "runs/E3_SHARED1X4_5JJ_C2_P2_W1000_A01"
+        cfg, signals, initial = check_frozen(old)
+        cfg.update(SE_PULSE_PROFILE="P2_MARGIN", SE_ROW_CURRENT="420")
+        files, rendered_signals = render(cfg)
+        self.assertEqual(rendered_signals, signals)
+        self.assertEqual(files["sources_frozen/01_bvm_cell_0923.cir"],
+                         (old / "sources_frozen/01_bvm_cell_0923.cir").read_bytes())
+        self.assertIn(b"50p 0 51p 420u 56p 420u 57p 0", files["stimulus.inc"])
+        self.assertEqual(run_name(cfg, "A01"), "E3_SHARED1X4_5JJ_C2_P2_SE420_W1000_A01")
+        probes = {p["signal"]: p for p in csv.DictReader(io.StringIO(files["probe_manifest.csv"].decode()))}
+        self.assertEqual(probes["P(BJ2|XBQ_2)"]["role"], "XBQ_2 junction BJ2")
+        self.assertEqual(probes["P(B_SE|XBVM_3)"]["negative_to"], "SE_IN|XBVM_3")
+        self.assertEqual(check_frozen(old)[2], initial)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,581 @@
+id: bvm-sfq-cim-e3-1x4-se-current-margin
+stage: E3.04.04
+archive_profile: RAW_ANALYSIS_ONLY
+experiment_risk_level: NORMAL
+research_tier: Exploration
+base_commit: 8d5e7492cd2dc905753452b366352c14a7987b6e
+frozen_versions:
+  V9:
+    path: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+    sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  L2:
+    path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir
+    sha256: 54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964
+  C1:
+    path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+    sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  C2:
+    path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+    sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  C3:
+    path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+    sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+common_frozen_sources:
+  sources_frozen/00_jjmit.cir:
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir
+    sha256: 19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336
+  sources_frozen/02_BQ_0928.cir:
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir
+    sha256: 82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a
+existing_440ua_references:
+- version: C1
+  weight: '0000'
+  run: E3_SHARED1X4_5JJ_C1_P2_W0000_A01
+- version: C1
+  weight: '1000'
+  run: E3_SHARED1X4_5JJ_C1_P2_W1000_A01
+- version: C1
+  weight: '1110'
+  run: E3_SHARED1X4_5JJ_C1_P2_W1110_A01
+- version: C1
+  weight: '1111'
+  run: E3_SHARED1X4_5JJ_C1_P2_W1111_A01
+- version: C2
+  weight: '0000'
+  run: E3_SHARED1X4_5JJ_C2_P2_W0000_A01
+- version: C2
+  weight: '1000'
+  run: E3_SHARED1X4_5JJ_C2_P2_W1000_A01
+- version: C2
+  weight: '1110'
+  run: E3_SHARED1X4_5JJ_C2_P2_W1110_A01
+- version: C2
+  weight: '1111'
+  run: E3_SHARED1X4_5JJ_C2_P2_W1111_A01
+- version: C3
+  weight: '0000'
+  run: E3_SHARED1X4_5JJ_C3_P2_W0000_A01
+- version: C3
+  weight: '1000'
+  run: E3_SHARED1X4_5JJ_C3_P2_W1000_A01
+- version: C3
+  weight: '1110'
+  run: E3_SHARED1X4_5JJ_C3_P2_W1110_A01
+- version: C3
+  weight: '1111'
+  run: E3_SHARED1X4_5JJ_C3_P2_W1111_A01
+- version: L2
+  weight: '0000'
+  run: E3_SHARED1X4_5JJ_L2_P2_W0000_A01
+- version: L2
+  weight: '1000'
+  run: E3_SHARED1X4_5JJ_L2_P2_W1000_A01
+- version: L2
+  weight: '1110'
+  run: E3_SHARED1X4_5JJ_L2_P2_W1110_A01
+- version: L2
+  weight: '1111'
+  run: E3_SHARED1X4_5JJ_L2_P2_W1111_A01
+- version: V9
+  weight: '0000'
+  run: E3_SHARED1X4_5JJ_P2_W0000_A01
+- version: V9
+  weight: '1000'
+  run: E3_SHARED1X4_5JJ_P2_W1000_A01
+- version: V9
+  weight: '1100'
+  run: E3_SHARED1X4_5JJ_P2_W1100_A01
+- version: V9
+  weight: '1110'
+  run: E3_SHARED1X4_5JJ_P2_W1110_A01
+- version: V9
+  weight: '1111'
+  run: E3_SHARED1X4_5JJ_P2_W1111_A01
+se_source_pwl_abs_tolerance_A: 1.0e-09
+run_matrix:
+- id: E3_SHARED1X4_5JJ_V9_P2_SE420_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE420_W0000.env
+  weight: '0000'
+  se_row_current_ua: 420
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE420_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE420_W1000.env
+  weight: '1000'
+  se_row_current_ua: 420
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE420_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE420_W1100.env
+  weight: '1100'
+  se_row_current_ua: 420
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE420_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE420_W1110.env
+  weight: '1110'
+  se_row_current_ua: 420
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE420_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE420_W1111.env
+  weight: '1111'
+  se_row_current_ua: 420
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_L2_P2_SE420_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_L2_P2_SE420_W0000.env
+  weight: '0000'
+  se_row_current_ua: 420
+  source_version: L2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir
+  source_sha256: 54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_L2_P2_SE420_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_L2_P2_SE420_W1000.env
+  weight: '1000'
+  se_row_current_ua: 420
+  source_version: L2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir
+  source_sha256: 54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_L2_P2_SE420_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_L2_P2_SE420_W1100.env
+  weight: '1100'
+  se_row_current_ua: 420
+  source_version: L2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir
+  source_sha256: 54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_L2_P2_SE420_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_L2_P2_SE420_W1110.env
+  weight: '1110'
+  se_row_current_ua: 420
+  source_version: L2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir
+  source_sha256: 54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_L2_P2_SE420_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_L2_P2_SE420_W1111.env
+  weight: '1111'
+  se_row_current_ua: 420
+  source_version: L2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir
+  source_sha256: 54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE420_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE420_W0000.env
+  weight: '0000'
+  se_row_current_ua: 420
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE420_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE420_W1000.env
+  weight: '1000'
+  se_row_current_ua: 420
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE420_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE420_W1100.env
+  weight: '1100'
+  se_row_current_ua: 420
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE420_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE420_W1110.env
+  weight: '1110'
+  se_row_current_ua: 420
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE420_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE420_W1111.env
+  weight: '1111'
+  se_row_current_ua: 420
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE420_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE420_W0000.env
+  weight: '0000'
+  se_row_current_ua: 420
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE420_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE420_W1000.env
+  weight: '1000'
+  se_row_current_ua: 420
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE420_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE420_W1100.env
+  weight: '1100'
+  se_row_current_ua: 420
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE420_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE420_W1110.env
+  weight: '1110'
+  se_row_current_ua: 420
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE420_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE420_W1111.env
+  weight: '1111'
+  se_row_current_ua: 420
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C3_P2_SE420_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_SE420_W0000.env
+  weight: '0000'
+  se_row_current_ua: 420
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C3_P2_SE420_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_SE420_W1000.env
+  weight: '1000'
+  se_row_current_ua: 420
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C3_P2_SE420_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_SE420_W1100.env
+  weight: '1100'
+  se_row_current_ua: 420
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C3_P2_SE420_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_SE420_W1110.env
+  weight: '1110'
+  se_row_current_ua: 420
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C3_P2_SE420_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_SE420_W1111.env
+  weight: '1111'
+  se_row_current_ua: 420
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 420u 56p 420u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE460_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE460_W0000.env
+  weight: '0000'
+  se_row_current_ua: 460
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE460_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE460_W1000.env
+  weight: '1000'
+  se_row_current_ua: 460
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE460_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE460_W1100.env
+  weight: '1100'
+  se_row_current_ua: 460
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE460_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE460_W1110.env
+  weight: '1110'
+  se_row_current_ua: 460
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_V9_P2_SE460_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_V9_P2_SE460_W1111.env
+  weight: '1111'
+  se_row_current_ua: 460
+  source_version: V9
+  source_file: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+  source_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_L2_P2_SE460_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_L2_P2_SE460_W0000.env
+  weight: '0000'
+  se_row_current_ua: 460
+  source_version: L2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir
+  source_sha256: 54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_L2_P2_SE460_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_L2_P2_SE460_W1000.env
+  weight: '1000'
+  se_row_current_ua: 460
+  source_version: L2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir
+  source_sha256: 54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_L2_P2_SE460_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_L2_P2_SE460_W1100.env
+  weight: '1100'
+  se_row_current_ua: 460
+  source_version: L2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir
+  source_sha256: 54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_L2_P2_SE460_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_L2_P2_SE460_W1110.env
+  weight: '1110'
+  se_row_current_ua: 460
+  source_version: L2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir
+  source_sha256: 54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_L2_P2_SE460_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_L2_P2_SE460_W1111.env
+  weight: '1111'
+  se_row_current_ua: 460
+  source_version: L2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir
+  source_sha256: 54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE460_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE460_W0000.env
+  weight: '0000'
+  se_row_current_ua: 460
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE460_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE460_W1000.env
+  weight: '1000'
+  se_row_current_ua: 460
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE460_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE460_W1100.env
+  weight: '1100'
+  se_row_current_ua: 460
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE460_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE460_W1110.env
+  weight: '1110'
+  se_row_current_ua: 460
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE460_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE460_W1111.env
+  weight: '1111'
+  se_row_current_ua: 460
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE460_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE460_W0000.env
+  weight: '0000'
+  se_row_current_ua: 460
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE460_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE460_W1000.env
+  weight: '1000'
+  se_row_current_ua: 460
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE460_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE460_W1100.env
+  weight: '1100'
+  se_row_current_ua: 460
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE460_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE460_W1110.env
+  weight: '1110'
+  se_row_current_ua: 460
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE460_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE460_W1111.env
+  weight: '1111'
+  se_row_current_ua: 460
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C3_P2_SE460_W0000_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_SE460_W0000.env
+  weight: '0000'
+  se_row_current_ua: 460
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W0000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C3_P2_SE460_W1000_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_SE460_W1000.env
+  weight: '1000'
+  se_row_current_ua: 460
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1000_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C3_P2_SE460_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_SE460_W1100.env
+  weight: '1100'
+  se_row_current_ua: 460
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C3_P2_SE460_W1110_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_SE460_W1110.env
+  weight: '1110'
+  se_row_current_ua: 460
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1110_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C3_P2_SE460_W1111_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_SE460_W1111.env
+  weight: '1111'
+  se_row_current_ua: 460
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1111_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 460u 56p 460u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_L2_P2_SE440_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_L2_P2_SE440_W1100.env
+  weight: '1100'
+  se_row_current_ua: 440
+  source_version: L2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/02_Input_Network_Optimization/sources/L2.cir
+  source_sha256: 54056af58850cdf096ead4dac8f1f85c1283f36ef4a5063025410b3b19797964
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C1_P2_SE440_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_C1_P2_SE440_W1100.env
+  weight: '1100'
+  se_row_current_ua: 440
+  source_version: C1
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C2_P2_SE440_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_C2_P2_SE440_W1100.env
+  weight: '1100'
+  se_row_current_ua: 440
+  source_version: C2
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)
+- id: E3_SHARED1X4_5JJ_C3_P2_SE440_W1100_A01
+  config: configs/E3_SHARED1X4_5JJ_C3_P2_SE440_W1100.env
+  weight: '1100'
+  se_row_current_ua: 440
+  source_version: C3
+  source_file: experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C3.cir
+  source_sha256: 55191ae46819364d6d507bdbd7388a49fe7a453c91f027700873d86ecb732a7f
+  reference_p2_run: E3_SHARED1X4_5JJ_P2_W1100_A01
+  actual_se_pwl: I_SE_ROW 0 SE_ROW PWL(0 0 50p 0 51p 440u 56p 440u 57p 0 100p 0)

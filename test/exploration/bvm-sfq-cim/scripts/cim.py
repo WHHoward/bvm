@@ -20,7 +20,11 @@ ZONE = ZoneInfo("Asia/Shanghai")
 ENV_KEYS = ("WEIGHTS", "SELECTION", "SJTL_COUNTS", "WRITE_START_PS", "FIRST_READ_PS",
             "DT_PS", "STOP_PS", "PROBE_PROFILE")
 MULTI_KEYS = ("READ_INTERVAL_PS", "SELECTION_SEQUENCE")
-RUN_ID = re.compile(r"SJTL[0-9-]+_W[01]{4}_(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})_A[0-9]{2,}")
+ARRAY_LAYOUT = "E3_4X4"
+RUN_ID = re.compile(
+    r"(?:SJTL[0-9-]+_W[01]{4}|E3_SJTL[0-9-]+_W[0-9]{1,2}(?:-[0-9]{1,2}){3})_"
+    r"(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})_A[0-9]{2,}"
+)
 FIELDS = ("signal", "positive_from", "negative_to", "unit", "role")
 FOCUS = [*(f"I(L3|XBQ_{i})" for i in range(4)), "V(OUT)"]
 
@@ -71,14 +75,22 @@ def read_config(path):
         if not line:
             continue
         key, value = line.split("=", 1)
-        check(key in (*ENV_KEYS, *MULTI_KEYS) and key not in config and value, f"invalid or duplicate setting {key}")
+        check(key in (*ENV_KEYS, *MULTI_KEYS, "LAYOUT") and key not in config and value,
+              f"invalid or duplicate setting {key}")
         config[key] = value
     required = set(ENV_KEYS) - {"SELECTION"}
     check(required.issubset(config), f"missing settings: {sorted(required - config.keys())}")
-    mode = set(config) - required
+    mode = set(config) - required - {"LAYOUT"}
     check(mode in ({"SELECTION"}, set(MULTI_KEYS)),
           "set either SELECTION or READ_INTERVAL_PS with SELECTION_SEQUENCE")
-    check(re.fullmatch(r"[01]{4}", config["WEIGHTS"]), "WEIGHTS must contain four bits")
+    if "LAYOUT" in config:
+        check(config["LAYOUT"] == ARRAY_LAYOUT, "unsupported LAYOUT")
+        check(re.fullmatch(r"[0-9]{1,2}(,[0-9]{1,2}){3}", config["WEIGHTS"])
+              and all(int(w) < 16 for w in config["WEIGHTS"].split(",")),
+              "E3 WEIGHTS must contain four decimal values from 0 to 15")
+        check(config["PROBE_PROFILE"] == "STANDARD", "E3 requires the STANDARD array probes")
+    else:
+        check(re.fullmatch(r"[01]{4}", config["WEIGHTS"]), "WEIGHTS must contain four bits")
     if "SELECTION" in config:
         check(re.fullmatch(r"[01]{4}", config["SELECTION"]), "SELECTION must contain four bits")
     else:
@@ -107,7 +119,9 @@ def run_name(config, attempt):
         sequence = config["SELECTION_SEQUENCE"]
         digest = hashlib.sha256(sequence.encode()).hexdigest()[:12]
         suffix = f"R{interval}_N{sequence.count(',') + 1}_S{digest}"
-    return f"SJTL{pattern}_W{config['WEIGHTS']}_{suffix}_{attempt}"
+    prefix = "E3_" if "LAYOUT" in config else ""
+    weights = config["WEIGHTS"].replace(",", "-")
+    return f"{prefix}SJTL{pattern}_W{weights}_{suffix}_{attempt}"
 
 
 def pwl(pin, i, pulses, stop):
@@ -117,7 +131,19 @@ def pwl(pin, i, pulses, stop):
     return f"I_{pin}_{i} 0 {pin}_{i} PWL({' '.join(points)} {stop:f}p 0)"
 
 
-def render(config):
+def encode_config(config):
+    return "".join(f"{key}={config[key]}\n" for key in (*ENV_KEYS, *MULTI_KEYS, "LAYOUT") if key in config)
+
+
+def encode_probes(probes):
+    manifest = io.StringIO()
+    writer = csv.DictWriter(manifest, FIELDS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(probes)
+    return manifest.getvalue()
+
+
+def render_column(config):
     source = load(SOURCE)
     check(all(sha(ROOT / name) == digest for name, digest in source["template_files"].items()), "template hash mismatch")
     counts = [int(n) for n in config["SJTL_COUNTS"].split(",")]
@@ -169,18 +195,14 @@ def render(config):
         read_pulse = [(start, "100u") for start, selection in schedule if selection[i] == "1"]
         for pin, pulses in (("WL", write_pulse + read_pulse), ("BL", write_pulse), ("SE", read_pulse)):
             stimulus.append(pwl(pin, i, pulses, stop))
-    manifest = io.StringIO()
-    writer = csv.DictWriter(manifest, FIELDS, lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(probes)
     multi = "SELECTION_SEQUENCE" in config
     title = "* CIM E2 column continuous read" if multi else "* CIM E2 column single read"
     rendered = {
         "deck.cir": "\n".join([title, *body, f".tran {config['DT_PS']}p {stop:f}p",
                                *(f".print {name}" for name in signals), ".end", ""]),
         "stimulus.inc": "\n".join(stimulus) + "\n",
-        "probe_manifest.csv": manifest.getvalue(),
-        "config.snapshot.env": "".join(f"{key}={config[key]}\n" for key in (*ENV_KEYS, *MULTI_KEYS) if key in config),
+        "probe_manifest.csv": encode_probes(probes),
+        "config.snapshot.env": encode_config(config),
         "plot_signals.txt": "\n".join(FOCUS) + "\n",
         "run.sh": '#!/usr/bin/env bash\nset -euo pipefail\nhere="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"\nexec bash "$here/../../run.sh" --execute "${here##*/}"\n',
     }
@@ -189,6 +211,60 @@ def render(config):
     files = {f"template/{entry['snapshot']}": entry for entry in source["executed_sources"]}
     return {**{name: value.encode() for name, value in rendered.items()},
             **{entry["snapshot"]: (ROOT / name).read_bytes() for name, entry in files.items()}}, signals
+
+
+def render_array(config):
+    weights = [int(value) for value in config["WEIGHTS"].split(",")]
+    column_config = {key: value for key, value in config.items() if key != "LAYOUT"}
+    columns = []
+    for bit in range(4):
+        bits = "".join(str((weight >> bit) & 1) for weight in weights)
+        files, _ = render_column(dict(column_config, WEIGHTS=bits))
+        columns.append(files)
+
+    first_deck = columns[0]["deck.cir"].decode().splitlines()
+    includes = [line for line in first_deck if line.startswith(".include ")]
+    body, stimulus, probes = [], [], []
+    for col, files in enumerate(columns):
+        def in_column(name):
+            return name if name == "0" else f"{name}_C{col}"
+
+        for line in files["deck.cir"].decode().splitlines():
+            if not line or line.startswith(("*", ".include ", ".tran ", ".print ")) or line == ".end":
+                continue
+            name, *nodes, model = line.split()
+            check(name.startswith(("X", "R")), f"unsupported E2 column element: {name}")
+            body.append(" ".join((in_column(name), *map(in_column, nodes), model)))
+        for line in files["stimulus.inc"].decode().splitlines():
+            source, ground, node, pulse = line.split(maxsplit=3)
+            stimulus.append(f"{in_column(source)} {ground} {in_column(node)} {pulse}")
+        for probe in csv.DictReader(io.StringIO(files["probe_manifest.csv"].decode())):
+            signal = probe["signal"]
+            if signal.startswith(("I(L_M2|", "I(L3|", "V(MERGE_")) or signal == "V(OUT)":
+                expr, arg = signal[:-1].split("(")
+                role = f"C{col} {probe['role']}"
+                if arg != "OUT":
+                    row = arg.rsplit("_", 1)[1]
+                    role = f"R{row}C{col} {probe['role'].split(' ', 1)[1]}"
+                probes.append(dict(probe, signal=f"{expr}({in_column(arg)})",
+                                   positive_from=in_column(probe["positive_from"]),
+                                   negative_to=in_column(probe["negative_to"]),
+                                   role=role))
+    signals = [probe["signal"] for probe in probes]
+    focus = [f"V(OUT_C{col})" for col in range(4)]
+    check(len(signals) == len(set(signals)) == 52 and set(focus).issubset(signals), "invalid E3 probe set")
+    tran, = [line for line in first_deck if line.startswith(".tran ")]
+    deck = ["* CIM E3 4x4 independent drive", *includes, *body, tran,
+            *(f".print {signal}" for signal in signals), ".end", ""]
+    return {**columns[0], "deck.cir": "\n".join(deck).encode(),
+            "stimulus.inc": ("\n".join(stimulus) + "\n").encode(),
+            "probe_manifest.csv": encode_probes(probes).encode(),
+            "config.snapshot.env": encode_config(config).encode(),
+            "plot_signals.txt": ("\n".join(focus) + "\n").encode()}, signals
+
+
+def render(config):
+    return render_array(config) if "LAYOUT" in config else render_column(config)
 
 
 def prepare(config_path, attempt):
@@ -323,7 +399,8 @@ def execute(run):
         active_start = next((start for start, pattern in read_schedule(config) if "1" in pattern),
                             Decimal(config["FIRST_READ_PS"]))
         plot_config = {"read_slots": [{"start_ps": float(active_start)}], "timestep_ps": config["DT_PS"]}
-        viz = plotter.plot_and_check(run, plot_config, FOCUS, raw_sha, raw)
+        focus = (run / "plot_signals.txt").read_text().splitlines()
+        viz = plotter.plot_and_check(run, plot_config, focus, raw_sha, raw)
         check(sha(raw_path) == raw_sha, "raw changed during QA")
         manifest = {"mechanical_qa": "PASS", "frozen_sha256": hashes,
               "raw": {**raw, "sha256": raw_sha, "bytes": raw_path.stat().st_size},

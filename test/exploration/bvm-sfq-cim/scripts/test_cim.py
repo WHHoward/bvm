@@ -48,6 +48,24 @@ class ReadScheduleTest(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 self.load_settings(**changes)
 
+    def test_array_uses_lsb_first_columns_and_four_output_plots(self):
+        config = dict(read_config(ROOT / "USER_CASE.env"), LAYOUT="E3_4X4",
+                      WEIGHTS="1,2,4,8", SELECTION="1011")
+        files, signals = render(config)
+        self.assertEqual(len(signals), 52)
+        self.assertEqual(files["plot_signals.txt"].decode().splitlines(),
+                         [f"V(OUT_C{col})" for col in range(4)])
+        self.assertIsNotNone(RUN_ID.fullmatch(run_name(config, "A01")))
+        sources = {line.split()[0]: line for line in files["stimulus.inc"].decode().splitlines()}
+        deck = files["deck.cir"].decode().splitlines()
+        for col in range(4):
+            self.assertIn(f"R_TERM_C{col} OUT_C{col} 0 2", deck)
+            for row in range(4):
+                with self.subTest(row=row, col=col):
+                    expected = "100u" if row == col else "-100u"
+                    self.assertIn(f"16p {expected} 25p {expected}", sources[f"I_BL_{row}_C{col}"])
+                    self.assertEqual("51p 100u" in sources[f"I_SE_{row}_C{col}"], row != 1)
+
 
 if __name__ == "__main__":
     unittest.main()

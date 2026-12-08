@@ -1,6 +1,6 @@
 # BVM-SFQ CIM 实验入口
 
-初始与对照实验、后续阶段和 Drive 归档见 [实验索引](EXPERIMENT_INDEX.md)。本入口执行 E2 单列的单轮及连续多轮读取。E1、E3、E4 和 E5 通过各自目录管理定义与证据。
+初始与对照实验、后续阶段和 Drive 归档见 [实验索引](EXPERIMENT_INDEX.md)。本入口执行 E2 单列与 E3 独立驱动阵列的单轮及连续多轮读取。
 
 `USER_CASE.env` 可配置权重、输入、每级 sJTL 数量、写读起点、步长、终点和 probe profile。四位与级数从左到右对应 C0→C3。默认 sJTL 配置为 1211，1121 保留为备选。默认时序为 15 ps 写入、50 ps 读出、0.01 ps 步长及 100 ps 终点。写入和读出的 1/9/1 ps 边沿与保持以及 2 Ω 端接固定。该默认时序适用于单轮。
 
@@ -9,9 +9,13 @@
 1. 编辑 `USER_CASE.env`，或使用 `--config /path/case.env` 指定单独配置。
 2. `./run.sh --dry-run` 查看网表、PWL 和探针。它不创建运行目录。
 3. `./run.sh --prepare --attempt A01` 写入独立运行目录与冻结哈希。用 `./run.sh --check <RUN_ID>` 校验登记。提交已登记的输入后，用 `./run.sh --execute <RUN_ID>` 执行一次。已有输出时另建 attempt。
-4. `raw.csv` 记录实际网格上的完整通道，`res.html` 默认绘制四路 QB 和 OUT。按需绘图可用仓库的 `scripts/josim-plot2.py`，精确列名见 `probe_manifest.csv`。
+4. `raw.csv` 记录实际网格上的完整通道。E2 的 `res.html` 默认绘制四路 QB 和 OUT，E3 绘制四列 OUT。按需绘图可用仓库的 `scripts/josim-plot2.py`，精确列名见 `probe_manifest.csv`。
 
-`STANDARD` 记录 SE、L_M2、QB、MERGE、sJTL BJ1 和 CB BJ2 相位，以及 OUT 和端接电流。`DEBUG` 保留相应电路的完整诊断表头。两种 profile 的采样均由 JoSIM 决定。
+E2 的 `STANDARD` 记录 SE、L_M2、QB、MERGE、sJTL BJ1 和 CB BJ2 相位，以及 OUT 和端接电流。E2 的 `DEBUG` 保留相应电路的完整诊断表头。采样按 JoSIM 实际存盘网格记录。
+
+## E3 独立驱动阵列
+
+E3 配置使用 `LAYOUT=E3_4X4`、`PROBE_PROFILE=STANDARD`，`WEIGHTS` 按行填入四个 0 至 15 的十进制值。输入位串从左到右为 R0→R3，列 C0→C3 对应位权 1、2、4、8。各列复制 E2 的单列网络，四个 OUT 各自端接。E3 的 52 路探针包括 16 路 L_M2、16 路 QB 输出电流、16 路 MERGE 电压和四列 OUT 电压。 [E3 索引](experiments/E3_local_array/README.md)
 
 ## 连续读取
 

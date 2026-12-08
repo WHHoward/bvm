@@ -21,3 +21,5 @@ E2 单列功能矩阵已覆盖全部 32 个组合。 [逐工况证据索引](exp
 E2 混合权重 16 例已交付。 [混合权重索引](experiments/E2_column_chain/03_Functional/mixed_weight/README.md) · [RAW_ANALYSIS_ONLY Drive ZIP](https://drive.google.com/file/d/11bCQQtYEvIiF5K17nRRVDvjFZuIZtKoN/view?usp=drivesdk)
 
 E3.04.03 含 C1、C2、C3 共 12 个固定 P2 工况。 [联合参数实验索引](experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/README.md)
+
+E3.04.04 含 54 组固定电流裕量工况。 [电流裕量实验索引](experiments/E3_local_array/04_SE_Only_Shared_Row/04_Current_Margin/README.md) · [Drive 阶段目录](https://drive.google.com/drive/folders/1Hp_QD1JJ6PH3hOktOL2mRAY_Q9ifr-DX)

@@ -1,0 +1,2227 @@
+{
+  "schema": "cim-raw-analysis-handoff-v1",
+  "archive_profile": "RAW_ANALYSIS_ONLY",
+  "experiment_id": "bvm-sfq-cim-e1-5jj-optimized-se-only",
+  "repository_url": "https://github.com/WHHoward/bvm",
+  "github_commit": "d2b3be119e490011ccb779fc340e15587ee144f5",
+  "experiment_repository_path": "test/exploration/bvm-sfq-cim/experiments/E1_weight_resident/05_5JJ_SE_Only_Margin/02_Optimized_Comparison",
+  "archive_name": "bvm-sfq-cim-e1-5jj-optimized-se-only_part01_raw_analysis.zip",
+  "runs": {
+    "E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01",
+      "configuration": {
+        "WEIGHTS": "0",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "SE_SOURCE",
+        "LAYOUT": "E1_READ_GATING",
+        "BVM_VARIANT": "5JJ",
+        "WL_READ": "0",
+        "SE_READ": "1",
+        "SE_READ_AMPLITUDE": "100",
+        "SE_READ_HOLD_PS": "5",
+        "SE_NETWORK_VARIANT": "C1"
+      },
+      "raw": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01/raw.csv",
+        "bytes": 4426019,
+        "sha256": "674e5169e065ed0173bf2d160308f22a371cedc2a3232e4184b4d80b00cab91c",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01/probe_manifest.csv",
+        "sha256": "c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb",
+        "signals": [
+          {
+            "signal": "I(R_WL|XBVM_0)",
+            "positive_from": "WL_0",
+            "negative_to": "13|XBVM_0",
+            "unit": "A",
+            "role": "WL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_BL|XBVM_0)",
+            "positive_from": "BL_0",
+            "negative_to": "1|XBVM_0",
+            "unit": "A",
+            "role": "BL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_IN|XBVM_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "SE actual BVM branch current"
+          },
+          {
+            "signal": "I(L_M1|XBVM_0)",
+            "positive_from": "7|XBVM_0",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M3|XBVM_0)",
+            "positive_from": "4|XBVM_0",
+            "negative_to": "8|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_SL|XBVM_0)",
+            "positive_from": "12|XBVM_0",
+            "negative_to": "SL_0",
+            "unit": "A",
+            "role": "BVM SL output"
+          },
+          {
+            "signal": "V(SL_0)",
+            "positive_from": "SL_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "BVM SL / QB IN"
+          },
+          {
+            "signal": "I(LIN|XBQ_0)",
+            "positive_from": "SL_0",
+            "negative_to": "1|XBQ_0",
+            "unit": "A",
+            "role": "QB input"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "OUT",
+            "unit": "A",
+            "role": "QB output"
+          },
+          {
+            "signal": "V(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "V(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "V(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "P(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "V(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "P(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "V(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "P(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "V(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "P(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "V(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "P(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "V(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "P(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "I(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction branch"
+          },
+          {
+            "signal": "I(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "QB output / 2 ohm terminal"
+          },
+          {
+            "signal": "I(I_SE_0)",
+            "positive_from": "0",
+            "negative_to": "SE_0",
+            "unit": "A",
+            "role": "positive ideal-source current injected into SE port"
+          },
+          {
+            "signal": "V(SE_0)",
+            "positive_from": "SE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "SE-port voltage relative to ground"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01/manifest.json",
+        "sha256": "d5f4767b9523d1988a9bfaae2281ef9d910e6d3dafd0266f3b6d7266f8b024dd"
+      },
+      "candidate_source": {
+        "repository_path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir",
+        "sha256": "25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea"
+      }
+    },
+    "E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01",
+      "configuration": {
+        "WEIGHTS": "1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "SE_SOURCE",
+        "LAYOUT": "E1_READ_GATING",
+        "BVM_VARIANT": "5JJ",
+        "WL_READ": "0",
+        "SE_READ": "1",
+        "SE_READ_AMPLITUDE": "100",
+        "SE_READ_HOLD_PS": "5",
+        "SE_NETWORK_VARIANT": "C1"
+      },
+      "raw": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01/raw.csv",
+        "bytes": 4402477,
+        "sha256": "1309284711acd8fef0f80b829246f90810a230e5131737f09cce601769242dfc",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01/probe_manifest.csv",
+        "sha256": "c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb",
+        "signals": [
+          {
+            "signal": "I(R_WL|XBVM_0)",
+            "positive_from": "WL_0",
+            "negative_to": "13|XBVM_0",
+            "unit": "A",
+            "role": "WL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_BL|XBVM_0)",
+            "positive_from": "BL_0",
+            "negative_to": "1|XBVM_0",
+            "unit": "A",
+            "role": "BL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_IN|XBVM_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "SE actual BVM branch current"
+          },
+          {
+            "signal": "I(L_M1|XBVM_0)",
+            "positive_from": "7|XBVM_0",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M3|XBVM_0)",
+            "positive_from": "4|XBVM_0",
+            "negative_to": "8|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_SL|XBVM_0)",
+            "positive_from": "12|XBVM_0",
+            "negative_to": "SL_0",
+            "unit": "A",
+            "role": "BVM SL output"
+          },
+          {
+            "signal": "V(SL_0)",
+            "positive_from": "SL_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "BVM SL / QB IN"
+          },
+          {
+            "signal": "I(LIN|XBQ_0)",
+            "positive_from": "SL_0",
+            "negative_to": "1|XBQ_0",
+            "unit": "A",
+            "role": "QB input"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "OUT",
+            "unit": "A",
+            "role": "QB output"
+          },
+          {
+            "signal": "V(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "V(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "V(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "P(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "V(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "P(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "V(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "P(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "V(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "P(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "V(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "P(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "V(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "P(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "I(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction branch"
+          },
+          {
+            "signal": "I(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "QB output / 2 ohm terminal"
+          },
+          {
+            "signal": "I(I_SE_0)",
+            "positive_from": "0",
+            "negative_to": "SE_0",
+            "unit": "A",
+            "role": "positive ideal-source current injected into SE port"
+          },
+          {
+            "signal": "V(SE_0)",
+            "positive_from": "SE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "SE-port voltage relative to ground"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01/manifest.json",
+        "sha256": "a4f1334f2984ae9457b14f75fbac848c63c626a03c59e3089a6cc23cadb86967"
+      },
+      "candidate_source": {
+        "repository_path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir",
+        "sha256": "25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea"
+      }
+    },
+    "E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01",
+      "configuration": {
+        "WEIGHTS": "0",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "SE_SOURCE",
+        "LAYOUT": "E1_READ_GATING",
+        "BVM_VARIANT": "5JJ",
+        "WL_READ": "0",
+        "SE_READ": "1",
+        "SE_READ_AMPLITUDE": "105",
+        "SE_READ_HOLD_PS": "5",
+        "SE_NETWORK_VARIANT": "C1"
+      },
+      "raw": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01/raw.csv",
+        "bytes": 4426222,
+        "sha256": "6c06f0e769b23323517aea5d47c5f48624d287e4cffc8e19f7e0557140d54349",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01/probe_manifest.csv",
+        "sha256": "c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb",
+        "signals": [
+          {
+            "signal": "I(R_WL|XBVM_0)",
+            "positive_from": "WL_0",
+            "negative_to": "13|XBVM_0",
+            "unit": "A",
+            "role": "WL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_BL|XBVM_0)",
+            "positive_from": "BL_0",
+            "negative_to": "1|XBVM_0",
+            "unit": "A",
+            "role": "BL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_IN|XBVM_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "SE actual BVM branch current"
+          },
+          {
+            "signal": "I(L_M1|XBVM_0)",
+            "positive_from": "7|XBVM_0",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M3|XBVM_0)",
+            "positive_from": "4|XBVM_0",
+            "negative_to": "8|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_SL|XBVM_0)",
+            "positive_from": "12|XBVM_0",
+            "negative_to": "SL_0",
+            "unit": "A",
+            "role": "BVM SL output"
+          },
+          {
+            "signal": "V(SL_0)",
+            "positive_from": "SL_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "BVM SL / QB IN"
+          },
+          {
+            "signal": "I(LIN|XBQ_0)",
+            "positive_from": "SL_0",
+            "negative_to": "1|XBQ_0",
+            "unit": "A",
+            "role": "QB input"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "OUT",
+            "unit": "A",
+            "role": "QB output"
+          },
+          {
+            "signal": "V(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "V(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "V(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "P(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "V(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "P(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "V(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "P(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "V(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "P(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "V(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "P(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "V(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "P(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "I(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction branch"
+          },
+          {
+            "signal": "I(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "QB output / 2 ohm terminal"
+          },
+          {
+            "signal": "I(I_SE_0)",
+            "positive_from": "0",
+            "negative_to": "SE_0",
+            "unit": "A",
+            "role": "positive ideal-source current injected into SE port"
+          },
+          {
+            "signal": "V(SE_0)",
+            "positive_from": "SE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "SE-port voltage relative to ground"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01/manifest.json",
+        "sha256": "58ad6c0324b424693344300494be618b04e65820be8b719aaec5e25ed3c4a49e"
+      },
+      "candidate_source": {
+        "repository_path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir",
+        "sha256": "25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea"
+      }
+    },
+    "E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01",
+      "configuration": {
+        "WEIGHTS": "1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "SE_SOURCE",
+        "LAYOUT": "E1_READ_GATING",
+        "BVM_VARIANT": "5JJ",
+        "WL_READ": "0",
+        "SE_READ": "1",
+        "SE_READ_AMPLITUDE": "105",
+        "SE_READ_HOLD_PS": "5",
+        "SE_NETWORK_VARIANT": "C1"
+      },
+      "raw": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01/raw.csv",
+        "bytes": 4390967,
+        "sha256": "6fd66c16103879a7c48d9d83ab5a2977a11b98500161ddfc5d9411e5aedb88a8",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01/probe_manifest.csv",
+        "sha256": "c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb",
+        "signals": [
+          {
+            "signal": "I(R_WL|XBVM_0)",
+            "positive_from": "WL_0",
+            "negative_to": "13|XBVM_0",
+            "unit": "A",
+            "role": "WL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_BL|XBVM_0)",
+            "positive_from": "BL_0",
+            "negative_to": "1|XBVM_0",
+            "unit": "A",
+            "role": "BL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_IN|XBVM_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "SE actual BVM branch current"
+          },
+          {
+            "signal": "I(L_M1|XBVM_0)",
+            "positive_from": "7|XBVM_0",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M3|XBVM_0)",
+            "positive_from": "4|XBVM_0",
+            "negative_to": "8|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_SL|XBVM_0)",
+            "positive_from": "12|XBVM_0",
+            "negative_to": "SL_0",
+            "unit": "A",
+            "role": "BVM SL output"
+          },
+          {
+            "signal": "V(SL_0)",
+            "positive_from": "SL_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "BVM SL / QB IN"
+          },
+          {
+            "signal": "I(LIN|XBQ_0)",
+            "positive_from": "SL_0",
+            "negative_to": "1|XBQ_0",
+            "unit": "A",
+            "role": "QB input"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "OUT",
+            "unit": "A",
+            "role": "QB output"
+          },
+          {
+            "signal": "V(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "V(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "V(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "P(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "V(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "P(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "V(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "P(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "V(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "P(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "V(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "P(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "V(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "P(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "I(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction branch"
+          },
+          {
+            "signal": "I(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "QB output / 2 ohm terminal"
+          },
+          {
+            "signal": "I(I_SE_0)",
+            "positive_from": "0",
+            "negative_to": "SE_0",
+            "unit": "A",
+            "role": "positive ideal-source current injected into SE port"
+          },
+          {
+            "signal": "V(SE_0)",
+            "positive_from": "SE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "SE-port voltage relative to ground"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01/manifest.json",
+        "sha256": "b441b5ff71f824f2755c9272af07b8779f9ffc7aea364bf898bdb86b5a9b2b06"
+      },
+      "candidate_source": {
+        "repository_path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir",
+        "sha256": "25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea"
+      }
+    },
+    "E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01",
+      "configuration": {
+        "WEIGHTS": "0",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "SE_SOURCE",
+        "LAYOUT": "E1_READ_GATING",
+        "BVM_VARIANT": "5JJ",
+        "WL_READ": "0",
+        "SE_READ": "1",
+        "SE_READ_AMPLITUDE": "115",
+        "SE_READ_HOLD_PS": "5",
+        "SE_NETWORK_VARIANT": "C1"
+      },
+      "raw": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01/raw.csv",
+        "bytes": 4423524,
+        "sha256": "f01ac43ed1ad24ac5f750466c75270efa2fa58a146f3d3c3dce49e445cbb76e4",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01/probe_manifest.csv",
+        "sha256": "c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb",
+        "signals": [
+          {
+            "signal": "I(R_WL|XBVM_0)",
+            "positive_from": "WL_0",
+            "negative_to": "13|XBVM_0",
+            "unit": "A",
+            "role": "WL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_BL|XBVM_0)",
+            "positive_from": "BL_0",
+            "negative_to": "1|XBVM_0",
+            "unit": "A",
+            "role": "BL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_IN|XBVM_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "SE actual BVM branch current"
+          },
+          {
+            "signal": "I(L_M1|XBVM_0)",
+            "positive_from": "7|XBVM_0",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M3|XBVM_0)",
+            "positive_from": "4|XBVM_0",
+            "negative_to": "8|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_SL|XBVM_0)",
+            "positive_from": "12|XBVM_0",
+            "negative_to": "SL_0",
+            "unit": "A",
+            "role": "BVM SL output"
+          },
+          {
+            "signal": "V(SL_0)",
+            "positive_from": "SL_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "BVM SL / QB IN"
+          },
+          {
+            "signal": "I(LIN|XBQ_0)",
+            "positive_from": "SL_0",
+            "negative_to": "1|XBQ_0",
+            "unit": "A",
+            "role": "QB input"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "OUT",
+            "unit": "A",
+            "role": "QB output"
+          },
+          {
+            "signal": "V(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "V(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "V(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "P(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "V(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "P(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "V(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "P(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "V(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "P(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "V(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "P(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "V(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "P(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "I(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction branch"
+          },
+          {
+            "signal": "I(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "QB output / 2 ohm terminal"
+          },
+          {
+            "signal": "I(I_SE_0)",
+            "positive_from": "0",
+            "negative_to": "SE_0",
+            "unit": "A",
+            "role": "positive ideal-source current injected into SE port"
+          },
+          {
+            "signal": "V(SE_0)",
+            "positive_from": "SE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "SE-port voltage relative to ground"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01/manifest.json",
+        "sha256": "8d3ba352d419b9ab0597bbd5fc771326229be321a46ae6ee8b083f04e6d281f9"
+      },
+      "candidate_source": {
+        "repository_path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir",
+        "sha256": "25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea"
+      }
+    },
+    "E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01",
+      "configuration": {
+        "WEIGHTS": "1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "SE_SOURCE",
+        "LAYOUT": "E1_READ_GATING",
+        "BVM_VARIANT": "5JJ",
+        "WL_READ": "0",
+        "SE_READ": "1",
+        "SE_READ_AMPLITUDE": "115",
+        "SE_READ_HOLD_PS": "5",
+        "SE_NETWORK_VARIANT": "C1"
+      },
+      "raw": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01/raw.csv",
+        "bytes": 4388040,
+        "sha256": "fd476df1d00c8b9bafecfc7f63d2c8c5cbb72214594eaaaea51a45814f4d911f",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01/probe_manifest.csv",
+        "sha256": "c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb",
+        "signals": [
+          {
+            "signal": "I(R_WL|XBVM_0)",
+            "positive_from": "WL_0",
+            "negative_to": "13|XBVM_0",
+            "unit": "A",
+            "role": "WL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_BL|XBVM_0)",
+            "positive_from": "BL_0",
+            "negative_to": "1|XBVM_0",
+            "unit": "A",
+            "role": "BL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_IN|XBVM_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "SE actual BVM branch current"
+          },
+          {
+            "signal": "I(L_M1|XBVM_0)",
+            "positive_from": "7|XBVM_0",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M3|XBVM_0)",
+            "positive_from": "4|XBVM_0",
+            "negative_to": "8|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_SL|XBVM_0)",
+            "positive_from": "12|XBVM_0",
+            "negative_to": "SL_0",
+            "unit": "A",
+            "role": "BVM SL output"
+          },
+          {
+            "signal": "V(SL_0)",
+            "positive_from": "SL_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "BVM SL / QB IN"
+          },
+          {
+            "signal": "I(LIN|XBQ_0)",
+            "positive_from": "SL_0",
+            "negative_to": "1|XBQ_0",
+            "unit": "A",
+            "role": "QB input"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "OUT",
+            "unit": "A",
+            "role": "QB output"
+          },
+          {
+            "signal": "V(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "V(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "V(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "P(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "V(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "P(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "V(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "P(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "V(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "P(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "V(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "P(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "V(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "P(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "I(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction branch"
+          },
+          {
+            "signal": "I(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "QB output / 2 ohm terminal"
+          },
+          {
+            "signal": "I(I_SE_0)",
+            "positive_from": "0",
+            "negative_to": "SE_0",
+            "unit": "A",
+            "role": "positive ideal-source current injected into SE port"
+          },
+          {
+            "signal": "V(SE_0)",
+            "positive_from": "SE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "SE-port voltage relative to ground"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01/manifest.json",
+        "sha256": "79e9fdaa25c37286ca9c2da630a7a6c4365aba0d6c508a55723313220f0e54c0"
+      },
+      "candidate_source": {
+        "repository_path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir",
+        "sha256": "25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea"
+      }
+    },
+    "E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01",
+      "configuration": {
+        "WEIGHTS": "0",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "SE_SOURCE",
+        "LAYOUT": "E1_READ_GATING",
+        "BVM_VARIANT": "5JJ",
+        "WL_READ": "0",
+        "SE_READ": "1",
+        "SE_READ_AMPLITUDE": "130",
+        "SE_READ_HOLD_PS": "5",
+        "SE_NETWORK_VARIANT": "C1"
+      },
+      "raw": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01/raw.csv",
+        "bytes": 4423811,
+        "sha256": "d7894c5943644277d239b3a2ec6407ab16e23c58ff0aae6420f3e5bf72110812",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01/probe_manifest.csv",
+        "sha256": "c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb",
+        "signals": [
+          {
+            "signal": "I(R_WL|XBVM_0)",
+            "positive_from": "WL_0",
+            "negative_to": "13|XBVM_0",
+            "unit": "A",
+            "role": "WL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_BL|XBVM_0)",
+            "positive_from": "BL_0",
+            "negative_to": "1|XBVM_0",
+            "unit": "A",
+            "role": "BL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_IN|XBVM_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "SE actual BVM branch current"
+          },
+          {
+            "signal": "I(L_M1|XBVM_0)",
+            "positive_from": "7|XBVM_0",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M3|XBVM_0)",
+            "positive_from": "4|XBVM_0",
+            "negative_to": "8|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_SL|XBVM_0)",
+            "positive_from": "12|XBVM_0",
+            "negative_to": "SL_0",
+            "unit": "A",
+            "role": "BVM SL output"
+          },
+          {
+            "signal": "V(SL_0)",
+            "positive_from": "SL_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "BVM SL / QB IN"
+          },
+          {
+            "signal": "I(LIN|XBQ_0)",
+            "positive_from": "SL_0",
+            "negative_to": "1|XBQ_0",
+            "unit": "A",
+            "role": "QB input"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "OUT",
+            "unit": "A",
+            "role": "QB output"
+          },
+          {
+            "signal": "V(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "V(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "V(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "P(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "V(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "P(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "V(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "P(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "V(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "P(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "V(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "P(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "V(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "P(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "I(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction branch"
+          },
+          {
+            "signal": "I(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "QB output / 2 ohm terminal"
+          },
+          {
+            "signal": "I(I_SE_0)",
+            "positive_from": "0",
+            "negative_to": "SE_0",
+            "unit": "A",
+            "role": "positive ideal-source current injected into SE port"
+          },
+          {
+            "signal": "V(SE_0)",
+            "positive_from": "SE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "SE-port voltage relative to ground"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01/manifest.json",
+        "sha256": "e4ead81884b3f5f5fe580f0edfa2f3d1014bf9a84405dbb9e3f43159b1362989"
+      },
+      "candidate_source": {
+        "repository_path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir",
+        "sha256": "25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea"
+      }
+    },
+    "E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01",
+      "configuration": {
+        "WEIGHTS": "1",
+        "WRITE_START_PS": "15",
+        "FIRST_READ_PS": "50",
+        "DT_PS": "0.01",
+        "STOP_PS": "100",
+        "PROBE_PROFILE": "SE_SOURCE",
+        "LAYOUT": "E1_READ_GATING",
+        "BVM_VARIANT": "5JJ",
+        "WL_READ": "0",
+        "SE_READ": "1",
+        "SE_READ_AMPLITUDE": "130",
+        "SE_READ_HOLD_PS": "5",
+        "SE_NETWORK_VARIANT": "C1"
+      },
+      "raw": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01/raw.csv",
+        "bytes": 4388958,
+        "sha256": "7abfa8687d1f2c8370186cf0c1061cab2ce4447f5105fa56b1d2fd03cf74e593",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 9999,
+          "start_s": 0.0,
+          "end_s": 9.999e-11,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999995313e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01/probe_manifest.csv",
+        "sha256": "c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb",
+        "signals": [
+          {
+            "signal": "I(R_WL|XBVM_0)",
+            "positive_from": "WL_0",
+            "negative_to": "13|XBVM_0",
+            "unit": "A",
+            "role": "WL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_BL|XBVM_0)",
+            "positive_from": "BL_0",
+            "negative_to": "1|XBVM_0",
+            "unit": "A",
+            "role": "BL actual BVM branch current"
+          },
+          {
+            "signal": "I(R_SE|XBVM_0)",
+            "positive_from": "SE_IN|XBVM_0",
+            "negative_to": "14|XBVM_0",
+            "unit": "A",
+            "role": "SE actual BVM branch current"
+          },
+          {
+            "signal": "I(L_M1|XBVM_0)",
+            "positive_from": "7|XBVM_0",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M2|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "3|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_M3|XBVM_0)",
+            "positive_from": "4|XBVM_0",
+            "negative_to": "8|XBVM_0",
+            "unit": "A",
+            "role": "BVM storage loop branch"
+          },
+          {
+            "signal": "I(L_SL|XBVM_0)",
+            "positive_from": "12|XBVM_0",
+            "negative_to": "SL_0",
+            "unit": "A",
+            "role": "BVM SL output"
+          },
+          {
+            "signal": "V(SL_0)",
+            "positive_from": "SL_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "BVM SL / QB IN"
+          },
+          {
+            "signal": "I(LIN|XBQ_0)",
+            "positive_from": "SL_0",
+            "negative_to": "1|XBQ_0",
+            "unit": "A",
+            "role": "QB input"
+          },
+          {
+            "signal": "I(L3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "OUT",
+            "unit": "A",
+            "role": "QB output"
+          },
+          {
+            "signal": "V(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_0)",
+            "positive_from": "2|XBVM_0",
+            "negative_to": "7|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM1"
+          },
+          {
+            "signal": "V(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_0)",
+            "positive_from": "3|XBVM_0",
+            "negative_to": "4|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JM2"
+          },
+          {
+            "signal": "V(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "P(B_JS1|XBVM_0)",
+            "positive_from": "5|XBVM_0",
+            "negative_to": "6|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS1"
+          },
+          {
+            "signal": "V(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "P(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_SE"
+          },
+          {
+            "signal": "V(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "V",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "P(B_JS2|XBVM_0)",
+            "positive_from": "9|XBVM_0",
+            "negative_to": "10|XBVM_0",
+            "unit": "rad",
+            "role": "XBVM_0 junction B_JS2"
+          },
+          {
+            "signal": "V(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "P(BJ1|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ1"
+          },
+          {
+            "signal": "V(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "P(BJ2|XBQ_0)",
+            "positive_from": "1|XBQ_0",
+            "negative_to": "2|XBQ_0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ2"
+          },
+          {
+            "signal": "V(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "P(BJ3|XBQ_0)",
+            "positive_from": "4|XBQ_0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "XBQ_0 junction BJ3"
+          },
+          {
+            "signal": "I(B_SE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction branch"
+          },
+          {
+            "signal": "I(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "A",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(R_BSE|XBVM_0)",
+            "positive_from": "SE_0",
+            "negative_to": "SE_IN|XBVM_0",
+            "unit": "V",
+            "role": "SE junction parallel resistor"
+          },
+          {
+            "signal": "V(OUT)",
+            "positive_from": "OUT",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "QB output / 2 ohm terminal"
+          },
+          {
+            "signal": "I(I_SE_0)",
+            "positive_from": "0",
+            "negative_to": "SE_0",
+            "unit": "A",
+            "role": "positive ideal-source current injected into SE port"
+          },
+          {
+            "signal": "V(SE_0)",
+            "positive_from": "SE_0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "SE-port voltage relative to ground"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01/manifest.json",
+        "sha256": "fff81dcc736b6ec99e7de716521e25ab1071b87e24f7f9b38620f67c2e4fffec"
+      },
+      "candidate_source": {
+        "repository_path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir",
+        "sha256": "25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea"
+      }
+    }
+  }
+}

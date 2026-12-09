@@ -23,3 +23,5 @@ E2 混合权重 16 例已交付。 [混合权重索引](experiments/E2_column_ch
 E3.04.03 含 C1、C2、C3 共 12 个固定 P2 工况。 [联合参数实验索引](experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/README.md)
 
 E3.04.04 含 54 组固定电流裕量工况。 [电流裕量实验索引](experiments/E3_local_array/04_SE_Only_Shared_Row/04_Current_Margin/README.md) · [Drive 阶段目录](https://drive.google.com/drive/folders/1Hp_QD1JJ6PH3hOktOL2mRAY_Q9ifr-DX)
+
+E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments/E1_weight_resident/05_5JJ_SE_Only_Margin/02_Optimized_Comparison/README.md)

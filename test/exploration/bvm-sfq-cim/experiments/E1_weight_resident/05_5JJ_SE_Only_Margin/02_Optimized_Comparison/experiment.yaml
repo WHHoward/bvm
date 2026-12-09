@@ -1,0 +1,255 @@
+id: bvm-sfq-cim-e1-5jj-optimized-se-only
+stage: E1.05.02
+archive_profile: RAW_ANALYSIS_ONLY
+experiment_risk_level: NORMAL
+research_tier: Exploration
+base_commit: d6d33d7427c427b068ae05933743c7ade94d3616
+frozen_versions:
+  C1:
+    path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+    sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+    baseline_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+    parameter_differences:
+      B_SE:
+        old_deck_token: area=1.0
+        new_deck_token: area=1.2
+        unit: dimensionless
+      L_PSE:
+        old_deck_token: 0.5P
+        new_deck_token: 5P
+        unit: pH
+  C2:
+    path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+    sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+    baseline_sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+    parameter_differences:
+      R_BSE:
+        old_deck_token: '15'
+        new_deck_token: '5'
+        unit: ohm
+      L_PSE:
+        old_deck_token: 0.5P
+        new_deck_token: 5P
+        unit: pH
+se_source_pwl_abs_tolerance_A: 1.0e-09
+baseline_archive:
+  file_id: 1KUW-OkRNLcyNf5EY6fDVfml-VryLRC2x
+  sha256: e2fe024ac7881eb2b6665ef0fc1a985650febac7774a46fac3fadb1bdcdece15
+  github_commit: d6ec75d5f83ce4b1284a58a1041455517fd1b37f
+run_matrix:
+- id: E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA100_SEH5_SESRC.env
+  weight: 0
+  se_read_ua: 100
+  source_version: C1
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference: &id001
+    run_id: E1_GATING_5JJ_W0_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01
+    raw_sha256: ba693ef142d763315b105d88eb7e1791adef3c0c05477d1507cdc228bd969938
+    probe_manifest_sha256: c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 100u 56p 100u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA100_SEH5_SESRC.env
+  weight: 1
+  se_read_ua: 100
+  source_version: C1
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference: &id002
+    run_id: E1_GATING_5JJ_W1_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01
+    raw_sha256: 834820f101813dc3295cf022a104501be4e48c8bc9ed3a52f110396e3a834db3
+    probe_manifest_sha256: c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 100u 56p 100u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA105_SEH5_SESRC.env
+  weight: 0
+  se_read_ua: 105
+  source_version: C1
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference: &id003
+    run_id: E1_GATING_5JJ_W0_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01
+    raw_sha256: 6c7d5a98315692954b430644c7b2361e606b9b6b4f2e7f6ee21ed85770f8dbd7
+    probe_manifest_sha256: c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 105u 56p 105u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA105_SEH5_SESRC.env
+  weight: 1
+  se_read_ua: 105
+  source_version: C1
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference: &id004
+    run_id: E1_GATING_5JJ_W1_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01
+    raw_sha256: f143f85591410720616b1da73e7d2938b9f1422cf04f44e60119cf943b5cfa80
+    probe_manifest_sha256: c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 105u 56p 105u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA115_SEH5_SESRC.env
+  weight: 0
+  se_read_ua: 115
+  source_version: C1
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference: &id005
+    run_id: E1_GATING_5JJ_W0_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01
+    raw_sha256: 47d9479abab5c662d6b3c253c78fd49f8b04a9a50e4e6f3dc2ec1beb0f4fd3e3
+    probe_manifest_sha256: c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 115u 56p 115u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA115_SEH5_SESRC.env
+  weight: 1
+  se_read_ua: 115
+  source_version: C1
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference: &id006
+    run_id: E1_GATING_5JJ_W1_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01
+    raw_sha256: bf6e37468caee40f2b5797f92062e44e3dd50bb408ae228507de76ca8c7f0a89
+    probe_manifest_sha256: c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 115u 56p 115u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C1_W0_WL0_SE1_WLA100_SEA130_SEH5_SESRC.env
+  weight: 0
+  se_read_ua: 130
+  source_version: C1
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference: &id007
+    run_id: E1_GATING_5JJ_W0_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01
+    raw_sha256: 4f357f11599ca94fd03ee13316ca5ec6495f6c448f02433c0286847b55f0f9e6
+    probe_manifest_sha256: c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 130u 56p 130u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C1_W1_WL0_SE1_WLA100_SEA130_SEH5_SESRC.env
+  weight: 1
+  se_read_ua: 130
+  source_version: C1
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C1.cir
+  source_sha256: 25ed7dc1472c5a9d0f5987118baa9a8d9b60288917b246bc3b81f4337f7f58ea
+  reference: &id008
+    run_id: E1_GATING_5JJ_W1_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01
+    raw_sha256: 2a2562699bc524c43514142644ff86fa7814165f2abad9eb8ea5d676d6516eea
+    probe_manifest_sha256: c26a5214a5cbc619133dc58024490e47f06bbf46203c039c1e2bbc9d0d9ff0bb
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 130u 56p 130u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C2_W0_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C2_W0_WL0_SE1_WLA100_SEA100_SEH5_SESRC.env
+  weight: 0
+  se_read_ua: 100
+  source_version: C2
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference: *id001
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 100u 56p 100u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C2_W1_WL0_SE1_WLA100_SEA100_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C2_W1_WL0_SE1_WLA100_SEA100_SEH5_SESRC.env
+  weight: 1
+  se_read_ua: 100
+  source_version: C2
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference: *id002
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 100u 56p 100u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C2_W0_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C2_W0_WL0_SE1_WLA100_SEA105_SEH5_SESRC.env
+  weight: 0
+  se_read_ua: 105
+  source_version: C2
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference: *id003
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 105u 56p 105u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C2_W1_WL0_SE1_WLA100_SEA105_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C2_W1_WL0_SE1_WLA100_SEA105_SEH5_SESRC.env
+  weight: 1
+  se_read_ua: 105
+  source_version: C2
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference: *id004
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 105u 56p 105u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C2_W0_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C2_W0_WL0_SE1_WLA100_SEA115_SEH5_SESRC.env
+  weight: 0
+  se_read_ua: 115
+  source_version: C2
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference: *id005
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 115u 56p 115u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C2_W1_WL0_SE1_WLA100_SEA115_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C2_W1_WL0_SE1_WLA100_SEA115_SEH5_SESRC.env
+  weight: 1
+  se_read_ua: 115
+  source_version: C2
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference: *id006
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 115u 56p 115u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C2_W0_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C2_W0_WL0_SE1_WLA100_SEA130_SEH5_SESRC.env
+  weight: 0
+  se_read_ua: 130
+  source_version: C2
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference: *id007
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p -100u 25p -100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 130u 56p 130u 57p 0 100p 0)
+- id: E1_GATING_5JJ_C2_W1_WL0_SE1_WLA100_SEA130_SEH5_SESRC_A01
+  config: configs/E1_GATING_5JJ_C2_W1_WL0_SE1_WLA100_SEA130_SEH5_SESRC.env
+  weight: 1
+  se_read_ua: 130
+  source_version: C2
+  source_file: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+  source_sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+  reference: *id008
+  actual_pwl:
+  - I_WL_0 0 WL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_BL_0 0 BL_0 PWL(0 0 15p 0 16p 100u 25p 100u 26p 0 100p 0)
+  - I_SE_0 0 SE_0 PWL(0 0 50p 0 51p 130u 56p 130u 57p 0 100p 0)

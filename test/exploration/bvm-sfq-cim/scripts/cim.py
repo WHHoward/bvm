@@ -43,6 +43,7 @@ SE_NETWORK_CHANGES = {
 SHARED_ROW_KEYS = ("SE_ROW_CURRENT", "SE_PULSE_PROFILE")
 SHARED_ROW_PULSES = {"P1": ("420", 9), "P2": ("440", 5), "SILENT": ("0", None)}
 CURRENT_MARGIN_PROFILE = "P2_MARGIN"
+FINAL_SELECTION_PROFILE = "P2_FINAL"
 CONTINUOUS_PROFILE = "P2_CONTINUOUS"
 REWRITE_PROFILE = "P2_REWRITE"
 SHARED_ROW_TIMELINES = {CONTINUOUS_PROFILE, REWRITE_PROFILE}
@@ -62,6 +63,7 @@ RUN_ID = re.compile(
     r"|E3_SHARED1X4_(?:4JJ|5JJ)_(?:P1|P2|SILENT)_W[01]{4}"
     r"|E3_SHARED1X4_5JJ_(?:L[12]|J[12]|D[12]|R1|C[123])_P2_W[01]{4}"
     r"|E3_SHARED1X4_5JJ_(?:V9|L2|C[123])_P2_SE(?:420|440|460)_W[01]{4}"
+    r"|E3_SHARED1X4_(?:4JJ|5JJ_V9|5JJ_C2)_FINAL_SE(?:420|440|460|480|500|520)_W[01]{4}"
     r"|E3_SHARED1X4_5JJ_(?:V9|C[12])_P2_SE(?:440|460)_(?:CONT_W[01]{4}|REWRITE)_S[0-9a-f]{12}"
     r"|E1_GATING_5JJ_W[01]_WL0_SE1_WLA100_SEA(?:90|95|100|105|110|115|120|125|130)_SEH[579]_SESRC"
     r"|E1_GATING_5JJ_C[12]_W[01]_WL0_SE1_WLA100_SEA(?:100|105|115|130)_SEH5_SESRC"
@@ -168,6 +170,13 @@ def read_config(path):
               "shared-row baseline needs a frozen BVM variant and STANDARD probes")
         if mode in SHARED_ROW_TIMELINES:
             validate_shared_row_timeline(config)
+        elif mode == FINAL_SELECTION_PROFILE:
+            variant = config.get(SE_NETWORK_KEY)
+            check(variant is None or (variant == "C2" and config["BVM_VARIANT"] == "5JJ"),
+                  "final selection requires the original 4JJ, original V9 5JJ or frozen C2")
+            check(config["SE_ROW_CURRENT"] in {"420", "440", "460", "480", "500", "520"}
+                  and config["WEIGHTS"] in {"0000", "1000", "1100", "1110", "1111"},
+                  "unregistered final-selection current or weight")
         elif mode == CURRENT_MARGIN_PROFILE:
             current = config["SE_ROW_CURRENT"]
             variant = config.get(SE_NETWORK_KEY)
@@ -242,6 +251,9 @@ def read_config(path):
 def run_name(config, attempt):
     check(re.fullmatch(r"A[0-9]{2,}", attempt), "attempt must be A01, A02, ...")
     if config.get("LAYOUT") == SHARED_ROW_LAYOUT:
+        if config["SE_PULSE_PROFILE"] == FINAL_SELECTION_PROFILE:
+            version = "4JJ" if config["BVM_VARIANT"] == "4JJ" else f"5JJ_{config.get(SE_NETWORK_KEY, 'V9')}"
+            return f"E3_SHARED1X4_{version}_FINAL_SE{config['SE_ROW_CURRENT']}_W{config['WEIGHTS']}_{attempt}"
         if config["SE_PULSE_PROFILE"] in SHARED_ROW_TIMELINES:
             version = config.get(SE_NETWORK_KEY, "V9")
             mode = f"CONT_W{config['WEIGHTS']}" if config["SE_PULSE_PROFILE"] == CONTINUOUS_PROFILE else "REWRITE"
@@ -627,6 +639,7 @@ def render_shared_row(config):
     sources = {k: v for k, v in single.items() if k.startswith("sources_frozen/")}
     margin = config["SE_PULSE_PROFILE"] == CURRENT_MARGIN_PROFILE
     timeline = config["SE_PULSE_PROFILE"] in SHARED_ROW_TIMELINES
+    final_selection = config["SE_PULSE_PROFILE"] == FINAL_SELECTION_PROFILE
     if SE_NETWORK_KEY in config:
         variant = config[SE_NETWORK_KEY]
         bvm_source = "sources_frozen/01_bvm_cell_0923.cir"
@@ -668,11 +681,11 @@ def render_shared_row(config):
                     return node[:-1] + str(col)
                 return node
             target = instance[:-1] + str(col)
-            role = row["role"].replace(instance, target) if margin or timeline else row["role"]
+            role = row["role"].replace(instance, target) if margin or timeline or final_selection else row["role"]
             probes.append(dict(row, signal=f"{expr}({device}|{target})",
                                positive_from=endpoint(row["positive_from"]),
                                negative_to=endpoint(row["negative_to"]), role=role))
-    _, hold = SHARED_ROW_PULSES["P2" if margin or timeline else config["SE_PULSE_PROFILE"]]
+    _, hold = SHARED_ROW_PULSES["P2" if margin or timeline or final_selection else config["SE_PULSE_PROFILE"]]
     amplitude = config["SE_ROW_CURRENT"]
     events = [(read, f"{amplitude}u") for read, enabled in reads if enabled]
     stimulus.append(pwl("SE", "ROW", events, stop, hold_ps=hold or DEFAULT_PULSE_HOLD_PS))

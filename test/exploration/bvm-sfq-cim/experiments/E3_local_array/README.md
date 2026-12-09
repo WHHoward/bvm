@@ -9,3 +9,5 @@
 [E3.04.04 共享 SE 工作电流裕量](04_SE_Only_Shared_Row/04_Current_Margin/README.md) · [54 组执行记录](04_SE_Only_Shared_Row/04_Current_Margin/RESULT_BRIEF.md)
 
 E3.04.05 的 30 组[连续读取](04_SE_Only_Shared_Row/05_Continuous_Read/README.md)及 E3.04.06 的 6 组[重复改写](04_SE_Only_Shared_Row/06_Repeated_Write_Read/README.md)已完成机械 QA，未进行功能判位。原始波形单独归档。
+
+[E3.04.07 共享 SE 读取部分最终筛选](04_SE_Only_Shared_Row/07_Final_Selection/README.md)

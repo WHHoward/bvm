@@ -1,19 +1,19 @@
-# C2 Local 手动网表
+# C2 Local 手动实验
 
-选择 [DIAG](DIAG/README.md) 或 [U1](U1/README.md)。进入 case 目录后，编辑 stimulus.inc、deck.cir 或 sources_work/ 内的子电路，执行：
+进入一个 case，编辑工作副本，再执行所需命令。三个目录的 run.sh 指向[同一个脚本](run.sh)。
+
+| case | 排程 |
+|---|---|
+| [DIAG_R0_T50](DIAG_R0_T50/README.md) | 50 ps 操作间隔，一次 R0 读取，315 ps 结束 |
+| [DIAG](DIAG/README.md) | 原 DIAG 完整排程 |
+| [U1](U1/README.md) | 原 U1 完整排程 |
 
 ```bash
-bash run.sh
+bash run.sh                         # 只仿真
+bash run.sh --html                  # 新仿真并生成八份经典图
+bash run.sh --html-only results/RUN # 对已有 CSV 出图，RUN 换为实际目录名
 ```
 
-结果位于该 case 的 results/ 下。已有 CSV 可独立出图：
+每次仿真自动创建 results/ 下的独立目录，保存网表、PWL、子电路、求解日志、退出状态、输入哈希和实际 CSV 列清单。只重画时，图写入指定结果下的新 plots_* 子目录。分组曲线可在共享脚本的 make_html() 内直接编辑。
 
-```bash
-bash plot.sh results/RUN/raw.csv results/RUN/res_classic.html
-```
-
-plot_signals.txt 控制默认曲线。可通过第三个参数换一份曲线清单。各次执行的 inputs.sha256 记录实际输入和绘图设置，probe_manifest.csv 取自实际 CSV 表头。本批观测复现的依据见 [预检说明](PREFLIGHT.md)。
-
-本轮 DIAG、U1 补探针复现的行列数、输入身份和逐通道差值见[执行记录](delivery/run_qa.json)。[经典图浏览器检查](delivery/result_browser_qa.json)
-
-[本轮三个交付包的字节数和 SHA-256](delivery/PACKAGE_INDEX.csv)
+此前 DIAG/U1 的[补探针记录](delivery/run_qa.json)和[归档清单](delivery/PACKAGE_INDEX.csv)仍对应各自历史输入快照。

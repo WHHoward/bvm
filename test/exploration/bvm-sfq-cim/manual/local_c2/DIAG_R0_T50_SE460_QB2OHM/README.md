@@ -16,3 +16,5 @@ bash run.sh --html-only results/RUN
 [bvm_R0_currents](results/20261210_210742_58WBlN/bvm_R0_currents.html) · [bvm_R0_read](results/20261210_210742_58WBlN/bvm_R0_read.html) · [res](results/20261210_210742_58WBlN/res.html) · [原始数据及逐图大小、SHA-256、残差窗口](evidence/run_qa.json)
 
 [268.50 ps 单个实存样点的 R0 四支路电流](evidence/R0_at_268p5ps.csv)
+
+[单 case 归档 SHA-256](handoff/PACKAGE_INDEX.csv) · [逐页浏览器检查](evidence/browser_qa.json)

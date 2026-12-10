@@ -20,3 +20,5 @@ bash run.sh --html-only results/RUN # 对已有 CSV 出图，RUN 换为实际目
 每次仿真自动创建 results/ 下的独立目录，保存网表、PWL、子电路、求解日志、退出状态、输入哈希和实际 CSV 列清单。只重画时，图写入指定结果下的新 plots_* 子目录。分组曲线可在共享脚本的 make_html() 内直接编辑。
 
 此前 DIAG/U1 的[补探针记录](delivery/run_qa.json)和[归档清单](delivery/PACKAGE_INDEX.csv)仍对应各自历史输入快照。
+
+[350 ps 同行三组对照、运行目录与归档清单](delivery/R0_T50_350ps.md)

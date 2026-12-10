@@ -8,3 +8,5 @@
 bash run.sh --html
 bash run.sh --html-only results/RUN
 ```
+
+本次运行 [20261210_213717_TGAeMF](results/20261210_213717_TGAeMF/)。[探针列清单](evidence/20261210_213717_TGAeMF/probe_manifest.csv) · [实际输入、原始文件哈希和机械记录](evidence/20261210_213717_TGAeMF/run_qa.json)。

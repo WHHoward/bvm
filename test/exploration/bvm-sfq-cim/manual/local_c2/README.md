@@ -22,3 +22,5 @@ bash run.sh --html-only results/RUN # 对已有 CSV 出图，RUN 换为实际目
 此前 DIAG/U1 的[补探针记录](delivery/run_qa.json)和[归档清单](delivery/PACKAGE_INDEX.csv)仍对应各自历史输入快照。
 
 [350 ps 同行三组对照、运行目录与归档清单](delivery/R0_T50_350ps.md)
+
+[480 µA Local 四组补测、逐运行 HTML 与原始 CSV 索引](delivery/T50_SE480_FUNCTIONAL.md)

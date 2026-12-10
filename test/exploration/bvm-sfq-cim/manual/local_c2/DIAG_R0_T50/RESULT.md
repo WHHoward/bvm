@@ -26,3 +26,7 @@
 | [res.html](results/20261210_190151_XLlouR/res.html) | 7,653,453 |
 
 八页已在离线 Chrome 打开并验证缩放和还原。[浏览器回执](evidence/browser_qa.json) · [两个归档包的大小与 SHA-256](handoff/PACKAGE_INDEX.csv)
+
+## 经典 stacked 重画
+
+[八页重画结果](results/20261210_190151_XLlouR/plots_SNqBGe/) · [逐页轨道、像素高度、浏览器检查及 HTML 包校验](evidence/stacked_redraw_qa.json)。重画使用本次实存的 31,499 个样点，每条曲线独占一行。

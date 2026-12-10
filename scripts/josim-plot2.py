@@ -250,6 +250,7 @@ def stacked_layout(df, args):
       fig['layout']['yaxis']['title']=y_axis_title(plots[i], args)
     else:
       fig['layout']['yaxis' + str(i+1)]['title']=y_axis_title(plots[i], args)
+  fig.update_layout(height=max(650, 160 * len(plots) + 120))
   return fig
 
 # Seperate and Combine like plots

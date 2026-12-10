@@ -1,0 +1,945 @@
+id: bvm-sfq-cim-c2-shared-write-2x4
+experiment_risk_level: NORMAL
+scientific_review_authorization: NOT_GRANTED
+scientific_interpretation_performed: false
+archive_profile: RAW_ANALYSIS_ONLY
+base_commit: ff26100972f006d67c387f09d4e869f2d275850f
+sources:
+  bvm:
+    variant: C2
+    junction_count: 5
+    path: circuits/bvm/bvm_cell_0923_v9_bse_c2.cir
+    historical_source:
+      path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+      introduced_commit: 3c1f7f01ac1c447b509c7ed8ac8cc837778497b1
+    sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+    se_input_network:
+      B_SE_area: 1.0
+      R_BSE_ohm: 5
+      R_SE_ohm: 20
+      L_PSE_ph: 5
+    storage_and_read_core: defined by the existing C2 source
+  qb:
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir
+    sha256: 82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a
+  jj_model:
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir
+    sha256: 19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336
+references:
+- id: E3_SHARED1X4_5JJ_C2_P2_SE460_W0000_A01
+  weight_written: '0000'
+  raw_sha256: 26ad0c5c13be87fe9725435a34b9cdcb66ba2e9f201c409f6f7f0962f3743916
+  probe_mapping: test/exploration/bvm-sfq-cim/runs/E3_SHARED1X4_5JJ_C2_P2_SE460_W0000_A01/probe_manifest.csv
+  direction: 'I(L_M2|XBVM_i): 2 to 3'
+  scope: independent WL/BL reference for human review
+- id: E3_SHARED1X4_5JJ_C2_P2_SE460_W1111_A01
+  weight_written: '1111'
+  raw_sha256: 31c11721300266f615d43121a123645f2ee57e3d9f1c17caaa0d3e9da0b42536
+  probe_mapping: test/exploration/bvm-sfq-cim/runs/E3_SHARED1X4_5JJ_C2_P2_SE460_W1111_A01/probe_manifest.csv
+  direction: 'I(L_M2|XBVM_i): 2 to 3'
+  scope: independent WL/BL reference for human review
+run_matrix:
+- id: C2_SW2X4_S00_A01
+  case: S00
+  config: configs/S00.env
+  events:
+    unit: ps
+    interval: left_closed_right_open
+    startup_ps:
+    - 0
+    - 10
+    zero_source_default_uA: 0
+    events:
+    - kind: initialize
+      label: INIT0
+      start_ps: 15
+      source_uA:
+        WL_R0: -400
+        WL_R1: -400
+        BL_C0: -200
+        BL_C1: -200
+        BL_C2: -200
+        BL_C3: -200
+      expected_rows:
+      - '0000'
+      - '0000'
+      pre_ps:
+      - 0
+      - 10
+      post_ps:
+      - 55
+      - 95
+    - kind: idle
+      label: IDLE
+      start_ps: 115
+      source_uA: {}
+      expected_rows:
+      - '0000'
+      - '0000'
+      pre_ps:
+      - 100
+      - 110
+      post_ps:
+      - 155
+      - 195
+    - kind: read
+      label: READ_R0
+      start_ps: 215
+      source_uA:
+        SE_R0: 460
+      expected_rows:
+      - '0000'
+      - '0000'
+      pre_ps:
+      - 200
+      - 210
+      post_ps:
+      - 255
+      - 295
+      read_window_ps:
+      - 215
+      - 315
+    - kind: read
+      label: READ_R1
+      start_ps: 315
+      source_uA:
+        SE_R1: 460
+      expected_rows:
+      - '0000'
+      - '0000'
+      pre_ps:
+      - 300
+      - 310
+      post_ps:
+      - 355
+      - 395
+      read_window_ps:
+      - 315
+      - 415
+  actual_pwl:
+  - I_WL_R0 0 WL_R0 PWL(0 0 15p 0 16p -400u 25p -400u 26p 0 415p 0)
+  - I_WL_R1 0 WL_R1 PWL(0 0 15p 0 16p -400u 25p -400u 26p 0 415p 0)
+  - I_BL_C0 0 BL_C0 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 415p 0)
+  - I_BL_C1 0 BL_C1 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 415p 0)
+  - I_BL_C2 0 BL_C2 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 415p 0)
+  - I_BL_C3 0 BL_C3 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 415p 0)
+  - I_SE_R0 0 SE_R0 PWL(0 0 215p 0 216p 460u 221p 460u 222p 0 415p 0)
+  - I_SE_R1 0 SE_R1 PWL(0 0 315p 0 316p 460u 321p 460u 322p 0 415p 0)
+- id: C2_SW2X4_S11_A01
+  case: S11
+  config: configs/S11.env
+  events:
+    unit: ps
+    interval: left_closed_right_open
+    startup_ps:
+    - 0
+    - 10
+    zero_source_default_uA: 0
+    events:
+    - kind: initialize
+      label: INIT1
+      start_ps: 15
+      source_uA:
+        WL_R0: 400
+        WL_R1: 400
+        BL_C0: 200
+        BL_C1: 200
+        BL_C2: 200
+        BL_C3: 200
+      expected_rows:
+      - '1111'
+      - '1111'
+      pre_ps:
+      - 0
+      - 10
+      post_ps:
+      - 55
+      - 95
+    - kind: idle
+      label: IDLE
+      start_ps: 115
+      source_uA: {}
+      expected_rows:
+      - '1111'
+      - '1111'
+      pre_ps:
+      - 100
+      - 110
+      post_ps:
+      - 155
+      - 195
+    - kind: read
+      label: READ_R0
+      start_ps: 215
+      source_uA:
+        SE_R0: 460
+      expected_rows:
+      - '1111'
+      - '1111'
+      pre_ps:
+      - 200
+      - 210
+      post_ps:
+      - 255
+      - 295
+      read_window_ps:
+      - 215
+      - 315
+    - kind: read
+      label: READ_R1
+      start_ps: 315
+      source_uA:
+        SE_R1: 460
+      expected_rows:
+      - '1111'
+      - '1111'
+      pre_ps:
+      - 300
+      - 310
+      post_ps:
+      - 355
+      - 395
+      read_window_ps:
+      - 315
+      - 415
+  actual_pwl:
+  - I_WL_R0 0 WL_R0 PWL(0 0 15p 0 16p 400u 25p 400u 26p 0 415p 0)
+  - I_WL_R1 0 WL_R1 PWL(0 0 15p 0 16p 400u 25p 400u 26p 0 415p 0)
+  - I_BL_C0 0 BL_C0 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 415p 0)
+  - I_BL_C1 0 BL_C1 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 415p 0)
+  - I_BL_C2 0 BL_C2 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 415p 0)
+  - I_BL_C3 0 BL_C3 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 415p 0)
+  - I_SE_R0 0 SE_R0 PWL(0 0 215p 0 216p 460u 221p 460u 222p 0 415p 0)
+  - I_SE_R1 0 SE_R1 PWL(0 0 315p 0 316p 460u 321p 460u 322p 0 415p 0)
+- id: C2_SW2X4_W01_A01
+  case: W01
+  config: configs/W01.env
+  events:
+    unit: ps
+    interval: left_closed_right_open
+    startup_ps:
+    - 0
+    - 10
+    zero_source_default_uA: 0
+    events:
+    - kind: initialize
+      label: INIT0
+      start_ps: 15
+      source_uA:
+        WL_R0: -400
+        WL_R1: -400
+        BL_C0: -200
+        BL_C1: -200
+        BL_C2: -200
+        BL_C3: -200
+      expected_rows:
+      - '0000'
+      - '0000'
+      pre_ps:
+      - 0
+      - 10
+      post_ps:
+      - 55
+      - 95
+    - kind: write
+      label: A1
+      start_ps: 115
+      source_uA:
+        WL_R0: 400
+        BL_C0: 200
+      expected_rows:
+      - '1000'
+      - '0000'
+      pre_ps:
+      - 100
+      - 110
+      post_ps:
+      - 155
+      - 195
+    - kind: read
+      label: READ_R0
+      start_ps: 215
+      source_uA:
+        SE_R0: 460
+      expected_rows:
+      - '1000'
+      - '0000'
+      pre_ps:
+      - 200
+      - 210
+      post_ps:
+      - 255
+      - 295
+      read_window_ps:
+      - 215
+      - 315
+    - kind: read
+      label: READ_R1
+      start_ps: 315
+      source_uA:
+        SE_R1: 460
+      expected_rows:
+      - '1000'
+      - '0000'
+      pre_ps:
+      - 300
+      - 310
+      post_ps:
+      - 355
+      - 395
+      read_window_ps:
+      - 315
+      - 415
+  actual_pwl:
+  - I_WL_R0 0 WL_R0 PWL(0 0 15p 0 16p -400u 25p -400u 26p 0 115p 0 116p 400u 125p
+    400u 126p 0 415p 0)
+  - I_WL_R1 0 WL_R1 PWL(0 0 15p 0 16p -400u 25p -400u 26p 0 415p 0)
+  - I_BL_C0 0 BL_C0 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 115p 0 116p 200u 125p
+    200u 126p 0 415p 0)
+  - I_BL_C1 0 BL_C1 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 415p 0)
+  - I_BL_C2 0 BL_C2 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 415p 0)
+  - I_BL_C3 0 BL_C3 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 415p 0)
+  - I_SE_R0 0 SE_R0 PWL(0 0 215p 0 216p 460u 221p 460u 222p 0 415p 0)
+  - I_SE_R1 0 SE_R1 PWL(0 0 315p 0 316p 460u 321p 460u 322p 0 415p 0)
+- id: C2_SW2X4_W10_A01
+  case: W10
+  config: configs/W10.env
+  events:
+    unit: ps
+    interval: left_closed_right_open
+    startup_ps:
+    - 0
+    - 10
+    zero_source_default_uA: 0
+    events:
+    - kind: initialize
+      label: INIT1
+      start_ps: 15
+      source_uA:
+        WL_R0: 400
+        WL_R1: 400
+        BL_C0: 200
+        BL_C1: 200
+        BL_C2: 200
+        BL_C3: 200
+      expected_rows:
+      - '1111'
+      - '1111'
+      pre_ps:
+      - 0
+      - 10
+      post_ps:
+      - 55
+      - 95
+    - kind: write
+      label: A0
+      start_ps: 115
+      source_uA:
+        WL_R0: -400
+        BL_C0: -200
+      expected_rows:
+      - '0111'
+      - '1111'
+      pre_ps:
+      - 100
+      - 110
+      post_ps:
+      - 155
+      - 195
+    - kind: read
+      label: READ_R0
+      start_ps: 215
+      source_uA:
+        SE_R0: 460
+      expected_rows:
+      - '0111'
+      - '1111'
+      pre_ps:
+      - 200
+      - 210
+      post_ps:
+      - 255
+      - 295
+      read_window_ps:
+      - 215
+      - 315
+    - kind: read
+      label: READ_R1
+      start_ps: 315
+      source_uA:
+        SE_R1: 460
+      expected_rows:
+      - '0111'
+      - '1111'
+      pre_ps:
+      - 300
+      - 310
+      post_ps:
+      - 355
+      - 395
+      read_window_ps:
+      - 315
+      - 415
+  actual_pwl:
+  - I_WL_R0 0 WL_R0 PWL(0 0 15p 0 16p 400u 25p 400u 26p 0 115p 0 116p -400u 125p -400u
+    126p 0 415p 0)
+  - I_WL_R1 0 WL_R1 PWL(0 0 15p 0 16p 400u 25p 400u 26p 0 415p 0)
+  - I_BL_C0 0 BL_C0 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 115p 0 116p -200u 125p -200u
+    126p 0 415p 0)
+  - I_BL_C1 0 BL_C1 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 415p 0)
+  - I_BL_C2 0 BL_C2 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 415p 0)
+  - I_BL_C3 0 BL_C3 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 415p 0)
+  - I_SE_R0 0 SE_R0 PWL(0 0 215p 0 216p 460u 221p 460u 222p 0 415p 0)
+  - I_SE_R1 0 SE_R1 PWL(0 0 315p 0 316p 460u 321p 460u 322p 0 415p 0)
+- id: C2_SW2X4_W00_A01
+  case: W00
+  config: configs/W00.env
+  events:
+    unit: ps
+    interval: left_closed_right_open
+    startup_ps:
+    - 0
+    - 10
+    zero_source_default_uA: 0
+    events:
+    - kind: initialize
+      label: INIT0
+      start_ps: 15
+      source_uA:
+        WL_R0: -400
+        WL_R1: -400
+        BL_C0: -200
+        BL_C1: -200
+        BL_C2: -200
+        BL_C3: -200
+      expected_rows:
+      - '0000'
+      - '0000'
+      pre_ps:
+      - 0
+      - 10
+      post_ps:
+      - 55
+      - 95
+    - kind: write
+      label: A0
+      start_ps: 115
+      source_uA:
+        WL_R0: -400
+        BL_C0: -200
+      expected_rows:
+      - '0000'
+      - '0000'
+      pre_ps:
+      - 100
+      - 110
+      post_ps:
+      - 155
+      - 195
+    - kind: read
+      label: READ_R0
+      start_ps: 215
+      source_uA:
+        SE_R0: 460
+      expected_rows:
+      - '0000'
+      - '0000'
+      pre_ps:
+      - 200
+      - 210
+      post_ps:
+      - 255
+      - 295
+      read_window_ps:
+      - 215
+      - 315
+    - kind: read
+      label: READ_R1
+      start_ps: 315
+      source_uA:
+        SE_R1: 460
+      expected_rows:
+      - '0000'
+      - '0000'
+      pre_ps:
+      - 300
+      - 310
+      post_ps:
+      - 355
+      - 395
+      read_window_ps:
+      - 315
+      - 415
+  actual_pwl:
+  - I_WL_R0 0 WL_R0 PWL(0 0 15p 0 16p -400u 25p -400u 26p 0 115p 0 116p -400u 125p
+    -400u 126p 0 415p 0)
+  - I_WL_R1 0 WL_R1 PWL(0 0 15p 0 16p -400u 25p -400u 26p 0 415p 0)
+  - I_BL_C0 0 BL_C0 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 115p 0 116p -200u 125p
+    -200u 126p 0 415p 0)
+  - I_BL_C1 0 BL_C1 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 415p 0)
+  - I_BL_C2 0 BL_C2 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 415p 0)
+  - I_BL_C3 0 BL_C3 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 415p 0)
+  - I_SE_R0 0 SE_R0 PWL(0 0 215p 0 216p 460u 221p 460u 222p 0 415p 0)
+  - I_SE_R1 0 SE_R1 PWL(0 0 315p 0 316p 460u 321p 460u 322p 0 415p 0)
+- id: C2_SW2X4_W11_A01
+  case: W11
+  config: configs/W11.env
+  events:
+    unit: ps
+    interval: left_closed_right_open
+    startup_ps:
+    - 0
+    - 10
+    zero_source_default_uA: 0
+    events:
+    - kind: initialize
+      label: INIT1
+      start_ps: 15
+      source_uA:
+        WL_R0: 400
+        WL_R1: 400
+        BL_C0: 200
+        BL_C1: 200
+        BL_C2: 200
+        BL_C3: 200
+      expected_rows:
+      - '1111'
+      - '1111'
+      pre_ps:
+      - 0
+      - 10
+      post_ps:
+      - 55
+      - 95
+    - kind: write
+      label: A1
+      start_ps: 115
+      source_uA:
+        WL_R0: 400
+        BL_C0: 200
+      expected_rows:
+      - '1111'
+      - '1111'
+      pre_ps:
+      - 100
+      - 110
+      post_ps:
+      - 155
+      - 195
+    - kind: read
+      label: READ_R0
+      start_ps: 215
+      source_uA:
+        SE_R0: 460
+      expected_rows:
+      - '1111'
+      - '1111'
+      pre_ps:
+      - 200
+      - 210
+      post_ps:
+      - 255
+      - 295
+      read_window_ps:
+      - 215
+      - 315
+    - kind: read
+      label: READ_R1
+      start_ps: 315
+      source_uA:
+        SE_R1: 460
+      expected_rows:
+      - '1111'
+      - '1111'
+      pre_ps:
+      - 300
+      - 310
+      post_ps:
+      - 355
+      - 395
+      read_window_ps:
+      - 315
+      - 415
+  actual_pwl:
+  - I_WL_R0 0 WL_R0 PWL(0 0 15p 0 16p 400u 25p 400u 26p 0 115p 0 116p 400u 125p 400u
+    126p 0 415p 0)
+  - I_WL_R1 0 WL_R1 PWL(0 0 15p 0 16p 400u 25p 400u 26p 0 415p 0)
+  - I_BL_C0 0 BL_C0 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 115p 0 116p 200u 125p 200u
+    126p 0 415p 0)
+  - I_BL_C1 0 BL_C1 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 415p 0)
+  - I_BL_C2 0 BL_C2 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 415p 0)
+  - I_BL_C3 0 BL_C3 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 415p 0)
+  - I_SE_R0 0 SE_R0 PWL(0 0 215p 0 216p 460u 221p 460u 222p 0 415p 0)
+  - I_SE_R1 0 SE_R1 PWL(0 0 315p 0 316p 460u 321p 460u 322p 0 415p 0)
+- id: C2_SW2X4_P_PLUS_A01
+  case: P_PLUS
+  config: configs/P_PLUS.env
+  events:
+    unit: ps
+    interval: left_closed_right_open
+    startup_ps:
+    - 0
+    - 10
+    zero_source_default_uA: 0
+    events:
+    - kind: initialize
+      label: INIT0
+      start_ps: 15
+      source_uA:
+        WL_R0: -400
+        WL_R1: -400
+        BL_C0: -200
+        BL_C1: -200
+        BL_C2: -200
+        BL_C3: -200
+      expected_rows:
+      - '0000'
+      - '0000'
+      pre_ps:
+      - 0
+      - 10
+      post_ps:
+      - 55
+      - 95
+    - kind: write
+      label: A1
+      start_ps: 115
+      source_uA:
+        WL_R0: 400
+        BL_C0: 200
+      expected_rows:
+      - '1000'
+      - '0000'
+      pre_ps:
+      - 100
+      - 110
+      post_ps:
+      - 155
+      - 195
+    - kind: write
+      label: B1
+      start_ps: 215
+      source_uA:
+        WL_R0: 400
+        BL_C1: 200
+      expected_rows:
+      - '1100'
+      - '0000'
+      pre_ps:
+      - 200
+      - 210
+      post_ps:
+      - 255
+      - 295
+    - kind: write
+      label: B0
+      start_ps: 315
+      source_uA:
+        WL_R0: -400
+        BL_C1: -200
+      expected_rows:
+      - '1000'
+      - '0000'
+      pre_ps:
+      - 300
+      - 310
+      post_ps:
+      - 355
+      - 395
+    - kind: write
+      label: C1
+      start_ps: 415
+      source_uA:
+        WL_R1: 400
+        BL_C0: 200
+      expected_rows:
+      - '1000'
+      - '1000'
+      pre_ps:
+      - 400
+      - 410
+      post_ps:
+      - 455
+      - 495
+    - kind: write
+      label: C0
+      start_ps: 515
+      source_uA:
+        WL_R1: -400
+        BL_C0: -200
+      expected_rows:
+      - '1000'
+      - '0000'
+      pre_ps:
+      - 500
+      - 510
+      post_ps:
+      - 555
+      - 595
+    - kind: write
+      label: D1
+      start_ps: 615
+      source_uA:
+        WL_R1: 400
+        BL_C1: 200
+      expected_rows:
+      - '1000'
+      - '0100'
+      pre_ps:
+      - 600
+      - 610
+      post_ps:
+      - 655
+      - 695
+    - kind: write
+      label: D0
+      start_ps: 715
+      source_uA:
+        WL_R1: -400
+        BL_C1: -200
+      expected_rows:
+      - '1000'
+      - '0000'
+      pre_ps:
+      - 700
+      - 710
+      post_ps:
+      - 755
+      - 795
+    - kind: read
+      label: READ_R0
+      start_ps: 815
+      source_uA:
+        SE_R0: 460
+      expected_rows:
+      - '1000'
+      - '0000'
+      pre_ps:
+      - 800
+      - 810
+      post_ps:
+      - 855
+      - 895
+      read_window_ps:
+      - 815
+      - 915
+    - kind: read
+      label: READ_R1
+      start_ps: 915
+      source_uA:
+        SE_R1: 460
+      expected_rows:
+      - '1000'
+      - '0000'
+      pre_ps:
+      - 900
+      - 910
+      post_ps:
+      - 955
+      - 995
+      read_window_ps:
+      - 915
+      - 1015
+  actual_pwl:
+  - I_WL_R0 0 WL_R0 PWL(0 0 15p 0 16p -400u 25p -400u 26p 0 115p 0 116p 400u 125p
+    400u 126p 0 215p 0 216p 400u 225p 400u 226p 0 315p 0 316p -400u 325p -400u 326p
+    0 1015p 0)
+  - I_WL_R1 0 WL_R1 PWL(0 0 15p 0 16p -400u 25p -400u 26p 0 415p 0 416p 400u 425p
+    400u 426p 0 515p 0 516p -400u 525p -400u 526p 0 615p 0 616p 400u 625p 400u 626p
+    0 715p 0 716p -400u 725p -400u 726p 0 1015p 0)
+  - I_BL_C0 0 BL_C0 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 115p 0 116p 200u 125p
+    200u 126p 0 415p 0 416p 200u 425p 200u 426p 0 515p 0 516p -200u 525p -200u 526p
+    0 1015p 0)
+  - I_BL_C1 0 BL_C1 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 215p 0 216p 200u 225p
+    200u 226p 0 315p 0 316p -200u 325p -200u 326p 0 615p 0 616p 200u 625p 200u 626p
+    0 715p 0 716p -200u 725p -200u 726p 0 1015p 0)
+  - I_BL_C2 0 BL_C2 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 1015p 0)
+  - I_BL_C3 0 BL_C3 PWL(0 0 15p 0 16p -200u 25p -200u 26p 0 1015p 0)
+  - I_SE_R0 0 SE_R0 PWL(0 0 815p 0 816p 460u 821p 460u 822p 0 1015p 0)
+  - I_SE_R1 0 SE_R1 PWL(0 0 915p 0 916p 460u 921p 460u 922p 0 1015p 0)
+- id: C2_SW2X4_P_MINUS_A01
+  case: P_MINUS
+  config: configs/P_MINUS.env
+  events:
+    unit: ps
+    interval: left_closed_right_open
+    startup_ps:
+    - 0
+    - 10
+    zero_source_default_uA: 0
+    events:
+    - kind: initialize
+      label: INIT1
+      start_ps: 15
+      source_uA:
+        WL_R0: 400
+        WL_R1: 400
+        BL_C0: 200
+        BL_C1: 200
+        BL_C2: 200
+        BL_C3: 200
+      expected_rows:
+      - '1111'
+      - '1111'
+      pre_ps:
+      - 0
+      - 10
+      post_ps:
+      - 55
+      - 95
+    - kind: write
+      label: A0
+      start_ps: 115
+      source_uA:
+        WL_R0: -400
+        BL_C0: -200
+      expected_rows:
+      - '0111'
+      - '1111'
+      pre_ps:
+      - 100
+      - 110
+      post_ps:
+      - 155
+      - 195
+    - kind: write
+      label: B0
+      start_ps: 215
+      source_uA:
+        WL_R0: -400
+        BL_C1: -200
+      expected_rows:
+      - '0011'
+      - '1111'
+      pre_ps:
+      - 200
+      - 210
+      post_ps:
+      - 255
+      - 295
+    - kind: write
+      label: B1
+      start_ps: 315
+      source_uA:
+        WL_R0: 400
+        BL_C1: 200
+      expected_rows:
+      - '0111'
+      - '1111'
+      pre_ps:
+      - 300
+      - 310
+      post_ps:
+      - 355
+      - 395
+    - kind: write
+      label: C0
+      start_ps: 415
+      source_uA:
+        WL_R1: -400
+        BL_C0: -200
+      expected_rows:
+      - '0111'
+      - '0111'
+      pre_ps:
+      - 400
+      - 410
+      post_ps:
+      - 455
+      - 495
+    - kind: write
+      label: C1
+      start_ps: 515
+      source_uA:
+        WL_R1: 400
+        BL_C0: 200
+      expected_rows:
+      - '0111'
+      - '1111'
+      pre_ps:
+      - 500
+      - 510
+      post_ps:
+      - 555
+      - 595
+    - kind: write
+      label: D0
+      start_ps: 615
+      source_uA:
+        WL_R1: -400
+        BL_C1: -200
+      expected_rows:
+      - '0111'
+      - '1011'
+      pre_ps:
+      - 600
+      - 610
+      post_ps:
+      - 655
+      - 695
+    - kind: write
+      label: D1
+      start_ps: 715
+      source_uA:
+        WL_R1: 400
+        BL_C1: 200
+      expected_rows:
+      - '0111'
+      - '1111'
+      pre_ps:
+      - 700
+      - 710
+      post_ps:
+      - 755
+      - 795
+    - kind: read
+      label: READ_R0
+      start_ps: 815
+      source_uA:
+        SE_R0: 460
+      expected_rows:
+      - '0111'
+      - '1111'
+      pre_ps:
+      - 800
+      - 810
+      post_ps:
+      - 855
+      - 895
+      read_window_ps:
+      - 815
+      - 915
+    - kind: read
+      label: READ_R1
+      start_ps: 915
+      source_uA:
+        SE_R1: 460
+      expected_rows:
+      - '0111'
+      - '1111'
+      pre_ps:
+      - 900
+      - 910
+      post_ps:
+      - 955
+      - 995
+      read_window_ps:
+      - 915
+      - 1015
+  actual_pwl:
+  - I_WL_R0 0 WL_R0 PWL(0 0 15p 0 16p 400u 25p 400u 26p 0 115p 0 116p -400u 125p -400u
+    126p 0 215p 0 216p -400u 225p -400u 226p 0 315p 0 316p 400u 325p 400u 326p 0 1015p
+    0)
+  - I_WL_R1 0 WL_R1 PWL(0 0 15p 0 16p 400u 25p 400u 26p 0 415p 0 416p -400u 425p -400u
+    426p 0 515p 0 516p 400u 525p 400u 526p 0 615p 0 616p -400u 625p -400u 626p 0 715p
+    0 716p 400u 725p 400u 726p 0 1015p 0)
+  - I_BL_C0 0 BL_C0 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 115p 0 116p -200u 125p -200u
+    126p 0 415p 0 416p -200u 425p -200u 426p 0 515p 0 516p 200u 525p 200u 526p 0 1015p
+    0)
+  - I_BL_C1 0 BL_C1 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 215p 0 216p -200u 225p -200u
+    226p 0 315p 0 316p 200u 325p 200u 326p 0 615p 0 616p -200u 625p -200u 626p 0 715p
+    0 716p 200u 725p 200u 726p 0 1015p 0)
+  - I_BL_C2 0 BL_C2 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 1015p 0)
+  - I_BL_C3 0 BL_C3 PWL(0 0 15p 0 16p 200u 25p 200u 26p 0 1015p 0)
+  - I_SE_R0 0 SE_R0 PWL(0 0 815p 0 816p 460u 821p 460u 822p 0 1015p 0)
+  - I_SE_R1 0 SE_R1 PWL(0 0 915p 0 916p 460u 921p 460u 922p 0 1015p 0)

@@ -58,7 +58,7 @@ SE_READ_HOLD_OPTIONS = {"3", "5", "7"}
 DEFAULT_PULSE_HOLD_PS = 9
 GATING_AMPLITUDES = ("WL_READ_AMPLITUDE", "SE_READ_AMPLITUDE") # microamps
 RUN_ID = re.compile(
-    r"(?:(?:SJTL[0-9-]+_W[01]{4}|E3_SJTL[0-9-]+_W[0-9]{1,2}(?:-[0-9]{1,2}){3})_"
+    r"(?:C2_SW2X4_(?:S00|S11|W01|W10|W00|W11|P_PLUS|P_MINUS)|(?:SJTL[0-9-]+_W[01]{4}|E3_SJTL[0-9-]+_W[0-9]{1,2}(?:-[0-9]{1,2}){3})_"
     r"(?:X[01]{4}|R[0-9]+(?:p[0-9]+)?_N[0-9]+_S[0-9a-f]{12})(?:_SE[1-9][0-9]*)?"
     r"|E3_SHARED1X4_(?:4JJ|5JJ)_(?:P1|P2|SILENT)_W[01]{4}"
     r"|E3_SHARED1X4_5JJ_(?:L[12]|J[12]|D[12]|R1|C[123])_P2_W[01]{4}"
@@ -151,11 +151,16 @@ def read_config(path):
         if not line:
             continue
         key, value = line.split("=", 1)
-        keys = (*ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES,
+        keys = ("CASE", *ENV_KEYS, *MULTI_KEYS, *ARRAY_KEYS, *GATING_KEYS, *GATING_AMPLITUDES,
                 READ_JUNCTION_KEY, SE_READ_HOLD_KEY, *SHARED_ROW_KEYS, *SHARED_ROW_EVENT_KEYS, SE_NETWORK_KEY)
         check(key in keys and key not in config and value,
               f"invalid or duplicate setting {key}")
         config[key] = value
+    if config.get("LAYOUT") == "C2_SHARED_WRITE_2X4":
+        from shared_write import validate
+        validate(config)
+        return config
+    check("CASE" not in config, "CASE requires the shared-write layout")
     if config.get("LAYOUT") == SHARED_ROW_LAYOUT:
         required = (set(ENV_KEYS) - {"SELECTION", "SJTL_COUNTS"}) | {
             "LAYOUT", "BVM_VARIANT", *SHARED_ROW_KEYS}
@@ -250,6 +255,8 @@ def read_config(path):
 
 def run_name(config, attempt):
     check(re.fullmatch(r"A[0-9]{2,}", attempt), "attempt must be A01, A02, ...")
+    if config.get("LAYOUT") == "C2_SHARED_WRITE_2X4":
+        return f"C2_SW2X4_{config['CASE']}_{attempt}"
     if config.get("LAYOUT") == SHARED_ROW_LAYOUT:
         if config["SE_PULSE_PROFILE"] == FINAL_SELECTION_PROFILE:
             version = "4JJ" if config["BVM_VARIANT"] == "4JJ" else f"5JJ_{config.get(SE_NETWORK_KEY, 'V9')}"
@@ -728,6 +735,9 @@ def render_shared_row(config):
 
 
 def render(config):
+    if config.get("LAYOUT") == "C2_SHARED_WRITE_2X4":
+        from shared_write import render as render_shared_write
+        return render_shared_write(config)
     layout = config.get("LAYOUT")
     if layout == GATING_LAYOUT:
         return render_gating(config)
@@ -787,7 +797,7 @@ def inspect_raw(path, signals, config):
     grid = np.rint(times / dt)
     grid_ok = abs(times[0]) <= 2e-16 and np.all(step > 0) and np.all(np.abs(times - grid * dt) <= 2e-16)
     policy = "legacy_endpoint_1dt"
-    if (config.get("SE_PULSE_PROFILE"), config["STOP_PS"], config["DT_PS"]) == (REWRITE_PROFILE, "1050", "0.01"):
+    if config.get("LAYOUT") == "C2_SHARED_WRITE_2X4" or (config.get("SE_PULSE_PROFILE"), config["STOP_PS"], config["DT_PS"]) == (REWRITE_PROFILE, "1050", "0.01"):
         # Frozen JoSIM binary: Transient::simsize truncates the scaled
         # floating point quotient. Output::write_output then advances its
         # print clock by repeated addition, unlike Simulation's i * step.
@@ -897,6 +907,18 @@ def finalize(run, config, signals, hashes, plotter, metadata):
     try:
         check(metadata["command"]["exit_code"] == 0 and not metadata["model_warning"], "solver exit/warning check failed")
         raw, tail = inspect_raw(raw_path, signals, config)
+        if config.get("LAYOUT") == "C2_SHARED_WRITE_2X4":
+            from shared_write import review_raw
+            schedule = load(run / "event_schedule.json")
+            plots, statistics = review_raw(run, raw, raw_sha, schedule, plotter)
+            write(run / "manifest.json", {"mechanical_qa": "PASS", "frozen_sha256": hashes,
+                  "raw": {**raw, "sha256": raw_sha, "bytes": raw_path.stat().st_size},
+                  "event_schedule": schedule, "window_statistics": statistics, "review_plots": plots,
+                  "visualization": plots["outputs"], "raw_hash_unchanged": True,
+                  "scientific_interpretation_performed": False})
+            metadata["artifact_status"] = "VALID"
+            print(f"{run.name}: JoSIM exit 0, mechanical and visualization QA PASS")
+            return
         active_start = Decimal(config["FIRST_READ_PS"])
         if "SELECTION_SEQUENCE" in config:
             active_start = next((start for start, pattern in read_schedule(config) if "1" in pattern), active_start)

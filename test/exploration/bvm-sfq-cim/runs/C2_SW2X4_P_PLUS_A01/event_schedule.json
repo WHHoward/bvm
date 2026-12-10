@@ -1,0 +1,231 @@
+{
+  "unit": "ps",
+  "interval": "left_closed_right_open",
+  "startup_ps": [
+    0,
+    10
+  ],
+  "zero_source_default_uA": 0,
+  "events": [
+    {
+      "kind": "initialize",
+      "label": "INIT0",
+      "start_ps": 15,
+      "source_uA": {
+        "WL_R0": -400,
+        "WL_R1": -400,
+        "BL_C0": -200,
+        "BL_C1": -200,
+        "BL_C2": -200,
+        "BL_C3": -200
+      },
+      "expected_rows": [
+        "0000",
+        "0000"
+      ],
+      "pre_ps": [
+        0,
+        10
+      ],
+      "post_ps": [
+        55,
+        95
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "A1",
+      "start_ps": 115,
+      "source_uA": {
+        "WL_R0": 400,
+        "BL_C0": 200
+      },
+      "expected_rows": [
+        "1000",
+        "0000"
+      ],
+      "pre_ps": [
+        100,
+        110
+      ],
+      "post_ps": [
+        155,
+        195
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "B1",
+      "start_ps": 215,
+      "source_uA": {
+        "WL_R0": 400,
+        "BL_C1": 200
+      },
+      "expected_rows": [
+        "1100",
+        "0000"
+      ],
+      "pre_ps": [
+        200,
+        210
+      ],
+      "post_ps": [
+        255,
+        295
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "B0",
+      "start_ps": 315,
+      "source_uA": {
+        "WL_R0": -400,
+        "BL_C1": -200
+      },
+      "expected_rows": [
+        "1000",
+        "0000"
+      ],
+      "pre_ps": [
+        300,
+        310
+      ],
+      "post_ps": [
+        355,
+        395
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "C1",
+      "start_ps": 415,
+      "source_uA": {
+        "WL_R1": 400,
+        "BL_C0": 200
+      },
+      "expected_rows": [
+        "1000",
+        "1000"
+      ],
+      "pre_ps": [
+        400,
+        410
+      ],
+      "post_ps": [
+        455,
+        495
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "C0",
+      "start_ps": 515,
+      "source_uA": {
+        "WL_R1": -400,
+        "BL_C0": -200
+      },
+      "expected_rows": [
+        "1000",
+        "0000"
+      ],
+      "pre_ps": [
+        500,
+        510
+      ],
+      "post_ps": [
+        555,
+        595
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "D1",
+      "start_ps": 615,
+      "source_uA": {
+        "WL_R1": 400,
+        "BL_C1": 200
+      },
+      "expected_rows": [
+        "1000",
+        "0100"
+      ],
+      "pre_ps": [
+        600,
+        610
+      ],
+      "post_ps": [
+        655,
+        695
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "D0",
+      "start_ps": 715,
+      "source_uA": {
+        "WL_R1": -400,
+        "BL_C1": -200
+      },
+      "expected_rows": [
+        "1000",
+        "0000"
+      ],
+      "pre_ps": [
+        700,
+        710
+      ],
+      "post_ps": [
+        755,
+        795
+      ]
+    },
+    {
+      "kind": "read",
+      "label": "READ_R0",
+      "start_ps": 815,
+      "source_uA": {
+        "SE_R0": 460
+      },
+      "expected_rows": [
+        "1000",
+        "0000"
+      ],
+      "pre_ps": [
+        800,
+        810
+      ],
+      "post_ps": [
+        855,
+        895
+      ],
+      "read_window_ps": [
+        815,
+        915
+      ]
+    },
+    {
+      "kind": "read",
+      "label": "READ_R1",
+      "start_ps": 915,
+      "source_uA": {
+        "SE_R1": 460
+      },
+      "expected_rows": [
+        "1000",
+        "0000"
+      ],
+      "pre_ps": [
+        900,
+        910
+      ],
+      "post_ps": [
+        955,
+        995
+      ],
+      "read_window_ps": [
+        915,
+        1015
+      ]
+    }
+  ]
+}

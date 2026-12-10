@@ -1,0 +1,105 @@
+{
+  "unit": "ps",
+  "interval": "left_closed_right_open",
+  "startup_ps": [
+    0,
+    10
+  ],
+  "zero_source_default_uA": 0,
+  "events": [
+    {
+      "kind": "initialize",
+      "label": "INIT0",
+      "start_ps": 15,
+      "source_uA": {
+        "WL_R0": -400,
+        "WL_R1": -400,
+        "BL_C0": -200,
+        "BL_C1": -200,
+        "BL_C2": -200,
+        "BL_C3": -200
+      },
+      "expected_rows": [
+        "0000",
+        "0000"
+      ],
+      "pre_ps": [
+        0,
+        10
+      ],
+      "post_ps": [
+        55,
+        95
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "A0",
+      "start_ps": 115,
+      "source_uA": {
+        "WL_R0": -400,
+        "BL_C0": -200
+      },
+      "expected_rows": [
+        "0000",
+        "0000"
+      ],
+      "pre_ps": [
+        100,
+        110
+      ],
+      "post_ps": [
+        155,
+        195
+      ]
+    },
+    {
+      "kind": "read",
+      "label": "READ_R0",
+      "start_ps": 215,
+      "source_uA": {
+        "SE_R0": 460
+      },
+      "expected_rows": [
+        "0000",
+        "0000"
+      ],
+      "pre_ps": [
+        200,
+        210
+      ],
+      "post_ps": [
+        255,
+        295
+      ],
+      "read_window_ps": [
+        215,
+        315
+      ]
+    },
+    {
+      "kind": "read",
+      "label": "READ_R1",
+      "start_ps": 315,
+      "source_uA": {
+        "SE_R1": 460
+      },
+      "expected_rows": [
+        "0000",
+        "0000"
+      ],
+      "pre_ps": [
+        300,
+        310
+      ],
+      "post_ps": [
+        355,
+        395
+      ],
+      "read_window_ps": [
+        315,
+        415
+      ]
+    }
+  ]
+}

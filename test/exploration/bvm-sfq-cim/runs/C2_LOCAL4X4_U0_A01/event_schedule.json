@@ -1,0 +1,141 @@
+{
+  "unit": "ps",
+  "interval": "left_closed_right_open",
+  "row_weights": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "zero_source_default_uA": 0,
+  "events": [
+    {
+      "number": 1,
+      "kind": "initialize",
+      "label": "INIT0",
+      "start_ps": 15,
+      "end_ps": 115,
+      "source_uA": {
+        "WL_R0": -400,
+        "WL_R1": -400,
+        "WL_R2": -400,
+        "WL_R3": -400,
+        "BL_C0": -400,
+        "BL_C1": -400,
+        "BL_C2": -400,
+        "BL_C3": -400
+      },
+      "expected_rows": [
+        "0000",
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "pre_ps": [
+        0,
+        10
+      ],
+      "post_ps": [
+        55,
+        95
+      ]
+    },
+    {
+      "number": 2,
+      "kind": "read",
+      "label": "1111",
+      "start_ps": 115,
+      "end_ps": 215,
+      "source_uA": {
+        "SE_R0": 460,
+        "SE_R1": 460,
+        "SE_R2": 460,
+        "SE_R3": 460
+      },
+      "expected_rows": [
+        "0000",
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "pre_ps": [
+        100,
+        110
+      ],
+      "post_ps": [
+        155,
+        195
+      ],
+      "expected_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_y": 0
+    },
+    {
+      "number": 3,
+      "kind": "read",
+      "label": "0000",
+      "start_ps": 215,
+      "end_ps": 315,
+      "source_uA": {},
+      "expected_rows": [
+        "0000",
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "pre_ps": [
+        200,
+        210
+      ],
+      "post_ps": [
+        255,
+        295
+      ],
+      "expected_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_y": 0
+    },
+    {
+      "number": 4,
+      "kind": "read",
+      "label": "1111",
+      "start_ps": 315,
+      "end_ps": 415,
+      "source_uA": {
+        "SE_R0": 460,
+        "SE_R1": 460,
+        "SE_R2": 460,
+        "SE_R3": 460
+      },
+      "expected_rows": [
+        "0000",
+        "0000",
+        "0000",
+        "0000"
+      ],
+      "pre_ps": [
+        300,
+        310
+      ],
+      "post_ps": [
+        355,
+        395
+      ],
+      "expected_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_y": 0
+    }
+  ]
+}

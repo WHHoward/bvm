@@ -83,7 +83,9 @@ def schedule(case):
 def render(config):
     from cim import ROOT, REPO, ATTEMPT_SCRIPT, check, encode_probes, pwl
 
-    validate(config)
+    from local_array import LAYOUT as LOCAL, add_chains, schedule as local_schedule, validate as validate_local
+    local = config["LAYOUT"] == LOCAL
+    (validate_local if local else validate)(config)
     stage = yaml.safe_load((ROOT/"BVM_STAGE_BASELINE.yaml").read_text())["frozen_sources"]
     sources = {}
     for kind in ("jj_model","bvm","qb"):
@@ -94,7 +96,7 @@ def render(config):
         sources["sources_frozen/"+path.name] = data
     check(stage["bvm"]["sha256"] == "f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39",
           "unexpected C2 identity")
-    timeline = schedule(config["CASE"])
+    timeline = (local_schedule if local else schedule)(config["CASE"])
     lines, pulses, probes = [], [], []
     panels = {"storage":[], "buses":[], "outputs":[]}
 
@@ -104,11 +106,13 @@ def render(config):
         if panel:
             panels[panel].append(sig)
 
-    four = config["LAYOUT"] == LAYOUT4
+    four = local or config["LAYOUT"] == LAYOUT4
     for bus in (BUSES4 if four else BUSES):
         events = [(Decimal(e["start_ps"]),str(e["source_uA"][bus])+"u") for e in timeline["events"] if bus in e["source_uA"]]
         pin, suffix = bus.split("_")
         pulses.append(pwl(pin, suffix, events, Decimal(config["STOP_PS"]), hold_ps=5 if pin=="SE" else 9))
+        if local and pin=="SE":
+            probe(f"I(I_{bus})","0",bus,"actual shared row SE source")
         if four:
             continue
         probe(f"I(I_{bus})","0",bus,"total bus source current","buses")
@@ -124,9 +128,13 @@ def render(config):
         for c in range(4):
             cell = f"R{r}C{c}"
             bvm,qb,sl,out = (prefix+cell for prefix in ("XBVM_","XBQ_","SL_","OUT_"))
+            if local:
+                out = f"MERGE_{r}_C{c}"
             pins = {"WL":f"WL_R{r}", "BL":f"BL_C{c}", "SE":f"SE_R{r}", "SL":sl, "IN":sl, "OUT":out}
             lines.extend((f"{bvm} {pins['WL']} {pins['BL']} {pins['SE']} {sl} BVM",
-                          f"{qb} {sl} {out} BQ", f"R_TERM_{cell} {out} 0 2"))
+                          f"{qb} {sl} {out} BQ"))
+            if not local:
+                lines.append(f"R_TERM_{cell} {out} 0 2")
 
             def branch(model, dev, kinds):
                 inst = bvm if model=="BVM" else qb
@@ -144,7 +152,8 @@ def render(config):
                 for dev in ("B_JM1", "B_JM2"):
                     branch("BVM", dev, "P")
                 branch("BQ", "BJ3", "P")
-                probe(f"V({out})", out, "0", cell+" QB OUT")
+                if not local:
+                    probe(f"V({out})", out, "0", cell+" QB OUT")
                 if cell == "R0C0":
                     for dev in ("L_M1", "L_M3", "L_PM", "B_JS1", "B_JS2", "B_SE", "R_SE", "L_SL"):
                         branch("BVM", dev, "P" if dev.startswith("B_") else "I")
@@ -158,9 +167,11 @@ def render(config):
             for dev in ("BJ1","BJ2","BJ3"): branch("BQ",dev,"VP")
             for dev in ("LIN","L3"): branch("BQ",dev,"I")
             probe(f"V({out})",out,"0",cell+" QB OUT","outputs")
+    if local:
+        add_chains(config,sources,lines,probe)
     signals=[p["signal"] for p in probes]
-    check(len(signals)==len(set(signals))==(88 if four else 264),"probe closure mismatch")
-    deck=["* C2 shared WL/BL "+("4x4" if four else "2x4"),*(f".include {n}" for n in sources),".include stimulus.inc",*lines,
+    check(len(signals)==len(set(signals))==(96 if local else 88 if four else 264),"probe closure mismatch")
+    deck=["* C2 shared WL/BL "+("Local " if local else "")+("4x4" if four else "2x4"),*(f".include {n}" for n in sources),".include stimulus.inc",*lines,
           f".tran 0.01p {config['STOP_PS']}p",*(f".print {s}" for s in signals),".end",""]
     files={"deck.cir":"\n".join(deck),"stimulus.inc":"\n".join(pulses)+"\n","probe_manifest.csv":encode_probes(probes),
            "config.snapshot.env":"".join(f"{k}={config[k]}\n" for k in sorted(config)),

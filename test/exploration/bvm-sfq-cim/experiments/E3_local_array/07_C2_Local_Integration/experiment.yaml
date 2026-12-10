@@ -1,0 +1,90 @@
+id: C2_LOCAL4X4
+base_commit: effa89ee75747bf933d83f91d44ddc4f6bc10cb2
+experiment_risk_level: NORMAL
+counts:
+- 1
+- 2
+- 1
+- 1
+write_total_uA: 400
+read_total_uA: 460
+write_pulse_ps:
+- 1
+- 9
+- 1
+read_pulse_ps:
+- 1
+- 5
+- 1
+matrix:
+- run: C2_LOCAL4X4_U0_A01
+  config: configs/U0.env
+  weights:
+  - 0
+  - 0
+  - 0
+  - 0
+  inputs:
+  - '1111'
+  - '0000'
+  - '1111'
+- run: C2_LOCAL4X4_DIAG_A01
+  config: configs/DIAG.env
+  weights:
+  - 1
+  - 2
+  - 4
+  - 8
+  inputs:
+  - '1000'
+  - '0100'
+  - '0010'
+  - '0001'
+  - '1111'
+  - '1010'
+  - '0101'
+  - '0000'
+- run: C2_LOCAL4X4_U1_A01
+  config: configs/U1.env
+  weights:
+  - 15
+  - 15
+  - 15
+  - 15
+  inputs:
+  - '0000'
+  - '1000'
+  - '0100'
+  - '0010'
+  - '0001'
+  - '1100'
+  - '1010'
+  - '1001'
+  - '0110'
+  - '0101'
+  - '0011'
+  - '1110'
+  - '1101'
+  - '1011'
+  - '0111'
+  - '1111'
+  - '0000'
+  - '1111'
+- run: C2_LOCAL4X4_MIX_A01
+  config: configs/MIX.env
+  weights:
+  - 13
+  - 6
+  - 9
+  - 3
+  inputs:
+  - '0000'
+  - '1000'
+  - '0100'
+  - '0010'
+  - '0001'
+  - '1011'
+  - '1111'
+  - '1111'
+  - '0000'
+  - '1111'

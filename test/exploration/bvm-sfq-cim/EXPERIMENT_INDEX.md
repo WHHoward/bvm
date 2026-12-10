@@ -31,3 +31,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [E3.04.07 最终筛选实验](experiments/E3_local_array/04_SE_Only_Shared_Row/07_Final_Selection/README.md) · [90 组证据索引](experiments/E3_local_array/04_SE_Only_Shared_Row/07_Final_Selection/RESULT_BRIEF.md)
 
 [E3 C2 2×4 共享 WL／BL 选择写入与半选保持](experiments/E3_local_array/05_Shared_WL_BL_Write_2x4/README.md)
+
+[C2 4×4 共享写线与按行读取](experiments/E3_local_array/06_Shared_WL_BL_Write_4x4/README.md) · [逐事件与半选分类](experiments/E3_local_array/06_Shared_WL_BL_Write_4x4/EVENT_INDEX.csv)

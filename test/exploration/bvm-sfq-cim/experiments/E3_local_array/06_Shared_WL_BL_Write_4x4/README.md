@@ -1,6 +1,6 @@
 # C2 4×4 共享写线与按行读取
 
-[配置与冻结源 SHA-256](experiment.yaml) · [逐事件位图、选通分类和时间窗](EVENT_INDEX.csv) · [预检](PREFLIGHT.md)
+[配置与冻结源 SHA-256](experiment.yaml) · [逐事件位图、选通分类和时间窗](EVENT_INDEX.csv) · [预检](PREFLIGHT.md) · [运行与数值表](RESULT_BRIEF.md)
 
 位图依次为 R0 至 R3，每行从 C0 至 C3。表中 expected_rows 是激励定义的预期值。初始化及每次写后、各行读前后都记录 16 格 L_M2 窗均值。写、读和观察窗的 JM1/JM2 同时记录净相位变化及最大值减最小值。每个 100 ps 读窗覆盖全部 16 个 OUT 和 16 个 QB BJ3。R0C0 额外记录 JS1、JS2、B_SE 相位及 SE、SL 支路电流的有符号极值和绝对峰值。
 

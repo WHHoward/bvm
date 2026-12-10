@@ -46,17 +46,18 @@ def run_record(batch, entry):
           f"{run_id} config differs from registration")
     metadata = load(run / "metadata.json")
     manifest = load(run / "manifest.json")
+    four = cfg.get("LAYOUT") == "C2_SHARED_WRITE_4X4"
     info = manifest["raw"]
     check(metadata["condition"] == run_id and metadata["artifact_status"] == "VALID"
           and metadata["command"]["exit_code"] == 0 and not metadata["model_warning"]
           and manifest["mechanical_qa"] == "PASS" and manifest["raw_hash_unchanged"]
-          and manifest["visualization"]["status"] == "PASS"
+          and manifest["visualization"]["status"] == ("OMITTED_BY_REQUEST" if four else "PASS")
           and metadata["solver"]["sha256"] == load(SOURCE)["solver"]["sha256"]
           and manifest["frozen_sha256"] == frozen, f"{run_id} execution or QA provenance mismatch")
     raw = run / "raw.csv"
     digest = sha(raw)
     check(digest == info["sha256"] == metadata["hashes"]["raw_sha256"]
-          == manifest["visualization"]["input_raw_sha256"] and raw.stat().st_size == info["bytes"]
+          and (four or digest == manifest["visualization"]["input_raw_sha256"]) and raw.stat().st_size == info["bytes"]
           and info["columns"] == ["time", *signals], f"{run_id} raw evidence mismatch")
     check(metadata["hashes"]["deck_sha256"] == frozen["deck.cir"]
           and metadata["hashes"]["log_sha256"] == sha(run / "run.log"),
@@ -116,7 +117,7 @@ def run_record(batch, entry):
         tracked.add(candidate)
     if cfg.get("BVM_VARIANT") == "5JJ":
         tracked.update((V9_BVM, V9_TEMPLATE / "source_manifest.json"))
-    if cfg.get("LAYOUT") == "C2_SHARED_WRITE_2X4":
+    if four or cfg.get("LAYOUT") == "C2_SHARED_WRITE_2X4":
         baseline = ROOT / "BVM_STAGE_BASELINE.yaml"
         identity = yaml.safe_load(baseline.read_text())["frozen_sources"]
         for source in identity.values():
@@ -127,6 +128,16 @@ def run_record(batch, entry):
         check(sha(stats) == manifest["window_statistics"]["sha256"], "window statistics drift")
         tracked.update((baseline, stats, ROOT / "scripts/shared_write.py"))
         record["frozen_sources"] = identity
+    if four:
+        check(manifest["window_statistics"]["raw_sha256"] == digest, "metric source mismatch")
+        tracked.add(ROOT / "scripts/shared_write_metrics.py")
+        for name in ("deck.cir", "stimulus.inc", "config.snapshot.env", "event_schedule.json",
+                     "preflight.json", "metadata.json", "run.log", "window_stats.csv",
+                     *(n for n in frozen if n.startswith("sources_frozen/"))):
+            key = f"runs/{run_id}/{name}"
+            files[key] = run / name
+            hashes[key] = sha(files[key])
+        record["member_sha256"] = hashes.copy()
     return record, files, hashes, tracked
 
 
@@ -149,8 +160,12 @@ def package(batch, experiment_id, registered, ids, part):
                ROOT / "run.sh", ROOT / "scripts/cim.py", SOURCE,
                *(ROOT / name for name in load(SOURCE)["template_files"]),
                *(batch / "analysis" / name for name in qa_files)}
+    four = all(read_config(batch / registered[k]["config"]).get("LAYOUT") == "C2_SHARED_WRITE_4X4" for k in ids)
+    if four:
+        check(len(ids) == 1, "one shared-write 4x4 run per ZIP")
+        tracked.update((batch / "EVENT_INDEX.csv", batch / "check_inputs.py", ROOT / "scripts/package_batch.py"))
     for name in ("raw_qa.json", "deck_diff_qa.json", "visualization_qa.json", "execution_summary.json"):
-        check(load(batch / "analysis" / name)["status"] == "PASS", f"{name} is not PASS")
+        check(load(batch / "analysis" / name)["status"] == ("OMITTED_BY_REQUEST" if four and name=="visualization_qa.json" else "PASS"), f"{name} status mismatch")
     for run_id in ids:
         record, members, digests, required = run_record(batch, registered[run_id])
         runs[run_id] = record
@@ -175,7 +190,7 @@ def package(batch, experiment_id, registered, ids, part):
         check(archive.stat().st_size < DRIVE_LIMIT, "archive is at least 100 MiB; select smaller parts")
         with zipfile.ZipFile(archive) as bundle:
             names = bundle.namelist()
-            check(len(names) == len(set(names)) == 1 + len(ids) * len(RUN_MEMBERS)
+            check(len(names) == len(set(names)) == len(hashes)
                   and set(names) == hashes.keys(), "ZIP does not match the exact RAW_ANALYSIS_ONLY member set")
             check(bundle.testzip() is None, "ZIP CRC check failed")
             for name in names:

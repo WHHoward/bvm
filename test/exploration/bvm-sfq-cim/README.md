@@ -1,5 +1,7 @@
 # BVM-SFQ CIM 实验入口
 
+后续 CIM Local/Core 使用用户选定的 C2 阶段基准。独立 BVM 读取研究的收尾记录与历史波形入口见下列文件。 [冻结源和读写协议](BVM_STAGE_BASELINE.yaml) · [阶段收尾和架构路线](BVM_READING_CLOSEOUT.md) · [实验资产索引](ASSET_INDEX.md)
+
 初始与对照实验、后续阶段和 Drive 归档见 [实验索引](EXPERIMENT_INDEX.md)。本入口执行 E2 单列与 E3 独立驱动阵列的单轮及连续多轮读取。
 
 `USER_CASE.env` 可配置权重、输入、每级 sJTL 数量、写读起点、步长、终点和 probe profile。四位与级数从左到右对应 C0→C3。默认 sJTL 配置为 1211，1121 保留为备选。默认时序为 15 ps 写入、50 ps 读出、0.01 ps 步长及 100 ps 终点。写入和读出的 1/9/1 ps 边沿与保持以及 2 Ω 端接固定。该默认时序适用于单轮。

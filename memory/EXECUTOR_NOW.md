@@ -2,6 +2,11 @@
 
 Current routine JoSIM/BVM entry point. Read this short note, then
 `memory/BVM_CURRENT_CONTEXT.md` and only the active experiment's README/env.
+
+The user-selected CIM architecture route and C2 stage design baseline are
+registered in the [CIM closeout](../test/exploration/bvm-sfq-cim/BVM_READING_CLOSEOUT.md)
+and [frozen source and protocol manifest](../test/exploration/bvm-sfq-cim/BVM_STAGE_BASELINE.yaml).
+New implementation or solves require the next task's authorization.
 `memory/LUNA_EXECUTOR_MEMORY.md` is an optional detailed history/submit reference.
 
 - User + ChatGPT own design, scientific interpretation, and next-experiment choices.
@@ -9,7 +14,7 @@ Current routine JoSIM/BVM entry point. Read this short note, then
   requested classic plots, and bounded evidence packaging; stop when complete.
 - Reuse the current platform's `USER_CASE.env`/presets and `try.sh`; do not make a
   worktree or parallel platform unless explicitly requested.
-- Current 4×4 platform:
+- Historical 4×4 reference platform:
   `test/exploration/bvm-4x4-diagonal-array-v1-20261009/`. It uses 16 BVMs,
   independent QB, shared row WL/column BL, cell-local SE, seven serial diagonal
   outputs, and configurable per-level sJTL count. Canonical includes are

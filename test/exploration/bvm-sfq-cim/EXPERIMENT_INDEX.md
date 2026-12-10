@@ -1,5 +1,7 @@
 # CIM 实验索引
 
+[BVM 阶段基准与冻结读取协议](BVM_STAGE_BASELINE.yaml) · [读取阶段总结](BVM_READING_CLOSEOUT.md) · [逐批资产与归档状态](ASSET_INDEX.md) · [逐运行定位表](BVM_READ_RUN_INDEX.csv)
+
 | 阶段 | 实验定义与记录 | Google Drive |
 | --- | --- | --- |
 | E1 权重驻留 | [E1 索引](experiments/E1_weight_resident/README.md) | [E1/E2 共用 ZIP](https://drive.google.com/file/d/1I5ShHaPiDj22w-LjfSIh5jc7NOk6sTmS/view) |

@@ -6,7 +6,11 @@
 >
 > 重要：2026-08-06 版“冻结口径”已因相位单位错误失效；不得从旧日志复制 SFQ 数或 `fast_events` 结论。
 
-## 当前接收器同步（2026-08-24）
+## 当前研究路线（2026-12-10）
+
+用户已将研究重心转向完整超导数字 CIM 架构。C2 优化 5JJ 是 Local 与 Core 的阶段性设计基准，冻结源、读取协议及独立 WL/BL 写入条件见下列入口。下一阶段优先解决共享 WL/BL 写入和半选干扰，随后开展 Local、SFQ 汇集与 T1 规约、位串行移位累加、Core 和架构评估。后续实现与求解等待用户单独授权。 [阶段基准](../test/exploration/bvm-sfq-cim/BVM_STAGE_BASELINE.yaml) · [阶段收尾与路线](../test/exploration/bvm-sfq-cim/BVM_READING_CLOSEOUT.md) · [证据资产索引](../test/exploration/bvm-sfq-cim/ASSET_INDEX.md)
+
+## 历史接收器同步（2026-08-24）
 
 本轮科学分析的 parent HEAD：`edf9b6d6c9a26c999a9f95f8ca604993475c51d4`。R0b–R15B 的 receiver
 Exploration 结论保持不变；本轮仅对既有 R11、M1、M5-PC 和 pulse-5 replay raw

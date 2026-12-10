@@ -1,0 +1,54 @@
+schema: cim-bvm-stage-design-baseline-v1
+baseline_id: CIM_BVM_STAGE_BASELINE_V1
+decision_recorded_on: '2026-12-10'
+status: USER_SELECTED_STAGE_DESIGN_BASELINE
+consumer: CIM Local and Core
+evidence_repository_commit: 415e177bdc927ebce97e9bdb7a0d04dd02592408
+decision_record: test/exploration/bvm-sfq-cim/BVM_READING_CLOSEOUT.md
+frozen_sources:
+  bvm:
+    variant: C2
+    junction_count: 5
+    path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+    introduced_commit: 3c1f7f01ac1c447b509c7ed8ac8cc837778497b1
+    sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+    se_input_network:
+      B_SE_area: 1.0
+      R_BSE_ohm: 5
+      R_SE_ohm: 20
+      L_PSE_ph: 5
+    storage_and_read_core: defined by the existing C2 source
+  qb:
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir
+    sha256: 82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a
+  jj_model:
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir
+    sha256: 19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336
+other_designs:
+  original_v9_5jj:
+    role: historical_reference_and_performance_comparison
+    path: test/exploration/sfq_clock_two_read_v1/template/sources_frozen/01_bvm_cell_0923.cir
+    sha256: 76b7b90b4e58cc45d55adc24d1bc6e626957461a2abe21ca4a33319d58ac6489
+  original_4jj:
+    role: lower_device_count_alternative
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/01_bvm_cell_0923.cir
+    sha256: bbb741ba572924f018749d1fa0cf888876e4e0e352635614b9aeec14fb8cdb16
+protocol:
+  read:
+    driver_context: ideal SE current source in the recorded simulations
+    single_bvm_nominal_se_ua: 115
+    shared_1x4_nominal_total_se_ua: 460
+    array_integration_candidate_total_se_ua: 480
+    pulse_ps:
+      rise: 1
+      hold: 5
+      fall: 1
+  write:
+    driver_context: independently driven WL and BL in existing fixtures
+    write_zero_wl_and_bl_ua: -100
+    write_one_wl_and_bl_ua: 100
+    pulse_ps:
+      rise: 1
+      hold: 9
+      fall: 1
+    shared_wl_bl_protocol: UNDETERMINED

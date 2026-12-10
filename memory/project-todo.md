@@ -4,12 +4,25 @@ description: JoSIM × BVM 项目主任务清单 — 2026-08-09 相位单位审�
 metadata:
   type: project
   node_type: memory
-  last_updated: 2026-08-24
+  last_updated: 2026-12-10
 ---
 
 # JoSIM × BVM 项目主任务清单
 
-## 2026-08-24 当前状态同步
+## 2026-12-10 当前研究路线
+
+当前阶段为完整超导数字 CIM 架构集成。用户选定 C2 优化 5JJ 为 Local/Core 的阶段性 BVM 设计基准。后续按架构优先、需求驱动、电路适配、跨层协同推进。BVM 核心扫描、JS1/JS2 与 QB 优化、新增 SE 网络候选、精细读取裕量及极限频率探索均进入阶段性暂停，待完整架构暴露明确瓶颈后再由用户授权。
+
+1. 共享 WL/BL 写入及半选干扰。
+2. 完整 4×4 CIM Local。
+3. SFQ 脉冲汇集与 T1 规约。
+4. 位串行计算与移位累加。
+5. CIM Core 与完整体系结构。
+6. 基于真实电路参数的架构模拟与性能评估。
+
+各项实现及实验等待独立授权。 [冻结基准](../test/exploration/bvm-sfq-cim/BVM_STAGE_BASELINE.yaml) · [收尾与证据边界](../test/exploration/bvm-sfq-cim/BVM_READING_CLOSEOUT.md) · [实验资产索引](../test/exploration/bvm-sfq-cim/ASSET_INDEX.md)
+
+## 2026-08-24 历史状态同步
 
 上方 2026-08-14 的“下一步等待授权”文字保留作为历史状态；随后用户已明确
 授权 receiver Exploration。当前 R0b–R15B 结果及其停止规则以对应
@@ -40,7 +53,7 @@ metadata:
 
 > 状态：🔴未开始　🟡进行中　🟢完成　⏸️暂停/被取代
 >
-> **当前 active phase（2026-08-24）**：Reference / Source / Receiver Characterization。Phase −1 的 M1–M12 计量修复与双基线已闭环；BVM-S0/stable-load 已形成 bounded source observations，logical semantics 已冻结，但仍未建立 universal resolution-independent source baseline。R0b–R15B receiver Exploration 保持其 bounded evidence；`JTL_TRANSPORT_GATE_V1` 只闭合 strict local 与 settled-well transport 的方法学分层。当前仍未建立 canonical BVM→exactly-one output、physical QB→JTL 或 T1；不得把 ideal replay transport evidence 升级为 physical interface success。
+> **当时的 active phase（2026-08-24）**：Reference / Source / Receiver Characterization。Phase −1 的 M1–M12 计量修复与双基线已闭环；BVM-S0/stable-load 已形成 bounded source observations，logical semantics 已冻结，但仍未建立 universal resolution-independent source baseline。R0b–R15B receiver Exploration 保持其 bounded evidence；`JTL_TRANSPORT_GATE_V1` 只闭合 strict local 与 settled-well transport 的方法学分层。当前仍未建立 canonical BVM→exactly-one output、physical QB→JTL 或 T1；不得把 ideal replay transport evidence 升级为 physical interface success。
 
 ## A. 🟡 Phase −1：修复测量管线与重建基线
 

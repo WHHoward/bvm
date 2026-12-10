@@ -10,6 +10,20 @@ usage() { echo '用法: bash run.sh | bash run.sh --html | bash run.sh --html-on
 make_html() {
   local raw=$1 dest=$2 header
   IFS= read -r header < "$raw"
+  local snapshot case_name label="" details mode=${3:-redraw}
+  snapshot=$(dirname -- "$raw")
+  case_name=$(basename -- "$(dirname -- "$(dirname -- "$snapshot")")")
+  if [[ "$case_name" == DIAG_R0_T50_SE* ]]; then
+    # 从本次结果的网表、激励副本读取标注；读取时刻与终点取自文件。
+    details=$(awk '
+      /^\* R0 target weight:/ {weight=$5}
+      /^I_SE_R[0-3] / {bits=bits (($9+0)>0 ? "1" : "0")}
+      /^I_SE_R0 / {amp=$9; sub(/u$/, "", amp); start=$6; sub(/p$/, "", start)}
+      /^\.tran / {stop=$3; sub(/p$/, "", stop)}
+      END {printf "SE %s µA · R0 target %s · X=%s · read %s ps · stop %s ps",amp,weight,bits,start,stop}
+    ' "$snapshot/stimulus.inc" "$snapshot/deck.cir")
+    label="<br><sup>$case_name · $details</sup>"
+  fi
   # 85 列的 DIAG/U1 历史 CSV 只含 SE；有写线探针时同时画出 WL 和 BL。
   local -a write_currents=()
   if [[ "$header" == *'I(I_WL_'* || "$header" == *'I(I_BL_'* ]]; then
@@ -28,7 +42,7 @@ make_html() {
   fi
 
   python3 "$PLOTTER" "$raw" -x "$dest/stimulus.html" -t stacked -c dark -j 2pi \
-    -w 'Measured bus source currents | WL/BL write · SE activation' -s \
+    -w "Measured bus source currents | WL/BL write · SE activation${label}" -s \
     "${write_currents[@]}" \
     'I(I_SE_R0)' \
     'I(I_SE_R1)' \
@@ -36,7 +50,7 @@ make_html() {
     'I(I_SE_R3)' || return
 
   python3 "$PLOTTER" "$raw" -x "$dest/weights.html" -t stacked -c dark -j 2pi \
-    -w 'Measured L_M2 storage currents | rows R0–R3, columns C0–C3' -s \
+    -w "Measured L_M2 storage currents | rows R0–R3, columns C0–C3${label}" -s \
     'I(L_M2|XBVM_R0C0)' \
     'I(L_M2|XBVM_R0C1)' \
     'I(L_M2|XBVM_R0C2)' \
@@ -54,88 +68,158 @@ make_html() {
     'I(L_M2|XBVM_R3C2)' \
     'I(L_M2|XBVM_R3C3)' || return
 
-  python3 "$PLOTTER" "$raw" -x "$dest/bvm_read_R0.html" -t stacked -c dark -j 2pi \
-    -w 'R0C0 | BVM read path and QB' -s \
-    'V(SL_R0C0)' \
-    'P(B_JM1|XBVM_R0C0)' \
-    'P(B_JM2|XBVM_R0C0)' \
-    'P(B_JS1|XBVM_R0C0)' \
-    'P(B_JS2|XBVM_R0C0)' \
-    'P(B_SE|XBVM_R0C0)' \
-    'P(BJ1|XBQ_R0C0)' \
-    'P(BJ2|XBQ_R0C0)' \
-    'P(BJ3|XBQ_R0C0)' \
+  if [[ "$header" == *'V(OUT_R0C0)'* ]]; then
+    python3 "$PLOTTER" "$raw" -x "$dest/res.html" -t stacked -c dark -j 2pi \
+      -w "Measured independent QB outputs | 2 Ω each${label}" -s \
+      'V(OUT_R0C0)' \
+      'V(OUT_R0C1)' \
+      'V(OUT_R0C2)' \
+      'V(OUT_R0C3)' \
+      'V(OUT_R1C0)' \
+      'V(OUT_R1C1)' \
+      'V(OUT_R1C2)' \
+      'V(OUT_R1C3)' \
+      'V(OUT_R2C0)' \
+      'V(OUT_R2C1)' \
+      'V(OUT_R2C2)' \
+      'V(OUT_R2C3)' \
+      'V(OUT_R3C0)' \
+      'V(OUT_R3C1)' \
+      'V(OUT_R3C2)' \
+      'V(OUT_R3C3)' || return
+  else
+    python3 "$PLOTTER" "$raw" -x "$dest/bvm_read_R0.html" -t stacked -c dark -j 2pi \
+      -w "R0C0 | BVM read path and QB${label}" -s \
+      'V(SL_R0C0)' \
+      'P(B_JM1|XBVM_R0C0)' \
+      'P(B_JM2|XBVM_R0C0)' \
+      'P(B_JS1|XBVM_R0C0)' \
+      'P(B_JS2|XBVM_R0C0)' \
+      'P(B_SE|XBVM_R0C0)' \
+      'P(BJ1|XBQ_R0C0)' \
+      'P(BJ2|XBQ_R0C0)' \
+      'P(BJ3|XBQ_R0C0)' \
+      'I(R_SE|XBVM_R0C0)' \
+      'I(L_SL|XBVM_R0C0)' || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/bvm_read_R1.html" -t stacked -c dark -j 2pi \
+      -w "R1C0 | BVM read path and QB${label}" -s \
+      'P(B_JM1|XBVM_R1C0)' \
+      'P(B_JM2|XBVM_R1C0)' \
+      'P(B_JS1|XBVM_R1C0)' \
+      'P(B_JS2|XBVM_R1C0)' \
+      'P(BJ1|XBQ_R1C0)' \
+      'P(BJ2|XBQ_R1C0)' \
+      'P(BJ3|XBQ_R1C0)' \
+      'I(R_SE|XBVM_R1C0)' \
+      'I(L_SL|XBVM_R1C0)' || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/bvm_read_R2.html" -t stacked -c dark -j 2pi \
+      -w "R2C0 | BVM read path and QB${label}" -s \
+      'P(B_JM1|XBVM_R2C0)' \
+      'P(B_JM2|XBVM_R2C0)' \
+      'P(B_JS1|XBVM_R2C0)' \
+      'P(B_JS2|XBVM_R2C0)' \
+      'P(BJ1|XBQ_R2C0)' \
+      'P(BJ2|XBQ_R2C0)' \
+      'P(BJ3|XBQ_R2C0)' \
+      'I(R_SE|XBVM_R2C0)' \
+      'I(L_SL|XBVM_R2C0)' || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/bvm_read_R3.html" -t stacked -c dark -j 2pi \
+      -w "R3C0 | BVM read path and QB${label}" -s \
+      'V(SL_R3C0)' \
+      'P(B_JM1|XBVM_R3C0)' \
+      'P(B_JM2|XBVM_R3C0)' \
+      'P(B_JS1|XBVM_R3C0)' \
+      'P(B_JS2|XBVM_R3C0)' \
+      'P(B_SE|XBVM_R3C0)' \
+      'P(BJ1|XBQ_R3C0)' \
+      'P(BJ2|XBQ_R3C0)' \
+      'P(BJ3|XBQ_R3C0)' \
+      'I(R_SE|XBVM_R3C0)' \
+      'I(L_SL|XBVM_R3C0)' || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/local_path.html" -t stacked -c dark -j 2pi \
+      -w "C0 propagation | R0 to column output${label}" -s \
+      'V(MERGE_0_C0)' \
+      'P(BJ1|XSJTL_0_C0)' \
+      'P(BJ1|XCB_0_C0)' \
+      'P(BJ2|XCB_0_C0)' \
+      'V(MERGE_1_C0)' \
+      'P(BJ1|XSJTL_1_C0)' \
+      'P(BJ1|XSJTL_1_S2_C0)' \
+      'P(BJ1|XCB_1_C0)' \
+      'P(BJ2|XCB_1_C0)' \
+      'V(MERGE_2_C0)' \
+      'P(BJ1|XSJTL_2_C0)' \
+      'V(LINK_2_C0)' \
+      'P(BJ1|XCB_2_C0)' \
+      'P(BJ2|XCB_2_C0)' \
+      'I(L4|XCB_2_C0)' \
+      'I(L3|XBQ_R3C0)' \
+      'V(MERGE_3_C0)' \
+      'P(BJ1|XSJTL_3_C0)' \
+      'P(BJ1|XCB_3_C0)' \
+      'P(BJ2|XCB_3_C0)' \
+      'V(OUT_C0)' || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/res.html" -t stacked -c dark -j 2pi \
+      -w "Measured column outputs | C0–C3${label}" -s \
+      'V(OUT_C0)' \
+      'V(OUT_C1)' \
+      'V(OUT_C2)' \
+      'V(OUT_C3)' || return
+  fi
+
+  # 旧 CSV 可能缺少整行分流探针；仅在历史重画时跳过新页。
+  local col sig missing=""
+  for col in 0 1 2 3; do
+    for sig in "I(R_SE|XBVM_R0C$col)" "I(L_SL|XBVM_R0C$col)" "I(L_M2|XBVM_R0C$col)" \
+               "V(SL_R0C$col)" "P(B_JS1|XBVM_R0C$col)" "P(B_JS2|XBVM_R0C$col)" "P(BJ3|XBQ_R0C$col)"; do
+      [[ "$header" == *'"'"$sig"'"'* ]] || missing+=" $sig"
+    done
+  done
+  if [[ -n "$missing" ]]; then
+    if [[ "$mode" == solve && "$case_name" == DIAG_R0_T50_SE* ]]; then
+      echo "本次新实验缺少 R0 探针:$missing" >&2; return 1
+    fi
+    echo "CSV 缺少以下 R0 探针，跳过两份整行诊断页:$missing"; return 0
+  fi
+
+  python3 "$PLOTTER" "$raw" -x "$dest/bvm_R0_currents.html" -t stacked -c dark -j 2pi \
+    -w "R0 | SE branches, SL and storage currents${label}" -s \
     'I(R_SE|XBVM_R0C0)' \
-    'I(L_SL|XBVM_R0C0)' || return
+    'I(R_SE|XBVM_R0C1)' \
+    'I(R_SE|XBVM_R0C2)' \
+    'I(R_SE|XBVM_R0C3)' \
+    'I(L_SL|XBVM_R0C0)' \
+    'I(L_SL|XBVM_R0C1)' \
+    'I(L_SL|XBVM_R0C2)' \
+    'I(L_SL|XBVM_R0C3)' \
+    'I(L_M2|XBVM_R0C0)' \
+    'I(L_M2|XBVM_R0C1)' \
+    'I(L_M2|XBVM_R0C2)' \
+    'I(L_M2|XBVM_R0C3)' || return
 
-  python3 "$PLOTTER" "$raw" -x "$dest/bvm_read_R1.html" -t stacked -c dark -j 2pi \
-    -w 'R1C0 | BVM read path and QB' -s \
-    'P(B_JM1|XBVM_R1C0)' \
-    'P(B_JM2|XBVM_R1C0)' \
-    'P(B_JS1|XBVM_R1C0)' \
-    'P(B_JS2|XBVM_R1C0)' \
-    'P(BJ1|XBQ_R1C0)' \
-    'P(BJ2|XBQ_R1C0)' \
-    'P(BJ3|XBQ_R1C0)' \
-    'I(R_SE|XBVM_R1C0)' \
-    'I(L_SL|XBVM_R1C0)' || return
-
-  python3 "$PLOTTER" "$raw" -x "$dest/bvm_read_R2.html" -t stacked -c dark -j 2pi \
-    -w 'R2C0 | BVM read path and QB' -s \
-    'P(B_JM1|XBVM_R2C0)' \
-    'P(B_JM2|XBVM_R2C0)' \
-    'P(B_JS1|XBVM_R2C0)' \
-    'P(B_JS2|XBVM_R2C0)' \
-    'P(BJ1|XBQ_R2C0)' \
-    'P(BJ2|XBQ_R2C0)' \
-    'P(BJ3|XBQ_R2C0)' \
-    'I(R_SE|XBVM_R2C0)' \
-    'I(L_SL|XBVM_R2C0)' || return
-
-  python3 "$PLOTTER" "$raw" -x "$dest/bvm_read_R3.html" -t stacked -c dark -j 2pi \
-    -w 'R3C0 | BVM read path and QB' -s \
-    'V(SL_R3C0)' \
-    'P(B_JM1|XBVM_R3C0)' \
-    'P(B_JM2|XBVM_R3C0)' \
-    'P(B_JS1|XBVM_R3C0)' \
-    'P(B_JS2|XBVM_R3C0)' \
-    'P(B_SE|XBVM_R3C0)' \
-    'P(BJ1|XBQ_R3C0)' \
-    'P(BJ2|XBQ_R3C0)' \
-    'P(BJ3|XBQ_R3C0)' \
-    'I(R_SE|XBVM_R3C0)' \
-    'I(L_SL|XBVM_R3C0)' || return
-
-  python3 "$PLOTTER" "$raw" -x "$dest/local_path.html" -t stacked -c dark -j 2pi \
-    -w 'C0 propagation | R0 to column output' -s \
-    'V(MERGE_0_C0)' \
-    'P(BJ1|XSJTL_0_C0)' \
-    'P(BJ1|XCB_0_C0)' \
-    'P(BJ2|XCB_0_C0)' \
-    'V(MERGE_1_C0)' \
-    'P(BJ1|XSJTL_1_C0)' \
-    'P(BJ1|XSJTL_1_S2_C0)' \
-    'P(BJ1|XCB_1_C0)' \
-    'P(BJ2|XCB_1_C0)' \
-    'V(MERGE_2_C0)' \
-    'P(BJ1|XSJTL_2_C0)' \
-    'V(LINK_2_C0)' \
-    'P(BJ1|XCB_2_C0)' \
-    'P(BJ2|XCB_2_C0)' \
-    'I(L4|XCB_2_C0)' \
-    'I(L3|XBQ_R3C0)' \
-    'V(MERGE_3_C0)' \
-    'P(BJ1|XSJTL_3_C0)' \
-    'P(BJ1|XCB_3_C0)' \
-    'P(BJ2|XCB_3_C0)' \
-    'V(OUT_C0)' || return
-
-  python3 "$PLOTTER" "$raw" -x "$dest/res.html" -t stacked -c dark -j 2pi \
-    -w 'Measured column outputs | C0–C3' -s \
-    'V(OUT_C0)' \
-    'V(OUT_C1)' \
-    'V(OUT_C2)' \
-    'V(OUT_C3)' || return
+  python3 "$PLOTTER" "$raw" -x "$dest/bvm_R0_read.html" -t stacked -c dark -j 2pi \
+    -w "R0 | SL voltage, JS1, JS2 and QB BJ3${label}" -s \
+    'V(SL_R0C0)' \
+    'V(SL_R0C1)' \
+    'V(SL_R0C2)' \
+    'V(SL_R0C3)' \
+    'P(B_JS1|XBVM_R0C0)' \
+    'P(B_JS1|XBVM_R0C1)' \
+    'P(B_JS1|XBVM_R0C2)' \
+    'P(B_JS1|XBVM_R0C3)' \
+    'P(B_JS2|XBVM_R0C0)' \
+    'P(B_JS2|XBVM_R0C1)' \
+    'P(B_JS2|XBVM_R0C2)' \
+    'P(B_JS2|XBVM_R0C3)' \
+    'P(BJ3|XBQ_R0C0)' \
+    'P(BJ3|XBQ_R0C1)' \
+    'P(BJ3|XBQ_R0C2)' \
+    'P(BJ3|XBQ_R0C3)' || return
 
 }
 
@@ -196,7 +280,7 @@ PY
 echo "CSV: $result/raw.csv"
 if [[ ${1:-} == --html ]]; then
   stage=仿真成功但绘图失败
-  rc=0; make_html "$result/raw.csv" "$result" 2>&1 | tee plot.log || rc=$?
+  rc=0; make_html "$result/raw.csv" "$result" solve 2>&1 | tee plot.log || rc=$?
   echo "plot_exit=$rc" >> run.txt
   ((rc == 0)) || exit "$rc"
   echo "HTML: $result/res.html"

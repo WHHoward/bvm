@@ -1,0 +1,374 @@
+{
+  "unit": "ps",
+  "interval": "left_closed_right_open",
+  "startup_ps": [
+    0,
+    10
+  ],
+  "zero_source_default_uA": 0,
+  "events": [
+    {
+      "kind": "initialize",
+      "label": "INIT1",
+      "start_ps": 15,
+      "source_uA": {
+        "WL_R0": 400,
+        "WL_R1": 400,
+        "WL_R2": 400,
+        "WL_R3": 400,
+        "BL_C0": 400,
+        "BL_C1": 400,
+        "BL_C2": 400,
+        "BL_C3": 400
+      },
+      "expected_rows": [
+        "1111",
+        "1111",
+        "1111",
+        "1111"
+      ],
+      "pre_ps": [
+        0,
+        10
+      ],
+      "post_ps": [
+        55,
+        95
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "A0",
+      "start_ps": 115,
+      "source_uA": {
+        "WL_R0": -400,
+        "BL_C0": -400
+      },
+      "expected_rows": [
+        "0111",
+        "1111",
+        "1111",
+        "1111"
+      ],
+      "pre_ps": [
+        100,
+        110
+      ],
+      "post_ps": [
+        155,
+        195
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "A0",
+      "start_ps": 215,
+      "source_uA": {
+        "WL_R0": -400,
+        "BL_C0": -400
+      },
+      "expected_rows": [
+        "0111",
+        "1111",
+        "1111",
+        "1111"
+      ],
+      "pre_ps": [
+        200,
+        210
+      ],
+      "post_ps": [
+        255,
+        295
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "B0",
+      "start_ps": 315,
+      "source_uA": {
+        "WL_R0": -400,
+        "BL_C3": -400
+      },
+      "expected_rows": [
+        "0110",
+        "1111",
+        "1111",
+        "1111"
+      ],
+      "pre_ps": [
+        300,
+        310
+      ],
+      "post_ps": [
+        355,
+        395
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "B1",
+      "start_ps": 415,
+      "source_uA": {
+        "WL_R0": 400,
+        "BL_C3": 400
+      },
+      "expected_rows": [
+        "0111",
+        "1111",
+        "1111",
+        "1111"
+      ],
+      "pre_ps": [
+        400,
+        410
+      ],
+      "post_ps": [
+        455,
+        495
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "C0",
+      "start_ps": 515,
+      "source_uA": {
+        "WL_R3": -400,
+        "BL_C0": -400
+      },
+      "expected_rows": [
+        "0111",
+        "1111",
+        "1111",
+        "0111"
+      ],
+      "pre_ps": [
+        500,
+        510
+      ],
+      "post_ps": [
+        555,
+        595
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "C1",
+      "start_ps": 615,
+      "source_uA": {
+        "WL_R3": 400,
+        "BL_C0": 400
+      },
+      "expected_rows": [
+        "0111",
+        "1111",
+        "1111",
+        "1111"
+      ],
+      "pre_ps": [
+        600,
+        610
+      ],
+      "post_ps": [
+        655,
+        695
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "D0",
+      "start_ps": 715,
+      "source_uA": {
+        "WL_R3": -400,
+        "BL_C3": -400
+      },
+      "expected_rows": [
+        "0111",
+        "1111",
+        "1111",
+        "1110"
+      ],
+      "pre_ps": [
+        700,
+        710
+      ],
+      "post_ps": [
+        755,
+        795
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "D1",
+      "start_ps": 815,
+      "source_uA": {
+        "WL_R3": 400,
+        "BL_C3": 400
+      },
+      "expected_rows": [
+        "0111",
+        "1111",
+        "1111",
+        "1111"
+      ],
+      "pre_ps": [
+        800,
+        810
+      ],
+      "post_ps": [
+        855,
+        895
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "E0",
+      "start_ps": 915,
+      "source_uA": {
+        "WL_R1": -400,
+        "BL_C1": -400
+      },
+      "expected_rows": [
+        "0111",
+        "1011",
+        "1111",
+        "1111"
+      ],
+      "pre_ps": [
+        900,
+        910
+      ],
+      "post_ps": [
+        955,
+        995
+      ]
+    },
+    {
+      "kind": "write",
+      "label": "F0",
+      "start_ps": 1015,
+      "source_uA": {
+        "WL_R2": -400,
+        "BL_C2": -400
+      },
+      "expected_rows": [
+        "0111",
+        "1011",
+        "1101",
+        "1111"
+      ],
+      "pre_ps": [
+        1000,
+        1010
+      ],
+      "post_ps": [
+        1055,
+        1095
+      ]
+    },
+    {
+      "kind": "read",
+      "label": "READ_R0",
+      "start_ps": 1115,
+      "source_uA": {
+        "SE_R0": 460
+      },
+      "expected_rows": [
+        "0111",
+        "1011",
+        "1101",
+        "1111"
+      ],
+      "pre_ps": [
+        1100,
+        1110
+      ],
+      "post_ps": [
+        1155,
+        1195
+      ],
+      "read_window_ps": [
+        1115,
+        1215
+      ]
+    },
+    {
+      "kind": "read",
+      "label": "READ_R1",
+      "start_ps": 1215,
+      "source_uA": {
+        "SE_R1": 460
+      },
+      "expected_rows": [
+        "0111",
+        "1011",
+        "1101",
+        "1111"
+      ],
+      "pre_ps": [
+        1200,
+        1210
+      ],
+      "post_ps": [
+        1255,
+        1295
+      ],
+      "read_window_ps": [
+        1215,
+        1315
+      ]
+    },
+    {
+      "kind": "read",
+      "label": "READ_R2",
+      "start_ps": 1315,
+      "source_uA": {
+        "SE_R2": 460
+      },
+      "expected_rows": [
+        "0111",
+        "1011",
+        "1101",
+        "1111"
+      ],
+      "pre_ps": [
+        1300,
+        1310
+      ],
+      "post_ps": [
+        1355,
+        1395
+      ],
+      "read_window_ps": [
+        1315,
+        1415
+      ]
+    },
+    {
+      "kind": "read",
+      "label": "READ_R3",
+      "start_ps": 1415,
+      "source_uA": {
+        "SE_R3": 460
+      },
+      "expected_rows": [
+        "0111",
+        "1011",
+        "1101",
+        "1111"
+      ],
+      "pre_ps": [
+        1400,
+        1410
+      ],
+      "post_ps": [
+        1455,
+        1495
+      ],
+      "read_window_ps": [
+        1415,
+        1515
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Registered C2 2x4 shared WL/BL write experiment."""
+"""Registered C2 shared WL/BL write experiment."""
 import csv
 import hashlib
 import importlib.util
@@ -22,21 +22,38 @@ CASES = {
 BUSES = ["WL_R0", "WL_R1", *(f"BL_C{i}" for i in range(4)), "SE_R0", "SE_R1"]
 
 
+LAYOUT4 = "C2_SHARED_WRITE_4X4"
+ADDRESSES4 = dict(A=(0, 0), B=(0, 3), C=(3, 0), D=(3, 3), E=(1, 1), F=(2, 2))
+CASES4 = {
+    "U0": (0, ()), "U1": (1, ()),
+    "S_PLUS": (0, "A1 A1 B1 B0 C1 C0 D1 D0 E1 F1".split()),
+    "S_MINUS": (1, "A0 A0 B0 B1 C0 C1 D0 D1 E0 F0".split()),
+}
+BUSES4 = [f"{prefix}{i}" for prefix in ("WL_R", "BL_C", "SE_R") for i in range(4)]
+
+
 def stop_time(case):
+    if case in CASES4:
+        return 515 + 100 * len(CASES4[case][1])
     return 1015 if case.startswith("P_") else 415
 
 
 def validate(config):
     case = config.get("CASE")
-    if case not in CASES or config != {"CASE": case, "LAYOUT": LAYOUT, "DT_PS": "0.01",
-            "STOP_PS": str(stop_time(case)), "WRITE_START_PS": "15", "FIRST_READ_PS": str(stop_time(case)-200)}:
+    four = config.get("LAYOUT") == LAYOUT4
+    if case not in (CASES4 if four else CASES) or config != {"CASE": case, "LAYOUT": LAYOUT4 if four else LAYOUT, "DT_PS": "0.01",
+            "STOP_PS": str(stop_time(case)), "WRITE_START_PS": "15", "FIRST_READ_PS": str(stop_time(case)-(400 if four else 200))}:
         raise ValueError("unregistered shared-write case or timing")
 
 
 def schedule(case):
-    init, ops = CASES[case]
+    four = case in CASES4
+    rows = 4 if four else 2
+    bl = 400 if four else 200
+    buses = BUSES4 if four else BUSES
+    init, ops = (CASES4 if four else CASES)[case]
     stop = stop_time(case)
-    state = [[init]*4 for _ in range(2)]
+    state = [[init]*4 for _ in range(rows)]
     events = []
 
     def event(kind, start, label, drive):
@@ -47,18 +64,18 @@ def schedule(case):
             events[-1]["read_window_ps"] = [start, start+100]
 
     sign = 1 if init else -1
-    event("initialize", 15, f"INIT{init}", {bus:sign*(400 if bus.startswith("WL") else 200)
-                                             for bus in BUSES if not bus.startswith("SE")})
-    if not ops:
+    event("initialize", 15, f"INIT{init}", {bus:sign*(400 if bus.startswith("WL") else bl)
+                                             for bus in buses if not bus.startswith("SE")})
+    if not ops and not four:
         event("idle", 115, "IDLE", {})
     for i, operation in enumerate(ops):
-        r,c = ADDRESSES[operation[0]]
+        r,c = (ADDRESSES4 if four else ADDRESSES)[operation[0]]
         bit = int(operation[1])
         state[r][c] = bit
         sign = 1 if bit else -1
-        event("write", 115+100*i, operation, {f"WL_R{r}":sign*400, f"BL_C{c}":sign*200})
-    for r in range(2):
-        event("read", stop-200+100*r, f"READ_R{r}", {f"SE_R{r}":460})
+        event("write", 115+100*i, operation, {f"WL_R{r}":sign*400, f"BL_C{c}":sign*bl})
+    for r in range(rows):
+        event("read", stop-100*rows+100*r, f"READ_R{r}", {f"SE_R{r}":460})
     return {"unit":"ps", "interval":"left_closed_right_open", "startup_ps":[0,10],
             "zero_source_default_uA":0, "events":events}
 
@@ -87,10 +104,13 @@ def render(config):
         if panel:
             panels[panel].append(sig)
 
-    for bus in BUSES:
+    four = config["LAYOUT"] == LAYOUT4
+    for bus in (BUSES4 if four else BUSES):
         events = [(Decimal(e["start_ps"]),str(e["source_uA"][bus])+"u") for e in timeline["events"] if bus in e["source_uA"]]
         pin, suffix = bus.split("_")
         pulses.append(pwl(pin, suffix, events, Decimal(config["STOP_PS"]), hold_ps=5 if pin=="SE" else 9))
+        if four:
+            continue
         probe(f"I(I_{bus})","0",bus,"total bus source current","buses")
         probe(f"V({bus})",bus,"0","bus voltage","buses")
 
@@ -100,7 +120,7 @@ def render(config):
         components[model] = {s[0].upper():s[1:3] for line in data.splitlines()
                              if (s:=line.split()) and s[0][0] in "BLR"}
 
-    for r in range(2):
+    for r in range(4 if four else 2):
         for c in range(4):
             cell = f"R{r}C{c}"
             bvm,qb,sl,out = (prefix+cell for prefix in ("XBVM_","XBQ_","SL_","OUT_"))
@@ -119,6 +139,17 @@ def render(config):
                     if (dev=="BJ2" and k in "VP") or (dev=="L3" and k=="I"): panel="outputs"
                     probe(sig,a,b,cell+" "+dev,panel)
 
+            if four:
+                branch("BVM", "L_M2", "I")
+                for dev in ("B_JM1", "B_JM2"):
+                    branch("BVM", dev, "P")
+                branch("BQ", "BJ3", "P")
+                probe(f"V({out})", out, "0", cell+" QB OUT")
+                if cell == "R0C0":
+                    for dev in ("L_M1", "L_M3", "L_PM", "B_JS1", "B_JS2", "B_SE", "R_SE", "L_SL"):
+                        branch("BVM", dev, "P" if dev.startswith("B_") else "I")
+                continue
+
             for dev in ("R_WL","R_BL","R_SE","L_M1","L_M2","L_M3","L_SL","R_S","L_S3","R_BSE"):
                 branch("BVM",dev,"I")
             for dev in ("B_JM1","B_JM2","B_JS1","B_JS2","B_SE"):
@@ -128,13 +159,15 @@ def render(config):
             for dev in ("LIN","L3"): branch("BQ",dev,"I")
             probe(f"V({out})",out,"0",cell+" QB OUT","outputs")
     signals=[p["signal"] for p in probes]
-    check(len(signals)==len(set(signals))==264,"probe closure mismatch")
-    deck=["* C2 shared WL/BL 2x4",*(f".include {n}" for n in sources),".include stimulus.inc",*lines,
+    check(len(signals)==len(set(signals))==(88 if four else 264),"probe closure mismatch")
+    deck=["* C2 shared WL/BL "+("4x4" if four else "2x4"),*(f".include {n}" for n in sources),".include stimulus.inc",*lines,
           f".tran 0.01p {config['STOP_PS']}p",*(f".print {s}" for s in signals),".end",""]
     files={"deck.cir":"\n".join(deck),"stimulus.inc":"\n".join(pulses)+"\n","probe_manifest.csv":encode_probes(probes),
            "config.snapshot.env":"".join(f"{k}={config[k]}\n" for k in sorted(config)),
            "plot_panels.json":json.dumps(panels,indent=2)+"\n","event_schedule.json":json.dumps(timeline,indent=2)+"\n",
            "run.sh":ATTEMPT_SCRIPT}
+    if four:
+        del files["plot_panels.json"]
     return {**sources,**{n:s.encode() for n,s in files.items()}},signals
 
 

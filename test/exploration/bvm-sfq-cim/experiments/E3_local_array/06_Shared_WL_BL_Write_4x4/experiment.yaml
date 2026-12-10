@@ -1,0 +1,59 @@
+id: C2_SW4X4
+base_commit: a48e071b00ba092544cf9e177938d8e2de30e94c
+experiment_risk_level: NORMAL
+archive_profile: RAW_ANALYSIS_ONLY
+frozen_sources:
+  bvm:
+    variant: C2
+    junction_count: 5
+    path: circuits/bvm/bvm_cell_0923_v9_bse_c2.cir
+    historical_source:
+      path: test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir
+      introduced_commit: 3c1f7f01ac1c447b509c7ed8ac8cc837778497b1
+    sha256: f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39
+    se_input_network:
+      B_SE_area: 1.0
+      R_BSE_ohm: 5
+      R_SE_ohm: 20
+      L_PSE_ph: 5
+    storage_and_read_core: defined by the existing C2 source
+  qb:
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir
+    sha256: 82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a
+  jj_model:
+    path: test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir
+    sha256: 19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336
+write_bus_total_uA:
+  WL:
+  - -400
+  - 400
+  BL:
+  - -400
+  - 400
+read_row_total_uA: 460
+write_pulse_ps:
+- 1
+- 9
+- 1
+read_pulse_ps:
+- 1
+- 5
+- 1
+event_interval_ps: 100
+dt_ps: 0.01
+probe_count: 88
+scientific_review: PENDING
+known_issue: JS1/JS2 two or three slides reported by user; deferred.
+run_matrix:
+- id: C2_SW4X4_U0_A01
+  config: configs/U0.env
+  events: ../../../runs/C2_SW4X4_U0_A01/event_schedule.json
+- id: C2_SW4X4_U1_A01
+  config: configs/U1.env
+  events: ../../../runs/C2_SW4X4_U1_A01/event_schedule.json
+- id: C2_SW4X4_S_PLUS_A01
+  config: configs/S_PLUS.env
+  events: ../../../runs/C2_SW4X4_S_PLUS_A01/event_schedule.json
+- id: C2_SW4X4_S_MINUS_A01
+  config: configs/S_MINUS.env
+  events: ../../../runs/C2_SW4X4_S_MINUS_A01/event_schedule.json

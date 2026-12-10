@@ -1,0 +1,856 @@
+{
+  "schema": "cim-raw-analysis-handoff-v1",
+  "archive_profile": "RAW_ANALYSIS_ONLY",
+  "experiment_id": "C2_SW4X4",
+  "repository_url": "https://github.com/WHHoward/bvm",
+  "github_commit": "87db1f716a2cbaf937826a1e4a3bbad0bfce933a",
+  "experiment_repository_path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/06_Shared_WL_BL_Write_4x4",
+  "archive_name": "C2_SW4X4_part01_raw_analysis.zip",
+  "runs": {
+    "C2_SW4X4_U0_A01": {
+      "repository_path": "test/exploration/bvm-sfq-cim/runs/C2_SW4X4_U0_A01",
+      "configuration": {
+        "CASE": "U0",
+        "DT_PS": "0.01",
+        "FIRST_READ_PS": "115",
+        "LAYOUT": "C2_SHARED_WRITE_4X4",
+        "STOP_PS": "515",
+        "WRITE_START_PS": "15"
+      },
+      "raw": {
+        "member_path": "runs/C2_SW4X4_U0_A01/raw.csv",
+        "bytes": 62672278,
+        "sha256": "b02cdd00ca45dd9874df7fb23b93c71dbac8a69c97413985229c804f49ec8f08",
+        "time_column": "time",
+        "time_unit": "s",
+        "sampling": {
+          "rows": 51499,
+          "start_s": 0.0,
+          "end_s": 5.1499e-10,
+          "nominal_dt_s": 1e-14,
+          "stored_dt_min_s": 9.999999999982388e-15,
+          "stored_dt_max_s": 1.999999999999999e-14,
+          "irregular_intervals_s": [
+            [
+              1.7e-13,
+              1.9e-13
+            ]
+          ]
+        }
+      },
+      "probe_manifest": {
+        "member_path": "runs/C2_SW4X4_U0_A01/probe_manifest.csv",
+        "sha256": "3ce25530f14ce55642ada003bfa0f5a42bb6448817dc6a2db5faeef3ac53ab22",
+        "signals": [
+          {
+            "signal": "I(L_M2|XBVM_R0C0)",
+            "positive_from": "2|XBVM_R0C0",
+            "negative_to": "3|XBVM_R0C0",
+            "unit": "A",
+            "role": "R0C0 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R0C0)",
+            "positive_from": "2|XBVM_R0C0",
+            "negative_to": "7|XBVM_R0C0",
+            "unit": "rad",
+            "role": "R0C0 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R0C0)",
+            "positive_from": "3|XBVM_R0C0",
+            "negative_to": "4|XBVM_R0C0",
+            "unit": "rad",
+            "role": "R0C0 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R0C0)",
+            "positive_from": "4|XBQ_R0C0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R0C0 BJ3"
+          },
+          {
+            "signal": "V(OUT_R0C0)",
+            "positive_from": "OUT_R0C0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R0C0 QB OUT"
+          },
+          {
+            "signal": "I(L_M1|XBVM_R0C0)",
+            "positive_from": "7|XBVM_R0C0",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "R0C0 L_M1"
+          },
+          {
+            "signal": "I(L_M3|XBVM_R0C0)",
+            "positive_from": "4|XBVM_R0C0",
+            "negative_to": "8|XBVM_R0C0",
+            "unit": "A",
+            "role": "R0C0 L_M3"
+          },
+          {
+            "signal": "I(L_PM|XBVM_R0C0)",
+            "positive_from": "8|XBVM_R0C0",
+            "negative_to": "0",
+            "unit": "A",
+            "role": "R0C0 L_PM"
+          },
+          {
+            "signal": "P(B_JS1|XBVM_R0C0)",
+            "positive_from": "5|XBVM_R0C0",
+            "negative_to": "6|XBVM_R0C0",
+            "unit": "rad",
+            "role": "R0C0 B_JS1"
+          },
+          {
+            "signal": "P(B_JS2|XBVM_R0C0)",
+            "positive_from": "9|XBVM_R0C0",
+            "negative_to": "10|XBVM_R0C0",
+            "unit": "rad",
+            "role": "R0C0 B_JS2"
+          },
+          {
+            "signal": "P(B_SE|XBVM_R0C0)",
+            "positive_from": "SE_R0",
+            "negative_to": "SE_IN|XBVM_R0C0",
+            "unit": "rad",
+            "role": "R0C0 B_SE"
+          },
+          {
+            "signal": "I(R_SE|XBVM_R0C0)",
+            "positive_from": "SE_IN|XBVM_R0C0",
+            "negative_to": "14|XBVM_R0C0",
+            "unit": "A",
+            "role": "R0C0 R_SE"
+          },
+          {
+            "signal": "I(L_SL|XBVM_R0C0)",
+            "positive_from": "12|XBVM_R0C0",
+            "negative_to": "SL_R0C0",
+            "unit": "A",
+            "role": "R0C0 L_SL"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R0C1)",
+            "positive_from": "2|XBVM_R0C1",
+            "negative_to": "3|XBVM_R0C1",
+            "unit": "A",
+            "role": "R0C1 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R0C1)",
+            "positive_from": "2|XBVM_R0C1",
+            "negative_to": "7|XBVM_R0C1",
+            "unit": "rad",
+            "role": "R0C1 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R0C1)",
+            "positive_from": "3|XBVM_R0C1",
+            "negative_to": "4|XBVM_R0C1",
+            "unit": "rad",
+            "role": "R0C1 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R0C1)",
+            "positive_from": "4|XBQ_R0C1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R0C1 BJ3"
+          },
+          {
+            "signal": "V(OUT_R0C1)",
+            "positive_from": "OUT_R0C1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R0C1 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R0C2)",
+            "positive_from": "2|XBVM_R0C2",
+            "negative_to": "3|XBVM_R0C2",
+            "unit": "A",
+            "role": "R0C2 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R0C2)",
+            "positive_from": "2|XBVM_R0C2",
+            "negative_to": "7|XBVM_R0C2",
+            "unit": "rad",
+            "role": "R0C2 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R0C2)",
+            "positive_from": "3|XBVM_R0C2",
+            "negative_to": "4|XBVM_R0C2",
+            "unit": "rad",
+            "role": "R0C2 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R0C2)",
+            "positive_from": "4|XBQ_R0C2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R0C2 BJ3"
+          },
+          {
+            "signal": "V(OUT_R0C2)",
+            "positive_from": "OUT_R0C2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R0C2 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R0C3)",
+            "positive_from": "2|XBVM_R0C3",
+            "negative_to": "3|XBVM_R0C3",
+            "unit": "A",
+            "role": "R0C3 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R0C3)",
+            "positive_from": "2|XBVM_R0C3",
+            "negative_to": "7|XBVM_R0C3",
+            "unit": "rad",
+            "role": "R0C3 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R0C3)",
+            "positive_from": "3|XBVM_R0C3",
+            "negative_to": "4|XBVM_R0C3",
+            "unit": "rad",
+            "role": "R0C3 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R0C3)",
+            "positive_from": "4|XBQ_R0C3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R0C3 BJ3"
+          },
+          {
+            "signal": "V(OUT_R0C3)",
+            "positive_from": "OUT_R0C3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R0C3 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R1C0)",
+            "positive_from": "2|XBVM_R1C0",
+            "negative_to": "3|XBVM_R1C0",
+            "unit": "A",
+            "role": "R1C0 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R1C0)",
+            "positive_from": "2|XBVM_R1C0",
+            "negative_to": "7|XBVM_R1C0",
+            "unit": "rad",
+            "role": "R1C0 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R1C0)",
+            "positive_from": "3|XBVM_R1C0",
+            "negative_to": "4|XBVM_R1C0",
+            "unit": "rad",
+            "role": "R1C0 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R1C0)",
+            "positive_from": "4|XBQ_R1C0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R1C0 BJ3"
+          },
+          {
+            "signal": "V(OUT_R1C0)",
+            "positive_from": "OUT_R1C0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R1C0 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R1C1)",
+            "positive_from": "2|XBVM_R1C1",
+            "negative_to": "3|XBVM_R1C1",
+            "unit": "A",
+            "role": "R1C1 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R1C1)",
+            "positive_from": "2|XBVM_R1C1",
+            "negative_to": "7|XBVM_R1C1",
+            "unit": "rad",
+            "role": "R1C1 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R1C1)",
+            "positive_from": "3|XBVM_R1C1",
+            "negative_to": "4|XBVM_R1C1",
+            "unit": "rad",
+            "role": "R1C1 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R1C1)",
+            "positive_from": "4|XBQ_R1C1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R1C1 BJ3"
+          },
+          {
+            "signal": "V(OUT_R1C1)",
+            "positive_from": "OUT_R1C1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R1C1 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R1C2)",
+            "positive_from": "2|XBVM_R1C2",
+            "negative_to": "3|XBVM_R1C2",
+            "unit": "A",
+            "role": "R1C2 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R1C2)",
+            "positive_from": "2|XBVM_R1C2",
+            "negative_to": "7|XBVM_R1C2",
+            "unit": "rad",
+            "role": "R1C2 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R1C2)",
+            "positive_from": "3|XBVM_R1C2",
+            "negative_to": "4|XBVM_R1C2",
+            "unit": "rad",
+            "role": "R1C2 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R1C2)",
+            "positive_from": "4|XBQ_R1C2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R1C2 BJ3"
+          },
+          {
+            "signal": "V(OUT_R1C2)",
+            "positive_from": "OUT_R1C2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R1C2 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R1C3)",
+            "positive_from": "2|XBVM_R1C3",
+            "negative_to": "3|XBVM_R1C3",
+            "unit": "A",
+            "role": "R1C3 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R1C3)",
+            "positive_from": "2|XBVM_R1C3",
+            "negative_to": "7|XBVM_R1C3",
+            "unit": "rad",
+            "role": "R1C3 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R1C3)",
+            "positive_from": "3|XBVM_R1C3",
+            "negative_to": "4|XBVM_R1C3",
+            "unit": "rad",
+            "role": "R1C3 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R1C3)",
+            "positive_from": "4|XBQ_R1C3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R1C3 BJ3"
+          },
+          {
+            "signal": "V(OUT_R1C3)",
+            "positive_from": "OUT_R1C3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R1C3 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R2C0)",
+            "positive_from": "2|XBVM_R2C0",
+            "negative_to": "3|XBVM_R2C0",
+            "unit": "A",
+            "role": "R2C0 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R2C0)",
+            "positive_from": "2|XBVM_R2C0",
+            "negative_to": "7|XBVM_R2C0",
+            "unit": "rad",
+            "role": "R2C0 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R2C0)",
+            "positive_from": "3|XBVM_R2C0",
+            "negative_to": "4|XBVM_R2C0",
+            "unit": "rad",
+            "role": "R2C0 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R2C0)",
+            "positive_from": "4|XBQ_R2C0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R2C0 BJ3"
+          },
+          {
+            "signal": "V(OUT_R2C0)",
+            "positive_from": "OUT_R2C0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R2C0 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R2C1)",
+            "positive_from": "2|XBVM_R2C1",
+            "negative_to": "3|XBVM_R2C1",
+            "unit": "A",
+            "role": "R2C1 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R2C1)",
+            "positive_from": "2|XBVM_R2C1",
+            "negative_to": "7|XBVM_R2C1",
+            "unit": "rad",
+            "role": "R2C1 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R2C1)",
+            "positive_from": "3|XBVM_R2C1",
+            "negative_to": "4|XBVM_R2C1",
+            "unit": "rad",
+            "role": "R2C1 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R2C1)",
+            "positive_from": "4|XBQ_R2C1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R2C1 BJ3"
+          },
+          {
+            "signal": "V(OUT_R2C1)",
+            "positive_from": "OUT_R2C1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R2C1 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R2C2)",
+            "positive_from": "2|XBVM_R2C2",
+            "negative_to": "3|XBVM_R2C2",
+            "unit": "A",
+            "role": "R2C2 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R2C2)",
+            "positive_from": "2|XBVM_R2C2",
+            "negative_to": "7|XBVM_R2C2",
+            "unit": "rad",
+            "role": "R2C2 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R2C2)",
+            "positive_from": "3|XBVM_R2C2",
+            "negative_to": "4|XBVM_R2C2",
+            "unit": "rad",
+            "role": "R2C2 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R2C2)",
+            "positive_from": "4|XBQ_R2C2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R2C2 BJ3"
+          },
+          {
+            "signal": "V(OUT_R2C2)",
+            "positive_from": "OUT_R2C2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R2C2 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R2C3)",
+            "positive_from": "2|XBVM_R2C3",
+            "negative_to": "3|XBVM_R2C3",
+            "unit": "A",
+            "role": "R2C3 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R2C3)",
+            "positive_from": "2|XBVM_R2C3",
+            "negative_to": "7|XBVM_R2C3",
+            "unit": "rad",
+            "role": "R2C3 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R2C3)",
+            "positive_from": "3|XBVM_R2C3",
+            "negative_to": "4|XBVM_R2C3",
+            "unit": "rad",
+            "role": "R2C3 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R2C3)",
+            "positive_from": "4|XBQ_R2C3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R2C3 BJ3"
+          },
+          {
+            "signal": "V(OUT_R2C3)",
+            "positive_from": "OUT_R2C3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R2C3 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R3C0)",
+            "positive_from": "2|XBVM_R3C0",
+            "negative_to": "3|XBVM_R3C0",
+            "unit": "A",
+            "role": "R3C0 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R3C0)",
+            "positive_from": "2|XBVM_R3C0",
+            "negative_to": "7|XBVM_R3C0",
+            "unit": "rad",
+            "role": "R3C0 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R3C0)",
+            "positive_from": "3|XBVM_R3C0",
+            "negative_to": "4|XBVM_R3C0",
+            "unit": "rad",
+            "role": "R3C0 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R3C0)",
+            "positive_from": "4|XBQ_R3C0",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R3C0 BJ3"
+          },
+          {
+            "signal": "V(OUT_R3C0)",
+            "positive_from": "OUT_R3C0",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R3C0 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R3C1)",
+            "positive_from": "2|XBVM_R3C1",
+            "negative_to": "3|XBVM_R3C1",
+            "unit": "A",
+            "role": "R3C1 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R3C1)",
+            "positive_from": "2|XBVM_R3C1",
+            "negative_to": "7|XBVM_R3C1",
+            "unit": "rad",
+            "role": "R3C1 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R3C1)",
+            "positive_from": "3|XBVM_R3C1",
+            "negative_to": "4|XBVM_R3C1",
+            "unit": "rad",
+            "role": "R3C1 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R3C1)",
+            "positive_from": "4|XBQ_R3C1",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R3C1 BJ3"
+          },
+          {
+            "signal": "V(OUT_R3C1)",
+            "positive_from": "OUT_R3C1",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R3C1 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R3C2)",
+            "positive_from": "2|XBVM_R3C2",
+            "negative_to": "3|XBVM_R3C2",
+            "unit": "A",
+            "role": "R3C2 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R3C2)",
+            "positive_from": "2|XBVM_R3C2",
+            "negative_to": "7|XBVM_R3C2",
+            "unit": "rad",
+            "role": "R3C2 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R3C2)",
+            "positive_from": "3|XBVM_R3C2",
+            "negative_to": "4|XBVM_R3C2",
+            "unit": "rad",
+            "role": "R3C2 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R3C2)",
+            "positive_from": "4|XBQ_R3C2",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R3C2 BJ3"
+          },
+          {
+            "signal": "V(OUT_R3C2)",
+            "positive_from": "OUT_R3C2",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R3C2 QB OUT"
+          },
+          {
+            "signal": "I(L_M2|XBVM_R3C3)",
+            "positive_from": "2|XBVM_R3C3",
+            "negative_to": "3|XBVM_R3C3",
+            "unit": "A",
+            "role": "R3C3 L_M2"
+          },
+          {
+            "signal": "P(B_JM1|XBVM_R3C3)",
+            "positive_from": "2|XBVM_R3C3",
+            "negative_to": "7|XBVM_R3C3",
+            "unit": "rad",
+            "role": "R3C3 B_JM1"
+          },
+          {
+            "signal": "P(B_JM2|XBVM_R3C3)",
+            "positive_from": "3|XBVM_R3C3",
+            "negative_to": "4|XBVM_R3C3",
+            "unit": "rad",
+            "role": "R3C3 B_JM2"
+          },
+          {
+            "signal": "P(BJ3|XBQ_R3C3)",
+            "positive_from": "4|XBQ_R3C3",
+            "negative_to": "0",
+            "unit": "rad",
+            "role": "R3C3 BJ3"
+          },
+          {
+            "signal": "V(OUT_R3C3)",
+            "positive_from": "OUT_R3C3",
+            "negative_to": "0",
+            "unit": "V",
+            "role": "R3C3 QB OUT"
+          }
+        ]
+      },
+      "run_manifest": {
+        "member_path": "runs/C2_SW4X4_U0_A01/manifest.json",
+        "sha256": "7923252c45ed588a8382d9bdc7d52fffd30ed669b0f8c41a2e096cc2ad8e3e09"
+      },
+      "event_schedule": {
+        "unit": "ps",
+        "interval": "left_closed_right_open",
+        "startup_ps": [
+          0,
+          10
+        ],
+        "zero_source_default_uA": 0,
+        "events": [
+          {
+            "kind": "initialize",
+            "label": "INIT0",
+            "start_ps": 15,
+            "source_uA": {
+              "WL_R0": -400,
+              "WL_R1": -400,
+              "WL_R2": -400,
+              "WL_R3": -400,
+              "BL_C0": -400,
+              "BL_C1": -400,
+              "BL_C2": -400,
+              "BL_C3": -400
+            },
+            "expected_rows": [
+              "0000",
+              "0000",
+              "0000",
+              "0000"
+            ],
+            "pre_ps": [
+              0,
+              10
+            ],
+            "post_ps": [
+              55,
+              95
+            ]
+          },
+          {
+            "kind": "read",
+            "label": "READ_R0",
+            "start_ps": 115,
+            "source_uA": {
+              "SE_R0": 460
+            },
+            "expected_rows": [
+              "0000",
+              "0000",
+              "0000",
+              "0000"
+            ],
+            "pre_ps": [
+              100,
+              110
+            ],
+            "post_ps": [
+              155,
+              195
+            ],
+            "read_window_ps": [
+              115,
+              215
+            ]
+          },
+          {
+            "kind": "read",
+            "label": "READ_R1",
+            "start_ps": 215,
+            "source_uA": {
+              "SE_R1": 460
+            },
+            "expected_rows": [
+              "0000",
+              "0000",
+              "0000",
+              "0000"
+            ],
+            "pre_ps": [
+              200,
+              210
+            ],
+            "post_ps": [
+              255,
+              295
+            ],
+            "read_window_ps": [
+              215,
+              315
+            ]
+          },
+          {
+            "kind": "read",
+            "label": "READ_R2",
+            "start_ps": 315,
+            "source_uA": {
+              "SE_R2": 460
+            },
+            "expected_rows": [
+              "0000",
+              "0000",
+              "0000",
+              "0000"
+            ],
+            "pre_ps": [
+              300,
+              310
+            ],
+            "post_ps": [
+              355,
+              395
+            ],
+            "read_window_ps": [
+              315,
+              415
+            ]
+          },
+          {
+            "kind": "read",
+            "label": "READ_R3",
+            "start_ps": 415,
+            "source_uA": {
+              "SE_R3": 460
+            },
+            "expected_rows": [
+              "0000",
+              "0000",
+              "0000",
+              "0000"
+            ],
+            "pre_ps": [
+              400,
+              410
+            ],
+            "post_ps": [
+              455,
+              495
+            ],
+            "read_window_ps": [
+              415,
+              515
+            ]
+          }
+        ]
+      },
+      "frozen_sources": {
+        "bvm": {
+          "variant": "C2",
+          "junction_count": 5,
+          "path": "circuits/bvm/bvm_cell_0923_v9_bse_c2.cir",
+          "historical_source": {
+            "path": "test/exploration/bvm-sfq-cim/experiments/E3_local_array/04_SE_Only_Shared_Row/03_Combined_Optimization/sources/C2.cir",
+            "introduced_commit": "3c1f7f01ac1c447b509c7ed8ac8cc837778497b1"
+          },
+          "sha256": "f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39",
+          "se_input_network": {
+            "B_SE_area": 1.0,
+            "R_BSE_ohm": 5,
+            "R_SE_ohm": 20,
+            "L_PSE_ph": 5
+          },
+          "storage_and_read_core": "defined by the existing C2 source"
+        },
+        "qb": {
+          "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/02_BQ_0928.cir",
+          "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+        },
+        "jj_model": {
+          "path": "test/exploration/bvm-sfq-cim/template/sources_frozen/00_jjmit.cir",
+          "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336"
+        }
+      },
+      "member_sha256": {
+        "runs/C2_SW4X4_U0_A01/raw.csv": "b02cdd00ca45dd9874df7fb23b93c71dbac8a69c97413985229c804f49ec8f08",
+        "runs/C2_SW4X4_U0_A01/probe_manifest.csv": "3ce25530f14ce55642ada003bfa0f5a42bb6448817dc6a2db5faeef3ac53ab22",
+        "runs/C2_SW4X4_U0_A01/manifest.json": "7923252c45ed588a8382d9bdc7d52fffd30ed669b0f8c41a2e096cc2ad8e3e09",
+        "runs/C2_SW4X4_U0_A01/deck.cir": "2d8e8fa89f79def382c54c3f2c458093dbfd0b21599efa7866326953014129d1",
+        "runs/C2_SW4X4_U0_A01/stimulus.inc": "e740e2561a5ec9b811f1ee49ddf0c456f43f033a609d291f9f68c1276c4caa01",
+        "runs/C2_SW4X4_U0_A01/config.snapshot.env": "b7d506e6ae2e7b18b410dc1bb8bd3899e4cf00840172ded5d3c3984cd5275a93",
+        "runs/C2_SW4X4_U0_A01/event_schedule.json": "3f8b16981ee976624ec91d8308bb79df2bce873883fbb7eddbf308ae9cb5526f",
+        "runs/C2_SW4X4_U0_A01/preflight.json": "ff07771298964bee4d1d9324daa70e399466cbe398e5df96862468caf7e83212",
+        "runs/C2_SW4X4_U0_A01/metadata.json": "0ce25bf18393e1a5b14e9edf010ce10cd70a36bef6e8923c872a6bb2054e1c4d",
+        "runs/C2_SW4X4_U0_A01/run.log": "f62f4800ba698d8c242da1c864a139234c193ced35fc368c1489d064c466db83",
+        "runs/C2_SW4X4_U0_A01/window_stats.csv": "76007fb79b8c927d2a856ba1b328eb62bfe947bbb6cf0a3ada950b2f5e5be298",
+        "runs/C2_SW4X4_U0_A01/sources_frozen/00_jjmit.cir": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336",
+        "runs/C2_SW4X4_U0_A01/sources_frozen/bvm_cell_0923_v9_bse_c2.cir": "f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39",
+        "runs/C2_SW4X4_U0_A01/sources_frozen/02_BQ_0928.cir": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a"
+      }
+    }
+  }
+}

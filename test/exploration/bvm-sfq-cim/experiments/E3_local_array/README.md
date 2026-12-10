@@ -15,3 +15,5 @@ E3.04.05 的 30 组[连续读取](04_SE_Only_Shared_Row/05_Continuous_Read/READM
 [C2 2×4 共享 WL／BL 写入](05_Shared_WL_BL_Write_2x4/README.md) · [八个运行记录](05_Shared_WL_BL_Write_2x4/RESULT_BRIEF.md)
 
 [C2 4×4 共享 WL/BL 写入及按行 SE 读取](06_Shared_WL_BL_Write_4x4/README.md) · [四组运行与逐事件数值](06_Shared_WL_BL_Write_4x4/RESULT_BRIEF.md)
+
+[C2 Local 四列汇合链与 39 个读窗](07_C2_Local_Integration/README.md)

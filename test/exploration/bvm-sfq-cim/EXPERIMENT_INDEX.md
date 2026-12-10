@@ -33,3 +33,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [E3 C2 2×4 共享 WL／BL 选择写入与半选保持](experiments/E3_local_array/05_Shared_WL_BL_Write_2x4/README.md)
 
 [C2 4×4 共享写线与按行读取](experiments/E3_local_array/06_Shared_WL_BL_Write_4x4/README.md) · [逐事件与半选分类](experiments/E3_local_array/06_Shared_WL_BL_Write_4x4/EVENT_INDEX.csv)
+
+[C2 Local 共享写线、并行行读及四条列链](experiments/E3_local_array/07_C2_Local_Integration/README.md)

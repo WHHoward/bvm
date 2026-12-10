@@ -1,0 +1,720 @@
+{
+  "mechanical_qa": "PASS",
+  "frozen_sha256": {
+    "sources_frozen/00_jjmit.cir": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336",
+    "sources_frozen/bvm_cell_0923_v9_bse_c2.cir": "f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39",
+    "sources_frozen/02_BQ_0928.cir": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a",
+    "sources_frozen/03_sJTL_0923.cir": "3cbc6889f9b4cd6b7764efa4a591f9d4dcdb0b2b86ded1f265dadabda1040688",
+    "sources_frozen/04_CB_0928.cir": "70a6af05acccb7c354799d5b1b7542c86c677970681473f559bbf0f7e4d6d370",
+    "deck.cir": "0edc6a27e251b491fe644be3c1db498eb3d3719281f9c3b6eecaec58098895de",
+    "stimulus.inc": "3c4d163a797377afa897a6d93aed76c4e77b3ef8b71be62a68414da112e1d532",
+    "probe_manifest.csv": "df334d2031c2de8b1b23258cb168c75fc7c647742afcc79fc22f57083e6c3505",
+    "config.snapshot.env": "cb54b599aac9eb4587e1066edd645bb02bbcc0d33b9faaf689c061fab094f4f8",
+    "event_schedule.json": "52cd9c95625262695a76eebd3bb5c6b343fc5cd9bf4a0b28fa5a145f5f88052b",
+    "run.sh": "c9b2c7a9bb41ff444a7bd1441af0b345fec5185bd6a2c592c746ecf0332f5a4f"
+  },
+  "raw": {
+    "rows": 201498,
+    "columns": [
+      "time",
+      "I(I_SE_R0)",
+      "I(I_SE_R1)",
+      "I(I_SE_R2)",
+      "I(I_SE_R3)",
+      "I(L_M2|XBVM_R0C0)",
+      "P(B_JM1|XBVM_R0C0)",
+      "P(B_JM2|XBVM_R0C0)",
+      "P(BJ3|XBQ_R0C0)",
+      "I(L_M1|XBVM_R0C0)",
+      "I(L_M3|XBVM_R0C0)",
+      "I(L_PM|XBVM_R0C0)",
+      "P(B_JS1|XBVM_R0C0)",
+      "P(B_JS2|XBVM_R0C0)",
+      "P(B_SE|XBVM_R0C0)",
+      "I(R_SE|XBVM_R0C0)",
+      "I(L_SL|XBVM_R0C0)",
+      "I(L_M2|XBVM_R0C1)",
+      "P(B_JM1|XBVM_R0C1)",
+      "P(B_JM2|XBVM_R0C1)",
+      "P(BJ3|XBQ_R0C1)",
+      "I(L_M2|XBVM_R0C2)",
+      "P(B_JM1|XBVM_R0C2)",
+      "P(B_JM2|XBVM_R0C2)",
+      "P(BJ3|XBQ_R0C2)",
+      "I(L_M2|XBVM_R0C3)",
+      "P(B_JM1|XBVM_R0C3)",
+      "P(B_JM2|XBVM_R0C3)",
+      "P(BJ3|XBQ_R0C3)",
+      "I(L_M2|XBVM_R1C0)",
+      "P(B_JM1|XBVM_R1C0)",
+      "P(B_JM2|XBVM_R1C0)",
+      "P(BJ3|XBQ_R1C0)",
+      "I(L_M2|XBVM_R1C1)",
+      "P(B_JM1|XBVM_R1C1)",
+      "P(B_JM2|XBVM_R1C1)",
+      "P(BJ3|XBQ_R1C1)",
+      "I(L_M2|XBVM_R1C2)",
+      "P(B_JM1|XBVM_R1C2)",
+      "P(B_JM2|XBVM_R1C2)",
+      "P(BJ3|XBQ_R1C2)",
+      "I(L_M2|XBVM_R1C3)",
+      "P(B_JM1|XBVM_R1C3)",
+      "P(B_JM2|XBVM_R1C3)",
+      "P(BJ3|XBQ_R1C3)",
+      "I(L_M2|XBVM_R2C0)",
+      "P(B_JM1|XBVM_R2C0)",
+      "P(B_JM2|XBVM_R2C0)",
+      "P(BJ3|XBQ_R2C0)",
+      "I(L_M2|XBVM_R2C1)",
+      "P(B_JM1|XBVM_R2C1)",
+      "P(B_JM2|XBVM_R2C1)",
+      "P(BJ3|XBQ_R2C1)",
+      "I(L_M2|XBVM_R2C2)",
+      "P(B_JM1|XBVM_R2C2)",
+      "P(B_JM2|XBVM_R2C2)",
+      "P(BJ3|XBQ_R2C2)",
+      "I(L_M2|XBVM_R2C3)",
+      "P(B_JM1|XBVM_R2C3)",
+      "P(B_JM2|XBVM_R2C3)",
+      "P(BJ3|XBQ_R2C3)",
+      "I(L_M2|XBVM_R3C0)",
+      "P(B_JM1|XBVM_R3C0)",
+      "P(B_JM2|XBVM_R3C0)",
+      "P(BJ3|XBQ_R3C0)",
+      "I(L_M2|XBVM_R3C1)",
+      "P(B_JM1|XBVM_R3C1)",
+      "P(B_JM2|XBVM_R3C1)",
+      "P(BJ3|XBQ_R3C1)",
+      "I(L_M2|XBVM_R3C2)",
+      "P(B_JM1|XBVM_R3C2)",
+      "P(B_JM2|XBVM_R3C2)",
+      "P(BJ3|XBQ_R3C2)",
+      "I(L_M2|XBVM_R3C3)",
+      "P(B_JM1|XBVM_R3C3)",
+      "P(B_JM2|XBVM_R3C3)",
+      "P(BJ3|XBQ_R3C3)",
+      "P(BJ1|XSJTL_0_C0)",
+      "P(BJ2|XCB_0_C0)",
+      "P(BJ1|XSJTL_1_C0)",
+      "P(BJ1|XSJTL_1_S2_C0)",
+      "P(BJ2|XCB_1_C0)",
+      "P(BJ1|XSJTL_2_C0)",
+      "P(BJ2|XCB_2_C0)",
+      "P(BJ1|XSJTL_3_C0)",
+      "P(BJ1|XCB_3_C0)",
+      "P(BJ2|XCB_3_C0)",
+      "V(OUT_C0)",
+      "P(BJ1|XCB_3_C1)",
+      "P(BJ2|XCB_3_C1)",
+      "V(OUT_C1)",
+      "P(BJ1|XCB_3_C2)",
+      "P(BJ2|XCB_3_C2)",
+      "V(OUT_C2)",
+      "P(BJ1|XCB_3_C3)",
+      "P(BJ2|XCB_3_C3)",
+      "V(OUT_C3)"
+    ],
+    "start_s": 0.0,
+    "end_s": 2.01498e-09,
+    "nominal_dt_s": 1e-14,
+    "stored_dt_min_s": 9.99999999987899e-15,
+    "stored_dt_max_s": 1.999999999999999e-14,
+    "irregular_intervals_s": [
+      [
+        1.7e-13,
+        1.9e-13
+      ]
+    ],
+    "grid_absolute_tolerance_s": 2e-16,
+    "grid_policy": "josim_truncated_steps_accumulated_print_clock",
+    "sha256": "99e6e18d2aabd1b0bb5a188388f8da586140f5f5164f385913dbc68386196c1b",
+    "bytes": 262149009
+  },
+  "event_schedule": {
+    "unit": "ps",
+    "interval": "left_closed_right_open",
+    "row_weights": [
+      13,
+      6,
+      9,
+      3
+    ],
+    "zero_source_default_uA": 0,
+    "events": [
+      {
+        "number": 1,
+        "kind": "initialize",
+        "label": "INIT0",
+        "start_ps": 15,
+        "end_ps": 115,
+        "source_uA": {
+          "WL_R0": -400,
+          "WL_R1": -400,
+          "WL_R2": -400,
+          "WL_R3": -400,
+          "BL_C0": -400,
+          "BL_C1": -400,
+          "BL_C2": -400,
+          "BL_C3": -400
+        },
+        "expected_rows": [
+          "0000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "pre_ps": [
+          0,
+          10
+        ],
+        "post_ps": [
+          55,
+          95
+        ]
+      },
+      {
+        "number": 2,
+        "kind": "write",
+        "label": "R0C0=1",
+        "start_ps": 115,
+        "end_ps": 215,
+        "source_uA": {
+          "WL_R0": 400,
+          "BL_C0": 400
+        },
+        "expected_rows": [
+          "1000",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "pre_ps": [
+          100,
+          110
+        ],
+        "post_ps": [
+          155,
+          195
+        ]
+      },
+      {
+        "number": 3,
+        "kind": "write",
+        "label": "R0C2=1",
+        "start_ps": 215,
+        "end_ps": 315,
+        "source_uA": {
+          "WL_R0": 400,
+          "BL_C2": 400
+        },
+        "expected_rows": [
+          "1010",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "pre_ps": [
+          200,
+          210
+        ],
+        "post_ps": [
+          255,
+          295
+        ]
+      },
+      {
+        "number": 4,
+        "kind": "write",
+        "label": "R0C3=1",
+        "start_ps": 315,
+        "end_ps": 415,
+        "source_uA": {
+          "WL_R0": 400,
+          "BL_C3": 400
+        },
+        "expected_rows": [
+          "1011",
+          "0000",
+          "0000",
+          "0000"
+        ],
+        "pre_ps": [
+          300,
+          310
+        ],
+        "post_ps": [
+          355,
+          395
+        ]
+      },
+      {
+        "number": 5,
+        "kind": "write",
+        "label": "R1C1=1",
+        "start_ps": 415,
+        "end_ps": 515,
+        "source_uA": {
+          "WL_R1": 400,
+          "BL_C1": 400
+        },
+        "expected_rows": [
+          "1011",
+          "0100",
+          "0000",
+          "0000"
+        ],
+        "pre_ps": [
+          400,
+          410
+        ],
+        "post_ps": [
+          455,
+          495
+        ]
+      },
+      {
+        "number": 6,
+        "kind": "write",
+        "label": "R1C2=1",
+        "start_ps": 515,
+        "end_ps": 615,
+        "source_uA": {
+          "WL_R1": 400,
+          "BL_C2": 400
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "0000",
+          "0000"
+        ],
+        "pre_ps": [
+          500,
+          510
+        ],
+        "post_ps": [
+          555,
+          595
+        ]
+      },
+      {
+        "number": 7,
+        "kind": "write",
+        "label": "R2C0=1",
+        "start_ps": 615,
+        "end_ps": 715,
+        "source_uA": {
+          "WL_R2": 400,
+          "BL_C0": 400
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1000",
+          "0000"
+        ],
+        "pre_ps": [
+          600,
+          610
+        ],
+        "post_ps": [
+          655,
+          695
+        ]
+      },
+      {
+        "number": 8,
+        "kind": "write",
+        "label": "R2C3=1",
+        "start_ps": 715,
+        "end_ps": 815,
+        "source_uA": {
+          "WL_R2": 400,
+          "BL_C3": 400
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "0000"
+        ],
+        "pre_ps": [
+          700,
+          710
+        ],
+        "post_ps": [
+          755,
+          795
+        ]
+      },
+      {
+        "number": 9,
+        "kind": "write",
+        "label": "R3C0=1",
+        "start_ps": 815,
+        "end_ps": 915,
+        "source_uA": {
+          "WL_R3": 400,
+          "BL_C0": 400
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "1000"
+        ],
+        "pre_ps": [
+          800,
+          810
+        ],
+        "post_ps": [
+          855,
+          895
+        ]
+      },
+      {
+        "number": 10,
+        "kind": "write",
+        "label": "R3C1=1",
+        "start_ps": 915,
+        "end_ps": 1015,
+        "source_uA": {
+          "WL_R3": 400,
+          "BL_C1": 400
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "1100"
+        ],
+        "pre_ps": [
+          900,
+          910
+        ],
+        "post_ps": [
+          955,
+          995
+        ]
+      },
+      {
+        "number": 11,
+        "kind": "read",
+        "label": "0000",
+        "start_ps": 1015,
+        "end_ps": 1115,
+        "source_uA": {},
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "1100"
+        ],
+        "pre_ps": [
+          1000,
+          1010
+        ],
+        "post_ps": [
+          1055,
+          1095
+        ],
+        "expected_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected_y": 0
+      },
+      {
+        "number": 12,
+        "kind": "read",
+        "label": "1000",
+        "start_ps": 1115,
+        "end_ps": 1215,
+        "source_uA": {
+          "SE_R0": 460
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "1100"
+        ],
+        "pre_ps": [
+          1100,
+          1110
+        ],
+        "post_ps": [
+          1155,
+          1195
+        ],
+        "expected_counts": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "expected_y": 13
+      },
+      {
+        "number": 13,
+        "kind": "read",
+        "label": "0100",
+        "start_ps": 1215,
+        "end_ps": 1315,
+        "source_uA": {
+          "SE_R1": 460
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "1100"
+        ],
+        "pre_ps": [
+          1200,
+          1210
+        ],
+        "post_ps": [
+          1255,
+          1295
+        ],
+        "expected_counts": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "expected_y": 6
+      },
+      {
+        "number": 14,
+        "kind": "read",
+        "label": "0010",
+        "start_ps": 1315,
+        "end_ps": 1415,
+        "source_uA": {
+          "SE_R2": 460
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "1100"
+        ],
+        "pre_ps": [
+          1300,
+          1310
+        ],
+        "post_ps": [
+          1355,
+          1395
+        ],
+        "expected_counts": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "expected_y": 9
+      },
+      {
+        "number": 15,
+        "kind": "read",
+        "label": "0001",
+        "start_ps": 1415,
+        "end_ps": 1515,
+        "source_uA": {
+          "SE_R3": 460
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "1100"
+        ],
+        "pre_ps": [
+          1400,
+          1410
+        ],
+        "post_ps": [
+          1455,
+          1495
+        ],
+        "expected_counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "expected_y": 3
+      },
+      {
+        "number": 16,
+        "kind": "read",
+        "label": "1011",
+        "start_ps": 1515,
+        "end_ps": 1615,
+        "source_uA": {
+          "SE_R0": 460,
+          "SE_R2": 460,
+          "SE_R3": 460
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "1100"
+        ],
+        "pre_ps": [
+          1500,
+          1510
+        ],
+        "post_ps": [
+          1555,
+          1595
+        ],
+        "expected_counts": [
+          3,
+          1,
+          1,
+          2
+        ],
+        "expected_y": 25
+      },
+      {
+        "number": 17,
+        "kind": "read",
+        "label": "1111",
+        "start_ps": 1615,
+        "end_ps": 1715,
+        "source_uA": {
+          "SE_R0": 460,
+          "SE_R1": 460,
+          "SE_R2": 460,
+          "SE_R3": 460
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "1100"
+        ],
+        "pre_ps": [
+          1600,
+          1610
+        ],
+        "post_ps": [
+          1655,
+          1695
+        ],
+        "expected_counts": [
+          3,
+          2,
+          2,
+          2
+        ],
+        "expected_y": 31
+      },
+      {
+        "number": 18,
+        "kind": "read",
+        "label": "1111",
+        "start_ps": 1715,
+        "end_ps": 1815,
+        "source_uA": {
+          "SE_R0": 460,
+          "SE_R1": 460,
+          "SE_R2": 460,
+          "SE_R3": 460
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "1100"
+        ],
+        "pre_ps": [
+          1700,
+          1710
+        ],
+        "post_ps": [
+          1755,
+          1795
+        ],
+        "expected_counts": [
+          3,
+          2,
+          2,
+          2
+        ],
+        "expected_y": 31
+      },
+      {
+        "number": 19,
+        "kind": "read",
+        "label": "0000",
+        "start_ps": 1815,
+        "end_ps": 1915,
+        "source_uA": {},
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "1100"
+        ],
+        "pre_ps": [
+          1800,
+          1810
+        ],
+        "post_ps": [
+          1855,
+          1895
+        ],
+        "expected_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected_y": 0
+      },
+      {
+        "number": 20,
+        "kind": "read",
+        "label": "1111",
+        "start_ps": 1915,
+        "end_ps": 2015,
+        "source_uA": {
+          "SE_R0": 460,
+          "SE_R1": 460,
+          "SE_R2": 460,
+          "SE_R3": 460
+        },
+        "expected_rows": [
+          "1011",
+          "0110",
+          "1001",
+          "1100"
+        ],
+        "pre_ps": [
+          1900,
+          1910
+        ],
+        "post_ps": [
+          1955,
+          1995
+        ],
+        "expected_counts": [
+          3,
+          2,
+          2,
+          2
+        ],
+        "expected_y": 31
+      }
+    ]
+  },
+  "scientific_interpretation_performed": false
+}

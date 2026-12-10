@@ -37,3 +37,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [C2 Local 共享写线、并行行读及四条列链](experiments/E3_local_array/07_C2_Local_Integration/README.md)
 
 [C2 Local 手动网表与经典绘图（DIAG、U1）](manual/local_c2/README.md)
+
+[DIAG_R0_T50：50 ps 间隔的共享写线及首次 R0 读取](manual/local_c2/DIAG_R0_T50/RESULT.md)

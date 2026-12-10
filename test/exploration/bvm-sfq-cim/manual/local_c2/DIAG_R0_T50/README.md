@@ -11,3 +11,5 @@ bash run.sh --html-only results/RUN
 RUN 换为终端打印的实际结果目录名。只需仿真时执行 `bash run.sh`。绘图采用同一份 raw.csv；stimulus 是实际采集的总源电流，weights 是 16 格 L_M2 实际储流，bvm_read_R0～R3 是 C0 单元读出，local_path 是 C0 传播路径，res 是四列 OUT。横轴为秒，原始相位 rad 在图中显示为 rad/(2π)。
 
 本轮目标位图（每行按 C0→C3）为 1000/0100/0010/0001，目标输入 X=1000。15 ps 初始化，65、115、165、215 ps 依次写四个对角格，265 ps 读 R0，315 ps 结束。幅值指总源：写 ±400 µA，读 460 µA。每次手改时，将 stimulus.inc 的尾部时间与 deck.cir 中的 .tran 一起核对。
+
+[本次原始数据与八份经典图的目录](results/20261210_190151_XLlouR/) · [逐事件数值对照和 QA](RESULT.md)

@@ -13,14 +13,19 @@ make_html() {
   local snapshot case_name label="" details mode=${3:-redraw}
   snapshot=$(dirname -- "$raw")
   case_name=$(basename -- "$(dirname -- "$(dirname -- "$snapshot")")")
-  if [[ "$case_name" == DIAG_R0_T50_SE* ]]; then
+  local focus=""
+  case "$case_name" in
+    DIAG_R[123]_T50_SE480_LOCAL) focus=${case_name:6:1} ;;
+    U0_ALL_T50_SE480_LOCAL) focus=0 ;;
+  esac
+  if [[ "$case_name" == DIAG_R0_T50_SE* || -n "$focus" ]]; then
     # 从本次结果的网表、激励副本读取标注；读取时刻与终点取自文件。
     details=$(awk '
-      /^\* R0 target weight:/ {weight=$5}
-      /^I_SE_R[0-3] / {bits=bits (($9+0)>0 ? "1" : "0")}
-      /^I_SE_R0 / {amp=$9; sub(/u$/, "", amp); start=$6; sub(/p$/, "", start)}
+      /^\* R0 target weight:/ {weight="R0 target " $5}
+      /^\* Target rows:/ {weight="target rows " $4}
+      /^I_SE_R[0-3] / {bits=bits (($9+0)>0 ? "1" : "0"); if (($9+0)>0) {amp=$9; sub(/u$/, "", amp); start=$6; sub(/p$/, "", start)}}
       /^\.tran / {stop=$3; sub(/p$/, "", stop)}
-      END {printf "SE %s µA · R0 target %s · X=%s · read %s ps · stop %s ps",amp,weight,bits,start,stop}
+      END {printf "SE %s µA per selected row · %s · X=%s · read %s ps · stop %s ps",amp,weight,bits,start,stop}
     ' "$snapshot/stimulus.inc" "$snapshot/deck.cir")
     label="<br><sup>$case_name · $details</sup>"
   fi
@@ -68,6 +73,71 @@ make_html() {
     'I(L_M2|XBVM_R3C2)' \
     'I(L_M2|XBVM_R3C3)' || return
 
+  if [[ -n "$focus" ]]; then
+    python3 "$PLOTTER" "$raw" -x "$dest/bvm_R${focus}_currents.html" -t stacked -c dark -j 2pi \
+      -w "R${focus} | SE, SL and storage currents${label}" -s \
+      "I(R_SE|XBVM_R${focus}C0)" \
+      "I(R_SE|XBVM_R${focus}C1)" \
+      "I(R_SE|XBVM_R${focus}C2)" \
+      "I(R_SE|XBVM_R${focus}C3)" \
+      "I(L_SL|XBVM_R${focus}C0)" \
+      "I(L_SL|XBVM_R${focus}C1)" \
+      "I(L_SL|XBVM_R${focus}C2)" \
+      "I(L_SL|XBVM_R${focus}C3)" \
+      "I(L_M2|XBVM_R${focus}C0)" \
+      "I(L_M2|XBVM_R${focus}C1)" \
+      "I(L_M2|XBVM_R${focus}C2)" \
+      "I(L_M2|XBVM_R${focus}C3)" || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/bvm_R${focus}_read.html" -t stacked -c dark -j 2pi \
+      -w "R${focus} | SL voltage, JS1, JS2 and QB BJ3${label}" -s \
+      "V(SL_R${focus}C0)" \
+      "V(SL_R${focus}C1)" \
+      "V(SL_R${focus}C2)" \
+      "V(SL_R${focus}C3)" \
+      "P(B_JS1|XBVM_R${focus}C0)" \
+      "P(B_JS1|XBVM_R${focus}C1)" \
+      "P(B_JS1|XBVM_R${focus}C2)" \
+      "P(B_JS1|XBVM_R${focus}C3)" \
+      "P(B_JS2|XBVM_R${focus}C0)" \
+      "P(B_JS2|XBVM_R${focus}C1)" \
+      "P(B_JS2|XBVM_R${focus}C2)" \
+      "P(B_JS2|XBVM_R${focus}C3)" \
+      "P(BJ3|XBQ_R${focus}C0)" \
+      "P(BJ3|XBQ_R${focus}C1)" \
+      "P(BJ3|XBQ_R${focus}C2)" \
+      "P(BJ3|XBQ_R${focus}C3)" || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/cell_R${focus}C${focus}.html" -t stacked -c dark -j 2pi \
+      -w "R${focus}C${focus} | storage and QB phases${label}" -s \
+      "P(B_JM1|XBVM_R${focus}C${focus})" \
+      "P(B_JM2|XBVM_R${focus}C${focus})" \
+      "P(BJ1|XBQ_R${focus}C${focus})" \
+      "P(BJ2|XBQ_R${focus}C${focus})" \
+      "P(BJ3|XBQ_R${focus}C${focus})" || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/local_path_C${focus}.html" -t stacked -c dark -j 2pi \
+      -w "C${focus} | QB injection and 1211 propagation${label}" -s \
+      "P(BJ3|XBQ_R0C${focus})" \
+      "P(BJ1|XSJTL_0_C${focus})" \
+      "P(BJ1|XCB_0_C${focus})" \
+      "P(BJ2|XCB_0_C${focus})" \
+      "P(BJ3|XBQ_R1C${focus})" \
+      "P(BJ1|XSJTL_1_C${focus})" \
+      "P(BJ1|XSJTL_1_S2_C${focus})" \
+      "P(BJ1|XCB_1_C${focus})" \
+      "P(BJ2|XCB_1_C${focus})" \
+      "P(BJ3|XBQ_R2C${focus})" \
+      "P(BJ1|XSJTL_2_C${focus})" \
+      "P(BJ1|XCB_2_C${focus})" \
+      "P(BJ2|XCB_2_C${focus})" \
+      "P(BJ3|XBQ_R3C${focus})" \
+      "P(BJ1|XSJTL_3_C${focus})" \
+      "P(BJ1|XCB_3_C${focus})" \
+      "P(BJ2|XCB_3_C${focus})" \
+      "V(OUT_C${focus})" || return
+  fi
+
   if [[ "$header" == *'V(OUT_R0C0)'* ]]; then
     python3 "$PLOTTER" "$raw" -x "$dest/res.html" -t stacked -c dark -j 2pi \
       -w "Measured independent QB outputs | 2 Ω each${label}" -s \
@@ -87,7 +157,7 @@ make_html() {
       'V(OUT_R3C1)' \
       'V(OUT_R3C2)' \
       'V(OUT_R3C3)' || return
-  else
+  elif [[ -z "$focus" ]]; then
     python3 "$PLOTTER" "$raw" -x "$dest/bvm_read_R0.html" -t stacked -c dark -j 2pi \
       -w "R0C0 | BVM read path and QB${label}" -s \
       'V(SL_R0C0)' \
@@ -163,7 +233,9 @@ make_html() {
       'P(BJ1|XCB_3_C0)' \
       'P(BJ2|XCB_3_C0)' \
       'V(OUT_C0)' || return
+  fi
 
+  if [[ "$header" != *'V(OUT_R0C0)'* ]]; then
     python3 "$PLOTTER" "$raw" -x "$dest/res.html" -t stacked -c dark -j 2pi \
       -w "Measured column outputs | C0–C3${label}" -s \
       'V(OUT_C0)' \
@@ -171,6 +243,8 @@ make_html() {
       'V(OUT_C2)' \
       'V(OUT_C3)' || return
   fi
+
+  if [[ -n "$focus" ]]; then return 0; fi
 
   # 旧 CSV 可能缺少整行分流探针；仅在历史重画时跳过新页。
   local col sig missing=""

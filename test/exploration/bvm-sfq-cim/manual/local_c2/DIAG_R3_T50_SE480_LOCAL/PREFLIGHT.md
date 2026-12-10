@@ -1,0 +1,3 @@
+This experiment is governed by docs/EXPERIMENT_CONTRACT.md.
+
+NORMAL · one new solve at .tran 0.01p 350p. Base 864125cc2630a485f8cc76cf59b7082baa674894. Reference DIAG_R0_T50_SE480_LOCAL/results/20261210_210732_IGLOgP. Physical target rows C0→C3: 1000 / 0100 / 0010 / 0001. Input R0→R3: 0001. Expected C0→C3: [0, 0, 0, 1] (registered only). Selected SE sources each deliver 480 µA, 1/5/1 ps at 265 ps. Focus R3/C3. Same 16 BVM, 16 QB, 20 sJTL, 16 CB and four 2 Ω loads. All 85 signals and the time column recorded. Verify actual inputs, headers, full finite time grid, solver and plot exit. Local classic HTML; Drive: one ZIP containing raw.csv only. No scientific scoring or additional solves.

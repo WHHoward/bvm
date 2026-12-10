@@ -116,6 +116,17 @@ def run_record(batch, entry):
         tracked.add(candidate)
     if cfg.get("BVM_VARIANT") == "5JJ":
         tracked.update((V9_BVM, V9_TEMPLATE / "source_manifest.json"))
+    if cfg.get("LAYOUT") == "C2_SHARED_WRITE_2X4":
+        baseline = ROOT / "BVM_STAGE_BASELINE.yaml"
+        identity = yaml.safe_load(baseline.read_text())["frozen_sources"]
+        for source in identity.values():
+            path = REPO / source["path"]
+            check(sha(path) == frozen["sources_frozen/" + path.name] == source["sha256"], "baseline source drift")
+            tracked.add(path)
+        stats = run / manifest["window_statistics"]["file"]
+        check(sha(stats) == manifest["window_statistics"]["sha256"], "window statistics drift")
+        tracked.update((baseline, stats, ROOT / "scripts/shared_write.py"))
+        record["frozen_sources"] = identity
     return record, files, hashes, tracked
 
 

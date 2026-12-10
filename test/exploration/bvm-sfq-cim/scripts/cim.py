@@ -999,7 +999,8 @@ def main():
         else:
             config, signals, _ = check_frozen(run)
             binaries()
-            print(f"{run.name}: static preflight PASS ({config['PROBE_PROFILE']}, {len(signals)} probes)")
+            profile = config.get("PROBE_PROFILE", config.get("LAYOUT"))
+            print(f"{run.name}: static preflight PASS ({profile}, {len(signals)} probes)")
     elif args.prepare:
         print(prepare(args.config, args.attempt))
     else:
@@ -1009,6 +1010,8 @@ def main():
                    "deck": files["deck.cir"].decode(), "stimulus": files["stimulus.inc"].decode()}
         if "read_windows.json" in files:
             preview["read_windows"] = json.loads(files["read_windows.json"])
+        if "event_schedule.json" in files:
+            preview["event_schedule"] = json.loads(files["event_schedule.json"])
         print(json.dumps(preview, indent=2))
 
 

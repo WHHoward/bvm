@@ -39,3 +39,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [C2 Local 手动网表与经典绘图（DIAG、U1）](manual/local_c2/README.md)
 
 [DIAG_R0_T50：50 ps 间隔的共享写线及首次 R0 读取](manual/local_c2/DIAG_R0_T50/RESULT.md)
+
+[350 ps 同行 SE 分流及独立 QB 终端对照（三组）](manual/local_c2/README.md)

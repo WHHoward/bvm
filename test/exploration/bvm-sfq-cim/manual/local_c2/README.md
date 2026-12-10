@@ -1,16 +1,19 @@
 # C2 Local 手动实验
 
-进入一个 case，编辑工作副本，再执行所需命令。三个目录的 run.sh 指向[同一个脚本](run.sh)。
+进入一个 case，编辑工作副本，再执行所需命令。各目录的 run.sh 指向[同一个脚本](run.sh)。
 
 | case | 排程 |
 |---|---|
+| [DIAG_R0_T50_SE460_LOCAL](DIAG_R0_T50_SE460_LOCAL/README.md) | 350 ps，460 µA，四列 Local |
+| [DIAG_R0_T50_SE480_LOCAL](DIAG_R0_T50_SE480_LOCAL/README.md) | 350 ps，480 µA，四列 Local |
+| [DIAG_R0_T50_SE460_QB2OHM](DIAG_R0_T50_SE460_QB2OHM/README.md) | 350 ps，460 µA，每格 QB 独立 2 Ω |
 | [DIAG_R0_T50](DIAG_R0_T50/README.md) | 50 ps 操作间隔，一次 R0 读取，315 ps 结束 |
 | [DIAG](DIAG/README.md) | 原 DIAG 完整排程 |
 | [U1](U1/README.md) | 原 U1 完整排程 |
 
 ```bash
 bash run.sh                         # 只仿真
-bash run.sh --html                  # 新仿真并生成八份经典图
+bash run.sh --html                  # 新仿真并生成该 case 的经典图
 bash run.sh --html-only results/RUN # 对已有 CSV 出图，RUN 换为实际目录名
 ```
 

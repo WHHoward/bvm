@@ -1,0 +1,799 @@
+{
+  "mechanical_qa": "PASS",
+  "frozen_sha256": {
+    "sources_frozen/00_jjmit.cir": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336",
+    "sources_frozen/bvm_cell_0923_v9_bse_c2.cir": "f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39",
+    "sources_frozen/02_BQ_0928.cir": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a",
+    "deck.cir": "9d63c89bd5d7737476c4cdd6588d5abf7f48777c37f62952a8d9424ab31ac6ea",
+    "stimulus.inc": "a56bc17ac115e7d07679b699324f3790b51d88d68d4da37c5449f0943f6b4144",
+    "probe_manifest.csv": "1ac9688f0e6fe278ebbbad673cade21c6de5e1edcc34d65b4b70a5a1a3121090",
+    "config.snapshot.env": "950f22770db319f238206e8fb90dc4994239b165c5db01fbc0a6f29e19186051",
+    "plot_panels.json": "ae48cf752b99c79e8fa438308546f922bd05665f621942e705eeb74bf80e4bbb",
+    "event_schedule.json": "a83a61aa812a28bba791b77a3209dc4f4db748411d503f6dde4f70fab9f7500a",
+    "run.sh": "c9b2c7a9bb41ff444a7bd1441af0b345fec5185bd6a2c592c746ecf0332f5a4f"
+  },
+  "raw": {
+    "rows": 101498,
+    "columns": [
+      "time",
+      "I(I_WL_R0)",
+      "V(WL_R0)",
+      "I(I_WL_R1)",
+      "V(WL_R1)",
+      "I(I_BL_C0)",
+      "V(BL_C0)",
+      "I(I_BL_C1)",
+      "V(BL_C1)",
+      "I(I_BL_C2)",
+      "V(BL_C2)",
+      "I(I_BL_C3)",
+      "V(BL_C3)",
+      "I(I_SE_R0)",
+      "V(SE_R0)",
+      "I(I_SE_R1)",
+      "V(SE_R1)",
+      "I(R_WL|XBVM_R0C0)",
+      "I(R_BL|XBVM_R0C0)",
+      "I(R_SE|XBVM_R0C0)",
+      "I(L_M1|XBVM_R0C0)",
+      "I(L_M2|XBVM_R0C0)",
+      "I(L_M3|XBVM_R0C0)",
+      "I(L_SL|XBVM_R0C0)",
+      "I(R_S|XBVM_R0C0)",
+      "I(L_S3|XBVM_R0C0)",
+      "I(R_BSE|XBVM_R0C0)",
+      "V(B_JM1|XBVM_R0C0)",
+      "P(B_JM1|XBVM_R0C0)",
+      "V(B_JM2|XBVM_R0C0)",
+      "P(B_JM2|XBVM_R0C0)",
+      "V(B_JS1|XBVM_R0C0)",
+      "P(B_JS1|XBVM_R0C0)",
+      "V(B_JS2|XBVM_R0C0)",
+      "P(B_JS2|XBVM_R0C0)",
+      "I(B_SE|XBVM_R0C0)",
+      "V(B_SE|XBVM_R0C0)",
+      "P(B_SE|XBVM_R0C0)",
+      "V(SL_R0C0)",
+      "V(BJ1|XBQ_R0C0)",
+      "P(BJ1|XBQ_R0C0)",
+      "V(BJ2|XBQ_R0C0)",
+      "P(BJ2|XBQ_R0C0)",
+      "V(BJ3|XBQ_R0C0)",
+      "P(BJ3|XBQ_R0C0)",
+      "I(LIN|XBQ_R0C0)",
+      "I(L3|XBQ_R0C0)",
+      "V(OUT_R0C0)",
+      "I(R_WL|XBVM_R0C1)",
+      "I(R_BL|XBVM_R0C1)",
+      "I(R_SE|XBVM_R0C1)",
+      "I(L_M1|XBVM_R0C1)",
+      "I(L_M2|XBVM_R0C1)",
+      "I(L_M3|XBVM_R0C1)",
+      "I(L_SL|XBVM_R0C1)",
+      "I(R_S|XBVM_R0C1)",
+      "I(L_S3|XBVM_R0C1)",
+      "I(R_BSE|XBVM_R0C1)",
+      "V(B_JM1|XBVM_R0C1)",
+      "P(B_JM1|XBVM_R0C1)",
+      "V(B_JM2|XBVM_R0C1)",
+      "P(B_JM2|XBVM_R0C1)",
+      "V(B_JS1|XBVM_R0C1)",
+      "P(B_JS1|XBVM_R0C1)",
+      "V(B_JS2|XBVM_R0C1)",
+      "P(B_JS2|XBVM_R0C1)",
+      "I(B_SE|XBVM_R0C1)",
+      "V(B_SE|XBVM_R0C1)",
+      "P(B_SE|XBVM_R0C1)",
+      "V(SL_R0C1)",
+      "V(BJ1|XBQ_R0C1)",
+      "P(BJ1|XBQ_R0C1)",
+      "V(BJ2|XBQ_R0C1)",
+      "P(BJ2|XBQ_R0C1)",
+      "V(BJ3|XBQ_R0C1)",
+      "P(BJ3|XBQ_R0C1)",
+      "I(LIN|XBQ_R0C1)",
+      "I(L3|XBQ_R0C1)",
+      "V(OUT_R0C1)",
+      "I(R_WL|XBVM_R0C2)",
+      "I(R_BL|XBVM_R0C2)",
+      "I(R_SE|XBVM_R0C2)",
+      "I(L_M1|XBVM_R0C2)",
+      "I(L_M2|XBVM_R0C2)",
+      "I(L_M3|XBVM_R0C2)",
+      "I(L_SL|XBVM_R0C2)",
+      "I(R_S|XBVM_R0C2)",
+      "I(L_S3|XBVM_R0C2)",
+      "I(R_BSE|XBVM_R0C2)",
+      "V(B_JM1|XBVM_R0C2)",
+      "P(B_JM1|XBVM_R0C2)",
+      "V(B_JM2|XBVM_R0C2)",
+      "P(B_JM2|XBVM_R0C2)",
+      "V(B_JS1|XBVM_R0C2)",
+      "P(B_JS1|XBVM_R0C2)",
+      "V(B_JS2|XBVM_R0C2)",
+      "P(B_JS2|XBVM_R0C2)",
+      "I(B_SE|XBVM_R0C2)",
+      "V(B_SE|XBVM_R0C2)",
+      "P(B_SE|XBVM_R0C2)",
+      "V(SL_R0C2)",
+      "V(BJ1|XBQ_R0C2)",
+      "P(BJ1|XBQ_R0C2)",
+      "V(BJ2|XBQ_R0C2)",
+      "P(BJ2|XBQ_R0C2)",
+      "V(BJ3|XBQ_R0C2)",
+      "P(BJ3|XBQ_R0C2)",
+      "I(LIN|XBQ_R0C2)",
+      "I(L3|XBQ_R0C2)",
+      "V(OUT_R0C2)",
+      "I(R_WL|XBVM_R0C3)",
+      "I(R_BL|XBVM_R0C3)",
+      "I(R_SE|XBVM_R0C3)",
+      "I(L_M1|XBVM_R0C3)",
+      "I(L_M2|XBVM_R0C3)",
+      "I(L_M3|XBVM_R0C3)",
+      "I(L_SL|XBVM_R0C3)",
+      "I(R_S|XBVM_R0C3)",
+      "I(L_S3|XBVM_R0C3)",
+      "I(R_BSE|XBVM_R0C3)",
+      "V(B_JM1|XBVM_R0C3)",
+      "P(B_JM1|XBVM_R0C3)",
+      "V(B_JM2|XBVM_R0C3)",
+      "P(B_JM2|XBVM_R0C3)",
+      "V(B_JS1|XBVM_R0C3)",
+      "P(B_JS1|XBVM_R0C3)",
+      "V(B_JS2|XBVM_R0C3)",
+      "P(B_JS2|XBVM_R0C3)",
+      "I(B_SE|XBVM_R0C3)",
+      "V(B_SE|XBVM_R0C3)",
+      "P(B_SE|XBVM_R0C3)",
+      "V(SL_R0C3)",
+      "V(BJ1|XBQ_R0C3)",
+      "P(BJ1|XBQ_R0C3)",
+      "V(BJ2|XBQ_R0C3)",
+      "P(BJ2|XBQ_R0C3)",
+      "V(BJ3|XBQ_R0C3)",
+      "P(BJ3|XBQ_R0C3)",
+      "I(LIN|XBQ_R0C3)",
+      "I(L3|XBQ_R0C3)",
+      "V(OUT_R0C3)",
+      "I(R_WL|XBVM_R1C0)",
+      "I(R_BL|XBVM_R1C0)",
+      "I(R_SE|XBVM_R1C0)",
+      "I(L_M1|XBVM_R1C0)",
+      "I(L_M2|XBVM_R1C0)",
+      "I(L_M3|XBVM_R1C0)",
+      "I(L_SL|XBVM_R1C0)",
+      "I(R_S|XBVM_R1C0)",
+      "I(L_S3|XBVM_R1C0)",
+      "I(R_BSE|XBVM_R1C0)",
+      "V(B_JM1|XBVM_R1C0)",
+      "P(B_JM1|XBVM_R1C0)",
+      "V(B_JM2|XBVM_R1C0)",
+      "P(B_JM2|XBVM_R1C0)",
+      "V(B_JS1|XBVM_R1C0)",
+      "P(B_JS1|XBVM_R1C0)",
+      "V(B_JS2|XBVM_R1C0)",
+      "P(B_JS2|XBVM_R1C0)",
+      "I(B_SE|XBVM_R1C0)",
+      "V(B_SE|XBVM_R1C0)",
+      "P(B_SE|XBVM_R1C0)",
+      "V(SL_R1C0)",
+      "V(BJ1|XBQ_R1C0)",
+      "P(BJ1|XBQ_R1C0)",
+      "V(BJ2|XBQ_R1C0)",
+      "P(BJ2|XBQ_R1C0)",
+      "V(BJ3|XBQ_R1C0)",
+      "P(BJ3|XBQ_R1C0)",
+      "I(LIN|XBQ_R1C0)",
+      "I(L3|XBQ_R1C0)",
+      "V(OUT_R1C0)",
+      "I(R_WL|XBVM_R1C1)",
+      "I(R_BL|XBVM_R1C1)",
+      "I(R_SE|XBVM_R1C1)",
+      "I(L_M1|XBVM_R1C1)",
+      "I(L_M2|XBVM_R1C1)",
+      "I(L_M3|XBVM_R1C1)",
+      "I(L_SL|XBVM_R1C1)",
+      "I(R_S|XBVM_R1C1)",
+      "I(L_S3|XBVM_R1C1)",
+      "I(R_BSE|XBVM_R1C1)",
+      "V(B_JM1|XBVM_R1C1)",
+      "P(B_JM1|XBVM_R1C1)",
+      "V(B_JM2|XBVM_R1C1)",
+      "P(B_JM2|XBVM_R1C1)",
+      "V(B_JS1|XBVM_R1C1)",
+      "P(B_JS1|XBVM_R1C1)",
+      "V(B_JS2|XBVM_R1C1)",
+      "P(B_JS2|XBVM_R1C1)",
+      "I(B_SE|XBVM_R1C1)",
+      "V(B_SE|XBVM_R1C1)",
+      "P(B_SE|XBVM_R1C1)",
+      "V(SL_R1C1)",
+      "V(BJ1|XBQ_R1C1)",
+      "P(BJ1|XBQ_R1C1)",
+      "V(BJ2|XBQ_R1C1)",
+      "P(BJ2|XBQ_R1C1)",
+      "V(BJ3|XBQ_R1C1)",
+      "P(BJ3|XBQ_R1C1)",
+      "I(LIN|XBQ_R1C1)",
+      "I(L3|XBQ_R1C1)",
+      "V(OUT_R1C1)",
+      "I(R_WL|XBVM_R1C2)",
+      "I(R_BL|XBVM_R1C2)",
+      "I(R_SE|XBVM_R1C2)",
+      "I(L_M1|XBVM_R1C2)",
+      "I(L_M2|XBVM_R1C2)",
+      "I(L_M3|XBVM_R1C2)",
+      "I(L_SL|XBVM_R1C2)",
+      "I(R_S|XBVM_R1C2)",
+      "I(L_S3|XBVM_R1C2)",
+      "I(R_BSE|XBVM_R1C2)",
+      "V(B_JM1|XBVM_R1C2)",
+      "P(B_JM1|XBVM_R1C2)",
+      "V(B_JM2|XBVM_R1C2)",
+      "P(B_JM2|XBVM_R1C2)",
+      "V(B_JS1|XBVM_R1C2)",
+      "P(B_JS1|XBVM_R1C2)",
+      "V(B_JS2|XBVM_R1C2)",
+      "P(B_JS2|XBVM_R1C2)",
+      "I(B_SE|XBVM_R1C2)",
+      "V(B_SE|XBVM_R1C2)",
+      "P(B_SE|XBVM_R1C2)",
+      "V(SL_R1C2)",
+      "V(BJ1|XBQ_R1C2)",
+      "P(BJ1|XBQ_R1C2)",
+      "V(BJ2|XBQ_R1C2)",
+      "P(BJ2|XBQ_R1C2)",
+      "V(BJ3|XBQ_R1C2)",
+      "P(BJ3|XBQ_R1C2)",
+      "I(LIN|XBQ_R1C2)",
+      "I(L3|XBQ_R1C2)",
+      "V(OUT_R1C2)",
+      "I(R_WL|XBVM_R1C3)",
+      "I(R_BL|XBVM_R1C3)",
+      "I(R_SE|XBVM_R1C3)",
+      "I(L_M1|XBVM_R1C3)",
+      "I(L_M2|XBVM_R1C3)",
+      "I(L_M3|XBVM_R1C3)",
+      "I(L_SL|XBVM_R1C3)",
+      "I(R_S|XBVM_R1C3)",
+      "I(L_S3|XBVM_R1C3)",
+      "I(R_BSE|XBVM_R1C3)",
+      "V(B_JM1|XBVM_R1C3)",
+      "P(B_JM1|XBVM_R1C3)",
+      "V(B_JM2|XBVM_R1C3)",
+      "P(B_JM2|XBVM_R1C3)",
+      "V(B_JS1|XBVM_R1C3)",
+      "P(B_JS1|XBVM_R1C3)",
+      "V(B_JS2|XBVM_R1C3)",
+      "P(B_JS2|XBVM_R1C3)",
+      "I(B_SE|XBVM_R1C3)",
+      "V(B_SE|XBVM_R1C3)",
+      "P(B_SE|XBVM_R1C3)",
+      "V(SL_R1C3)",
+      "V(BJ1|XBQ_R1C3)",
+      "P(BJ1|XBQ_R1C3)",
+      "V(BJ2|XBQ_R1C3)",
+      "P(BJ2|XBQ_R1C3)",
+      "V(BJ3|XBQ_R1C3)",
+      "P(BJ3|XBQ_R1C3)",
+      "I(LIN|XBQ_R1C3)",
+      "I(L3|XBQ_R1C3)",
+      "V(OUT_R1C3)"
+    ],
+    "start_s": 0.0,
+    "end_s": 1.01498e-09,
+    "nominal_dt_s": 1e-14,
+    "stored_dt_min_s": 9.99999999987899e-15,
+    "stored_dt_max_s": 1.999999999999999e-14,
+    "irregular_intervals_s": [
+      [
+        1.7e-13,
+        1.9e-13
+      ]
+    ],
+    "grid_absolute_tolerance_s": 2e-16,
+    "grid_policy": "josim_truncated_steps_accumulated_print_clock",
+    "sha256": "1c275f08f70d0edb6fafeb0f27d5bd897669432cf199a8fb1011f82856a1cfd9",
+    "bytes": 363368518
+  },
+  "event_schedule": {
+    "unit": "ps",
+    "interval": "left_closed_right_open",
+    "startup_ps": [
+      0,
+      10
+    ],
+    "zero_source_default_uA": 0,
+    "events": [
+      {
+        "kind": "initialize",
+        "label": "INIT0",
+        "start_ps": 15,
+        "source_uA": {
+          "WL_R0": -400,
+          "WL_R1": -400,
+          "BL_C0": -200,
+          "BL_C1": -200,
+          "BL_C2": -200,
+          "BL_C3": -200
+        },
+        "expected_rows": [
+          "0000",
+          "0000"
+        ],
+        "pre_ps": [
+          0,
+          10
+        ],
+        "post_ps": [
+          55,
+          95
+        ]
+      },
+      {
+        "kind": "write",
+        "label": "A1",
+        "start_ps": 115,
+        "source_uA": {
+          "WL_R0": 400,
+          "BL_C0": 200
+        },
+        "expected_rows": [
+          "1000",
+          "0000"
+        ],
+        "pre_ps": [
+          100,
+          110
+        ],
+        "post_ps": [
+          155,
+          195
+        ]
+      },
+      {
+        "kind": "write",
+        "label": "B1",
+        "start_ps": 215,
+        "source_uA": {
+          "WL_R0": 400,
+          "BL_C1": 200
+        },
+        "expected_rows": [
+          "1100",
+          "0000"
+        ],
+        "pre_ps": [
+          200,
+          210
+        ],
+        "post_ps": [
+          255,
+          295
+        ]
+      },
+      {
+        "kind": "write",
+        "label": "B0",
+        "start_ps": 315,
+        "source_uA": {
+          "WL_R0": -400,
+          "BL_C1": -200
+        },
+        "expected_rows": [
+          "1000",
+          "0000"
+        ],
+        "pre_ps": [
+          300,
+          310
+        ],
+        "post_ps": [
+          355,
+          395
+        ]
+      },
+      {
+        "kind": "write",
+        "label": "C1",
+        "start_ps": 415,
+        "source_uA": {
+          "WL_R1": 400,
+          "BL_C0": 200
+        },
+        "expected_rows": [
+          "1000",
+          "1000"
+        ],
+        "pre_ps": [
+          400,
+          410
+        ],
+        "post_ps": [
+          455,
+          495
+        ]
+      },
+      {
+        "kind": "write",
+        "label": "C0",
+        "start_ps": 515,
+        "source_uA": {
+          "WL_R1": -400,
+          "BL_C0": -200
+        },
+        "expected_rows": [
+          "1000",
+          "0000"
+        ],
+        "pre_ps": [
+          500,
+          510
+        ],
+        "post_ps": [
+          555,
+          595
+        ]
+      },
+      {
+        "kind": "write",
+        "label": "D1",
+        "start_ps": 615,
+        "source_uA": {
+          "WL_R1": 400,
+          "BL_C1": 200
+        },
+        "expected_rows": [
+          "1000",
+          "0100"
+        ],
+        "pre_ps": [
+          600,
+          610
+        ],
+        "post_ps": [
+          655,
+          695
+        ]
+      },
+      {
+        "kind": "write",
+        "label": "D0",
+        "start_ps": 715,
+        "source_uA": {
+          "WL_R1": -400,
+          "BL_C1": -200
+        },
+        "expected_rows": [
+          "1000",
+          "0000"
+        ],
+        "pre_ps": [
+          700,
+          710
+        ],
+        "post_ps": [
+          755,
+          795
+        ]
+      },
+      {
+        "kind": "read",
+        "label": "READ_R0",
+        "start_ps": 815,
+        "source_uA": {
+          "SE_R0": 460
+        },
+        "expected_rows": [
+          "1000",
+          "0000"
+        ],
+        "pre_ps": [
+          800,
+          810
+        ],
+        "post_ps": [
+          855,
+          895
+        ],
+        "read_window_ps": [
+          815,
+          915
+        ]
+      },
+      {
+        "kind": "read",
+        "label": "READ_R1",
+        "start_ps": 915,
+        "source_uA": {
+          "SE_R1": 460
+        },
+        "expected_rows": [
+          "1000",
+          "0000"
+        ],
+        "pre_ps": [
+          900,
+          910
+        ],
+        "post_ps": [
+          955,
+          995
+        ],
+        "read_window_ps": [
+          915,
+          1015
+        ]
+      }
+    ]
+  },
+  "window_statistics": {
+    "file": "window_stats.csv",
+    "sha256": "a784144308878cd203fbc4c45ca8ea9df54bf836a16963cbc4eb91ed8955df2b",
+    "rows": 168,
+    "raw_sha256": "1c275f08f70d0edb6fafeb0f27d5bd897669432cf199a8fb1011f82856a1cfd9",
+    "kcl": {
+      "WL_R0": {
+        "source": "I(I_WL_R0)",
+        "branches": [
+          "I(R_WL|XBVM_R0C0)",
+          "I(R_WL|XBVM_R0C1)",
+          "I(R_WL|XBVM_R0C2)",
+          "I(R_WL|XBVM_R0C3)"
+        ],
+        "max_abs_residual_A": 1.5000000005115088e-10
+      },
+      "WL_R1": {
+        "source": "I(I_WL_R1)",
+        "branches": [
+          "I(R_WL|XBVM_R1C0)",
+          "I(R_WL|XBVM_R1C1)",
+          "I(R_WL|XBVM_R1C2)",
+          "I(R_WL|XBVM_R1C3)"
+        ],
+        "max_abs_residual_A": 1.5000000005115088e-10
+      },
+      "BL_C0": {
+        "source": "I(I_BL_C0)",
+        "branches": [
+          "I(R_BL|XBVM_R0C0)",
+          "I(R_BL|XBVM_R1C0)"
+        ],
+        "max_abs_residual_A": 5.0000000017050295e-11
+      },
+      "BL_C1": {
+        "source": "I(I_BL_C1)",
+        "branches": [
+          "I(R_BL|XBVM_R0C1)",
+          "I(R_BL|XBVM_R1C1)"
+        ],
+        "max_abs_residual_A": 5.0000000017050295e-11
+      },
+      "BL_C2": {
+        "source": "I(I_BL_C2)",
+        "branches": [
+          "I(R_BL|XBVM_R0C2)",
+          "I(R_BL|XBVM_R1C2)"
+        ],
+        "max_abs_residual_A": 0.0
+      },
+      "BL_C3": {
+        "source": "I(I_BL_C3)",
+        "branches": [
+          "I(R_BL|XBVM_R0C3)",
+          "I(R_BL|XBVM_R1C3)"
+        ],
+        "max_abs_residual_A": 0.0
+      },
+      "SE_R0": {
+        "source": "I(I_SE_R0)",
+        "branches": [
+          "I(R_SE|XBVM_R0C0)",
+          "I(R_SE|XBVM_R0C1)",
+          "I(R_SE|XBVM_R0C2)",
+          "I(R_SE|XBVM_R0C3)"
+        ],
+        "max_abs_residual_A": 1.399999999826887e-10
+      },
+      "SE_R1": {
+        "source": "I(I_SE_R1)",
+        "branches": [
+          "I(R_SE|XBVM_R1C0)",
+          "I(R_SE|XBVM_R1C1)",
+          "I(R_SE|XBVM_R1C2)",
+          "I(R_SE|XBVM_R1C3)"
+        ],
+        "max_abs_residual_A": 1.0000000003410059e-10
+      }
+    }
+  },
+  "review_plots": {
+    "storage": {
+      "status": "PASS",
+      "output_file": "res_storage.html",
+      "html_sha256": "0201358fcd18683c084920f954be1e4c48a4c12f6da1c8fb0547a84ece348c9e",
+      "input_raw_sha256": "1c275f08f70d0edb6fafeb0f27d5bd897669432cf199a8fb1011f82856a1cfd9",
+      "plot_signals": [
+        "I(L_M1|XBVM_R0C0)",
+        "I(L_M2|XBVM_R0C0)",
+        "I(L_M3|XBVM_R0C0)",
+        "P(B_JM1|XBVM_R0C0)",
+        "P(B_JM2|XBVM_R0C0)",
+        "I(L_M1|XBVM_R0C1)",
+        "I(L_M2|XBVM_R0C1)",
+        "I(L_M3|XBVM_R0C1)",
+        "P(B_JM1|XBVM_R0C1)",
+        "P(B_JM2|XBVM_R0C1)",
+        "I(L_M1|XBVM_R0C2)",
+        "I(L_M2|XBVM_R0C2)",
+        "I(L_M3|XBVM_R0C2)",
+        "P(B_JM1|XBVM_R0C2)",
+        "P(B_JM2|XBVM_R0C2)",
+        "I(L_M1|XBVM_R0C3)",
+        "I(L_M2|XBVM_R0C3)",
+        "I(L_M3|XBVM_R0C3)",
+        "P(B_JM1|XBVM_R0C3)",
+        "P(B_JM2|XBVM_R0C3)",
+        "I(L_M1|XBVM_R1C0)",
+        "I(L_M2|XBVM_R1C0)",
+        "I(L_M3|XBVM_R1C0)",
+        "P(B_JM1|XBVM_R1C0)",
+        "P(B_JM2|XBVM_R1C0)",
+        "I(L_M1|XBVM_R1C1)",
+        "I(L_M2|XBVM_R1C1)",
+        "I(L_M3|XBVM_R1C1)",
+        "P(B_JM1|XBVM_R1C1)",
+        "P(B_JM2|XBVM_R1C1)",
+        "I(L_M1|XBVM_R1C2)",
+        "I(L_M2|XBVM_R1C2)",
+        "I(L_M3|XBVM_R1C2)",
+        "P(B_JM1|XBVM_R1C2)",
+        "P(B_JM2|XBVM_R1C2)",
+        "I(L_M1|XBVM_R1C3)",
+        "I(L_M2|XBVM_R1C3)",
+        "I(L_M3|XBVM_R1C3)",
+        "P(B_JM1|XBVM_R1C3)",
+        "P(B_JM2|XBVM_R1C3)"
+      ],
+      "renderer_sha256": "0aaf0b4bfd148e073d318c9a0762ec13995045abd88cad28336fb8128c33a1d6",
+      "phase_display": "rad/(2*pi)"
+    },
+    "buses": {
+      "status": "PASS",
+      "output_file": "res_buses.html",
+      "html_sha256": "7d5197b65b04879fe407e0e5bfa36bb7e6445d4a4874f7c5086541bd35679793",
+      "input_raw_sha256": "1c275f08f70d0edb6fafeb0f27d5bd897669432cf199a8fb1011f82856a1cfd9",
+      "plot_signals": [
+        "I(I_WL_R0)",
+        "V(WL_R0)",
+        "I(I_WL_R1)",
+        "V(WL_R1)",
+        "I(I_BL_C0)",
+        "V(BL_C0)",
+        "I(I_BL_C1)",
+        "V(BL_C1)",
+        "I(I_BL_C2)",
+        "V(BL_C2)",
+        "I(I_BL_C3)",
+        "V(BL_C3)",
+        "I(I_SE_R0)",
+        "V(SE_R0)",
+        "I(I_SE_R1)",
+        "V(SE_R1)",
+        "I(R_WL|XBVM_R0C0)",
+        "I(R_BL|XBVM_R0C0)",
+        "I(R_SE|XBVM_R0C0)",
+        "I(R_WL|XBVM_R0C1)",
+        "I(R_BL|XBVM_R0C1)",
+        "I(R_SE|XBVM_R0C1)",
+        "I(R_WL|XBVM_R0C2)",
+        "I(R_BL|XBVM_R0C2)",
+        "I(R_SE|XBVM_R0C2)",
+        "I(R_WL|XBVM_R0C3)",
+        "I(R_BL|XBVM_R0C3)",
+        "I(R_SE|XBVM_R0C3)",
+        "I(R_WL|XBVM_R1C0)",
+        "I(R_BL|XBVM_R1C0)",
+        "I(R_SE|XBVM_R1C0)",
+        "I(R_WL|XBVM_R1C1)",
+        "I(R_BL|XBVM_R1C1)",
+        "I(R_SE|XBVM_R1C1)",
+        "I(R_WL|XBVM_R1C2)",
+        "I(R_BL|XBVM_R1C2)",
+        "I(R_SE|XBVM_R1C2)",
+        "I(R_WL|XBVM_R1C3)",
+        "I(R_BL|XBVM_R1C3)",
+        "I(R_SE|XBVM_R1C3)"
+      ],
+      "renderer_sha256": "0aaf0b4bfd148e073d318c9a0762ec13995045abd88cad28336fb8128c33a1d6",
+      "phase_display": "rad/(2*pi)"
+    },
+    "outputs": {
+      "status": "PASS",
+      "output_file": "res.html",
+      "html_sha256": "ef74fb6fbccde56c4e1a69463a7b509d71d1e4dd1a3edf0705426448a0c60da2",
+      "input_raw_sha256": "1c275f08f70d0edb6fafeb0f27d5bd897669432cf199a8fb1011f82856a1cfd9",
+      "plot_signals": [
+        "V(BJ2|XBQ_R0C0)",
+        "P(BJ2|XBQ_R0C0)",
+        "I(L3|XBQ_R0C0)",
+        "V(OUT_R0C0)",
+        "V(BJ2|XBQ_R0C1)",
+        "P(BJ2|XBQ_R0C1)",
+        "I(L3|XBQ_R0C1)",
+        "V(OUT_R0C1)",
+        "V(BJ2|XBQ_R0C2)",
+        "P(BJ2|XBQ_R0C2)",
+        "I(L3|XBQ_R0C2)",
+        "V(OUT_R0C2)",
+        "V(BJ2|XBQ_R0C3)",
+        "P(BJ2|XBQ_R0C3)",
+        "I(L3|XBQ_R0C3)",
+        "V(OUT_R0C3)",
+        "V(BJ2|XBQ_R1C0)",
+        "P(BJ2|XBQ_R1C0)",
+        "I(L3|XBQ_R1C0)",
+        "V(OUT_R1C0)",
+        "V(BJ2|XBQ_R1C1)",
+        "P(BJ2|XBQ_R1C1)",
+        "I(L3|XBQ_R1C1)",
+        "V(OUT_R1C1)",
+        "V(BJ2|XBQ_R1C2)",
+        "P(BJ2|XBQ_R1C2)",
+        "I(L3|XBQ_R1C2)",
+        "V(OUT_R1C2)",
+        "V(BJ2|XBQ_R1C3)",
+        "P(BJ2|XBQ_R1C3)",
+        "I(L3|XBQ_R1C3)",
+        "V(OUT_R1C3)"
+      ],
+      "renderer_sha256": "0aaf0b4bfd148e073d318c9a0762ec13995045abd88cad28336fb8128c33a1d6",
+      "phase_display": "rad/(2*pi)"
+    }
+  },
+  "visualization": {
+    "status": "PASS",
+    "output_file": "res.html",
+    "html_sha256": "ef74fb6fbccde56c4e1a69463a7b509d71d1e4dd1a3edf0705426448a0c60da2",
+    "input_raw_sha256": "1c275f08f70d0edb6fafeb0f27d5bd897669432cf199a8fb1011f82856a1cfd9",
+    "plot_signals": [
+      "V(BJ2|XBQ_R0C0)",
+      "P(BJ2|XBQ_R0C0)",
+      "I(L3|XBQ_R0C0)",
+      "V(OUT_R0C0)",
+      "V(BJ2|XBQ_R0C1)",
+      "P(BJ2|XBQ_R0C1)",
+      "I(L3|XBQ_R0C1)",
+      "V(OUT_R0C1)",
+      "V(BJ2|XBQ_R0C2)",
+      "P(BJ2|XBQ_R0C2)",
+      "I(L3|XBQ_R0C2)",
+      "V(OUT_R0C2)",
+      "V(BJ2|XBQ_R0C3)",
+      "P(BJ2|XBQ_R0C3)",
+      "I(L3|XBQ_R0C3)",
+      "V(OUT_R0C3)",
+      "V(BJ2|XBQ_R1C0)",
+      "P(BJ2|XBQ_R1C0)",
+      "I(L3|XBQ_R1C0)",
+      "V(OUT_R1C0)",
+      "V(BJ2|XBQ_R1C1)",
+      "P(BJ2|XBQ_R1C1)",
+      "I(L3|XBQ_R1C1)",
+      "V(OUT_R1C1)",
+      "V(BJ2|XBQ_R1C2)",
+      "P(BJ2|XBQ_R1C2)",
+      "I(L3|XBQ_R1C2)",
+      "V(OUT_R1C2)",
+      "V(BJ2|XBQ_R1C3)",
+      "P(BJ2|XBQ_R1C3)",
+      "I(L3|XBQ_R1C3)",
+      "V(OUT_R1C3)"
+    ],
+    "renderer_sha256": "0aaf0b4bfd148e073d318c9a0762ec13995045abd88cad28336fb8128c33a1d6",
+    "phase_display": "rad/(2*pi)"
+  },
+  "raw_hash_unchanged": true,
+  "scientific_interpretation_performed": false
+}

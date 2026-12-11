@@ -7,6 +7,45 @@ JOSIM=$(realpath -m -- "${JOSIM:-$repo/build/josim-cli}")
 PLOTTER=$(realpath -m -- "${PLOTTER:-$repo/scripts/josim-plot2.py}")
 usage() { echo '用法: bash run.sh | bash run.sh --html | bash run.sh --html-only results/运行目录' >&2; exit 2; }
 
+# 连读工况使用结果快照；静默槽来自调度表，实际激活行和脉宽来自 PWL。
+sequence_title() {
+  python3 - "$1" <<'PYSEQ'
+import csv, re, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+with (root / "read_schedule.csv").open(newline="") as f:
+    schedule = list(csv.DictReader(f))
+slots = [row for row in schedule if row["round"] != "tail"]
+starts = [int(row["start_ps"]) for row in slots]
+text = (root / "stimulus.inc").read_text()
+weights = re.search(r"^\* Target rows: (.+)$", text, re.M)[1]
+stop = re.search(r"^\.tran\s+\S+\s+(\d+)p", (root / "deck.cir").read_text(), re.M | re.I)[1]
+active = {t: set() for t in starts}
+ends = {}
+shapes = set()
+for r in range(4):
+    pattern = rf"^I_SE_R{r}\s+0\s+SE_R{r}\s+PWL\(([^)]+)\)"
+    tokens = re.search(pattern, text, re.M | re.I)[1].split()
+    pts = [(float(t.removesuffix("p")), float(a.removesuffix("u"))) for t, a in zip(tokens[::2], tokens[1::2], strict=True)]
+    if pts[0] != (0, 0) or pts[-1] != (float(stop), 0) or (len(pts)-2) % 4:
+        raise SystemExit(f"R{r}: SE PWL 端点或四拐点脉冲不完整")
+    for k in range(1, len(pts)-1, 4):
+        (t,a),(u,b),(v,c),(z,e) = pts[k:k+4]
+        if t not in active or r in active[t] or not (t < u <= v < z) or a or e or b != c or b <= 0:
+            raise SystemExit(f"R{r}: SE PWL 与读槽不符")
+        active[t].add(r)
+        ends.setdefault(t,set()).add(z)
+        shapes.add((b,u-t,v-u,z-v))
+xs = ["".join(str(int(r in active[t])) for r in range(4)) for t in starts]
+for row, t, x in zip(slots, starts, xs):
+    end = row["pulse_end_ps"]
+    if row["X_R0_to_R3"] != x or ends.get(t,set()) != ({float(end)} if end else set()):
+        raise SystemExit(f"读槽 {t} ps: 调度记录与实际 SE 不符")
+pulses = ", ".join(f"{b:g} µA {up:g}/{hold:g}/{down:g} ps" for b,up,hold,down in sorted(shapes))
+print(f"target W={weights} · X={','.join(xs)} (R0→R3)</sup><br><sup>snapshot slots {','.join(map(str,starts))} ps · SE {pulses} per selected row · stop {stop} ps")
+PYSEQ
+}
+
 make_html() {
   local raw=$1 dest=$2 header
   IFS= read -r header < "$raw"
@@ -27,13 +66,17 @@ make_html() {
   fi
   if [[ "$case_name" == DIAG_R0_T50_SE* || -n "$focus" || -n "$merge_topology" || -n "$mc_topology" ]]; then
     # 从本次结果的网表、激励副本读取标注；读取时刻与终点取自文件。
-    details=$(awk '
-      /^\* R0 target weight:/ {weight="R0 target " $5}
-      /^\* Target rows:/ {weight="target rows " $4}
-      /^I_SE_R[0-3] / {bits=bits (($9+0)>0 ? "1" : "0"); if (($9+0)>0) {amp=$9; sub(/u$/, "", amp); start=$6; sub(/p$/, "", start)}}
-      /^\.tran / {stop=$3; sub(/p$/, "", stop)}
-      END {printf "SE %s µA per selected row · %s · X=%s · read %s ps · stop %s ps",amp,weight,bits,start,stop}
-    ' "$snapshot/stimulus.inc" "$snapshot/deck.cir")
+    if [[ -f "$snapshot/read_schedule.csv" ]]; then
+      details=$(sequence_title "$snapshot") || return
+    else
+      details=$(awk '
+        /^\* R0 target weight:/ {weight="R0 target " $5}
+        /^\* Target rows:/ {weight="target rows " $4}
+        /^I_SE_R[0-3] / {bits=bits (($9+0)>0 ? "1" : "0"); if (($9+0)>0) {amp=$9; sub(/u$/, "", amp); start=$6; sub(/p$/, "", start)}}
+        /^\.tran / {stop=$3; sub(/p$/, "", stop)}
+        END {printf "SE %s µA per selected row · %s · X=%s · read %s ps · stop %s ps",amp,weight,bits,start,stop}
+      ' "$snapshot/stimulus.inc" "$snapshot/deck.cir")
+    fi
     if [[ -n "$merge_topology$mc_topology" ]]; then details="J$merge_topology$mc_topology · R0→R3 · $details"; fi
     label="<br><sup>$case_name · $details</sup>"
   fi
@@ -544,8 +587,10 @@ cd "$result"
 printf 'started=%s\ncommand=%q -m -o raw.csv deck.cir\n' "$(date -Iseconds)" "$JOSIM" > run.txt
 stage=准备输入
 trap 'rc=$?; printf "finished=%s\nstage=%s\nexit=%s\n" "$(date -Iseconds)" "$stage" "$rc" >> run.txt; if ((rc)); then echo "$stage，退出码 $rc；结果保留在 $result" >&2; fi' EXIT
-cp -RL -- "$here"/{deck.cir,stimulus.inc,sources_work,run.sh} .
-find deck.cir stimulus.inc sources_work run.sh -type f -print0 | sort -z | xargs -0 sha256sum > inputs.sha256
+inputs=(deck.cir stimulus.inc sources_work run.sh)
+if [[ -f "$here/read_schedule.csv" ]]; then inputs+=(read_schedule.csv); fi
+for input in "${inputs[@]}"; do cp -RL -- "$here/$input" .; done
+find "${inputs[@]}" -type f -print0 | sort -z | xargs -0 sha256sum > inputs.sha256
 # 按引用文件所在目录解析 .include，确保所有引用都在本次副本中。
 python3 - <<'PY'
 from pathlib import Path

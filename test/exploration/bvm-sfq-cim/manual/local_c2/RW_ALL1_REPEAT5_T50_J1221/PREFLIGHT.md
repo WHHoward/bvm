@@ -1,0 +1,3 @@
+This experiment is governed by docs/EXPERIMENT_CONTRACT.md.
+
+NORMAL. One uninterrupted solve, J1221, 137 probes and time. Parent RW_ALL1_X1111_J1221, inputs 05dfbd723de19ed259c11187f9dcdb0d4d0ac2bb, registered results 3f2a3db6db6afb25d7dcd21f66931d85898dc148. Write pulses are identical to parent; only the final zero extends to 550 ps. Register the five read slots and tail in read_schedule.csv. Verify source hashes, graph, zero gaps, frozen probe order, stored grid and finite CSV, and that ten classic pages correspond to the run. Deliver raw.csv only in its ZIP. No resets, reinitialization or scientific decision.

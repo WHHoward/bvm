@@ -52,7 +52,7 @@ make_html() {
   local snapshot case_name label="" details mode=${3:-redraw}
   snapshot=$(dirname -- "$raw")
   case_name=$(basename -- "$(dirname -- "$(dirname -- "$snapshot")")")
-  if [[ "$case_name" == T1_C1_N*_X* ]]; then
+  if [[ "$case_name" == T1_C1_N*_X* || "$case_name" == T1_C1_READ_RESET_REPEAT ]]; then
     python3 "$PLOTTER" "$raw" -x "$dest/stimulus.html" -t stacked -c dark -j 2pi \
       -w "$case_name | WL, BL, SE and clock trigger" -s \
       "I(I_WL_R0)" \

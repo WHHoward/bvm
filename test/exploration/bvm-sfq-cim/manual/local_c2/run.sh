@@ -18,11 +18,14 @@ make_html() {
     DIAG_R[123]_T50_SE480_LOCAL) focus=${case_name:6:1} ;;
     U0_ALL_T50_SE480_LOCAL) focus=0 ;;
   esac
-  local merge_topology=""
+  local mc_topology="" merge_topology=""
+  if [[ "$case_name" == MC_*_J* ]]; then
+    if grep -q "^XSJTL_2_S2_C1 " "$snapshot/deck.cir"; then mc_topology=1221; else mc_topology=1211; fi
+  fi
   if [[ "$case_name" == COL0_ALL1_*_J* ]]; then
     if grep -q "^XSJTL_2_S2_C0 " "$snapshot/deck.cir"; then merge_topology=1221; else merge_topology=1211; fi
   fi
-  if [[ "$case_name" == DIAG_R0_T50_SE* || -n "$focus" || -n "$merge_topology" ]]; then
+  if [[ "$case_name" == DIAG_R0_T50_SE* || -n "$focus" || -n "$merge_topology" || -n "$mc_topology" ]]; then
     # 从本次结果的网表、激励副本读取标注；读取时刻与终点取自文件。
     details=$(awk '
       /^\* R0 target weight:/ {weight="R0 target " $5}
@@ -31,12 +34,12 @@ make_html() {
       /^\.tran / {stop=$3; sub(/p$/, "", stop)}
       END {printf "SE %s µA per selected row · %s · X=%s · read %s ps · stop %s ps",amp,weight,bits,start,stop}
     ' "$snapshot/stimulus.inc" "$snapshot/deck.cir")
-    if [[ -n "$merge_topology" ]]; then details="J$merge_topology · R0→R3 · $details"; fi
+    if [[ -n "$merge_topology$mc_topology" ]]; then details="J$merge_topology$mc_topology · R0→R3 · $details"; fi
     label="<br><sup>$case_name · $details</sup>"
   fi
   # 85 列的 DIAG/U1 历史 CSV 只含 SE；有写线探针时同时画出 WL 和 BL。
   local -a write_currents=()
-  if [[ "$header" == *'I(I_WL_'* || "$header" == *'I(I_BL_'* ]]; then
+  if [[ -n "$mc_topology" || "$header" == *'I(I_WL_'* || "$header" == *'I(I_BL_'* ]]; then
     write_currents=(
       'I(I_WL_R0)'
       'I(I_WL_R1)'
@@ -77,6 +80,123 @@ make_html() {
     'I(L_M2|XBVM_R3C1)' \
     'I(L_M2|XBVM_R3C2)' \
     'I(L_M2|XBVM_R3C3)' || return
+
+  if [[ -n "$mc_topology" ]]; then
+    local row
+    local -a extra_c1=()
+    if [[ "$mc_topology" == 1221 ]]; then extra_c1=('P(BJ1|XSJTL_2_S2_C1)'); fi
+    for row in 0 1 2 3; do
+      python3 "$PLOTTER" "$raw" -x "$dest/bvm_R${row}_currents.html" -t stacked -c dark -j 2pi \
+        -w "R${row} | SE branches, SL and storage currents${label}" -s \
+        "I(R_SE|XBVM_R${row}C0)" \
+        "I(R_SE|XBVM_R${row}C1)" \
+        "I(R_SE|XBVM_R${row}C2)" \
+        "I(R_SE|XBVM_R${row}C3)" \
+        "I(L_SL|XBVM_R${row}C0)" \
+        "I(L_SL|XBVM_R${row}C1)" \
+        "I(L_SL|XBVM_R${row}C2)" \
+        "I(L_SL|XBVM_R${row}C3)" \
+        "I(L_M2|XBVM_R${row}C0)" \
+        "I(L_M2|XBVM_R${row}C1)" \
+        "I(L_M2|XBVM_R${row}C2)" \
+        "I(L_M2|XBVM_R${row}C3)" || return
+    done
+
+    python3 "$PLOTTER" "$raw" -x "$dest/qb_input_output.html" -t stacked -c dark -j 2pi \
+      -w "QB BJ1 and BJ3 | paired by cell${label}" -s \
+      "P(BJ1|XBQ_R0C0)" \
+      "P(BJ3|XBQ_R0C0)" \
+      "P(BJ1|XBQ_R0C1)" \
+      "P(BJ3|XBQ_R0C1)" \
+      "P(BJ1|XBQ_R0C2)" \
+      "P(BJ3|XBQ_R0C2)" \
+      "P(BJ1|XBQ_R0C3)" \
+      "P(BJ3|XBQ_R0C3)" \
+      "P(BJ1|XBQ_R1C0)" \
+      "P(BJ3|XBQ_R1C0)" \
+      "P(BJ1|XBQ_R1C1)" \
+      "P(BJ3|XBQ_R1C1)" \
+      "P(BJ1|XBQ_R1C2)" \
+      "P(BJ3|XBQ_R1C2)" \
+      "P(BJ1|XBQ_R1C3)" \
+      "P(BJ3|XBQ_R1C3)" \
+      "P(BJ1|XBQ_R2C0)" \
+      "P(BJ3|XBQ_R2C0)" \
+      "P(BJ1|XBQ_R2C1)" \
+      "P(BJ3|XBQ_R2C1)" \
+      "P(BJ1|XBQ_R2C2)" \
+      "P(BJ3|XBQ_R2C2)" \
+      "P(BJ1|XBQ_R2C3)" \
+      "P(BJ3|XBQ_R2C3)" \
+      "P(BJ1|XBQ_R3C0)" \
+      "P(BJ3|XBQ_R3C0)" \
+      "P(BJ1|XBQ_R3C1)" \
+      "P(BJ3|XBQ_R3C1)" \
+      "P(BJ1|XBQ_R3C2)" \
+      "P(BJ3|XBQ_R3C2)" \
+      "P(BJ1|XBQ_R3C3)" \
+      "P(BJ3|XBQ_R3C3)" || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/bvm_sources_C1.html" -t stacked -c dark -j 2pi \
+      -w "C1 | four BVM and QB sources${label}" -s \
+      "V(SL_R0C1)" \
+      "P(B_JS1|XBVM_R0C1)" \
+      "P(B_JS2|XBVM_R0C1)" \
+      "P(B_JM1|XBVM_R0C1)" \
+      "P(B_JM2|XBVM_R0C1)" \
+      "P(BJ1|XBQ_R0C1)" \
+      "P(BJ2|XBQ_R0C1)" \
+      "P(BJ3|XBQ_R0C1)" \
+      "V(SL_R1C1)" \
+      "P(B_JS1|XBVM_R1C1)" \
+      "P(B_JS2|XBVM_R1C1)" \
+      "P(B_JM1|XBVM_R1C1)" \
+      "P(B_JM2|XBVM_R1C1)" \
+      "P(BJ1|XBQ_R1C1)" \
+      "P(BJ2|XBQ_R1C1)" \
+      "P(BJ3|XBQ_R1C1)" \
+      "V(SL_R2C1)" \
+      "P(B_JS1|XBVM_R2C1)" \
+      "P(B_JS2|XBVM_R2C1)" \
+      "P(B_JM1|XBVM_R2C1)" \
+      "P(B_JM2|XBVM_R2C1)" \
+      "P(BJ1|XBQ_R2C1)" \
+      "P(BJ2|XBQ_R2C1)" \
+      "P(BJ3|XBQ_R2C1)" \
+      "V(SL_R3C1)" \
+      "P(B_JS1|XBVM_R3C1)" \
+      "P(B_JS2|XBVM_R3C1)" \
+      "P(B_JM1|XBVM_R3C1)" \
+      "P(B_JM2|XBVM_R3C1)" \
+      "P(BJ1|XBQ_R3C1)" \
+      "P(BJ2|XBQ_R3C1)" \
+      "P(BJ3|XBQ_R3C1)" || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/local_path_C1.html" -t stacked -c dark -j 2pi \
+      -w "C1 | row injections and column chain${label}" -s \
+      "P(BJ3|XBQ_R0C1)" \
+      "P(BJ1|XSJTL_0_C1)" \
+      "P(BJ1|XCB_0_C1)" \
+      "P(BJ2|XCB_0_C1)" \
+      "P(BJ3|XBQ_R1C1)" \
+      "P(BJ1|XSJTL_1_C1)" \
+      "P(BJ1|XSJTL_1_S2_C1)" \
+      "P(BJ1|XCB_1_C1)" \
+      "P(BJ2|XCB_1_C1)" \
+      "P(BJ3|XBQ_R2C1)" \
+      "V(MERGE_2_C1)" \
+      "P(BJ1|XSJTL_2_C1)" \
+      "${extra_c1[@]}" \
+      "V(LINK_2_C1)" \
+      "P(BJ1|XCB_2_C1)" \
+      "P(BJ2|XCB_2_C1)" \
+      "P(BJ3|XBQ_R3C1)" \
+      "V(MERGE_3_C1)" \
+      "P(BJ1|XSJTL_3_C1)" \
+      "P(BJ1|XCB_3_C1)" \
+      "P(BJ2|XCB_3_C1)" \
+      "V(OUT_C1)" || return
+  fi
 
   if [[ -n "$merge_topology" ]]; then
     local -a stage2_extra=()
@@ -266,7 +386,7 @@ make_html() {
       'V(OUT_R3C1)' \
       'V(OUT_R3C2)' \
       'V(OUT_R3C3)' || return
-  elif [[ -z "$focus" && -z "$merge_topology" ]]; then
+  elif [[ -z "$focus" && -z "$merge_topology$mc_topology" ]]; then
     python3 "$PLOTTER" "$raw" -x "$dest/bvm_read_R0.html" -t stacked -c dark -j 2pi \
       -w "R0C0 | BVM read path and QB${label}" -s \
       'V(SL_R0C0)' \
@@ -353,7 +473,7 @@ make_html() {
       'V(OUT_C3)' || return
   fi
 
-  if [[ -n "$focus" || -n "$merge_topology" ]]; then return 0; fi
+  if [[ -n "$focus" || -n "$merge_topology$mc_topology" ]]; then return 0; fi
 
   # 旧 CSV 可能缺少整行分流探针；仅在历史重画时跳过新页。
   local col sig missing=""

@@ -1,0 +1,3 @@
+This experiment is governed by docs/EXPERIMENT_CONTRACT.md.
+
+NORMAL. One solve for MC_ALL1_X1111_J1221. Source template COL0_ALL1_R0123_J1221 at 5b877d4b518db4a367e785353991ac300a832435; base HEAD 69d7d9b0ab60efd755b201ea90955bbcdedd842b. W=1111/1111/1111/1111, X=1111 R0 to R3; expected C0 to C3 (4, 4, 4, 4) (registration only). Init 全阵列写 1 初始化, read 265 ps, 480 µA per selected row, 1/5/1 ps, step 0.01 ps, stop 350 ps. Validate complete write and SE knots, topology, frozen sources, 137 unique signals, recorded inputs, raw grid/finite values and local classic HTML. Only raw.csv in each Drive ZIP; scientific review pending.

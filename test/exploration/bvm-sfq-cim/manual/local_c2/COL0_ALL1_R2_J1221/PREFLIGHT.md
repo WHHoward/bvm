@@ -1,0 +1,3 @@
+This experiment is governed by docs/EXPERIMENT_CONTRACT.md.
+
+NORMAL. One solve for COL0_ALL1_R2_J1221. Input reference 62a9062e4b6b820dacd30a7636504606511695c1; result reference 43eebbe8645846c05e4186b9aa5d668289dda365. Every column uses J1221 with a 2 Ω end load. Global physical clear at 15 ps, four addressed writes to C0 at 65/115/165/215 ps; W=1000/1000/1000/1000. X=0010 in R0→R3 order. One read at 265 ps, 480 µA per enabled row, 1/5/1 ps, stop 350 ps, step 0.01 ps. Expected columns (1,0,0,0), registration only. Both R2 and R3 always observed. 95 signals plus time. Verify actual inputs, simulator output schema, time grid, finite values, plot exit and raw-only ZIP checksum. Scientific assessment is reserved for independent review.

@@ -1,0 +1,10 @@
+# COL0_ALL1_R2_J1211
+
+目标行位图均为 1000（C0→C3），输入为 0010（R0→R3），四列均为 J1211，列末端接 2 Ω。登记预期为 (1,0,0,0)。R2C0、R3C0 均保留详细观测。
+
+编辑 stimulus.inc 修改 PWL，编辑 deck.cir 修改连接、.tran 或 .print，器件参数在 sources_work/。从本目录运行，输入快照、CSV、七份本地 HTML 和日志保存在新建的 results/ 子目录。
+
+```bash
+bash run.sh --html
+bash run.sh --html-only results/RUN
+```

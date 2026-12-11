@@ -19,7 +19,7 @@ make_html() {
     U0_ALL_T50_SE480_LOCAL) focus=0 ;;
   esac
   local mc_topology="" merge_topology=""
-  if [[ "$case_name" == MC_*_J* ]]; then
+  if [[ "$case_name" == MC_*_J* || "$case_name" == RW_*_J* ]]; then
     if grep -q "^XSJTL_2_S2_C1 " "$snapshot/deck.cir"; then mc_topology=1221; else mc_topology=1211; fi
   fi
   if [[ "$case_name" == COL0_ALL1_*_J* ]]; then

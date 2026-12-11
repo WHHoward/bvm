@@ -10,3 +10,5 @@ cd test/exploration/bvm-sfq-cim/manual/local_c2/MC_DIAG_X1111_J1221
 bash run.sh --html
 ```
 每次输入副本、原始 CSV 和十份 HTML 保存在独立的 results/ 子目录。只重画时执行 `bash run.sh --html-only results/<run_id>`。
+
+本次 [运行目录](results/20261211_122212_kEBSgE/) · [QB 输入与输出](results/20261211_122212_kEBSgE/qb_input_output.html) · [C1 来源](results/20261211_122212_kEBSgE/bvm_sources_C1.html) · [C1 路径](results/20261211_122212_kEBSgE/local_path_C1.html) · [列输出](results/20261211_122212_kEBSgE/res.html) · [输入及校验](evidence/20261211_122212_kEBSgE/run_qa.json)。

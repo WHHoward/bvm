@@ -26,3 +26,5 @@ W=1111/1111/1111/1111，输入 X=1111。B1–B5 进位支路的 sJTL 总数为 5
 bash run.sh --html
 ```
 每次输入与输出写入独立 results/ 目录。只重画命令为 `bash run.sh --html-only results/RUN`。
+
+[本次结果 20261211_170832_Md46a7](results/20261211_170832_Md46a7/) · [各级相位的探针映射](PROBE_MAP.csv) · [输入及归档 SHA-256](evidence/20261211_170832_Md46a7/run_qa.json)

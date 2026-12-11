@@ -59,3 +59,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [完整 C2 Local → 六位 T1 进位归并，五组单读](manual/local_c2_t1_6bit/README.md)
 
 [六位 T1 的 V9 式 CB 公共节点对照，五组单读](manual/local_c2_t1_6bit_cbjoin/README.md)
+
+[Y60 满载 B1 Carry 支路 3/5 级 sJTL：两组固定对照](manual/local_c2_t1_6bit_cbjoin/README.md#y60-满载-b1-carry-支路-sjtl-总数对照)

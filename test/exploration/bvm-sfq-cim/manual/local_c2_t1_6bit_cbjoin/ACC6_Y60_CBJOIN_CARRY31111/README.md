@@ -24,3 +24,5 @@ W=1111/1111/1111/1111，输入 X=1111。B1–B5 进位支路的 sJTL 总数为 3
 bash run.sh --html
 ```
 每次输入与输出写入独立 results/ 目录。只重画命令为 `bash run.sh --html-only results/RUN`。
+
+[本次结果 20261211_170819_NpC9DX](results/20261211_170819_NpC9DX/) · [各级相位的探针映射](PROBE_MAP.csv) · [输入及归档 SHA-256](evidence/20261211_170819_NpC9DX/run_qa.json)

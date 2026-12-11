@@ -28,3 +28,14 @@ B1～B3 的列末 CB 和前级 Carry CB 输出直接接到 T1_I_B1～B3。每条
 | [ACC6_Y60_ALL1_X1111](ACC6_Y60_ALL1_X1111/README.md) | 1111/1111/1111/1111 | 1111 | 60 | [20261211_164658_rGkwCh](ACC6_Y60_ALL1_X1111/results/20261211_164658_rGkwCh/) | [Local](ACC6_Y60_ALL1_X1111/results/20261211_164658_rGkwCh/bvm_res.html) · [T1 输入](ACC6_Y60_ALL1_X1111/results/20261211_164658_rGkwCh/t1_in.html) · [六位 SUM](ACC6_Y60_ALL1_X1111/results/20261211_164658_rGkwCh/res.html) |
 
 五组均退出 0，生成六个指定页面，所有轨道的完整采样与 raw 核对一致。每组 47,999 个样点、144 列，时间严格递增，实际范围 0–479.99 ps。各组的 raw 和 ZIP 字节数及 SHA-256 见[交付索引](RUN_INDEX.csv)。
+
+## Y60 满载 B1 Carry 支路 sJTL 总数对照
+
+实际求解输入提交为 `f76cf44507cef9956bd07dab5a4e492fc11bc79e`。两组的电气改动均限于 B1 Carry 的串联 sJTL；各级传播相位见各自 raw.csv。默认六页继续使用基准共享脚本。
+
+| 支路总数 B1→B5 | 运行目录 | Local CB 前 | Carry CB 前 | 总输入 | 六位 SUM |
+|---|---|---|---|---|---|
+| 3,1,1,1,1 | [20261211_170819_NpC9DX](ACC6_Y60_CBJOIN_CARRY31111/results/20261211_170819_NpC9DX/) | [bvm_res](ACC6_Y60_CBJOIN_CARRY31111/results/20261211_170819_NpC9DX/bvm_res.html) | [t1_merge](ACC6_Y60_CBJOIN_CARRY31111/results/20261211_170819_NpC9DX/t1_merge.html) | [t1_in](ACC6_Y60_CBJOIN_CARRY31111/results/20261211_170819_NpC9DX/t1_in.html) | [res](ACC6_Y60_CBJOIN_CARRY31111/results/20261211_170819_NpC9DX/res.html) |
+| 5,1,1,1,1 | [20261211_170832_Md46a7](ACC6_Y60_CBJOIN_CARRY51111/results/20261211_170832_Md46a7/) | [bvm_res](ACC6_Y60_CBJOIN_CARRY51111/results/20261211_170832_Md46a7/bvm_res.html) | [t1_merge](ACC6_Y60_CBJOIN_CARRY51111/results/20261211_170832_Md46a7/t1_merge.html) | [t1_in](ACC6_Y60_CBJOIN_CARRY51111/results/20261211_170832_Md46a7/t1_in.html) | [res](ACC6_Y60_CBJOIN_CARRY51111/results/20261211_170832_Md46a7/res.html) |
+
+两组每份 raw 含 47,999 个实存样点，实际范围 0–479.99 ps。两次执行的原始时间轴均在 0.17–0.19 ps 处跨过一个标称采样点。求解及绘图退出码均为 0。[逐包字节数及 SHA-256](RUN_INDEX.csv)

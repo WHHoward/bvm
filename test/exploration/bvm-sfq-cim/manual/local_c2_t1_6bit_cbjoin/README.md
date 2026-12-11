@@ -14,3 +14,17 @@ B1～B3 的列末 CB 和前级 Carry CB 输出直接接到 T1_I_B1～B3。每条
 | control.html | WL、BL、SE 行/列总源，再列 B0 时钟触发源和实际 CLK 引脚 |
 
 [全部探针及端点](PROBE_MAP.csv) · [冻结输入源与哈希](SOURCE_MANIFEST.json)。六条实际 CLK、L9、内部 JJ 相位、末级 C_B5 及 OVF_OUT 均保留在 raw.csv 中。
+
+## 运行与证据
+
+实际求解输入提交为 `8308221098726c80550cdeecba9513ea0fdaed5b`。每个 case 一次求解。下表 Y 为理论登记值。
+
+| 工况 | W | X | 理论 Y | run ID / 本地 CSV 与 HTML | 常用图 |
+|---|---|---|---:|---|---|
+| [ACC6_Y00_U0_X1111](ACC6_Y00_U0_X1111/README.md) | 0000/0000/0000/0000 | 1111 | 0 | [20261211_164617_cEbhTH](ACC6_Y00_U0_X1111/results/20261211_164617_cEbhTH/) | [Local](ACC6_Y00_U0_X1111/results/20261211_164617_cEbhTH/bvm_res.html) · [T1 输入](ACC6_Y00_U0_X1111/results/20261211_164617_cEbhTH/t1_in.html) · [六位 SUM](ACC6_Y00_U0_X1111/results/20261211_164617_cEbhTH/res.html) |
+| [ACC6_Y15_ALL1_X1000](ACC6_Y15_ALL1_X1000/README.md) | 1111/1111/1111/1111 | 1000 | 15 | [20261211_164626_O58kyZ](ACC6_Y15_ALL1_X1000/results/20261211_164626_O58kyZ/) | [Local](ACC6_Y15_ALL1_X1000/results/20261211_164626_O58kyZ/bvm_res.html) · [T1 输入](ACC6_Y15_ALL1_X1000/results/20261211_164626_O58kyZ/t1_in.html) · [六位 SUM](ACC6_Y15_ALL1_X1000/results/20261211_164626_O58kyZ/res.html) |
+| [ACC6_Y30_CHECKER_X1111](ACC6_Y30_CHECKER_X1111/README.md) | 1010/0101/1010/0101 | 1111 | 30 | [20261211_164635_bAWAXn](ACC6_Y30_CHECKER_X1111/results/20261211_164635_bAWAXn/) | [Local](ACC6_Y30_CHECKER_X1111/results/20261211_164635_bAWAXn/bvm_res.html) · [T1 输入](ACC6_Y30_CHECKER_X1111/results/20261211_164635_bAWAXn/t1_in.html) · [六位 SUM](ACC6_Y30_CHECKER_X1111/results/20261211_164635_bAWAXn/res.html) |
+| [ACC6_Y49_STAIR_X1111](ACC6_Y49_STAIR_X1111/README.md) | 1111/0111/0011/0001 | 1111 | 49 | [20261211_164648_ThSrN5](ACC6_Y49_STAIR_X1111/results/20261211_164648_ThSrN5/) | [Local](ACC6_Y49_STAIR_X1111/results/20261211_164648_ThSrN5/bvm_res.html) · [T1 输入](ACC6_Y49_STAIR_X1111/results/20261211_164648_ThSrN5/t1_in.html) · [六位 SUM](ACC6_Y49_STAIR_X1111/results/20261211_164648_ThSrN5/res.html) |
+| [ACC6_Y60_ALL1_X1111](ACC6_Y60_ALL1_X1111/README.md) | 1111/1111/1111/1111 | 1111 | 60 | [20261211_164658_rGkwCh](ACC6_Y60_ALL1_X1111/results/20261211_164658_rGkwCh/) | [Local](ACC6_Y60_ALL1_X1111/results/20261211_164658_rGkwCh/bvm_res.html) · [T1 输入](ACC6_Y60_ALL1_X1111/results/20261211_164658_rGkwCh/t1_in.html) · [六位 SUM](ACC6_Y60_ALL1_X1111/results/20261211_164658_rGkwCh/res.html) |
+
+五组均退出 0，生成六个指定页面，所有轨道的完整采样与 raw 核对一致。每组 47,999 个样点、144 列，时间严格递增，实际范围 0–479.99 ps。各组的 raw 和 ZIP 字节数及 SHA-256 见[交付索引](RUN_INDEX.csv)。

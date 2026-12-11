@@ -8,3 +8,5 @@ cd test/exploration/bvm-sfq-cim/manual/local_c2_t1_6bit_cbjoin/ACC6_Y49_STAIR_X1
 bash run.sh --html
 ```
 编辑本目录的 deck.cir、stimulus.inc 或 sources_work/ 后执行即可；results/ 为每次执行保留独立输入、raw 与日志。只重画已有 CSV 用 `bash run.sh --html-only results/RUN`。图页及接线见[批次说明](../README.md)。
+
+本次 [raw.csv 和六份 HTML](results/20261211_164648_ThSrN5/) · [六位 SUM](results/20261211_164648_ThSrN5/res.html) · [运行和哈希记录](evidence/20261211_164648_ThSrN5/run_qa.json)

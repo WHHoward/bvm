@@ -55,3 +55,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [完整 C2 Local → C1 T1，首批七组单次读取](manual/local_c2_t1_c1/README.md)
 
 [C1 T1 连续读出／复位验证，单次连续瞬态](manual/local_c2_t1_c1/T1_C1_READ_RESET_REPEAT/README.md)
+
+[完整 C2 Local → 六位 T1 进位归并，五组单读](manual/local_c2_t1_6bit/README.md)

@@ -65,3 +65,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [Y60 满载 55511：B2、B3 各五级 Carry 支路](manual/local_c2_t1_6bit_cbjoin/ACC6_Y60_CBJOIN_CARRY55511/README.md)
 
 [55511 进位网络的 Y00、Y15、Y30、Y49 固定补测](manual/local_c2_t1_6bit_cbjoin/README.md#55511-进位网络的四组权重输入补测)
+
+55511 固定网络的[Part A 功能覆盖（19 组）](manual/local_c2_t1_6bit_cbjoin/CARRY55511_PartA/README.md)和[Part B CLK 时序（6 组）](manual/local_c2_t1_6bit_cbjoin/CARRY55511_PartB/README.md)。

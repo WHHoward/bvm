@@ -56,3 +56,7 @@ B1～B3 的列末 CB 和前级 Carry CB 输出直接接到 T1_I_B1～B3。每条
 | [ACC6_Y49_CBJOIN_CARRY55511](ACC6_Y49_CBJOIN_CARRY55511/README.md) | 1111/0111/0011/0001 | 1111 | 49 | [20261211_174039_v1VsOY](ACC6_Y49_CBJOIN_CARRY55511/results/20261211_174039_v1VsOY/) | [res.html](ACC6_Y49_CBJOIN_CARRY55511/results/20261211_174039_v1VsOY/res.html) |
 
 每组 47,999 个样点、156 列，完整保留 0–479.99 ps 的实存时间轴。求解及绘图退出码均为 0。每组只归档一个仅含 raw.csv 的 ZIP；各包大小和 SHA-256 见[运行索引](RUN_INDEX.csv)。
+
+## 55511 新增功能与 CLK 时序工况
+
+[Part A：19 组功能覆盖](CARRY55511_PartA/README.md) · [Part B：6 组 CLK 时序](CARRY55511_PartB/README.md)。各批次独立登记并分别归档 raw-only ZIP。

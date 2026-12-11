@@ -10,3 +10,5 @@ bash run.sh --html
 修改 stimulus.inc 中的源、deck.cir 中的接线或探针、sources_work/ 中的器件后再次执行，即生成独立 results/ 目录。仅仿真用 `bash run.sh`；只重画用 `bash run.sh --html-only results/RUN`。
 
 OUT_C1 同时为 T1 的 I 端。S_C1、C_C1 为原始引脚，SUM_OUT_C1、CARRY_OUT_C1 为各自两级 jtl2 后的 12 Ω 端。CARRY 的这条观察链是本轮新连接。[完整接口与探针](../README.md)
+
+本次 [raw 与八份 HTML](results/20261211_152607_djiKMf/) · [实际输入及机械 QA](evidence/20261211_152607_djiKMf/run_qa.json)。

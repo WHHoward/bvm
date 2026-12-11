@@ -21,3 +21,7 @@
 | [T1_C1_N4_X1111](T1_C1_N4_X1111/README.md) | 1111 | 4 / 2 / 0 | [20261211_152628_Mi4ZQ9](T1_C1_N4_X1111/results/20261211_152628_Mi4ZQ9/) | [T1](T1_C1_N4_X1111/results/20261211_152628_Mi4ZQ9/t1_c1.html) · [C1 路径](T1_C1_N4_X1111/results/20261211_152628_Mi4ZQ9/local_path_c1.html) · [列输出与缓冲后 S/C](T1_C1_N4_X1111/results/20261211_152628_Mi4ZQ9/res.html) |
 
 [各组 CSV/ZIP 字节数、SHA-256、运行证据路径](RUN_INDEX.csv)。每个 ZIP 仅存一个 raw.csv。旧接口参考为 [V9_analysis/deck.cir](../../../sfq_clock_two_read_v1/final_runs/V9_analysis/deck.cir)，重点为 D0 的 T1 偏置、时钟串联电阻和转换链、SUM 的双级缓冲。
+
+## T1 连续读出／复位验证
+
+[单次连续运行 20261211_154548_vD1RhQ](T1_C1_READ_RESET_REPEAT/README.md)。读取前的数据选择依次为 1000、0000、1000，时钟触发源的三个起点为 315、365、465 ps。RUN_INDEX.csv 中该行的 X、N、Carry、Sum 均以斜杠分隔三个 read；N/Carry/Sum 是理论预期。

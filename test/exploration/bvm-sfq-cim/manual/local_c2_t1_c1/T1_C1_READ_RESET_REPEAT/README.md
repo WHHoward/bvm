@@ -16,3 +16,7 @@ cd test/exploration/bvm-sfq-cim/manual/local_c2_t1_c1/T1_C1_READ_RESET_REPEAT
 bash run.sh --html
 ```
 编辑 deck.cir、stimulus.inc 或 sources_work/ 后，可在此目录开始一次独立运行。只重画用 `bash run.sh --html-only results/RUN`。
+
+本次 run ID 为 20261211_154548_vD1RhQ。输入提交 `15c37c712a632f2b1decd26b1fa02cda6d751981`。求解及绘图退出码均为 0。CSV 为 54,998 行 × 69 列，实际首末样点为 0 和 549.98 ps。
+
+[实际 CLK、L9 和 S/C](results/20261211_154548_vD1RhQ/t1_c1.html) · [数据与触发源](results/20261211_154548_vD1RhQ/stimulus.html) · [全部本地文件](results/20261211_154548_vD1RhQ/) · [输入哈希及机械 QA](evidence/20261211_154548_vD1RhQ/run_qa.json)

@@ -52,6 +52,74 @@ make_html() {
   local snapshot case_name label="" details mode=${3:-redraw}
   snapshot=$(dirname -- "$raw")
   case_name=$(basename -- "$(dirname -- "$(dirname -- "$snapshot")")")
+  if [[ "$case_name" == T1_C1_N*_X* ]]; then
+    python3 "$PLOTTER" "$raw" -x "$dest/stimulus.html" -t stacked -c dark -j 2pi \
+      -w "$case_name | WL, BL, SE and clock trigger" -s \
+      "I(I_WL_R0)" \
+      "I(I_WL_R1)" \
+      "I(I_WL_R2)" \
+      "I(I_WL_R3)" \
+      "I(I_BL_C0)" \
+      "I(I_BL_C1)" \
+      "I(I_BL_C2)" \
+      "I(I_BL_C3)" \
+      "I(I_SE_R0)" \
+      "I(I_SE_R1)" \
+      "I(I_SE_R2)" \
+      "I(I_SE_R3)" \
+      "V(CLK_RAW_C1)" || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/res.html" -t stacked -c dark -j 2pi \
+      -w "$case_name | Local columns and buffered SUM / CARRY" -s \
+      "V(OUT_C0)" \
+      "V(OUT_C1)" \
+      "V(OUT_C2)" \
+      "V(OUT_C3)" \
+      "V(SUM_OUT_C1)" \
+      "V(CARRY_OUT_C1)" || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/t1_c1.html" -t stacked -c dark -j 2pi \
+      -w "$case_name | T1 input, clock pin, storage and outputs" -s \
+      "V(OUT_C1)" \
+      "V(CLK_C1)" \
+      "P(B02|XJTL_CLK_C1)" \
+      "I(L9|XT1_C1)" \
+      "P(B_J4|XT1_C1)" \
+      "P(B_J5|XT1_C1)" \
+      "P(B_J9|XT1_C1)" \
+      "P(B_J11|XT1_C1)" \
+      "V(S_C1)" \
+      "P(B02|XJTL_S2_C1)" \
+      "V(SUM_OUT_C1)" \
+      "V(C_C1)" \
+      "P(B02|XJTL_C2_C1)" \
+      "V(CARRY_OUT_C1)" || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/local_path_c1.html" -t stacked -c dark -j 2pi \
+      -w "$case_name | C1 QB, final CB and T1 input" -s \
+      "P(BJ1|XBQ_R0C1)" \
+      "P(BJ3|XBQ_R0C1)" \
+      "P(BJ1|XBQ_R1C1)" \
+      "P(BJ3|XBQ_R1C1)" \
+      "P(BJ1|XBQ_R2C1)" \
+      "P(BJ3|XBQ_R2C1)" \
+      "P(BJ1|XBQ_R3C1)" \
+      "P(BJ3|XBQ_R3C1)" \
+      "P(BJ1|XCB_3_C1)" \
+      "P(BJ2|XCB_3_C1)" \
+      "V(OUT_C1)" || return
+
+    local c
+    for c in 0 1 2 3; do
+      python3 "$PLOTTER" "$raw" -x "$dest/bvmc${c}.html" -t stacked -c dark -j 2pi \
+        -w "$case_name | C${c} storage currents | R0–R3" -s \
+        "I(L_M2|XBVM_R0C${c})" \
+        "I(L_M2|XBVM_R1C${c})" \
+        "I(L_M2|XBVM_R2C${c})" \
+        "I(L_M2|XBVM_R3C${c})" || return
+    done
+    return 0
+  fi
   local focus=""
   case "$case_name" in
     DIAG_R[123]_T50_SE480_LOCAL) focus=${case_name:6:1} ;;

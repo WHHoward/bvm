@@ -21,3 +21,5 @@ bash run.sh --html
 ```
 
 仅仿真用 `bash run.sh`；已有结果只重画用 `bash run.sh --html-only results/RUN`，将 RUN 换为实际目录名。
+
+本次 [运行目录](results/20261211_140407_nqoFYj/) · [QB 输入与输出](results/20261211_140407_nqoFYj/qb_input_output.html) · [C1 来源](results/20261211_140407_nqoFYj/bvm_sources_C1.html) · [C1 路径](results/20261211_140407_nqoFYj/local_path_C1.html) · [列输出](results/20261211_140407_nqoFYj/res.html) · [输入及校验](evidence/20261211_140407_nqoFYj/run_qa.json)。

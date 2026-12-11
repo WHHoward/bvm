@@ -47,3 +47,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [C0 同列双项归并，J1211 和 J1221 各三组](manual/local_c2/delivery/COL0_ALL1.md)
 
 [多列并行与混合权重固定测试：八组网表、运行和原始 CSV](manual/local_c2/delivery/MC_BATCH.md)
+
+[全局清零后的逐行选择性写 1：四组 J1221 运行](manual/local_c2/delivery/RW_BATCH.md)

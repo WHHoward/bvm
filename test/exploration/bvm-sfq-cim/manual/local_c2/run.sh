@@ -130,11 +130,39 @@ make_html() {
       'P(BJ2|XBQ_R3C0)' \
       'P(BJ3|XBQ_R3C0)' || return
 
+    # 老 CSV 缺少 R0C0/R1C0 的完整观测时，跳过相应的新增页面。
+    local cell probe
+    for cell in R0C0 R1C0; do
+      local -a cell_signals=(
+        "I(L_M2|XBVM_${cell})"
+        "I(R_SE|XBVM_${cell})"
+        "I(L_SL|XBVM_${cell})"
+        "V(SL_${cell})"
+        "P(B_JS1|XBVM_${cell})"
+        "P(B_JS2|XBVM_${cell})"
+        "P(B_JM1|XBVM_${cell})"
+        "P(B_JM2|XBVM_${cell})"
+        "P(BJ1|XBQ_${cell})"
+        "P(BJ2|XBQ_${cell})"
+        "P(BJ3|XBQ_${cell})"
+      )
+      for probe in "${cell_signals[@]}"; do
+        if [[ "$header" != *'"'"$probe"'"'* ]]; then
+          echo "当前 CSV 缺少 $probe；跳过 cell_${cell}.html"
+          continue 2
+        fi
+      done
+      python3 "$PLOTTER" "$raw" -x "$dest/cell_${cell}.html" -t stacked -c dark -j 2pi \
+        -w "${cell} | storage, read path and QB${label}" -s "${cell_signals[@]}" || return
+    done
+
     python3 "$PLOTTER" "$raw" -x "$dest/local_path_C0.html" -t stacked -c dark -j 2pi \
-      -w "C0 | two source injections and propagation${label}" -s \
+      -w "C0 | R0–R3 QB injections and propagation${label}" -s \
+      'P(BJ3|XBQ_R0C0)' \
       'P(BJ1|XSJTL_0_C0)' \
       'P(BJ1|XCB_0_C0)' \
       'P(BJ2|XCB_0_C0)' \
+      'P(BJ3|XBQ_R1C0)' \
       'P(BJ1|XSJTL_1_C0)' \
       'P(BJ1|XSJTL_1_S2_C0)' \
       'P(BJ1|XCB_1_C0)' \

@@ -1,0 +1,3 @@
+This experiment is governed by docs/EXPERIMENT_CONTRACT.md.
+
+NORMAL. One authorized solve. Template COL0_ALL1_R23_J1211 at 994bc3cb18b8c3260be9e8901d4d8b3de687753b, prior result registration 9deb75ca12ca8aef266f468d9d8fff11edf12f6f. Only the selection PWL and observation list change from this template. X=1111; W=1000/1000/1000/1000; expected C0–C3 (4,0,0,0). Both topologies use identical stimulus for each X. Preserve all previously registered probes, add nine each at R0C0 and R1C0, retain J1221 extra stage last. Verify input snapshot hashes, exit status, finite CSV, header, grid and local plot generation. Archive raw.csv alone. Scientific interpretation pending.

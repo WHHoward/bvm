@@ -11,3 +11,5 @@ bash run.sh --html
 ```
 
 仅求解用 `bash run.sh`；仅重画用 `bash run.sh --html-only results/RUN`，替换 RUN 为实际结果目录名。编辑 stimulus.inc 修改实际激励；更改读取排程时同步编辑 read_schedule.csv。连接、探针和瞬态设置在 deck.cir，器件在 sources_work/。每次求解保存独立的输入及调度快照。
+
+本次 [运行目录](results/20261211_144044_mxqgjR/) · [QB 输入与输出](results/20261211_144044_mxqgjR/qb_input_output.html) · [C1 来源](results/20261211_144044_mxqgjR/bvm_sources_C1.html) · [C1 路径](results/20261211_144044_mxqgjR/local_path_C1.html) · [列输出](results/20261211_144044_mxqgjR/res.html) · [输入及校验](evidence/20261211_144044_mxqgjR/run_qa.json)。

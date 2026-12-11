@@ -32,3 +32,5 @@ bash run.sh --html-only results/RUN # 对已有 CSV 出图，RUN 换为实际目
 [多列并行与混合权重固定测试：八组网表、运行和原始 CSV](delivery/MC_BATCH.md)
 
 [全局清零后的逐行选择性写 1：四组 J1221 运行](delivery/RW_BATCH.md)
+
+[权重一次装载、五轮连续读取：两组 J1221](delivery/RW_SEQ5.md)

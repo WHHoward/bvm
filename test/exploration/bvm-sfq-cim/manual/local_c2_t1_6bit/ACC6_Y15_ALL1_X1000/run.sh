@@ -1,0 +1,1 @@
+../../local_c2/run.sh

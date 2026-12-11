@@ -52,6 +52,127 @@ make_html() {
   local snapshot case_name label="" details mode=${3:-redraw}
   snapshot=$(dirname -- "$raw")
   case_name=$(basename -- "$(dirname -- "$(dirname -- "$snapshot")")")
+  if [[ "$case_name" == ACC6_* ]]; then
+    python3 "$PLOTTER" "$raw" -x "$dest/stimulus.html" -t stacked -c dark -j 2pi \
+      -w "$case_name | write, row SE and six clock trigger sources" -s \
+      "I(I_WL_R0)" \
+      "I(I_WL_R1)" \
+      "I(I_WL_R2)" \
+      "I(I_WL_R3)" \
+      "I(I_BL_C0)" \
+      "I(I_BL_C1)" \
+      "I(I_BL_C2)" \
+      "I(I_BL_C3)" \
+      "I(I_SE_R0)" \
+      "I(I_SE_R1)" \
+      "I(I_SE_R2)" \
+      "I(I_SE_R3)" \
+      "V(CLK_RAW_B0)" \
+      "V(CLK_RAW_B1)" \
+      "V(CLK_RAW_B2)" \
+      "V(CLK_RAW_B3)" \
+      "V(CLK_RAW_B4)" \
+      "V(CLK_RAW_B5)" || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/weights.html" -t stacked -c dark -j 2pi \
+      -w "$case_name | storage currents, R0 to R3" -s \
+      "I(L_M2|XBVM_R0C0)" \
+      "I(L_M2|XBVM_R0C1)" \
+      "I(L_M2|XBVM_R0C2)" \
+      "I(L_M2|XBVM_R0C3)" \
+      "I(L_M2|XBVM_R1C0)" \
+      "I(L_M2|XBVM_R1C1)" \
+      "I(L_M2|XBVM_R1C2)" \
+      "I(L_M2|XBVM_R1C3)" \
+      "I(L_M2|XBVM_R2C0)" \
+      "I(L_M2|XBVM_R2C1)" \
+      "I(L_M2|XBVM_R2C2)" \
+      "I(L_M2|XBVM_R2C3)" \
+      "I(L_M2|XBVM_R3C0)" \
+      "I(L_M2|XBVM_R3C1)" \
+      "I(L_M2|XBVM_R3C2)" \
+      "I(L_M2|XBVM_R3C3)" || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/qb_inputs.html" -t stacked -c dark -j 2pi \
+      -w "$case_name | individual QB input junctions" -s \
+      "P(BJ1|XBQ_R0C0)" \
+      "P(BJ1|XBQ_R0C1)" \
+      "P(BJ1|XBQ_R0C2)" \
+      "P(BJ1|XBQ_R0C3)" \
+      "P(BJ1|XBQ_R1C0)" \
+      "P(BJ1|XBQ_R1C1)" \
+      "P(BJ1|XBQ_R1C2)" \
+      "P(BJ1|XBQ_R1C3)" \
+      "P(BJ1|XBQ_R2C0)" \
+      "P(BJ1|XBQ_R2C1)" \
+      "P(BJ1|XBQ_R2C2)" \
+      "P(BJ1|XBQ_R2C3)" \
+      "P(BJ1|XBQ_R3C0)" \
+      "P(BJ1|XBQ_R3C1)" \
+      "P(BJ1|XBQ_R3C2)" \
+      "P(BJ1|XBQ_R3C3)" || return
+
+    python3 "$PLOTTER" "$raw" -x "$dest/local_outputs.html" -t stacked -c dark -j 2pi \
+      -w "$case_name | Local output CBs and loaded column nodes" -s \
+      "P(BJ1|XCB_3_C0)" \
+      "P(BJ2|XCB_3_C0)" \
+      "V(OUT_C0)" \
+      "P(BJ1|XCB_3_C1)" \
+      "P(BJ2|XCB_3_C1)" \
+      "V(OUT_C1)" \
+      "P(BJ1|XCB_3_C2)" \
+      "P(BJ2|XCB_3_C2)" \
+      "V(OUT_C2)" \
+      "P(BJ1|XCB_3_C3)" \
+      "P(BJ2|XCB_3_C3)" \
+      "V(OUT_C3)" || return
+
+    local bit prev data_node
+    for bit in 0 1 2 3 4 5; do
+      data_node="T1_I_B$bit"
+      if (( bit == 0 )); then data_node=OUT_C0; fi
+    python3 "$PLOTTER" "$raw" -x "$dest/t1_B${bit}.html" -t stacked -c dark -j 2pi \
+      -w "$case_name | T1 B${bit}: I, CLK, S, C and internal state" -s \
+      "V(${data_node})" \
+      "V(CLK_B${bit})" \
+      "V(S_B${bit})" \
+      "V(C_B${bit})" \
+      "I(L9|XT1_B${bit})" \
+      "P(B_J4|XT1_B${bit})" \
+      "P(B_J5|XT1_B${bit})" \
+      "P(B_J9|XT1_B${bit})" \
+      "P(B_J11|XT1_B${bit})" || return
+    done
+
+    local -a merge_signals
+    for bit in 1 2 3 4 5; do
+      prev=$((bit - 1))
+      merge_signals=()
+      if (( bit <= 3 )); then
+        merge_signals=("V(CARRY_IN_B$bit)" "V(OUT_C$bit)" "P(B1|XMERGE_B$bit)" "P(B4|XMERGE_B$bit)" "P(B7|XMERGE_B$bit)")
+      fi
+    python3 "$PLOTTER" "$raw" -x "$dest/carry_to_B${bit}.html" -t stacked -c dark -j 2pi \
+      -w "$case_name | Carry B${prev} to B${bit}" -s \
+      "V(C_B${prev})" \
+      "P(BJ1|XSJTL_CARRY_B${bit})" \
+      "P(BJ1|XCB_CARRY_B${bit})" \
+      "P(BJ2|XCB_CARRY_B${bit})" \
+      "${merge_signals[@]}" \
+      "V(T1_I_B${bit})" || return
+    done
+
+    python3 "$PLOTTER" "$raw" -x "$dest/res.html" -t stacked -c dark -j 2pi \
+      -w "$case_name | buffered SUM B0–B5 and last carry" -s \
+      "V(SUM_OUT_B0)" \
+      "V(SUM_OUT_B1)" \
+      "V(SUM_OUT_B2)" \
+      "V(SUM_OUT_B3)" \
+      "V(SUM_OUT_B4)" \
+      "V(SUM_OUT_B5)" \
+      "V(C_B5)" \
+      "V(OVF_OUT)" || return
+    return 0
+  fi
   if [[ "$case_name" == T1_C1_N*_X* || "$case_name" == T1_C1_READ_RESET_REPEAT ]]; then
     python3 "$PLOTTER" "$raw" -x "$dest/stimulus.html" -t stacked -c dark -j 2pi \
       -w "$case_name | WL, BL, SE and clock trigger" -s \

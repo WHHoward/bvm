@@ -5,3 +5,5 @@
 W=1111/1111/1111/1111，X=1111。15 ps 清零，65/115/165/215 ps 逐行写 1，265 ps 四行各施加 480 µA 读脉冲，400 ps 六个 T1 时钟源同步触发，480 ps 结束。B0→B5 理论输入数为 4、6、7、7、3、1，理论 Carry 数为 2、3、3、3、1、0；理论 SUM 按 B5→B0 为 111100（60）。
 
 在本目录修改 deck.cir、stimulus.inc 或 sources_work/ 后运行 `bash run.sh --html`；已有数据用 `bash run.sh --html-only results/RUN` 重画。默认图沿用 res、bvm_res、t1_in、carry、t1_merge、control 六页。新增 BJ1 相位在 raw.csv。
+
+[本次 raw 和本地 HTML](results/20261211_172240_xHPtM5/) · [六位 SUM](results/20261211_172240_xHPtM5/res.html) · [运行校验和原始数据 SHA-256](evidence/20261211_172240_xHPtM5/run_qa.json)

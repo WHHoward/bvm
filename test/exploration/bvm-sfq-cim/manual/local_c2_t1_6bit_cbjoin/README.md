@@ -39,3 +39,7 @@ B1～B3 的列末 CB 和前级 Carry CB 输出直接接到 T1_I_B1～B3。每条
 | 5,1,1,1,1 | [20261211_170832_Md46a7](ACC6_Y60_CBJOIN_CARRY51111/results/20261211_170832_Md46a7/) | [bvm_res](ACC6_Y60_CBJOIN_CARRY51111/results/20261211_170832_Md46a7/bvm_res.html) | [t1_merge](ACC6_Y60_CBJOIN_CARRY51111/results/20261211_170832_Md46a7/t1_merge.html) | [t1_in](ACC6_Y60_CBJOIN_CARRY51111/results/20261211_170832_Md46a7/t1_in.html) | [res](ACC6_Y60_CBJOIN_CARRY51111/results/20261211_170832_Md46a7/res.html) |
 
 两组每份 raw 含 47,999 个实存样点，实际范围 0–479.99 ps。两次执行的原始时间轴均在 0.17–0.19 ps 处跨过一个标称采样点。求解及绘图退出码均为 0。[逐包字节数及 SHA-256](RUN_INDEX.csv)
+
+## Y60 满载 B2、B3 Carry 各五级
+
+[55511 手动工况](ACC6_Y60_CBJOIN_CARRY55511/README.md) 基于 51111。输入提交 `d2eefe254f42dd2cdd0ec61d5f84e009fe7c8d6a`，run ID [20261211_172240_xHPtM5](ACC6_Y60_CBJOIN_CARRY55511/results/20261211_172240_xHPtM5/)。B2、B3 各增加四级 sJTL 和四条 BJ1 相位探针。其余输入及默认六页与父工况一致。[Local 末级 CB 前](ACC6_Y60_CBJOIN_CARRY55511/results/20261211_172240_xHPtM5/bvm_res.html) · [Carry CB 前](ACC6_Y60_CBJOIN_CARRY55511/results/20261211_172240_xHPtM5/t1_merge.html) · [T1 总输入](ACC6_Y60_CBJOIN_CARRY55511/results/20261211_172240_xHPtM5/t1_in.html) · [六位 SUM](ACC6_Y60_CBJOIN_CARRY55511/results/20261211_172240_xHPtM5/res.html) · [运行索引和哈希](RUN_INDEX.csv)

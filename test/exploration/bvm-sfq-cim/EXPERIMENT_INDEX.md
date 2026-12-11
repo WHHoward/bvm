@@ -43,3 +43,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [350 ps 同行 SE 分流及独立 QB 终端对照（三组）](manual/local_c2/README.md)
 
 [480 µA Local 小批次：三个对角行单选和全零权重四行同读](manual/local_c2/delivery/T50_SE480_FUNCTIONAL.md)
+
+[C0 同列双项归并，J1211 和 J1221 各三组](manual/local_c2/delivery/COL0_ALL1.md)

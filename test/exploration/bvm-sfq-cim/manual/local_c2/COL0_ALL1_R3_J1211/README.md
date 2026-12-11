@@ -8,3 +8,5 @@
 bash run.sh --html
 bash run.sh --html-only results/RUN
 ```
+
+本次 [运行目录](results/20261211_105044_TV6Ntk/) · [双来源](results/20261211_105044_TV6Ntk/bvm_sources.html) · [C0 路径](results/20261211_105044_TV6Ntk/local_path_C0.html) · [列输出](results/20261211_105044_TV6Ntk/res.html) · [输入及校验](evidence/20261211_105044_TV6Ntk/run_qa.json)。

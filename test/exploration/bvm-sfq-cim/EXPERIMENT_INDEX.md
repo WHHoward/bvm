@@ -71,3 +71,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [A2_W05_Y49 的 B2→B3 进位对照：55611、55711、55811](manual/local_c2_t1_6bit_cbjoin/README.md#a2_w05_y49--b2b3-进位延迟对照)
 
 [55711 功能回归：24 组新增及 W05 历史引用](manual/local_c2_t1_6bit_cbjoin/CARRY55711_Regression/README.md)
+
+[55711 一次装载、五轮连续计算 R1–R4](manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous/README.md)

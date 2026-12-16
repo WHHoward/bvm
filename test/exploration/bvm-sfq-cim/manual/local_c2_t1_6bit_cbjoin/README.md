@@ -72,3 +72,5 @@ B1～B3 的列末 CB 和前级 Carry CB 输出直接接到 T1_I_B1～B3。每条
 | [CARRY55811](CARRY55811/README.md) | [20261216_104813_crtwbG](CARRY55811/results/20261216_104813_crtwbG/) | [Local CB 前](CARRY55811/results/20261216_104813_crtwbG/bvm_res.html) · [Carry CB 前](CARRY55811/results/20261216_104813_crtwbG/t1_merge.html) · [T1 总输入](CARRY55811/results/20261216_104813_crtwbG/t1_in.html) · [SUM](CARRY55811/results/20261216_104813_crtwbG/res.html) | [SHA-256](CARRY55811/handoff/PACKAGE_QA.json) |
 
 [55711 功能回归：24 组新增及 W05 历史引用](CARRY55711_Regression/README.md)
+
+[55711 一次装载、五轮连续计算 R1–R4](CARRY55711_Continuous/README.md)

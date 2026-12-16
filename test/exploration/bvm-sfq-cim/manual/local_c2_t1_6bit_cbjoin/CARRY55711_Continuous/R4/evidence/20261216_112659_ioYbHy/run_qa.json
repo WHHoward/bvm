@@ -1,0 +1,259 @@
+{
+  "case": "R4",
+  "run_id": "20261216_112659_ioYbHy",
+  "input_R0_to_R3": "1111,1000,0000,0111,1111",
+  "target_weights": "0111/1111/0001/0011",
+  "theoretical_Y": "49,14,0,35,49",
+  "theoretical_B5_to_B0": "110001,001110,000000,100011,110001",
+  "clk_raw_start_ps": [
+    400,
+    600,
+    800,
+    1000,
+    1200
+  ],
+  "actual_inputs_commit": "0f80eef42b0ff1ca7861f851b2c4309db6461aa6",
+  "read_schedule": [
+    {
+      "round": 1,
+      "X_R0_to_R3": "1111",
+      "expected_Y": 49,
+      "expected_B5_to_B0": "110001",
+      "window_start_ps": 265,
+      "window_end_ps_exclusive": 465,
+      "se_pulse_end_ps": 272,
+      "clk_raw_start_ps": 400,
+      "clk_raw_end_ps": 404
+    },
+    {
+      "round": 2,
+      "X_R0_to_R3": "1000",
+      "expected_Y": 14,
+      "expected_B5_to_B0": "001110",
+      "window_start_ps": 465,
+      "window_end_ps_exclusive": 665,
+      "se_pulse_end_ps": 472,
+      "clk_raw_start_ps": 600,
+      "clk_raw_end_ps": 604
+    },
+    {
+      "round": 3,
+      "X_R0_to_R3": "0000",
+      "expected_Y": 0,
+      "expected_B5_to_B0": "000000",
+      "window_start_ps": 665,
+      "window_end_ps_exclusive": 865,
+      "se_pulse_end_ps": "",
+      "clk_raw_start_ps": 800,
+      "clk_raw_end_ps": 804
+    },
+    {
+      "round": 4,
+      "X_R0_to_R3": "0111",
+      "expected_Y": 35,
+      "expected_B5_to_B0": "100011",
+      "window_start_ps": 865,
+      "window_end_ps_exclusive": 1065,
+      "se_pulse_end_ps": 872,
+      "clk_raw_start_ps": 1000,
+      "clk_raw_end_ps": 1004
+    },
+    {
+      "round": 5,
+      "X_R0_to_R3": "1111",
+      "expected_Y": 49,
+      "expected_B5_to_B0": "110001",
+      "window_start_ps": 1065,
+      "window_end_ps_exclusive": 1265,
+      "se_pulse_end_ps": 1072,
+      "clk_raw_start_ps": 1200,
+      "clk_raw_end_ps": 1204
+    }
+  ],
+  "tail_ps": [
+    1265,
+    1280
+  ],
+  "read_schedule_sha256": "548a00b2005754f11fcee79f1b14d7a2bee250b6bd5bbb8106ee88d74ec28e94",
+  "source_max_abs_error_SI": {
+    "V(CLK_RAW_B0)": 1.753829e-16,
+    "V(CLK_RAW_B1)": 1.753829e-16,
+    "V(CLK_RAW_B2)": 1.753829e-16,
+    "V(CLK_RAW_B3)": 1.753829e-16,
+    "V(CLK_RAW_B4)": 1.753829e-16,
+    "V(CLK_RAW_B5)": 1.753829e-16,
+    "I(I_SE_R0)": 5.421010862427522e-20,
+    "I(I_SE_R1)": 5.421010862427522e-20,
+    "I(I_SE_R2)": 5.421010862427522e-20,
+    "I(I_SE_R3)": 5.421010862427522e-20
+  },
+  "write_sources_zero_from_ps": 226,
+  "started": "2026-12-16T11:26:59+08:00",
+  "finished": "2026-12-16T11:27:28+08:00",
+  "solver_exit": 0,
+  "plot_exit": 0,
+  "solver_version": "v2.7.2837d13 compiled on May 30 2026 at 20:37:57",
+  "input_snapshots": {
+    "deck.cir": {
+      "sha256": "25d614f897aed2eb1da524041e898e26fcbd25ec50273dd12d3abf43d586236d",
+      "repository_path": "test/exploration/bvm-sfq-cim/manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous/R4/deck.cir"
+    },
+    "run.sh": {
+      "sha256": "83e1ba2c7b792f0a62ad5e05c90c377ebb20b066236e6d4f857f11e92165c420",
+      "repository_path": "test/exploration/bvm-sfq-cim/manual/local_c2_t1_6bit_cbjoin/run.sh"
+    },
+    "sources_work/00_jjmit.cir": {
+      "sha256": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336",
+      "repository_path": "test/exploration/bvm-sfq-cim/manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous/R4/sources_work/00_jjmit.cir"
+    },
+    "sources_work/02_BQ_0928.cir": {
+      "sha256": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a",
+      "repository_path": "test/exploration/bvm-sfq-cim/manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous/R4/sources_work/02_BQ_0928.cir"
+    },
+    "sources_work/03_sJTL_0923.cir": {
+      "sha256": "3cbc6889f9b4cd6b7764efa4a591f9d4dcdb0b2b86ded1f265dadabda1040688",
+      "repository_path": "test/exploration/bvm-sfq-cim/manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous/R4/sources_work/03_sJTL_0923.cir"
+    },
+    "sources_work/04_CB_0928.cir": {
+      "sha256": "70a6af05acccb7c354799d5b1b7542c86c677970681473f559bbf0f7e4d6d370",
+      "repository_path": "test/exploration/bvm-sfq-cim/manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous/R4/sources_work/04_CB_0928.cir"
+    },
+    "sources_work/06_dcsfq2.cir": {
+      "sha256": "76e9866ef32a73ac8bda2a4698ba1d39dc8e1c83312da168ba0aab8eee5fc280",
+      "repository_path": "test/exploration/bvm-sfq-cim/manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous/R4/sources_work/06_dcsfq2.cir"
+    },
+    "sources_work/07_jtl2.cir": {
+      "sha256": "9ec481453c5aa519dec18c07efc2c377b11f3ca0345c6e7971bd6806036455aa",
+      "repository_path": "test/exploration/bvm-sfq-cim/manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous/R4/sources_work/07_jtl2.cir"
+    },
+    "sources_work/08_t1_cell_tunable.cir": {
+      "sha256": "da7f1c5065081caccbd6cbd698630a9cf94019840e39e3beb0839b99e5e7bcdb",
+      "repository_path": "test/exploration/bvm-sfq-cim/manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous/R4/sources_work/08_t1_cell_tunable.cir"
+    },
+    "sources_work/bvm_cell_0923_v9_bse_c2.cir": {
+      "sha256": "f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39",
+      "repository_path": "test/exploration/bvm-sfq-cim/manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous/R4/sources_work/bvm_cell_0923_v9_bse_c2.cir"
+    },
+    "stimulus.inc": {
+      "sha256": "d36f045770c24121e95e1718f93e4566d436d0e0065b38b47de146589cb4a0d6",
+      "repository_path": "test/exploration/bvm-sfq-cim/manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous/R4/stimulus.inc"
+    }
+  },
+  "carry_sjtl_counts": [
+    5,
+    5,
+    7,
+    1,
+    1
+  ],
+  "case_manifest_sha256": "e5a328fddab8a3a1330c509eafccf0fcfbb06cd3163510ae8118b560d79512b3",
+  "probe_map_sha256": "aa15a1f38982c6245c9a855e82e1422d3c5cd0bab15e7f8abc9d66a6b2c8db29",
+  "probe_map": "CARRY55711_Continuous/R4/PROBE_MAP.csv",
+  "local_result_path": "CARRY55711_Continuous/R4/results/20261216_112659_ioYbHy",
+  "rows": 127998,
+  "columns": 158,
+  "first_ps": 0.0,
+  "last_ps": 1279.98,
+  "nominal_dt_ps": 0.01,
+  "stored_gaps_ps": [
+    [
+      0.17,
+      0.19
+    ]
+  ],
+  "time_strictly_increasing": true,
+  "finite": true,
+  "csv_bytes": 267238789,
+  "csv_sha256": "360f8efd64f40796e810fa8f2eed9e08b3ad95f0b149a1314b0424fb51a38343",
+  "zip_name": "CARRY55711_CONT_R4_20261216_112659_ioYbHy_raw.csv.zip",
+  "zip_bytes": 48132024,
+  "zip_sha256": "e3e3ce63aeac8e9d05778483b8ac51e0ab6e5bad9c29b4c4203afeff71bc62c0",
+  "zip_members": [
+    "raw.csv"
+  ],
+  "zip_readback_verified": true,
+  "html": {
+    "res.html": {
+      "bytes": 22226092,
+      "sha256": "1d887440332505e4406eb0c4378fef91b44df22061715b07102e41e5d1510439",
+      "signals": [
+        "V(SUM_OUT_B0)",
+        "V(SUM_OUT_B1)",
+        "V(SUM_OUT_B2)",
+        "V(SUM_OUT_B3)",
+        "V(SUM_OUT_B4)",
+        "V(SUM_OUT_B5)"
+      ]
+    },
+    "bvm_res.html": {
+      "bytes": 16506799,
+      "sha256": "95613c6aade4f2cee10e12901f83332f435c7b76cccf0f91de09b830aac3d25b",
+      "signals": [
+        "V(LINK_3_C0)",
+        "V(LINK_3_C1)",
+        "V(LINK_3_C2)",
+        "V(LINK_3_C3)"
+      ]
+    },
+    "t1_in.html": {
+      "bytes": 22380687,
+      "sha256": "cae51fb3dbc03cdc92e91d533d72f7f172995b2e4a2912407fe03ffe0b244706",
+      "signals": [
+        "V(OUT_C0)",
+        "V(T1_I_B1)",
+        "V(T1_I_B2)",
+        "V(T1_I_B3)",
+        "V(T1_I_B4)",
+        "V(T1_I_B5)"
+      ]
+    },
+    "carry.html": {
+      "bytes": 22329350,
+      "sha256": "cfe9dacbb492e40090bed7f36d3868ba10dfac29835fe06414fad16d57a0b3b8",
+      "signals": [
+        "V(C_B0)",
+        "V(C_B1)",
+        "V(C_B2)",
+        "V(C_B3)",
+        "V(C_B4)",
+        "V(C_B5)"
+      ]
+    },
+    "t1_merge.html": {
+      "bytes": 19411947,
+      "sha256": "158fd540a23e4dabcbdab26cf0f34d434f234d7da6eda6b0df63a4df156bfe32",
+      "signals": [
+        "V(CARRY_MID_B1)",
+        "V(CARRY_MID_B2)",
+        "V(CARRY_MID_B3)",
+        "V(CARRY_MID_B4)",
+        "V(CARRY_MID_B5)"
+      ]
+    },
+    "control.html": {
+      "bytes": 44645966,
+      "sha256": "4a200e10c23f2bc2163fc6bb808c07ba2114269f7ab613b0fe2e1f36e712a784",
+      "signals": [
+        "I(I_WL_R0)",
+        "I(I_WL_R1)",
+        "I(I_WL_R2)",
+        "I(I_WL_R3)",
+        "I(I_BL_C0)",
+        "I(I_BL_C1)",
+        "I(I_BL_C2)",
+        "I(I_BL_C3)",
+        "I(I_SE_R0)",
+        "I(I_SE_R1)",
+        "I(I_SE_R2)",
+        "I(I_SE_R3)",
+        "V(CLK_RAW_B0)",
+        "V(CLK_B0)"
+      ]
+    }
+  },
+  "html_full_grid_verified": true,
+  "tools": {
+    "build/josim-cli": "48655cb31d6297ba571a300c3c7e0b5665d11c8cc1f02b5b4f6e9b0db50440b2",
+    "scripts/josim-plot2.py": "065d3f9e8b83ac26ba036d4502e42045b698a094aa763bd4e08e471ac6f9477e"
+  }
+}

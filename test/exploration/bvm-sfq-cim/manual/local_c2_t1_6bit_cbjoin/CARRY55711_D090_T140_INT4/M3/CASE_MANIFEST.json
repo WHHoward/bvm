@@ -1,0 +1,98 @@
+{
+  "case": "M3",
+  "base_commit": "202606fff7346d1df983a01f6adfcd46f179cd16",
+  "parent": "R4",
+  "parent_run_id": "20261216_112659_ioYbHy",
+  "parent_input_commit": "0f80eef42b0ff1ca7861f851b2c4309db6461aa6",
+  "target_weights": "0111/1111/0001/0011",
+  "carry_sjtl_counts_B1_to_B5": [
+    5,
+    5,
+    7,
+    1,
+    1
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "X_R0_to_R3": "1100",
+      "expected_Y": 29,
+      "expected_B5_to_B0": "011101",
+      "window_start_ps": 265,
+      "window_end_ps_exclusive": 405,
+      "se_pulse_end_ps": 272,
+      "clk_raw_start_ps": 355,
+      "clk_raw_end_ps": 359,
+      "bit_index": 3
+    },
+    {
+      "round": 2,
+      "X_R0_to_R3": "1010",
+      "expected_Y": 22,
+      "expected_B5_to_B0": "010110",
+      "window_start_ps": 405,
+      "window_end_ps_exclusive": 545,
+      "se_pulse_end_ps": 412,
+      "clk_raw_start_ps": 495,
+      "clk_raw_end_ps": 499,
+      "bit_index": 2
+    },
+    {
+      "round": 3,
+      "X_R0_to_R3": "1101",
+      "expected_Y": 41,
+      "expected_B5_to_B0": "101001",
+      "window_start_ps": 545,
+      "window_end_ps_exclusive": 685,
+      "se_pulse_end_ps": 552,
+      "clk_raw_start_ps": 635,
+      "clk_raw_end_ps": 639,
+      "bit_index": 1
+    },
+    {
+      "round": 4,
+      "X_R0_to_R3": "1011",
+      "expected_Y": 34,
+      "expected_B5_to_B0": "100010",
+      "window_start_ps": 685,
+      "window_end_ps_exclusive": 825,
+      "se_pulse_end_ps": 692,
+      "clk_raw_start_ps": 775,
+      "clk_raw_end_ps": 779,
+      "bit_index": 0
+    }
+  ],
+  "tail_ps": [
+    825,
+    840
+  ],
+  "nominal_dt_ps": 0.01,
+  "stop_ps": 840,
+  "signal_count": 157,
+  "columns": 158,
+  "input_sha256": {
+    "deck.cir": "d79965b68cd4556105d6315d52094df915cf4f66cb034f60553cc1eb99968ddc",
+    "stimulus.inc": "fc806f17ca79c073997fdfb22c579dda477622a5e938e9b6c2cfcd2f023ee9bb",
+    "run.sh": "83e1ba2c7b792f0a62ad5e05c90c377ebb20b066236e6d4f857f11e92165c420",
+    "PROBE_MAP.csv": "aa15a1f38982c6245c9a855e82e1422d3c5cd0bab15e7f8abc9d66a6b2c8db29",
+    "sources_work/00_jjmit.cir": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336",
+    "sources_work/02_BQ_0928.cir": "82e6f6c7a95856c6d7bcdd28a56c009a815fc77e237a76af08fbebe45eed988a",
+    "sources_work/03_sJTL_0923.cir": "3cbc6889f9b4cd6b7764efa4a591f9d4dcdb0b2b86ded1f265dadabda1040688",
+    "sources_work/04_CB_0928.cir": "70a6af05acccb7c354799d5b1b7542c86c677970681473f559bbf0f7e4d6d370",
+    "sources_work/06_dcsfq2.cir": "76e9866ef32a73ac8bda2a4698ba1d39dc8e1c83312da168ba0aab8eee5fc280",
+    "sources_work/07_jtl2.cir": "9ec481453c5aa519dec18c07efc2c377b11f3ca0345c6e7971bd6806036455aa",
+    "sources_work/08_t1_cell_tunable.cir": "da7f1c5065081caccbd6cbd698630a9cf94019840e39e3beb0839b99e5e7bcdb",
+    "sources_work/bvm_cell_0923_v9_bse_c2.cir": "f130b9bf8b86073fd8e29354bfb1aace8e90807077429d9871b427b461da4c39",
+    "read_schedule.csv": "2f810a87b159cecede9bc327b8c1361a2dfaf41a796e7ddfe26828763b4a4c9e"
+  },
+  "part": "B",
+  "input_vector": [
+    15,
+    10,
+    5,
+    3
+  ],
+  "theoretical_dot_product": 436,
+  "D_ps": 90,
+  "T_ps": 140
+}

@@ -69,3 +69,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 55511 固定网络的[Part A 功能覆盖（19 组）](manual/local_c2_t1_6bit_cbjoin/CARRY55511_PartA/README.md)和[Part B CLK 时序（6 组）](manual/local_c2_t1_6bit_cbjoin/CARRY55511_PartB/README.md)。
 
 [A2_W05_Y49 的 B2→B3 进位对照：55611、55711、55811](manual/local_c2_t1_6bit_cbjoin/README.md#a2_w05_y49--b2b3-进位延迟对照)
+
+[55711 功能回归：24 组新增及 W05 历史引用](manual/local_c2_t1_6bit_cbjoin/CARRY55711_Regression/README.md)

@@ -1,0 +1,7 @@
+# R4_T090 · 方案 B
+
+继承 R4_D085_T100 的 20261216_170535_p5yLXn。W=0111/1111/0001/0011，X=1111,1000,0000,0111,1111。权重仅装载一次。T=90 ps，SE 槽起点为 [265, 355, 445, 535, 625] ps，B0～B3 延后 70 ps 触发，B4～B5 延后 85 ps 触发。步长 0.01 ps，终点 785 ps。
+
+[调度表](read_schedule.csv) 按各位 CLK_RAW 触发至同位下轮触发登记 SUM 左闭右开观察窗，末轮至仿真终点。六路实际 CLK 保存在 CSV。理论值仅供参考。
+
+[输入哈希](CASE_MANIFEST.json) · [探针](PROBE_MAP.csv)。手改 stimulus.inc 后同步更新调度表。用 `bash run.sh --html` 新运行，或用 `bash run.sh --html-only results/RUN` 只重画。

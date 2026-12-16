@@ -5,3 +5,5 @@
 数据窗从 SE 槽起点开始，长度为 T。SUM 窗从本轮 CLK_RAW 至下轮 CLK_RAW，末轮至仿真终点。均左闭右开，实际 CLK_B0～B5 另有波形。
 
 [逐轮输入、理论 Y 与观察窗](read_schedule.csv) · [输入来源及 SHA-256](CASE_MANIFEST.json) · [探针映射](PROBE_MAP.csv)。在本目录修改 stimulus.inc 时同步更新调度表。执行 `bash run.sh --html` 生成新结果，或用 `bash run.sh --html-only results/RUN` 只重画已有 CSV。
+
+[运行 20261216_164806_YYZxJF](results/20261216_164806_YYZxJF/) · [实际控制波形](results/20261216_164806_YYZxJF/control.html) · [六位 SUM](results/20261216_164806_YYZxJF/res.html) · [输入、哈希与机械记录](evidence/20261216_164806_YYZxJF/run_qa.json) · [包校验](handoff/PACKAGE_QA.json)

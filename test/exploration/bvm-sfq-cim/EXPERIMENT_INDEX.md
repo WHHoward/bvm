@@ -79,3 +79,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [55711 连续计算 R1/R4 D090 下 T150、T140、T130 六组时序对照](manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous_T/README.md)
 
 [55711 D090/T140 连续回归和 INT4 输入位平面](manual/local_c2_t1_6bit_cbjoin/CARRY55711_D090_T140_INT4/README.md)
+
+[55711 连续计算 R1/R4 D090 下 T120、T110、T100 六组重叠计算](manual/local_c2_t1_6bit_cbjoin/CARRY55711_D090_Overlap_A/README.md)

@@ -91,3 +91,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [55711 分级时钟 T100 每位 SUM 单只 jtl2 对照](manual/local_c2_t1_6bit_cbjoin/CARRY55711_SUM_1JTL2/README.md)
 
 [325 JJ T100 回归与混合权重验证](manual/local_c2_t1_6bit_cbjoin/CARRY55711_325JJ_T100_Functional/README.md)
+
+[325 JJ R7 时序对照 F1 和 F2](manual/local_c2_t1_6bit_cbjoin/CARRY55711_325JJ_R7_Timing/README.md)

@@ -1,0 +1,7 @@
+# C54711_R1 · 分级时钟 Carry 对照
+
+B1～B5 的 sJTL 总数依次为 ['5', '4', '7', '1', '1']。继承 R1_T100 的 20261216_172332_9y9QDs。W=1111/1111/1111/1111，X=1111,1111,1111,1111,1111。权重仅装载一次。T=100 ps，SE 槽起点为 [265, 365, 465, 565, 665] ps，B0～B3 延后 70 ps 触发，B4～B5 延后 85 ps 触发。步长 0.01 ps，终点 825 ps。
+
+[调度表](read_schedule.csv) 按各位 CLK_RAW 触发至同位下轮触发登记 SUM 左闭右开观察窗，末轮至仿真终点。六路实际 CLK 保存在 CSV。理论值仅供参考。
+
+[输入哈希](CASE_MANIFEST.json) · [探针](PROBE_MAP.csv)。手改 stimulus.inc 后同步更新调度表。用 `bash run.sh --html` 新运行，或用 `bash run.sh --html-only results/RUN` 只重画。

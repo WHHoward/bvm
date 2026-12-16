@@ -89,3 +89,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [T100 分级时钟 Carry 对照 55711、55611、54711](manual/local_c2_t1_6bit_cbjoin/Carry_T100_Split_Comparison/README.md)
 
 [55711 分级时钟 T100 每位 SUM 单只 jtl2 对照](manual/local_c2_t1_6bit_cbjoin/CARRY55711_SUM_1JTL2/README.md)
+
+[325 JJ T100 回归与混合权重验证](manual/local_c2_t1_6bit_cbjoin/CARRY55711_325JJ_T100_Functional/README.md)

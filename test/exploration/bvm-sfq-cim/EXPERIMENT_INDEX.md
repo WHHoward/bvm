@@ -83,3 +83,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [55711 连续计算 R1/R4 D090 下 T120、T110、T100 六组重叠计算](manual/local_c2_t1_6bit_cbjoin/CARRY55711_D090_Overlap_A/README.md)
 
 [55711 连续计算 R1/R4 T100 下 D085、D080 四组重叠计算](manual/local_c2_t1_6bit_cbjoin/CARRY55711_T100_Overlap_A/README.md)
+
+[55711 方案 B 分级时钟 R1、R4、M3 各两组](manual/local_c2_t1_6bit_cbjoin/CARRY55711_Split_CLK_B/README.md)

@@ -95,3 +95,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [325 JJ R7 时序对照 F1 和 F2](manual/local_c2_t1_6bit_cbjoin/CARRY55711_325JJ_R7_Timing/README.md)
 
 [325 JJ F2 回归与 R7 长进位链](manual/local_c2_t1_6bit_cbjoin/CARRY55711_325JJ_F2_Regression/README.md)
+
+[325 JJ F2 历史回归 R2、M2、R5、R6](manual/local_c2_t1_6bit_cbjoin/CARRY55711_325JJ_F2_Final_Regression/README.md)

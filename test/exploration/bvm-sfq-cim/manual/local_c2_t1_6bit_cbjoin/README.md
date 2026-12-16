@@ -88,3 +88,5 @@ B1～B3 的列末 CB 和前级 Carry CB 输出直接接到 T1_I_B1～B3。每条
 [55711 方案 B 分级时钟 R1、R4、M3 各两组](CARRY55711_Split_CLK_B/README.md)
 
 [T100 分级时钟 Carry 对照 55711、55611、54711](Carry_T100_Split_Comparison/README.md)
+
+[55711 分级时钟 T100 每位 SUM 单只 jtl2 对照](CARRY55711_SUM_1JTL2/README.md)

@@ -94,3 +94,5 @@ B1～B3 的列末 CB 和前级 Carry CB 输出直接接到 T1_I_B1～B3。每条
 [325 JJ T100 回归与混合权重验证](CARRY55711_325JJ_T100_Functional/README.md)
 
 [325 JJ R7 时序对照 F1 和 F2](CARRY55711_325JJ_R7_Timing/README.md)
+
+[325 JJ F2 回归与 R7 长进位链](CARRY55711_325JJ_F2_Regression/README.md)

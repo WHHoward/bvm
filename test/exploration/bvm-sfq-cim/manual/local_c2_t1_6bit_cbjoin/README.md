@@ -60,3 +60,13 @@ B1～B3 的列末 CB 和前级 Carry CB 输出直接接到 T1_I_B1～B3。每条
 ## 55511 新增功能与 CLK 时序工况
 
 [Part A：19 组功能覆盖](CARRY55511_PartA/README.md) · [Part B：6 组 CLK 时序](CARRY55511_PartB/README.md)。各批次独立登记并分别归档 raw-only ZIP。
+
+## A2_W05_Y49 · B2→B3 进位延迟对照
+
+输入提交 `c1ca130fc2f2092100758f00d25c9e49eb4610a2`。三组均从 [A2_W05_Y49](CARRY55511_PartA/A2_W05_Y49/README.md) 的 55511 实际输入继承，目标 W=0001/0011/0111/1111，X=1111，理论 Y=49（110001）。B1→B5 的 sJTL 总数由工况名中的五位数字表示，新增 BJ1 相位从原 156 列之后依次追加。CARRY_MID_B3 对应末级 sJTL 输出。
+
+| 工况 | run ID 与本地文件 | 主要图页 | 归档核验 |
+|---|---|---|---|
+| [CARRY55611](CARRY55611/README.md) | [20261216_104752_SOOZNW](CARRY55611/results/20261216_104752_SOOZNW/) | [Local CB 前](CARRY55611/results/20261216_104752_SOOZNW/bvm_res.html) · [Carry CB 前](CARRY55611/results/20261216_104752_SOOZNW/t1_merge.html) · [T1 总输入](CARRY55611/results/20261216_104752_SOOZNW/t1_in.html) · [SUM](CARRY55611/results/20261216_104752_SOOZNW/res.html) | [SHA-256](CARRY55611/handoff/PACKAGE_QA.json) |
+| [CARRY55711](CARRY55711/README.md) | [20261216_104802_u6JjLM](CARRY55711/results/20261216_104802_u6JjLM/) | [Local CB 前](CARRY55711/results/20261216_104802_u6JjLM/bvm_res.html) · [Carry CB 前](CARRY55711/results/20261216_104802_u6JjLM/t1_merge.html) · [T1 总输入](CARRY55711/results/20261216_104802_u6JjLM/t1_in.html) · [SUM](CARRY55711/results/20261216_104802_u6JjLM/res.html) | [SHA-256](CARRY55711/handoff/PACKAGE_QA.json) |
+| [CARRY55811](CARRY55811/README.md) | [20261216_104813_crtwbG](CARRY55811/results/20261216_104813_crtwbG/) | [Local CB 前](CARRY55811/results/20261216_104813_crtwbG/bvm_res.html) · [Carry CB 前](CARRY55811/results/20261216_104813_crtwbG/t1_merge.html) · [T1 总输入](CARRY55811/results/20261216_104813_crtwbG/t1_in.html) · [SUM](CARRY55811/results/20261216_104813_crtwbG/res.html) | [SHA-256](CARRY55811/handoff/PACKAGE_QA.json) |

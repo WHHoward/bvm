@@ -5,3 +5,5 @@
 [调度表](read_schedule.csv) 分列数据窗和 SUM 窗。SUM 从本轮 CLK_RAW 到下一轮 CLK_RAW，末轮到 825 ps。均左闭右开。理论值仅作登记。
 
 [输入快照哈希](CASE_MANIFEST.json) · [探针](PROBE_MAP.csv)。手改 stimulus.inc 后同步调整调度表。用 `bash run.sh --html` 新运行，或用 `bash run.sh --html-only results/RUN` 只重画。
+
+[运行 20261216_170519_XT6K81](results/20261216_170519_XT6K81/) · [实际控制波形](results/20261216_170519_XT6K81/control.html) · [六位 SUM](results/20261216_170519_XT6K81/res.html) · [输入、哈希与机械记录](evidence/20261216_170519_XT6K81/run_qa.json) · [包校验](handoff/PACKAGE_QA.json)

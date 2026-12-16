@@ -76,3 +76,5 @@ B1～B3 的列末 CB 和前级 Carry CB 输出直接接到 T1_I_B1～B3。每条
 [55711 一次装载、五轮连续计算 R1–R4](CARRY55711_Continuous/README.md)
 
 [55711 连续计算 R1/R4：D100、D090、D080 六组时序对照](CARRY55711_Continuous_D/README.md)
+
+[55711 连续计算 R1/R4 D090 下 T150、T140、T130 六组时序对照](CARRY55711_Continuous_T/README.md)

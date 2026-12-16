@@ -75,3 +75,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [55711 一次装载、五轮连续计算 R1–R4](manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous/README.md)
 
 [55711 连续计算 R1/R4：D100、D090、D080 六组时序对照](manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous_D/README.md)
+
+[55711 连续计算 R1/R4 D090 下 T150、T140、T130 六组时序对照](manual/local_c2_t1_6bit_cbjoin/CARRY55711_Continuous_T/README.md)

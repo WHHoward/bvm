@@ -1,5 +1,7 @@
 # CIM 实验索引
 
+[325 JJ F2 计算单元阶段基准](baselines/CIM_325JJ_F2_V1/README.md) · [冻结网表](baselines/CIM_325JJ_F2_V1/deck.cir) · [11 组归档索引](baselines/CIM_325JJ_F2_V1/RUN_INDEX.csv)
+
 [BVM 阶段基准与冻结读取协议](BVM_STAGE_BASELINE.yaml) · [读取阶段总结](BVM_READING_CLOSEOUT.md) · [逐批资产与归档状态](ASSET_INDEX.md) · [逐运行定位表](BVM_READ_RUN_INDEX.csv)
 
 | 阶段 | 实验定义与记录 | Google Drive |

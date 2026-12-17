@@ -1,5 +1,7 @@
 # C2 J1221 Local 与六位 T1：双 CB 支路汇合
 
+[325 JJ F2 计算单元阶段基准](../../baselines/CIM_325JJ_F2_V1/README.md) · [冻结网表](../../baselines/CIM_325JJ_F2_V1/deck.cir) · [11 组归档索引](../../baselines/CIM_325JJ_F2_V1/RUN_INDEX.csv)
+
 B1～B3 的列末 CB 和前级 Carry CB 输出直接接到 T1_I_B1～B3。每条进位均保留一段 sJTL 后接一个 CB；三个共同输入节点各自只连接两个 CB 输出和一个 T1 输入引脚。B0 仍由 OUT_C0 直入，B4/B5 仅接前级进位。六条 CLK、T1 偏置、SUM 缓冲、B5 溢出链以及全部五组激励与前一批一致。按 15 ps 清零、65/115/165/215 ps 行写、265 ps 选行读、400 ps 六个时钟源同步触发、480 ps 停止。零权重组沿用仅 WL 正脉冲的行写槽位。
 
 取自 [V9 实际网表](../../../sfq_clock_two_read_v1/final_runs/V9_analysis/deck.cir) 的是 CB 输出汇接原则。本轮 Carry 支路的 sJTL 数沿用本项目上轮固定值。六份默认图沿用 [V9 绘图脚本](../../../sfq_clock_two_read_v1/final_runs/V9_analysis/run.sh) 的 stacked 组织。

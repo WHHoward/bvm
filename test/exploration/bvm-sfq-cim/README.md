@@ -1,5 +1,7 @@
 # BVM-SFQ CIM 实验入口
 
+[325 JJ F2 计算单元阶段基准](baselines/CIM_325JJ_F2_V1/README.md) · [冻结网表](baselines/CIM_325JJ_F2_V1/deck.cir) · [11 组归档索引](baselines/CIM_325JJ_F2_V1/RUN_INDEX.csv)
+
 后续 CIM Local/Core 使用用户选定的 C2 阶段基准。独立 BVM 读取研究的收尾记录与历史波形入口见下列文件。 [冻结源和读写协议](BVM_STAGE_BASELINE.yaml) · [阶段收尾和架构路线](BVM_READING_CLOSEOUT.md) · [实验资产索引](ASSET_INDEX.md)
 
 初始与对照实验、后续阶段和 Drive 归档见 [实验索引](EXPERIMENT_INDEX.md)。本入口执行 E2 单列与 E3 独立驱动阵列的单轮及连续多轮读取。

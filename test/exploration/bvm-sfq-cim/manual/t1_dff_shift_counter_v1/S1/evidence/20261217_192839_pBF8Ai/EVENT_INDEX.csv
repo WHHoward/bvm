@@ -1,0 +1,10 @@
+event,start_ps,end_ps_exclusive,operation,role,count_segment,frame,bit_B2_to_B0,expected_T1_before,expected_T1_after,expected_DFF_before,expected_DFF_after,expected_C_B0,expected_C_B1,expected_C_B2,expected_Q_or_serial
+1,200,400,COUNT,count,1,,,000,001,000,000,0,0,0,
+2,400,600,READ,intermediate,,,,001,000,000,001,0,0,0,
+3,600,800,SHIFT,intermediate,,,,000,010,001,000,0,0,0,0
+4,800,1000,READ,result,,1,2,010,000,000,010,0,0,0,
+5,1000,1200,SHIFT,result,,1,2,000,100,010,000,0,0,0,0
+6,1200,1400,READ,result,,1,1,100,000,000,100,0,0,0,
+7,1400,1600,SHIFT,result,,1,1,000,000,100,000,0,0,0,1
+8,1600,1800,READ,result,,1,0,000,000,000,000,0,0,0,
+9,1800,2010,SHIFT,result,,1,0,000,000,000,000,0,0,0,0

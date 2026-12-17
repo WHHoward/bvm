@@ -99,3 +99,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [325 JJ F2 回归与 R7 长进位链](manual/local_c2_t1_6bit_cbjoin/CARRY55711_325JJ_F2_Regression/README.md)
 
 [325 JJ F2 历史回归 R2、M2、R5、R6](manual/local_c2_t1_6bit_cbjoin/CARRY55711_325JJ_F2_Final_Regression/README.md)
+
+[E5 标准 DFF 与三位 T1 移位计数器 V1 · D0、S0～S4](manual/t1_dff_shift_counter_v1/README.md)

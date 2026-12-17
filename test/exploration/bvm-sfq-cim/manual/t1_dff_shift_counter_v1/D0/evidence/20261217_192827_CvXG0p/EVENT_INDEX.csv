@@ -1,0 +1,8 @@
+event,start_ps,end_ps_exclusive,operation,role,count_segment,frame,bit_B2_to_B0,expected_T1_before,expected_T1_after,expected_DFF_before,expected_DFF_after,expected_C_B0,expected_C_B1,expected_C_B2,expected_Q_or_serial
+1,200,400,CLK,read,,,,,,0,0,,,,0
+2,400,800,DATA,store,,,,,,0,1,,,,
+3,800,1000,CLK,read,,,,,,1,0,,,,1
+4,1000,1200,CLK,read,,,,,,0,0,,,,0
+5,1200,1400,DATA,store,,,,,,0,1,,,,
+6,1400,1600,CLK,read,,,,,,1,0,,,,1
+7,1600,1810,CLK,read,,,,,,0,0,,,,0

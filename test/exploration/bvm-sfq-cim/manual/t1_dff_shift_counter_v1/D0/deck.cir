@@ -1,0 +1,25 @@
+* D0 ordinary DFF
+.include sources_work/00_jjmit.cir
+.include sources_work/06_dcsfq2.cir
+.include sources_work/07_jtl2.cir
+.include sources_work/DFF.cir
+.include stimulus.inc
+R_DATA RAW_DATA IN_DATA 2
+XDC_DATA IN_DATA LINK_DATA dcsfq2
+XJTL_DATA LINK_DATA DATA_PIN jtl2
+R_CLK RAW_CLK IN_CLK 2
+XDC_CLK IN_CLK LINK_CLK dcsfq2
+XJTL_CLK LINK_CLK CLK_PIN jtl2
+XD0 DATA_PIN CLK_PIN Q THmitll_DFF
+XQ Q Q_LOAD jtl2
+RQ Q_LOAD 0 12
+.tran 0.01p 1810p
+.print V(RAW_DATA)
+.print V(DATA_PIN)
+.print V(RAW_CLK)
+.print V(CLK_PIN)
+.print I(L3|XD0)
+.print I(L2|XD0)
+.print V(Q)
+.print V(Q_LOAD)
+.end

@@ -1,0 +1,356 @@
+{
+  "kind": "planned_math_reference_only",
+  "base_commit": "9cf5d236126b468c4c76c48321794ede9de1f3b7",
+  "created_date_Asia_Shanghai": "2026-12-18",
+  "normal_source_interval_ps": 200,
+  "long_carry_to_next_READ_interval_ps": 400,
+  "final_tail_ps": 210,
+  "planned_transient_step_ps": 0.01,
+  "simulation_executed": false,
+  "timing_is_a_starting_schedule_not_a_verified_margin": true,
+  "cases": [
+    {
+      "case": "N0",
+      "width": 10,
+      "events": 20,
+      "stop_ps": 4210,
+      "source_times_ps": {
+        "COUNT": [],
+        "READ": [
+          200,
+          600,
+          1000,
+          1400,
+          1800,
+          2200,
+          2600,
+          3000,
+          3400,
+          3800
+        ],
+        "SHIFT": [
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000
+        ]
+      },
+      "expected_serial_frames_B9_to_B0": {
+        "1": "0000000000"
+      },
+      "expected_total_carry_B0_to_B9": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_final_T1": "0000000000",
+      "expected_final_DFF": "0000000000",
+      "event_file": "reference_events/N0/EVENT_INDEX.csv"
+    },
+    {
+      "case": "N1",
+      "width": 10,
+      "events": 21,
+      "stop_ps": 4410,
+      "source_times_ps": {
+        "COUNT": [
+          200
+        ],
+        "READ": [
+          400,
+          800,
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000
+        ],
+        "SHIFT": [
+          600,
+          1000,
+          1400,
+          1800,
+          2200,
+          2600,
+          3000,
+          3400,
+          3800,
+          4200
+        ]
+      },
+      "expected_serial_frames_B9_to_B0": {
+        "1": "0000000001"
+      },
+      "expected_total_carry_B0_to_B9": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_final_T1": "0000000000",
+      "expected_final_DFF": "0000000000",
+      "event_file": "reference_events/N1/EVENT_INDEX.csv"
+    },
+    {
+      "case": "N2",
+      "width": 10,
+      "events": 46,
+      "stop_ps": 9610,
+      "source_times_ps": {
+        "COUNT": [
+          200,
+          800,
+          1400,
+          2000,
+          2600,
+          3200,
+          3800,
+          4400,
+          5000,
+          5200
+        ],
+        "READ": [
+          400,
+          1000,
+          1600,
+          2200,
+          2800,
+          3400,
+          4000,
+          4600,
+          5600,
+          6000,
+          6400,
+          6800,
+          7200,
+          7600,
+          8000,
+          8400,
+          8800,
+          9200
+        ],
+        "SHIFT": [
+          600,
+          1200,
+          1800,
+          2400,
+          3000,
+          3600,
+          4200,
+          4800,
+          5800,
+          6200,
+          6600,
+          7000,
+          7400,
+          7800,
+          8200,
+          8600,
+          9000,
+          9400
+        ]
+      },
+      "expected_serial_frames_B9_to_B0": {
+        "1": "1000000000"
+      },
+      "expected_total_carry_B0_to_B9": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "expected_final_T1": "0000000000",
+      "expected_final_DFF": "0000000000",
+      "event_file": "reference_events/N2/EVENT_INDEX.csv"
+    },
+    {
+      "case": "N3",
+      "width": 10,
+      "events": 49,
+      "stop_ps": 10210,
+      "source_times_ps": {
+        "COUNT": [
+          200,
+          800,
+          1400,
+          2000,
+          2600,
+          3200,
+          3800,
+          4400,
+          5000,
+          5600,
+          5800
+        ],
+        "READ": [
+          400,
+          1000,
+          1600,
+          2200,
+          2800,
+          3400,
+          4000,
+          4600,
+          5200,
+          6200,
+          6600,
+          7000,
+          7400,
+          7800,
+          8200,
+          8600,
+          9000,
+          9400,
+          9800
+        ],
+        "SHIFT": [
+          600,
+          1200,
+          1800,
+          2400,
+          3000,
+          3600,
+          4200,
+          4800,
+          5400,
+          6400,
+          6800,
+          7200,
+          7600,
+          8000,
+          8400,
+          8800,
+          9200,
+          9600,
+          10000
+        ]
+      },
+      "expected_serial_frames_B9_to_B0": {
+        "1": "0000000000"
+      },
+      "expected_total_carry_B0_to_B9": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected_final_T1": "0000000000",
+      "expected_final_DFF": "0000000000",
+      "event_file": "reference_events/N3/EVENT_INDEX.csv"
+    },
+    {
+      "case": "N4",
+      "width": 10,
+      "events": 47,
+      "stop_ps": 9610,
+      "source_times_ps": {
+        "COUNT": [
+          200,
+          400,
+          600,
+          800,
+          1000,
+          5200,
+          5400
+        ],
+        "READ": [
+          1200,
+          1600,
+          2000,
+          2400,
+          2800,
+          3200,
+          3600,
+          4000,
+          4400,
+          4800,
+          5600,
+          6000,
+          6400,
+          6800,
+          7200,
+          7600,
+          8000,
+          8400,
+          8800,
+          9200
+        ],
+        "SHIFT": [
+          1400,
+          1800,
+          2200,
+          2600,
+          3000,
+          3400,
+          3800,
+          4200,
+          4600,
+          5000,
+          5800,
+          6200,
+          6600,
+          7000,
+          7400,
+          7800,
+          8200,
+          8600,
+          9000,
+          9400
+        ]
+      },
+      "expected_serial_frames_B9_to_B0": {
+        "1": "0000000101",
+        "2": "0000000010"
+      },
+      "expected_total_carry_B0_to_B9": [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_final_T1": "0000000000",
+      "expected_final_DFF": "0000000000",
+      "event_file": "reference_events/N4/EVENT_INDEX.csv"
+    }
+  ]
+}

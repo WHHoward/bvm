@@ -36,14 +36,22 @@ def main():
   parser.add_argument("-j", "--jump", help="plot in phase jump units: 0.5pi, pi, 2pi", default="rad")
 
   # Read arguments from the command line
+  parser.add_argument("--source-events", help="Stacked CSV: source event table, shared ps axis and mV/µA display")
   args = parser.parse_args()
+  if args.source_events and (args.type != "stacked" or not args.subset):
+    parser.error("--source-events requires -t stacked and -s")
 
   # List of possible output formats
   outformats = [".png", ".jpeg", ".webp", ".svg", ".eps", ".pdf"]
 
   # How to handle column seperation. CSV uses comma, DAT uses space.
   if (os.path.splitext(args.input)[1].lower() == ".csv"):
-    df = pd.read_csv(args.input, sep=',')
+    if args.source_events:
+      df = pd.read_csv(args.input, usecols=["time", *args.subset], float_precision="round_trip")
+      if df.columns[0] != "time":
+        parser.error("Expected time in first column")
+    else:
+      df = pd.read_csv(args.input, sep=',')
   elif (os.path.splitext(args.input)[1].lower() == ".dat"):
     df = pd.read_csv(args.input, delim_whitespace=True)
   else:
@@ -88,7 +96,7 @@ def main():
   # Update the layout based on the settings
   fig.update_layout(
     title=title,
-    title_font_size=30,
+    title_font_size=17 if args.source_events else 30,
     template=template
   )
 
@@ -113,7 +121,7 @@ def main():
   if(args.output == None and args.html == None):
     fig.show(config=config)
   elif(args.html != None and args.output == None):
-    fig.write_html(args.html)
+    fig.write_html(args.html, config=config if args.source_events else None)
   elif(args.html == None and os.path.splitext(args.output)[1] in outformats):
     w, h = args.dimensions.split("x")
     fig.write_image(args.output, width=w, height=h)
@@ -227,14 +235,50 @@ def square_layout(df, args):
   return fig
 
 # Return a stack of plots
+def mark_source_events(fig, path):
+  import csv
+  colors = {"COUNT": "#ffca62", "READ": "#59ccff", "SHIFT": "#e596ff"}
+  shapes = []
+  with open(path, newline="") as src:
+    for event in csv.DictReader(src):
+      op = event["operation"]
+      x = int(event["start_ps"])
+      role = event["role"]
+      if role == "result":
+        slot = f"F{event['frame']} b{event['bit_B9_to_B0']}"
+      else:
+        slot = {"long_carry_test": "carry test", "arithmetic_overflow_test": "overflow test",
+                "count_frame_1": "load F1", "count_frame_2": "load F2"}.get(role, role)
+      shapes.append(dict(type="line", xref="x", yref="paper", x0=x, x1=x, y0=0, y1=1,
+                         line=dict(color=colors[op], width=1, dash="dot"), opacity=0.45))
+      fig.add_annotation(xref="x", yref="paper", x=x, y=1, yshift=22, yanchor="bottom",
+                         showarrow=False, textangle=-90, font=dict(size=11, color=colors[op]),
+                         text=f"{op} · {slot}", hovertext=f"Source trigger {x} ps")
+  fig.update_layout(shapes=shapes, margin=dict(t=220), title_font_size=17,
+                    title=dict(y=0.99, yanchor="top", font=dict(size=17)), showlegend=False)
+
+
 def stacked_layout(df, args):
   plots = df.columns[1:].tolist() if args.subset == None else args.subset
+  events = getattr(args, "source_events", None)
   fig = make_subplots(
+    shared_xaxes=bool(events),
     rows=len(plots), 
     cols=1,
     subplot_titles=plots,
     vertical_spacing=0.2/math.ceil(len(plots)/2),
-    x_title= 'Time (seconds)')
+    x_title='Time (ps)' if events else 'Time (seconds)')
+  if events:
+    x = df["time"].to_numpy() * 1e12
+    for row, name in enumerate(plots, 1):
+      factor, unit = {"I": (1e6, "µA"), "V": (1e3, "mV")}[name[0]]
+      fig.add_trace(go.Scattergl(x=x, y=df[name].to_numpy() * factor, name=name,
+                    mode="lines", hovertemplate="%{x:.4f} ps · %{y:.6g} " + unit + "<extra></extra>"),
+                    row=row, col=1)
+      fig.update_yaxes(title_text=unit, row=row, col=1)
+    fig.update_layout(height=max(650, 160 * len(plots) + 240))
+    mark_source_events(fig, events)
+    return fig
   # Add the traces
   for i in range(0, len(plots)):
     fig.add_trace(go.Scatter(

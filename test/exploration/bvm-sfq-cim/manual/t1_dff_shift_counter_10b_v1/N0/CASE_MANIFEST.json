@@ -1,0 +1,72 @@
+{
+  "case": "N0",
+  "source_commit": "9cf5d236126b468c4c76c48321794ede9de1f3b7",
+  "source_case": "test/exploration/bvm-sfq-cim/manual/t1_dff_shift_counter_v1/S4",
+  "plan": {
+    "case": "N0",
+    "width": 10,
+    "events": 20,
+    "stop_ps": 4210,
+    "source_times_ps": {
+      "COUNT": [],
+      "READ": [
+        200,
+        600,
+        1000,
+        1400,
+        1800,
+        2200,
+        2600,
+        3000,
+        3400,
+        3800
+      ],
+      "SHIFT": [
+        400,
+        800,
+        1200,
+        1600,
+        2000,
+        2400,
+        2800,
+        3200,
+        3600,
+        4000
+      ]
+    },
+    "expected_serial_frames_B9_to_B0": {
+      "1": "0000000000"
+    },
+    "expected_total_carry_B0_to_B9": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "expected_final_T1": "0000000000",
+    "expected_final_DFF": "0000000000",
+    "event_file": "reference_events/N0/EVENT_INDEX.csv"
+  },
+  "physical_review": "PENDING",
+  "input_sha256": {
+    "CASE_PLAN.json": "daa25e0527702955f3c8a6effd9fb9b3d7c4e9b6b4c1b79519f78fd8fc6c8809",
+    "EVENT_INDEX.csv": "993c03232f56c089262fb31ffb24208b16eacde81d9801e5258982ce31449dfc",
+    "PLOT_GROUPS.json": "9a21a4769ab20fab918c5ffbfc9aa4fdeed2c7ff457488d735ae1d8b995e64ff",
+    "PROBE_MAP.csv": "e9b4367104b6191f2129be12ef20915b4ffc952ca3d2745738faeb5822aac9ad",
+    "deck.cir": "deefdfe1a186fb812050584bdc476f1bc6634ef7c5c6ce2723d58340a8102aa0",
+    "sources_work/00_jjmit.cir": "19862d1fd1f1f44dfa1523848d7d3b5e2594a6c5da8fdd80144b449e5312a336",
+    "sources_work/03_sJTL_0923.cir": "3cbc6889f9b4cd6b7764efa4a591f9d4dcdb0b2b86ded1f265dadabda1040688",
+    "sources_work/04_CB_0928.cir": "70a6af05acccb7c354799d5b1b7542c86c677970681473f559bbf0f7e4d6d370",
+    "sources_work/06_dcsfq2.cir": "76e9866ef32a73ac8bda2a4698ba1d39dc8e1c83312da168ba0aab8eee5fc280",
+    "sources_work/07_jtl2.cir": "9ec481453c5aa519dec18c07efc2c377b11f3ca0345c6e7971bd6806036455aa",
+    "sources_work/08_t1_cell_tunable.cir": "da7f1c5065081caccbd6cbd698630a9cf94019840e39e3beb0839b99e5e7bcdb",
+    "sources_work/DFF.cir": "e63473b890b67bd968ee9891518e7b4f9b52560cb49e20fa18fa50f03b6bc6f0",
+    "stimulus.inc": "67e837e53325351168dc1f97ef22ab6b550397d13283afa05650b99692221791"
+  }
+}

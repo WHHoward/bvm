@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "width": 10,
+  "style": {
+    "plotter": "scripts/josim-plot2.py",
+    "type": "stacked",
+    "color": "dark",
+    "one_signal_per_subplot": true
+  },
+  "plot_groups": [
+    {
+      "filename": "res.html",
+      "title": "10-bit result overview; B0/B9 states are representative",
+      "scope": "overview",
+      "signals": [
+        "V(RAW_COUNT)",
+        "V(READ_B0)",
+        "V(SHIFT_D0)",
+        "V(SERIAL_OUT)",
+        "V(SERIAL_LOAD)",
+        "V(ARITH_OVF)",
+        "V(OVF_OUT)",
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B9)"
+      ]
+    },
+    {
+      "filename": "res_control_low.html",
+      "title": "control: B0 to B4",
+      "scope": "detail",
+      "signals": [
+        "V(RAW_COUNT)",
+        "V(READ_B0)",
+        "V(SHIFT_D0)",
+        "V(READ_B1)",
+        "V(SHIFT_D1)",
+        "V(READ_B2)",
+        "V(SHIFT_D2)",
+        "V(READ_B3)",
+        "V(SHIFT_D3)",
+        "V(READ_B4)",
+        "V(SHIFT_D4)"
+      ]
+    },
+    {
+      "filename": "res_control_high.html",
+      "title": "control: B5 to B9",
+      "scope": "detail",
+      "signals": [
+        "V(READ_B5)",
+        "V(SHIFT_D5)",
+        "V(READ_B6)",
+        "V(SHIFT_D6)",
+        "V(READ_B7)",
+        "V(SHIFT_D7)",
+        "V(READ_B8)",
+        "V(SHIFT_D8)",
+        "V(READ_B9)",
+        "V(SHIFT_D9)"
+      ]
+    },
+    {
+      "filename": "res_state_low.html",
+      "title": "state: B0 to B4",
+      "scope": "detail",
+      "signals": [
+        "I(L9|XT1_B0)",
+        "I(L3|XD0)",
+        "I(L9|XT1_B1)",
+        "I(L3|XD1)",
+        "I(L9|XT1_B2)",
+        "I(L3|XD2)",
+        "I(L9|XT1_B3)",
+        "I(L3|XD3)",
+        "I(L9|XT1_B4)",
+        "I(L3|XD4)"
+      ]
+    },
+    {
+      "filename": "res_state_high.html",
+      "title": "state: B5 to B9",
+      "scope": "detail",
+      "signals": [
+        "I(L9|XT1_B5)",
+        "I(L3|XD5)",
+        "I(L9|XT1_B6)",
+        "I(L3|XD6)",
+        "I(L9|XT1_B7)",
+        "I(L3|XD7)",
+        "I(L9|XT1_B8)",
+        "I(L3|XD8)",
+        "I(L9|XT1_B9)",
+        "I(L3|XD9)"
+      ]
+    },
+    {
+      "filename": "res_count_low.html",
+      "title": "count: B0 to B4",
+      "scope": "detail",
+      "signals": [
+        "V(T1_I_B0)",
+        "V(C_B0)",
+        "V(T1_I_B1)",
+        "V(C_B1)",
+        "V(T1_I_B2)",
+        "V(C_B2)",
+        "V(T1_I_B3)",
+        "V(C_B3)",
+        "V(T1_I_B4)",
+        "V(C_B4)"
+      ]
+    },
+    {
+      "filename": "res_count_high.html",
+      "title": "count: B5 to B9",
+      "scope": "detail",
+      "signals": [
+        "V(T1_I_B5)",
+        "V(C_B5)",
+        "V(T1_I_B6)",
+        "V(C_B6)",
+        "V(T1_I_B7)",
+        "V(C_B7)",
+        "V(T1_I_B8)",
+        "V(C_B8)",
+        "V(T1_I_B9)",
+        "V(ARITH_OVF)"
+      ]
+    },
+    {
+      "filename": "res_shift_low.html",
+      "title": "shift: B0 to B4",
+      "scope": "detail",
+      "signals": [
+        "V(A_D0)",
+        "V(Q_D0)",
+        "V(A_D1)",
+        "V(Q_D1)",
+        "V(A_D2)",
+        "V(Q_D2)",
+        "V(A_D3)",
+        "V(Q_D3)",
+        "V(A_D4)",
+        "V(Q_D4)"
+      ]
+    },
+    {
+      "filename": "res_shift_high.html",
+      "title": "shift: B5 to B9",
+      "scope": "detail",
+      "signals": [
+        "V(A_D5)",
+        "V(Q_D5)",
+        "V(A_D6)",
+        "V(Q_D6)",
+        "V(A_D7)",
+        "V(Q_D7)",
+        "V(A_D8)",
+        "V(Q_D8)",
+        "V(A_D9)",
+        "V(SERIAL_OUT)"
+      ]
+    }
+  ],
+  "notes": [
+    "Titles and event marks must identify source trigger times, not pin arrivals.",
+    "Overview READ_B0 and SHIFT_D0 are representative controls; verify other pins in control pages.",
+    "SERIAL_LOAD and OVF_OUT are overview-only probes; the eight detail pages cover the other81 plotting probes.",
+    "Display all original samples by default; raw.csv must remain unchanged."
+  ]
+}

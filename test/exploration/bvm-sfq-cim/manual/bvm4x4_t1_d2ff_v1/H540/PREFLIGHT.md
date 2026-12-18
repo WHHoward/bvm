@@ -1,0 +1,3 @@
+This experiment is governed by docs/EXPERIMENT_CONTRACT.md.
+
+experiment_risk_level: NORMAL. Base bf3f9f5dee2c350efec77e0be25811fe6f19b57f. One H540 transient from P32 20261218_145017_XCCYS9. Same deck, sources, shared controls and probe order. Only BL/SE waveform changes. See CASE_MANIFEST.json, WRITE_INDEX.csv, EVENT_INDEX.csv and PROBE_MAP.csv. 0.01 ps to 3800 ps, full native grid. Verify PWL, hashes, exit, finite data and monotonic times. Source current error bound 1e-12 A. State plots retain both ends of each change and check bit-exact CSV round trip. OUT uses every sample in [3540,3660) ps. Preserve results/<ID>/raw.csv and logs. No tuning or automatic SFQ decisions. physical_review=PENDING.

@@ -1,0 +1,172 @@
+{
+  "case": "D60",
+  "revision": "R3",
+  "base": "bf3f9f5dee2c350efec77e0be25811fe6f19b57f",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 3800,
+  "weight_check_ps": [
+    350,
+    390
+  ],
+  "expected": {
+    "name": "D60",
+    "weights": [
+      15,
+      15,
+      15,
+      15
+    ],
+    "inputs": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "weight_rowcodes_C0_to_C3": [
+      "1111",
+      "1111",
+      "1111",
+      "1111"
+    ],
+    "plane_sums_MSB_first": [
+      0,
+      0,
+      0,
+      60
+    ],
+    "accumulated": [
+      0,
+      0,
+      0,
+      60
+    ],
+    "after_SHIFT": [
+      0,
+      0,
+      0
+    ],
+    "result": 60,
+    "output_bits": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "OVF_OUT": 0,
+    "SHIFT_SPILL": 0
+  },
+  "expected_B9_to_B0": "0000111100",
+  "local": [
+    1,
+    2,
+    2,
+    1
+  ],
+  "carry_sjtl_B1_to_B9": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "controls": {
+    "READ_T1": {
+      "source": "V_READ_SHARED",
+      "common_node": "CTRL_READ_RAW",
+      "receiver_count": 10,
+      "leaf_path": "2ohm -> dcsfq2 -> jtl2 -> READ_Bi",
+      "pulse_peak_mV": 1.2,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        2,
+        1
+      ]
+    },
+    "SHIFT": {
+      "source": "V_SHIFT_SHARED",
+      "common_node": "CTRL_SHIFT_RAW",
+      "receiver_count": 10,
+      "leaf_path": "jtl2 -> SHIFT_D2_Bi",
+      "pulse_peak_mV": 1.033916924,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        1,
+        1
+      ]
+    },
+    "DONE": {
+      "source": "V_DONE_SHARED",
+      "common_node": "CTRL_DONE_RAW",
+      "receiver_count": 10,
+      "leaf_path": "jtl2 -> DONE_D2_Bi",
+      "pulse_peak_mV": 1.033916924,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        1,
+        1
+      ]
+    },
+    "SAMPLE": {
+      "source": "V_SAMPLE_SHARED",
+      "common_node": "CTRL_SAMPLE_RAW",
+      "receiver_count": 10,
+      "leaf_path": "2ohm -> dcsfq2 -> jtl2 -> SAMPLE_RESULT_Bi",
+      "pulse_peak_mV": 1.2,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  "counts": {
+    "BVM": 16,
+    "BQ": 16,
+    "sJTL": 47,
+    "CB": 34,
+    "T1": 10,
+    "jtl2": 82,
+    "D2FF_FIG11_PROTO": 10,
+    "THmitll_DFF": 10,
+    "dcsfq2": 20
+  },
+  "jj_per_instance": {
+    "D2FF_FIG11_PROTO": 10,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "THmitll_DFF": 7,
+    "BVM": 5,
+    "sJTL": 1,
+    "T1": 11,
+    "CB": 2,
+    "BQ": 3
+  },
+  "JJ": 747,
+  "D2FF_caller_parameters": [
+    ".param L_OUT_ASSUMED=1.97p",
+    ".param L_INNER_ASSUMED=0.1p",
+    ".param R250_ASSUMED=2.7439617672",
+    ".param R259_ASSUMED=2.6486117444",
+    ".param IB_SIDE=161u",
+    ".param IB_CENTER=296u"
+  ],
+  "signals": 180,
+  "columns": 181,
+  "input_sha256": {
+    "stimulus.inc": "0601aef465154c8984a773414529abae1512eff1ac772ecc4507e57175c4b5aa",
+    "deck.cir": "873edd170cd5ee17e6602968d8c0b2ad69ce42ea3e89de057ca1b91dc5b90caa",
+    "PLOT_GROUPS.json": "4594bd7f11226b9dae931974f20c8b2d89a926f9e7780a4cd0acac00d0f4f912",
+    "WRITE_INDEX.csv": "f9791a26b1b8ded0aef03142d5ed059c37b7fa0d81bc685aa68a2dcecbc64a31",
+    "SOURCE_MANIFEST.json": "4d2df94a06ad6a4fbeba6e8be1d36e0d2926f327834e46e0b269111509419561",
+    "EVENT_INDEX.csv": "ab0688578163a5d10efd4a40b286b69caf86c2732f8ef8d36753bc181767c7ea",
+    "PROBE_MAP.csv": "52a8a5bc4994fb13f423de6126ff553225d0f1dbf24940bca617bf01fd97eceb",
+    "run.sh": "f71bda14bbb238e41488b8d23af6ecbf0ef2e83e9251845b0afc3e2d8df79237"
+  },
+  "parent_run_id": "20261218_145017_XCCYS9",
+  "parent_inputs_commit": "e935c6ce156d881ca4eea377a5a489b67db6d0c3"
+}

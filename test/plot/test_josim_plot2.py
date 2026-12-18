@@ -12,6 +12,7 @@ import math
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -50,6 +51,23 @@ def _make_df() -> pd.DataFrame:
 
 
 class ClassicStackedTests(unittest.TestCase):
+    def test_ps_window_filters_samples_and_fractional_events_before_export(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / "raw.csv"
+            raw.write_text("time,V(Q)\n0,0\n1e-10,0.001\n2e-10,0.002\n3e-10,0.003\n")
+            events = Path(tmp) / "events.csv"
+            events.write_text("operation,start_ps,role\nCOUNT,0,test\nCOUNT,100,test\n"
+                              "COUNT,200.25,test\nCOUNT,300,test\n")
+            argv = [str(SCRIPT), str(raw), "-t", "stacked", "-s", "V(Q)",
+                    "--source-events", str(events), "--time-start-ps", "100",
+                    "--time-end-ps", "300", "-x", str(Path(tmp) / "res.html")]
+            with patch("sys.argv", argv), patch.object(PLOT2.go.Figure, "write_html", autospec=True) as export:
+                PLOT2.main()
+                fig = export.call_args.args[0]
+        np.testing.assert_allclose(fig.data[0].x, [100, 200])
+        np.testing.assert_allclose(fig.data[0].y, [1, 2])
+        self.assertEqual([s.x0 for s in fig.layout.shapes], [100, 200.25])
+
     def test_source_events_preserve_classic_traces_and_labels(self):
         df = pd.DataFrame({"time": [0, 2e-12], "V(Q)": [0, .001], "I(L3)": [0, 3e-6]})
         args = _Args("rad")

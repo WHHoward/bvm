@@ -103,3 +103,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [E5 标准 DFF 与三位 T1 移位计数器 V1 · D0、S0～S4](manual/t1_dff_shift_counter_v1/README.md)
 
 [E5 十位 T1 + 普通 DFF 移位计数器 · N0～N4](manual/t1_dff_shift_counter_10b_v1/README.md)
+
+[E5 十位 T1 四路固定输入、竞争校准和连续位平面](manual/t1_dff_fixed4_input_v1/README.md)

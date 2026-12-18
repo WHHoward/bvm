@@ -2,6 +2,25 @@
 
 首例为 [P32](P32/README.md)。[实际网表](P32/deck.cir) · [激励](P32/stimulus.inc) · [原型及冻结源](P32/sources_work/) · [输入配置](P32/CASE_MANIFEST.json) · [来源清单](P32/SOURCE_MANIFEST.json) · [运行索引](RUN_INDEX.csv) · [窗口图索引](HTML_INDEX.csv)
 
+## 全程状态图 · M207 和 H540 短时序对照
+
+[M207 原时序](M207_BASE/README.md) · [H540 短时序](H540_T200/README.md) · [M207 短时序](M207_T200/README.md) · [本批输入哈希](T200_INPUTS.csv) · [每页采样和哈希](STATE_PLOT_INDEX.csv) · [离线包](HTML_PACKAGES.csv)
+
+参考提交 `29f877e8d1f8d101194fdb7164e4bb4fc3314348`，本批求解输入提交 `07137c102f81abf2b910f4506a89cdc93d18ff67`。三组网表仅 .tran 终点有别，保留 747 JJ、J1221、557111111、四个共源控制、原接收支路和终端。初态检查 [350,390) ps，按源触发时刻列示。
+
+| 操作 | M207_BASE（ps） | 两组 T200（ps） |
+|---|---|---|
+| PLANE_COUNT | 400、1200、2000、2800 | 400、800、1200、1600 |
+| READ_T1 | 800、1600、2400、3200 | 600、1000、1400、1800 |
+| SHIFT | 1000、1800、2600 | 700、1100、1500 |
+| DONE / SAMPLE | 3400 / 3600 | 1900 / 2000 |
+| 终点 | 3800 | 2100 |
+| 检查窗（下次源触发或终点为 t） | [t−60,t−10) | [t−40,t−10) |
+
+T200 表示计数到 READ 的 200 ps，计数槽起点相隔 400 ps。每例 13 个操作标记，四次 READ、三次 SHIFT、一次 DONE 和一次 SAMPLE 共对应 90 次理论控制接收。实际引脚波形留在 raw.csv。事件表中的实测判读字段留空，physical_review=PENDING。
+
+本批先将 run_full_state.sh 的末尾调用修复为 `solve_snapshot "$@"`，用替身程序检查两种参数分支后冻结。M207_BASE 调用 `bash run.sh`，另外两例调用 `bash run.sh --html`。各例从当前工作输入创建独立快照，历史 H540 的未知退出码保持原记录。重画只读运行快照，详见各例命令。短时序图的状态窗 [0,2100) ps，OUT 窗 [1940,2060) ps，每组的四张图和 plotly.min.js 一起打包。原始 ZIP 仅含 raw.csv，Drive 路径为 BVM_Backages/BVM_SFQ_CIM/E5_Accumulation/BVM4x4_T1_D2FF_v1。
+
 ## 全一权重对照
 
 [D60](D60/README.md) · [H540](H540/README.md) · [逐页数据量、路径与校验值](STATE_PLOT_INDEX.csv) · [本地离线包](HTML_PACKAGES.csv)

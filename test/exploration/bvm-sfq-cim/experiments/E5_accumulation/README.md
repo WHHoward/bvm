@@ -9,3 +9,5 @@
 [R3 真实 4×4 阵列与十位 T1 / D²FF 首例 P32](../../manual/bvm4x4_t1_d2ff_v1/P32/README.md)
 
 [R3 全一权重 D60 与 H540 · 全程状态图](../../manual/bvm4x4_t1_d2ff_v1/README.md)
+
+[R3 混合输入 M207 与 H540 短时序对照](../../manual/bvm4x4_t1_d2ff_v1/README.md)

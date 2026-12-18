@@ -11,3 +11,5 @@
 [R3 全一权重 D60 与 H540 · 全程状态图](../../manual/bvm4x4_t1_d2ff_v1/README.md)
 
 [R3 混合输入 M207 与 H540 短时序对照](../../manual/bvm4x4_t1_d2ff_v1/README.md)
+
+[R3 M900_T200 · 全一权重和四个全选位平面](../../manual/bvm4x4_t1_d2ff_v1/M900_T200/README.md)

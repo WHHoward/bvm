@@ -2,6 +2,10 @@
 
 首例为 [P32](P32/README.md)。[实际网表](P32/deck.cir) · [激励](P32/stimulus.inc) · [原型及冻结源](P32/sources_work/) · [输入配置](P32/CASE_MANIFEST.json) · [来源清单](P32/SOURCE_MANIFEST.json) · [运行索引](RUN_INDEX.csv) · [窗口图索引](HTML_INDEX.csv)
 
+## M900_T200 · 最大无符号点积输入
+
+[运行、原始数据及全程图](M900_T200/README.md) · [13 个理论检查点](M900_T200/EVENT_INDEX.csv) · [逐页记录](STATE_PLOT_INDEX.csv) · [离线包校验](HTML_PACKAGES.csv)
+
 ## 全程状态图 · M207 和 H540 短时序对照
 
 [M207 原时序](M207_BASE/README.md) · [H540 短时序](H540_T200/README.md) · [M207 短时序](M207_T200/README.md) · [本批输入哈希](T200_INPUTS.csv) · [每页采样和哈希](STATE_PLOT_INDEX.csv) · [离线包](HTML_PACKAGES.csv)

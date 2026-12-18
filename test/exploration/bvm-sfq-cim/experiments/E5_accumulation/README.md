@@ -15,3 +15,5 @@
 [R3 M900_T200 · 全一权重和四个全选位平面](../../manual/bvm4x4_t1_d2ff_v1/M900_T200/README.md)
 
 [R3 连续两笔 · SEQ900_540_T200](../../manual/bvm4x4_t1_d2ff_v1/SEQ900_540_T200/README.md)
+
+[R3 连续两笔 · SEQ900_0_T200](../../manual/bvm4x4_t1_d2ff_v1/SEQ900_0_T200/README.md)

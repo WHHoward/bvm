@@ -107,3 +107,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [E5 十位 T1 四路固定输入、竞争校准和连续位平面](manual/t1_dff_fixed4_input_v1/README.md)
 
 [R3 真实 4×4 阵列与十位 T1 / D²FF 首例 P32](manual/bvm4x4_t1_d2ff_v1/P32/README.md)
+
+[R3 全一权重 D60 与 H540 · 全程状态图](manual/bvm4x4_t1_d2ff_v1/README.md)

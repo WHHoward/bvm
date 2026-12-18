@@ -1,6 +1,14 @@
-# R3 · 4×4 C2 BVM、十位 T1 与 D²FF 首例集成
+# R3 · 4×4 C2 BVM、十位 T1 与 D²FF 集成
 
-本批仅运行 [P32](P32/README.md)。[实际网表](P32/deck.cir) · [激励](P32/stimulus.inc) · [原型及冻结源](P32/sources_work/) · [输入配置](P32/CASE_MANIFEST.json) · [来源清单](P32/SOURCE_MANIFEST.json) · [运行索引](RUN_INDEX.csv) · [窗口图索引](HTML_INDEX.csv)
+首例为 [P32](P32/README.md)。[实际网表](P32/deck.cir) · [激励](P32/stimulus.inc) · [原型及冻结源](P32/sources_work/) · [输入配置](P32/CASE_MANIFEST.json) · [来源清单](P32/SOURCE_MANIFEST.json) · [运行索引](RUN_INDEX.csv) · [窗口图索引](HTML_INDEX.csv)
+
+## 全一权重对照
+
+[D60](D60/README.md) · [H540](H540/README.md) · [逐页数据量、路径与校验值](STATE_PLOT_INDEX.csv) · [本地离线包](HTML_PACKAGES.csv)
+
+基底 `bf3f9f5dee2c350efec77e0be25811fe6f19b57f`。D60、H540 继承 P32 的实际网表及器件，时钟源和偏置完全相同。BL 在 65、115、165、215 ps 四次行写入时均选中全部四列。P3→P0 的 SE 源槽依次为 400、1200、2000、2800 ps。零位平面以 SE_OFF 标识，保留后续 READ/SHIFT。结果、溢出与移出均由人工判读。H540 外层脚本在求解命令后异常退出，JoSIM 退出码未知，已使用完整 raw 恢复绘图，详见 H540 运行说明。
+
+三张状态图覆盖 [0,3800) ps。各页对十路原始电流逐行比较 float64 位模式，保留首末点及任一通道变化的前后两点，只省略完全恒定平台的内部行。派生 CSV 使用 17 位有效数字，逐值回读核验。按前一保留行恢复所有被省略的电流样点后，与原十路电流逐位一致。OUT 在 [3540,3660) ps 保留全部 12,000 点。八个页面均在 Chrome 验证离线加载、轨道、缩放和还原。解压本地 HTML 包时保留同目录 plotly.min.js。Drive 仅存 raw.csv 压缩包。历史 P32 绘图入口及原图保持不变。
 
 ## 连接与计数
 

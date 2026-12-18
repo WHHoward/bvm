@@ -95,7 +95,10 @@ for group in spec['plot_groups']:
     source = r/'raw.csv'
     if group.get('merge_exact_plateaus'):
         source = state_csv(group)
-        title += "<span style='font-size:16px'> · 仅合并完全恒定平台；所有变化段保留原始采样。</span>"
+        # 单行标题留出空间给全程图的 13 个纵向源事件标签。
+        title = (f"{r.parent.parent.name} | {group['title']}"
+                 f"<span style='font-size:16px'>　[{lo:g}, {hi:g}) ps · 源触发时刻 · "
+                 "仅合并完全恒定平台；所有变化段保留原始采样。</span>")
     with (dest/'plot.log').open('a') as log:
         print(name, file=log, flush=True)
         subprocess.run([sys.executable, args.plotter, source, '-x', dest/name,
@@ -137,6 +140,8 @@ def verify(path, ancestors):
             verify((path.parent / name).resolve(), ancestors | {path})
 verify(root / "deck.cir", set())
 PY
+# 将求解与后处理作为整个函数预先解析，避免求解期间脚本更新影响状态记录。
+solve_snapshot() {
 stage=仿真失败
 echo "JoSIM: $JOSIM -m -o raw.csv deck.cir"
 set +e
@@ -167,3 +172,5 @@ else
   echo 'plot_exit=not_requested' >> run.txt
 fi
 stage=完成
+}
+solve_snapshot; exit "$?"

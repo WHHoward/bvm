@@ -274,7 +274,10 @@ def mark_source_events(fig, path, start=None, end=None):
       fig.add_annotation(xref="x", yref="paper", x=x, y=1, yshift=22, yanchor="bottom",
                          showarrow=False, textangle=-90, font=dict(size=11, color=colors[op]),
                          text=f"{op} · {slot}", hovertext=f"Source trigger {x:g} ps")
-  fig.update_layout(shapes=shapes, margin=dict(t=245), title=dict(y=0.977, yanchor="top"))
+  # Long vertical trigger labels need space below the title on full-length plots.
+  extra = 65 if any(len(a.text) >= 21 and a.textangle == -90 for a in fig.layout.annotations) else 0
+  fig.update_layout(shapes=shapes, margin=dict(t=245 + extra), height=fig.layout.height + extra,
+                    title=dict(y=0.977, yanchor="top"))
 
 
 def stacked_layout(df, args):

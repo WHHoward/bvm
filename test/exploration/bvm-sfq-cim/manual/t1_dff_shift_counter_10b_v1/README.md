@@ -1,23 +1,23 @@
 # E5 · 十位 T1 与普通 DFF 移位计数器 V1
 
-[三位原型](../t1_dff_shift_counter_v1/README.md) · [数学计划](CASE_PLAN.json) · [探针](PLANNED_PROBES.csv) · [九页分组](PLOT_GROUPS.json) · [运行与哈希](RUN_INDEX.csv) · [经典 SVG 图大小与哈希](CLASSIC_HTML_INDEX.csv) · [首版 WebGL 图索引](HTML_INDEX.csv)
+[三位原型](../t1_dff_shift_counter_v1/README.md) · [数学计划](CASE_PLAN.json) · [探针](PLANNED_PROBES.csv) · [九页分组](PLOT_GROUPS.json) · [运行与哈希](RUN_INDEX.csv) · [十位功能图大小与哈希](FUNCTIONAL_HTML_INDEX.csv) · [历史分半图索引](CLASSIC_HTML_INDEX.csv) · [首版 WebGL 图索引](HTML_INDEX.csv)
 
-[直接查看 N0～N4 经典波形](#本批运行)
+[直接查看 N0～N4 十位功能图](#本批运行)
 
 ## 手动运行
 
-从本目录选择一条命令。每次求解创建独立的 `results/<run_id>/`。以下重画示例只读 N0 已有 CSV。
+从本目录选择一条命令。每次求解创建独立的 `results/<run_id>/`。以下重画示例只读 N2 已有 CSV。
 
 ```bash
 (cd N1 && bash run.sh)                         # 仅求解
 (cd N1 && bash run.sh --html)                  # 求解并生成九张经典图
-(cd N0 && bash run.sh --html-only results/20261218_103219_W9t77k)
+(cd N2 && bash run.sh --html-only results/20261218_103503_t1xVof --plot-groups ../PLOT_GROUPS.json)
 bash run.sh --all                             # 顺序新运行 N0 至 N4，逐例出图
 ```
 
 各例直接使用编辑后的 deck.cir、stimulus.inc 和 sources_work。调整激励时同步维护 EVENT_INDEX.csv，调整探针时同步维护 PROBE_MAP.csv 和 PLOT_GROUPS.json。运行脚本不重建输入。输入计划中的 simulation_executed=false 保留任务包原义，实际执行记录见 RUN_INDEX.csv。首次登记仅适用于所列的运行与输入提交。
 
-正常出图和重画共用 run.sh 的 make_html。重画从对应运行目录读取 raw.csv、EVENT_INDEX.csv、PROBE_MAP.csv 和 PLOT_GROUPS.json，在其下新建 plots_*。图题中的 expected 从该次事件表的 result SHIFT 时隙取得。图与 CSV 保存在本地。旧三位结果用原三位入口重画。
+正常出图和重画共用 run.sh 的 make_html。重画从所选运行读取 raw.csv、EVENT_INDEX.csv 和 PROBE_MAP.csv。省略 `--plot-groups` 时沿用该运行的原分组。显式传入 JSON 时只替换页面分组，在新的 `plots_*` 目录中保存实际 PLOT_GROUPS.json，并从原探针表仅更新 html_pages。历史 CASE_MANIFEST 与 QA 继续描述首次运行。图题中的 expected 从该次事件表的 result SHIFT 时隙取得。图与 CSV 保存在本地。旧三位结果用原三位入口重画。
 
 ## 连接与刺激
 
@@ -37,11 +37,29 @@ bash run.sh --all                             # 顺序新运行 N0 至 N4，逐�
 | [N3](N3/EVENT_INDEX.csv) | 移位加一构造 1023，再加 1 | 11 | 0000000000，理论算术溢出 1 次 |
 | [N4](N4/EVENT_INDEX.csv) | COUNT 5，读出，COUNT 2，读出。无额外复位 | 7 | 0000000101 / 0000000010 |
 
-每例九页均直接使用一份完整 CSV。res.html 为九轨总览，含代表性的 B0 控制、B0/B9 状态和两路负载。res_control、res_state、res_count、res_shift 四类文件各带 _low.html（B0～B4）和 _high.html（B5～B9）。详细页共 81 条不同轨道，总计展示 83 个信号。RAW_READ_B0、RAW_SHIFT_D0 仅存 CSV。原始电流方向见各例 PROBE_MAP.csv。
-
 ## 本批运行
 
-输入提交 `3057750a1b6edadee1588c8eaa2ec461a0bed3d2`。Drive 目录为 `BVM_Backages/BVM_SFQ_CIM/E5_Accumulation/T1_DFF_Shift_Counter_10b_v1`。每份 ZIP 仅含 raw.csv。下表中的图链接已指向本地 `plots_*` 目录里的经典 SVG 版本。原运行目录顶层的同名 HTML 仍是首版 WebGL 图，原始运行哈希与 QA 记录对应首版。
+每个用例九页共用同一份完整 raw.csv。点下表直接打开本地经典 SVG 波形。页内框选可同步放大，双击还原。详细页从上到下为 B0/D0 到 B9/D9，读出位序仍是 b9 到 b0。
+
+| 波形 | N0 | N1 | N2 | N3 | N4 |
+|---|---|---|---|---|---|
+| 总览 | [N0](N0/results/20261218_103219_W9t77k/plots_AIZB1H/res.html) | [N1](N1/results/20261218_103338_mpXGgD/plots_zZUL4M/res.html) | [N2](N2/results/20261218_103503_t1xVof/plots_BRcjZi/res.html) | [N3](N3/results/20261218_103836_nn8nuh/plots_tE4MN4/res.html) | [N4](N4/results/20261218_104154_8k5B7c/plots_WFgmEQ/res.html) |
+| T1 存储状态 | [N0](N0/results/20261218_103219_W9t77k/plots_AIZB1H/res_t1_state.html) | [N1](N1/results/20261218_103338_mpXGgD/plots_zZUL4M/res_t1_state.html) | [N2](N2/results/20261218_103503_t1xVof/plots_BRcjZi/res_t1_state.html) | [N3](N3/results/20261218_103836_nn8nuh/plots_tE4MN4/res_t1_state.html) | [N4](N4/results/20261218_104154_8k5B7c/plots_WFgmEQ/res_t1_state.html) |
+| DFF 存储状态 | [N0](N0/results/20261218_103219_W9t77k/plots_AIZB1H/res_dff_state.html) | [N1](N1/results/20261218_103338_mpXGgD/plots_zZUL4M/res_dff_state.html) | [N2](N2/results/20261218_103503_t1xVof/plots_BRcjZi/res_dff_state.html) | [N3](N3/results/20261218_103836_nn8nuh/plots_tE4MN4/res_dff_state.html) | [N4](N4/results/20261218_104154_8k5B7c/plots_WFgmEQ/res_dff_state.html) |
+| T1 实际输入 | [N0](N0/results/20261218_103219_W9t77k/plots_AIZB1H/res_t1_input.html) | [N1](N1/results/20261218_103338_mpXGgD/plots_zZUL4M/res_t1_input.html) | [N2](N2/results/20261218_103503_t1xVof/plots_BRcjZi/res_t1_input.html) | [N3](N3/results/20261218_103836_nn8nuh/plots_tE4MN4/res_t1_input.html) | [N4](N4/results/20261218_104154_8k5B7c/plots_WFgmEQ/res_t1_input.html) |
+| T1 进位 | [N0](N0/results/20261218_103219_W9t77k/plots_AIZB1H/res_t1_carry.html) | [N1](N1/results/20261218_103338_mpXGgD/plots_zZUL4M/res_t1_carry.html) | [N2](N2/results/20261218_103503_t1xVof/plots_BRcjZi/res_t1_carry.html) | [N3](N3/results/20261218_103836_nn8nuh/plots_tE4MN4/res_t1_carry.html) | [N4](N4/results/20261218_104154_8k5B7c/plots_WFgmEQ/res_t1_carry.html) |
+| DFF 数据输入 | [N0](N0/results/20261218_103219_W9t77k/plots_AIZB1H/res_dff_input.html) | [N1](N1/results/20261218_103338_mpXGgD/plots_zZUL4M/res_dff_input.html) | [N2](N2/results/20261218_103503_t1xVof/plots_BRcjZi/res_dff_input.html) | [N3](N3/results/20261218_103836_nn8nuh/plots_tE4MN4/res_dff_input.html) | [N4](N4/results/20261218_104154_8k5B7c/plots_WFgmEQ/res_dff_input.html) |
+| DFF 数据输出 | [N0](N0/results/20261218_103219_W9t77k/plots_AIZB1H/res_dff_output.html) | [N1](N1/results/20261218_103338_mpXGgD/plots_zZUL4M/res_dff_output.html) | [N2](N2/results/20261218_103503_t1xVof/plots_BRcjZi/res_dff_output.html) | [N3](N3/results/20261218_103836_nn8nuh/plots_tE4MN4/res_dff_output.html) | [N4](N4/results/20261218_104154_8k5B7c/plots_WFgmEQ/res_dff_output.html) |
+| READ 控制 | [N0](N0/results/20261218_103219_W9t77k/plots_AIZB1H/res_read_control.html) | [N1](N1/results/20261218_103338_mpXGgD/plots_zZUL4M/res_read_control.html) | [N2](N2/results/20261218_103503_t1xVof/plots_BRcjZi/res_read_control.html) | [N3](N3/results/20261218_103836_nn8nuh/plots_tE4MN4/res_read_control.html) | [N4](N4/results/20261218_104154_8k5B7c/plots_WFgmEQ/res_read_control.html) |
+| SHIFT 控制 | [N0](N0/results/20261218_103219_W9t77k/plots_AIZB1H/res_shift_control.html) | [N1](N1/results/20261218_103338_mpXGgD/plots_zZUL4M/res_shift_control.html) | [N2](N2/results/20261218_103503_t1xVof/plots_BRcjZi/res_shift_control.html) | [N3](N3/results/20261218_103836_nn8nuh/plots_tE4MN4/res_shift_control.html) | [N4](N4/results/20261218_104154_8k5B7c/plots_WFgmEQ/res_shift_control.html) |
+
+- 总览只显示 RAW_COUNT、代表控制 READ_B0 和 SHIFT_D0、串行与算术溢出的原端和负载端。存储状态页展示实际支路电流。
+- T1 的实际 I 端可接收外部 COUNT、低位进位或 SHIFT 回填。B9 进位为 ARITH_OVF。DFF 输入对应 READ 转存，输出对应 SHIFT 送出，D9 输出为 SERIAL_OUT。
+- 八个详细页覆盖 80 个不同信号，含总览共 83 个。RAW_READ_B0、RAW_SHIFT_D0 仅在 CSV 中。每页保留完整采样，源触发标记取自原运行的事件表。
+
+### 历史运行与原始数据
+
+输入提交 `3057750a1b6edadee1588c8eaa2ec461a0bed3d2`。Drive 目录为 `BVM_Backages/BVM_SFQ_CIM/E5_Accumulation/T1_DFF_Shift_Counter_10b_v1`。每份 ZIP 仅含 raw.csv。下表保留原低五位和高五位分组的本地链接。原运行目录顶层的同名 HTML 仍是首版 WebGL 图，原始运行哈希与 QA 记录对应首版。
 
 经典图每行一个信号，标签和图例在右侧。可框选时间范围，所有轨道联动，双击还原。单击图例可隐藏或恢复对应曲线。
 

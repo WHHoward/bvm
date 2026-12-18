@@ -51,6 +51,22 @@ def _make_df() -> pd.DataFrame:
 
 
 class ClassicStackedTests(unittest.TestCase):
+    def test_integrated_source_markers_use_trigger_time_and_per_page_window(self):
+        args = _Args("rad")
+        args.time_start_ps, args.time_end_ps = 2, 5
+        with tempfile.TemporaryDirectory() as tmp:
+            events = Path(tmp) / "events.csv"
+            events.write_text("source_start_ps,operation,role,entry\n"
+                              "1,PLANE_COUNT,P3,SE_R0\n2,READ_T1,transfer,all\n"
+                              "3,SHIFT,refill,all\n4,DONE,result_capture,all\n"
+                              "5,SAMPLE,final_output,all\n")
+            args.source_events = events
+            fig = PLOT2.stacked_layout(_make_df(), args)
+            self.assertEqual([s.x0 for s in fig.layout.shapes], [2, 3, 4])
+            args.time_start_ps, args.time_end_ps = 0, 6
+            fig = PLOT2.stacked_layout(_make_df(), args)
+            self.assertEqual([s.x0 for s in fig.layout.shapes], [1, 2, 3, 4, 5])
+
     def test_ps_window_filters_samples_and_fractional_events_before_export(self):
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp) / "raw.csv"

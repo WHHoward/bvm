@@ -117,3 +117,5 @@ E1.05.02 包含 16 组 C1/C2 单元 SE-only 对照。 [实验索引](experiments
 [R3 连续两笔 · SEQ900_540_T200](manual/bvm4x4_t1_d2ff_v1/SEQ900_540_T200/README.md)
 
 [R3 连续两笔 · SEQ900_0_T200](manual/bvm4x4_t1_d2ff_v1/SEQ900_0_T200/README.md)
+
+[R3 M900_T180 · COUNT 到 READ 为 180 ps](manual/bvm4x4_t1_d2ff_v1/M900_T180/README.md)

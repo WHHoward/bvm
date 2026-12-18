@@ -51,6 +51,27 @@ def _make_df() -> pd.DataFrame:
 
 
 class ClassicStackedTests(unittest.TestCase):
+    def test_sample_labels_and_optional_display_limits(self):
+        args = _Args("rad")
+        df = pd.DataFrame({"time": [0, 1e-12], "V(X)": [-.001, .002], "V(Y)": [0., 0.]})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "events.csv"
+            path.write_text("source_start_ps,operation,role,sample_id\n"
+                            "0,SAMPLE,final_output,1\n1,SAMPLE,final_output,2\n")
+            args.source_events = path
+            original = PLOT2.stacked_layout(df, args)
+            args.y_range = [-1.2, 2.2]
+            fig = PLOT2.stacked_layout(df, args)
+        self.assertIsNone(original.layout.yaxis.range)
+        for axis in (fig.layout.yaxis, fig.layout.yaxis2):
+            self.assertEqual(axis.range, (-1.2, 2.2))
+            self.assertFalse(axis.autorange)
+        for before, after in zip(original.data, fig.data):
+            np.testing.assert_array_equal(before.y, after.y)
+        markers = [a.text for a in fig.layout.annotations if a.textangle == -90]
+        self.assertIn("S1", markers[0])
+        self.assertIn("S2", markers[1])
+
     def test_integrated_source_markers_use_trigger_time_and_per_page_window(self):
         args = _Args("rad")
         args.time_start_ps, args.time_end_ps = 2, 5

@@ -2,6 +2,10 @@
 
 首例为 [P32](P32/README.md)。[实际网表](P32/deck.cir) · [激励](P32/stimulus.inc) · [原型及冻结源](P32/sources_work/) · [输入配置](P32/CASE_MANIFEST.json) · [来源清单](P32/SOURCE_MANIFEST.json) · [运行索引](RUN_INDEX.csv) · [窗口图索引](HTML_INDEX.csv)
 
+## 连续两笔 · SEQ900_540_T200
+
+[运行与五张波形](SEQ900_540_T200/README.md) · [按笔次登记的 26 个检查点](SEQ900_540_T200/EVENT_INDEX.csv) · [每页纵轴、采样与校验值](SEQ900_540_T200/evidence/20261218_175131_bimwHH/HTML_INDEX.csv)
+
 ## M900_T200 · 最大无符号点积输入
 
 [运行、原始数据及全程图](M900_T200/README.md) · [13 个理论检查点](M900_T200/EVENT_INDEX.csv) · [逐页记录](STATE_PLOT_INDEX.csv) · [离线包校验](HTML_PACKAGES.csv)

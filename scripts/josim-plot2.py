@@ -95,8 +95,8 @@ def main():
 
   # Update the layout based on the settings
   fig.update_layout(
-    title=title,
-    title_font_size=17 if args.source_events else 30,
+    title_text=title,
+    title_font_size=30,
     template=template
   )
 
@@ -234,7 +234,6 @@ def square_layout(df, args):
     col_counter += 1
   return fig
 
-# Return a stack of plots
 def mark_source_events(fig, path):
   import csv
   colors = {"COUNT": "#ffca62", "READ": "#59ccff", "SHIFT": "#e596ff"}
@@ -254,8 +253,7 @@ def mark_source_events(fig, path):
       fig.add_annotation(xref="x", yref="paper", x=x, y=1, yshift=22, yanchor="bottom",
                          showarrow=False, textangle=-90, font=dict(size=11, color=colors[op]),
                          text=f"{op} · {slot}", hovertext=f"Source trigger {x} ps")
-  fig.update_layout(shapes=shapes, margin=dict(t=220), title_font_size=17,
-                    title=dict(y=0.99, yanchor="top", font=dict(size=17)), showlegend=False)
+  fig.update_layout(shapes=shapes, margin=dict(t=245), title=dict(y=0.977, yanchor="top"))
 
 
 def stacked_layout(df, args):
@@ -268,33 +266,27 @@ def stacked_layout(df, args):
     subplot_titles=plots,
     vertical_spacing=0.2/math.ceil(len(plots)/2),
     x_title='Time (ps)' if events else 'Time (seconds)')
+  # Use the same classic SVG traces and legend with or without event markers.
+  x = df.iloc[:, 0]
   if events:
-    x = df["time"].to_numpy() * 1e12
-    for row, name in enumerate(plots, 1):
-      factor, unit = {"I": (1e6, "µA"), "V": (1e3, "mV")}[name[0]]
-      fig.add_trace(go.Scattergl(x=x, y=df[name].to_numpy() * factor, name=name,
-                    mode="lines", hovertemplate="%{x:.4f} ps · %{y:.6g} " + unit + "<extra></extra>"),
-                    row=row, col=1)
-      fig.update_yaxes(title_text=unit, row=row, col=1)
-    fig.update_layout(height=max(650, 160 * len(plots) + 240))
-    mark_source_events(fig, events)
-    return fig
-  # Add the traces
-  for i in range(0, len(plots)):
-    fig.add_trace(go.Scatter(
-      x=df.iloc[:,0],
-      y=(df.loc[:,plots[i]]*pfact(args.jump) if plots[i][0] == 'P' else df.loc[:,plots[i]]),
-      mode='lines',
-      name=plots[i]),
-      row=i + 1,
-      col=1
-    )
+    x = x * 1e12
+  for i, name in enumerate(plots):
+    y = df[name]
+    unit = y_axis_title(name, args)
+    if name.startswith("P"):
+      y = y * pfact(args.jump)
+    elif events and name.startswith("I"):
+      y, unit = y * 1e6, "Current (µA)"
+    elif events and name.startswith("V"):
+      y, unit = y * 1e3, "Voltage (mV)"
+    fig.add_trace(go.Scatter(x=x, y=y, mode="lines", name=name), row=i + 1, col=1)
     fig.layout.annotations[i].x = 0.985
-    if i == 0:
-      fig['layout']['yaxis']['title']=y_axis_title(plots[i], args)
-    else:
-      fig['layout']['yaxis' + str(i+1)]['title']=y_axis_title(plots[i], args)
-  fig.update_layout(height=max(650, 160 * len(plots) + 120))
+    if events:
+      fig.layout.annotations[i].xanchor = "right"
+    fig.update_yaxes(title_text=unit, row=i + 1, col=1)
+  fig.update_layout(height=max(650, 160 * len(plots) + (265 if events else 120)))
+  if events:
+    mark_source_events(fig, events)
   return fig
 
 # Seperate and Combine like plots

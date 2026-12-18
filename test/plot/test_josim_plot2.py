@@ -10,6 +10,7 @@ from __future__ import annotations
 import importlib.util
 import math
 from pathlib import Path
+import tempfile
 import unittest
 
 import numpy as np
@@ -46,6 +47,29 @@ def _make_df() -> pd.DataFrame:
     phase = np.array([0.0, 1.0, TAU, 2.0, 3.0])  # arbitrary rad values
     volt = np.array([1e-4, 2e-4, 3e-4, 4e-4, 5e-4])
     return pd.DataFrame({"time": t, "P(B01)": phase, "V(N1)": volt})
+
+
+class ClassicStackedTests(unittest.TestCase):
+    def test_source_events_preserve_classic_traces_and_labels(self):
+        df = pd.DataFrame({"time": [0, 2e-12], "V(Q)": [0, .001], "I(L3)": [0, 3e-6]})
+        args = _Args("rad")
+        args.subset = ["I(L3)", "V(Q)"]
+        with tempfile.TemporaryDirectory() as tmp:
+            events = Path(tmp) / "events.csv"
+            events.write_text("operation,start_ps,role\nCOUNT,1,count\n")
+            args.source_events = events
+            fig = PLOT2.stacked_layout(df, args)
+        self.assertEqual([tr.name for tr in fig.data], args.subset)
+        self.assertEqual([tr.type for tr in fig.data], ["scatter", "scatter"])
+        self.assertIsNot(fig.layout.showlegend, False)
+        self.assertEqual([tr.yaxis for tr in fig.data], ["y", "y2"])
+        self.assertEqual(fig.layout.xaxis.matches, "x2")
+        self.assertEqual(fig.layout.shapes[0].x0, 1)
+        for label in fig.layout.annotations[:2]:
+            self.assertEqual(label.xanchor, "right")
+        np.testing.assert_allclose(fig.data[0].x, [0, 2])
+        np.testing.assert_allclose(fig.data[0].y, [0, 3])
+        np.testing.assert_allclose(fig.data[1].y, [0, 1])
 
 
 class PhaseScalingTests(unittest.TestCase):

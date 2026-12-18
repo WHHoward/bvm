@@ -1,0 +1,6 @@
+event,start_ps,end_ps_exclusive,operation,entry,role,expected_T1_after,expected_T1_decimal,expected_DFF_after,checkpoint_start_ps,checkpoint_end_ps_exclusive,final_T1,final_DFF
+1,200,400,COUNT,B0,prepare,0000000001,1,0000000000,340,390,8,0
+2,400,600,COUNT,B0,prepare,0000000010,2,0000000000,540,590,8,0
+3,600,1200,COUNT,B0,prepare,0000000011,3,0000000000,1140,1190,8,0
+4,1200,1239.12,COUNT,B0,test,,,,,,8,0
+5,1239.12,1650,COUNT,B2,test,0000001000,8,0000000000,1590,1640,8,0

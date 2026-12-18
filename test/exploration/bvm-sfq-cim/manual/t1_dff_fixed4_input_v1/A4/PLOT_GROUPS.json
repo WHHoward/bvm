@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "width": 10,
+  "style": {
+    "plotter": "scripts/josim-plot2.py",
+    "type": "stacked",
+    "color": "dark",
+    "one_signal_per_subplot": true
+  },
+  "plot_groups": [
+    {
+      "filename": "res.html",
+      "title": "四路外部源与控制",
+      "scope": "overview",
+      "signals": [
+        "V(RAW_COUNT)",
+        "V(RAW_EXT_B1)",
+        "V(RAW_EXT_B2)",
+        "V(RAW_EXT_B3)",
+        "V(READ_B0)",
+        "V(SHIFT_D0)",
+        "V(SERIAL_OUT)",
+        "V(ARITH_OVF)"
+      ]
+    },
+    {
+      "filename": "res_t1_state.html",
+      "title": "T1 存储电流：B0 → B9",
+      "scope": "detail",
+      "signals": [
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "I(L9|XT1_B7)",
+        "I(L9|XT1_B8)",
+        "I(L9|XT1_B9)"
+      ]
+    },
+    {
+      "filename": "res_dff_state.html",
+      "title": "DFF 存储电流：D0 → D9",
+      "scope": "detail",
+      "signals": [
+        "I(L3|XD0)",
+        "I(L3|XD1)",
+        "I(L3|XD2)",
+        "I(L3|XD3)",
+        "I(L3|XD4)",
+        "I(L3|XD5)",
+        "I(L3|XD6)",
+        "I(L3|XD7)",
+        "I(L3|XD8)",
+        "I(L3|XD9)"
+      ]
+    },
+    {
+      "filename": "res_t1_input.html",
+      "title": "T1 实际输入端：B0 → B9",
+      "scope": "detail",
+      "signals": [
+        "V(T1_I_B0)",
+        "V(T1_I_B1)",
+        "V(T1_I_B2)",
+        "V(T1_I_B3)",
+        "V(T1_I_B4)",
+        "V(T1_I_B5)",
+        "V(T1_I_B6)",
+        "V(T1_I_B7)",
+        "V(T1_I_B8)",
+        "V(T1_I_B9)"
+      ]
+    },
+    {
+      "filename": "res_t1_carry.html",
+      "title": "T1 进位输出：B0 → B9，末行是算术溢出",
+      "scope": "detail",
+      "signals": [
+        "V(C_B0)",
+        "V(C_B1)",
+        "V(C_B2)",
+        "V(C_B3)",
+        "V(C_B4)",
+        "V(C_B5)",
+        "V(C_B6)",
+        "V(C_B7)",
+        "V(C_B8)",
+        "V(ARITH_OVF)"
+      ]
+    },
+    {
+      "filename": "res_dff_input.html",
+      "title": "DFF 数据输入：D0 → D9，READ 转存通路",
+      "scope": "detail",
+      "signals": [
+        "V(A_D0)",
+        "V(A_D1)",
+        "V(A_D2)",
+        "V(A_D3)",
+        "V(A_D4)",
+        "V(A_D5)",
+        "V(A_D6)",
+        "V(A_D7)",
+        "V(A_D8)",
+        "V(A_D9)"
+      ]
+    },
+    {
+      "filename": "res_dff_output.html",
+      "title": "DFF 数据输出：D0 → D9，末行是串行输出",
+      "scope": "detail",
+      "signals": [
+        "V(Q_D0)",
+        "V(Q_D1)",
+        "V(Q_D2)",
+        "V(Q_D3)",
+        "V(Q_D4)",
+        "V(Q_D5)",
+        "V(Q_D6)",
+        "V(Q_D7)",
+        "V(Q_D8)",
+        "V(SERIAL_OUT)"
+      ]
+    },
+    {
+      "filename": "res_read_control.html",
+      "title": "T1 READ 控制端：B0 → B9",
+      "scope": "detail",
+      "signals": [
+        "V(READ_B0)",
+        "V(READ_B1)",
+        "V(READ_B2)",
+        "V(READ_B3)",
+        "V(READ_B4)",
+        "V(READ_B5)",
+        "V(READ_B6)",
+        "V(READ_B7)",
+        "V(READ_B8)",
+        "V(READ_B9)"
+      ]
+    },
+    {
+      "filename": "res_shift_control.html",
+      "title": "DFF SHIFT 控制端：D0 → D9",
+      "scope": "detail",
+      "signals": [
+        "V(SHIFT_D0)",
+        "V(SHIFT_D1)",
+        "V(SHIFT_D2)",
+        "V(SHIFT_D3)",
+        "V(SHIFT_D4)",
+        "V(SHIFT_D5)",
+        "V(SHIFT_D6)",
+        "V(SHIFT_D7)",
+        "V(SHIFT_D8)",
+        "V(SHIFT_D9)"
+      ]
+    }
+  ],
+  "window_ps": [
+    100,
+    1210
+  ]
+}

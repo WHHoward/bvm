@@ -37,7 +37,15 @@ def main():
 
   # Read arguments from the command line
   parser.add_argument("--source-events", help="Stacked CSV: source event table, shared ps axis and mV/µA display")
+  parser.add_argument("--time-start-ps", type=float, help="First included source time, ps")
+  parser.add_argument("--time-end-ps", type=float, help="Exclusive time limit, ps")
+  parser.add_argument("--share-plotly", action="store_true", help="Keep plotly.min.js next to offline HTML")
   args = parser.parse_args()
+  if args.time_start_ps is not None or args.time_end_ps is not None:
+    if not args.source_events or not args.input.lower().endswith(".csv"):
+      parser.error("Window export requires --source-events and CSV input")
+    if not all(x is not None and math.isfinite(x) for x in (args.time_start_ps, args.time_end_ps)) or not 0 <= args.time_start_ps < args.time_end_ps:
+      parser.error("Specify a finite range 0 <= start < end in ps")
   if args.source_events and (args.type != "stacked" or not args.subset):
     parser.error("--source-events requires -t stacked and -s")
 
@@ -50,6 +58,12 @@ def main():
       df = pd.read_csv(args.input, usecols=["time", *args.subset], float_precision="round_trip")
       if df.columns[0] != "time":
         parser.error("Expected time in first column")
+      if args.time_start_ps is not None:
+        # Round only the comparison key to avoid binary errors at exact boundaries.
+        ps = (df["time"] * 1e12).round(9)
+        df = df[(ps >= args.time_start_ps) & (ps < args.time_end_ps)]
+        if df.empty:
+          parser.error("No samples in requested time window")
     else:
       df = pd.read_csv(args.input, sep=',')
   elif (os.path.splitext(args.input)[1].lower() == ".dat"):
@@ -121,7 +135,8 @@ def main():
   if(args.output == None and args.html == None):
     fig.show(config=config)
   elif(args.html != None and args.output == None):
-    fig.write_html(args.html, config=config if args.source_events else None)
+    fig.write_html(args.html, include_plotlyjs="directory" if args.share_plotly else True,
+                   config=config if args.source_events else None)
   elif(args.html == None and os.path.splitext(args.output)[1] in outformats):
     w, h = args.dimensions.split("x")
     fig.write_image(args.output, width=w, height=h)
@@ -234,25 +249,29 @@ def square_layout(df, args):
     col_counter += 1
   return fig
 
-def mark_source_events(fig, path):
+def mark_source_events(fig, path, start=None, end=None):
   import csv
   colors = {"COUNT": "#ffca62", "READ": "#59ccff", "SHIFT": "#e596ff"}
   shapes = []
   with open(path, newline="") as src:
     for event in csv.DictReader(src):
       op = event["operation"]
-      x = int(event["start_ps"])
+      x = float(event["start_ps"])
+      if start is not None and not start <= x < end:
+        continue
       role = event["role"]
       if role == "result":
         slot = f"F{event['frame']} b{event['bit_B9_to_B0']}"
       else:
         slot = {"long_carry_test": "carry test", "arithmetic_overflow_test": "overflow test",
                 "count_frame_1": "load F1", "count_frame_2": "load F2"}.get(role, role)
+      if event.get("entry"):
+        slot = f"{event['entry']} {slot}"
       shapes.append(dict(type="line", xref="x", yref="paper", x0=x, x1=x, y0=0, y1=1,
                          line=dict(color=colors[op], width=1, dash="dot"), opacity=0.45))
       fig.add_annotation(xref="x", yref="paper", x=x, y=1, yshift=22, yanchor="bottom",
                          showarrow=False, textangle=-90, font=dict(size=11, color=colors[op]),
-                         text=f"{op} · {slot}", hovertext=f"Source trigger {x} ps")
+                         text=f"{op} · {slot}", hovertext=f"Source trigger {x:g} ps")
   fig.update_layout(shapes=shapes, margin=dict(t=245), title=dict(y=0.977, yanchor="top"))
 
 
@@ -286,7 +305,8 @@ def stacked_layout(df, args):
     fig.update_yaxes(title_text=unit, row=i + 1, col=1)
   fig.update_layout(height=max(650, 160 * len(plots) + (265 if events else 120)))
   if events:
-    mark_source_events(fig, events)
+    mark_source_events(fig, events, getattr(args, "time_start_ps", None),
+                       getattr(args, "time_end_ps", None))
   return fig
 
 # Seperate and Combine like plots

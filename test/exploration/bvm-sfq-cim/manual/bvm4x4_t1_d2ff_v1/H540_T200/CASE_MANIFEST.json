@@ -1,0 +1,206 @@
+{
+  "case": "H540_T200",
+  "revision": "R3",
+  "base": "29f877e8d1f8d101194fdb7164e4bb4fc3314348",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 2100,
+  "weight_check_ps": [
+    350,
+    390
+  ],
+  "expected": {
+    "name": "H540_T200",
+    "weights": [
+      15,
+      15,
+      15,
+      15
+    ],
+    "inputs": [
+      9,
+      9,
+      9,
+      9
+    ],
+    "weight_rowcodes_C0_to_C3": [
+      "1111",
+      "1111",
+      "1111",
+      "1111"
+    ],
+    "row_masks": [
+      "1111",
+      "0000",
+      "0000",
+      "1111"
+    ],
+    "array_counts": [
+      [
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    "plane_sums_MSB_first": [
+      60,
+      0,
+      0,
+      60
+    ],
+    "accumulated": [
+      60,
+      120,
+      240,
+      540
+    ],
+    "after_SHIFT": [
+      120,
+      240,
+      480
+    ],
+    "result": 540,
+    "output_bits": [
+      2,
+      3,
+      4,
+      9
+    ],
+    "OVF_OUT": 0,
+    "SHIFT_SPILL": 0
+  },
+  "expected_B9_to_B0": "1000011100",
+  "local": [
+    1,
+    2,
+    2,
+    1
+  ],
+  "carry_sjtl_B1_to_B9": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "controls": {
+    "READ_T1": {
+      "source": "V_READ_SHARED",
+      "common_node": "CTRL_READ_RAW",
+      "receiver_count": 10,
+      "leaf_path": "2ohm -> dcsfq2 -> jtl2 -> READ_Bi",
+      "pulse_peak_mV": 1.2,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        2,
+        1
+      ]
+    },
+    "SHIFT": {
+      "source": "V_SHIFT_SHARED",
+      "common_node": "CTRL_SHIFT_RAW",
+      "receiver_count": 10,
+      "leaf_path": "jtl2 -> SHIFT_D2_Bi",
+      "pulse_peak_mV": 1.033916924,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        1,
+        1
+      ]
+    },
+    "DONE": {
+      "source": "V_DONE_SHARED",
+      "common_node": "CTRL_DONE_RAW",
+      "receiver_count": 10,
+      "leaf_path": "jtl2 -> DONE_D2_Bi",
+      "pulse_peak_mV": 1.033916924,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        1,
+        1
+      ]
+    },
+    "SAMPLE": {
+      "source": "V_SAMPLE_SHARED",
+      "common_node": "CTRL_SAMPLE_RAW",
+      "receiver_count": 10,
+      "leaf_path": "2ohm -> dcsfq2 -> jtl2 -> SAMPLE_RESULT_Bi",
+      "pulse_peak_mV": 1.2,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  "counts": {
+    "BVM": 16,
+    "BQ": 16,
+    "sJTL": 47,
+    "CB": 34,
+    "T1": 10,
+    "jtl2": 82,
+    "D2FF_FIG11_PROTO": 10,
+    "THmitll_DFF": 10,
+    "dcsfq2": 20
+  },
+  "jj_per_instance": {
+    "D2FF_FIG11_PROTO": 10,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "THmitll_DFF": 7,
+    "BVM": 5,
+    "sJTL": 1,
+    "T1": 11,
+    "CB": 2,
+    "BQ": 3
+  },
+  "JJ": 747,
+  "D2FF_caller_parameters": [
+    ".param L_OUT_ASSUMED=1.97p",
+    ".param L_INNER_ASSUMED=0.1p",
+    ".param R250_ASSUMED=2.7439617672",
+    ".param R259_ASSUMED=2.6486117444",
+    ".param IB_SIDE=161u",
+    ".param IB_CENTER=296u"
+  ],
+  "signals": 180,
+  "columns": 181,
+  "input_sha256": {
+    "stimulus.inc": "45d3218a2a92c9fcda0fb806f1f4fd7832853614587682d934071bfd1a8327db",
+    "deck.cir": "2f88c337de563a743810cc9b0a48a69650af78c7281f85ea6715e965051c1c75",
+    "PLOT_GROUPS.json": "738f74f2893f8702e10213a0c52d6adbfa3b0e0d1c475768424032495f505b9e",
+    "WRITE_INDEX.csv": "f9791a26b1b8ded0aef03142d5ed059c37b7fa0d81bc685aa68a2dcecbc64a31",
+    "SOURCE_MANIFEST.json": "aff042ce913b26cdc74ddf2ab2ffd8ab3441ff5745d52d0b33cc9f6e830a0d1e",
+    "EVENT_INDEX.csv": "39cd901957194337b54ed90a8b09c496e582d774d62706a9c3f4db50446b76e2",
+    "PROBE_MAP.csv": "52a8a5bc4994fb13f423de6126ff553225d0f1dbf24940bca617bf01fd97eceb",
+    "run.sh": "3ec6c9a9af7ece3c9c08145d0e45cfaf15e6d30e4bf5fd99d9e631b2f9bcfe87"
+  },
+  "parent_run_id": "20261218_153923_MEqeYp",
+  "parent_inputs_commit": "ae079dd42832014b87341cc644dcfdab68d1b54b",
+  "comparison": "H540",
+  "default_run_html": true
+}

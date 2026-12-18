@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# D60、H540 共用脚本。直接快照当前工作副本，重画只读运行目录。
+# 全程状态图共用脚本。直接快照当前工作副本，重画只读运行目录。
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 repo=$(git -C "$here" rev-parse --show-toplevel)
 JOSIM=$(realpath -m -- "${JOSIM:-$repo/build/josim-cli}")
@@ -173,4 +173,4 @@ else
 fi
 stage=完成
 }
-solve_snapshot; exit "$?"
+solve_snapshot "$@"; exit "$?"

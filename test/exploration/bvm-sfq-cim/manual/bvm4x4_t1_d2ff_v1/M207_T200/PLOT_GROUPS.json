@@ -1,0 +1,364 @@
+{
+  "default_pages": [
+    "res_t1_state.html",
+    "res_d2ff_state.html",
+    "res_result_state.html",
+    "res.html"
+  ],
+  "plot_groups": [
+    {
+      "filename": "res_bvm_state.html",
+      "title": "bvm state",
+      "signals": [
+        "I(L_M2|XBVM_R0C0)",
+        "I(L_M2|XBVM_R0C1)",
+        "I(L_M2|XBVM_R0C2)",
+        "I(L_M2|XBVM_R0C3)",
+        "I(L_M2|XBVM_R1C0)",
+        "I(L_M2|XBVM_R1C1)",
+        "I(L_M2|XBVM_R1C2)",
+        "I(L_M2|XBVM_R1C3)",
+        "I(L_M2|XBVM_R2C0)",
+        "I(L_M2|XBVM_R2C1)",
+        "I(L_M2|XBVM_R2C2)",
+        "I(L_M2|XBVM_R2C3)",
+        "I(L_M2|XBVM_R3C0)",
+        "I(L_M2|XBVM_R3C1)",
+        "I(L_M2|XBVM_R3C2)",
+        "I(L_M2|XBVM_R3C3)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    },
+    {
+      "filename": "res_write.html",
+      "title": "write",
+      "signals": [
+        "I(I_WL_R0)",
+        "I(I_WL_R1)",
+        "I(I_WL_R2)",
+        "I(I_WL_R3)",
+        "I(I_BL_C0)",
+        "I(I_BL_C1)",
+        "I(I_BL_C2)",
+        "I(I_BL_C3)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    },
+    {
+      "filename": "res_array_output.html",
+      "title": "SE 行总源和 Local 末级 CB 前节点",
+      "signals": [
+        "I(I_SE_R0)",
+        "I(I_SE_R1)",
+        "I(I_SE_R2)",
+        "I(I_SE_R3)",
+        "V(LINK_3_C0)",
+        "V(LINK_3_C1)",
+        "V(LINK_3_C2)",
+        "V(LINK_3_C3)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    },
+    {
+      "filename": "res_t1_state.html",
+      "title": "T1 存储电流",
+      "signals": [
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "I(L9|XT1_B7)",
+        "I(L9|XT1_B8)",
+        "I(L9|XT1_B9)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ],
+      "merge_exact_plateaus": true
+    },
+    {
+      "filename": "res_d2ff_state.html",
+      "title": "D²FF 存储电流",
+      "signals": [
+        "I(L7|XD2_B0)",
+        "I(L7|XD2_B1)",
+        "I(L7|XD2_B2)",
+        "I(L7|XD2_B3)",
+        "I(L7|XD2_B4)",
+        "I(L7|XD2_B5)",
+        "I(L7|XD2_B6)",
+        "I(L7|XD2_B7)",
+        "I(L7|XD2_B8)",
+        "I(L7|XD2_B9)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ],
+      "merge_exact_plateaus": true
+    },
+    {
+      "filename": "res_result_state.html",
+      "title": "结果 DFF 存储电流",
+      "signals": [
+        "I(L3|XRESULT_B0)",
+        "I(L3|XRESULT_B1)",
+        "I(L3|XRESULT_B2)",
+        "I(L3|XRESULT_B3)",
+        "I(L3|XRESULT_B4)",
+        "I(L3|XRESULT_B5)",
+        "I(L3|XRESULT_B6)",
+        "I(L3|XRESULT_B7)",
+        "I(L3|XRESULT_B8)",
+        "I(L3|XRESULT_B9)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ],
+      "merge_exact_plateaus": true
+    },
+    {
+      "filename": "res_t1_input.html",
+      "title": "T1 实际输入",
+      "signals": [
+        "V(T1_I_B0)",
+        "V(T1_I_B1)",
+        "V(T1_I_B2)",
+        "V(T1_I_B3)",
+        "V(T1_I_B4)",
+        "V(T1_I_B5)",
+        "V(T1_I_B6)",
+        "V(T1_I_B7)",
+        "V(T1_I_B8)",
+        "V(T1_I_B9)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    },
+    {
+      "filename": "res_t1_carry.html",
+      "title": "T1 进位与 OVF_OUT",
+      "signals": [
+        "V(C_B0)",
+        "V(C_B1)",
+        "V(C_B2)",
+        "V(C_B3)",
+        "V(C_B4)",
+        "V(C_B5)",
+        "V(C_B6)",
+        "V(C_B7)",
+        "V(C_B8)",
+        "V(C_B9)",
+        "V(OVF_OUT)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    },
+    {
+      "filename": "res_d2ff_input.html",
+      "title": "d2ff input",
+      "signals": [
+        "V(A_D2_B0)",
+        "V(A_D2_B1)",
+        "V(A_D2_B2)",
+        "V(A_D2_B3)",
+        "V(A_D2_B4)",
+        "V(A_D2_B5)",
+        "V(A_D2_B6)",
+        "V(A_D2_B7)",
+        "V(A_D2_B8)",
+        "V(A_D2_B9)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    },
+    {
+      "filename": "res_d2ff_shift.html",
+      "title": "移位输出与 SHIFT_SPILL",
+      "signals": [
+        "V(Q_SHIFT_B0)",
+        "V(Q_SHIFT_B1)",
+        "V(Q_SHIFT_B2)",
+        "V(Q_SHIFT_B3)",
+        "V(Q_SHIFT_B4)",
+        "V(Q_SHIFT_B5)",
+        "V(Q_SHIFT_B6)",
+        "V(Q_SHIFT_B7)",
+        "V(Q_SHIFT_B8)",
+        "V(Q_SHIFT_B9)",
+        "V(SHIFT_SPILL)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    },
+    {
+      "filename": "res_d2ff_result.html",
+      "title": "d2ff result",
+      "signals": [
+        "V(Q_OUT_B0)",
+        "V(Q_OUT_B1)",
+        "V(Q_OUT_B2)",
+        "V(Q_OUT_B3)",
+        "V(Q_OUT_B4)",
+        "V(Q_OUT_B5)",
+        "V(Q_OUT_B6)",
+        "V(Q_OUT_B7)",
+        "V(Q_OUT_B8)",
+        "V(Q_OUT_B9)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    },
+    {
+      "filename": "res.html",
+      "title": "结果输出与 B0 采样引脚",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(SAMPLE_RESULT_B0)"
+      ],
+      "window_ps": [
+        1940,
+        2060
+      ]
+    },
+    {
+      "filename": "res_read_control.html",
+      "title": "read control",
+      "signals": [
+        "V(READ_B0)",
+        "V(READ_B1)",
+        "V(READ_B2)",
+        "V(READ_B3)",
+        "V(READ_B4)",
+        "V(READ_B5)",
+        "V(READ_B6)",
+        "V(READ_B7)",
+        "V(READ_B8)",
+        "V(READ_B9)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    },
+    {
+      "filename": "res_shift_control.html",
+      "title": "shift control",
+      "signals": [
+        "V(SHIFT_D2_B0)",
+        "V(SHIFT_D2_B1)",
+        "V(SHIFT_D2_B2)",
+        "V(SHIFT_D2_B3)",
+        "V(SHIFT_D2_B4)",
+        "V(SHIFT_D2_B5)",
+        "V(SHIFT_D2_B6)",
+        "V(SHIFT_D2_B7)",
+        "V(SHIFT_D2_B8)",
+        "V(SHIFT_D2_B9)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    },
+    {
+      "filename": "res_done_control.html",
+      "title": "done control",
+      "signals": [
+        "V(DONE_D2_B0)",
+        "V(DONE_D2_B1)",
+        "V(DONE_D2_B2)",
+        "V(DONE_D2_B3)",
+        "V(DONE_D2_B4)",
+        "V(DONE_D2_B5)",
+        "V(DONE_D2_B6)",
+        "V(DONE_D2_B7)",
+        "V(DONE_D2_B8)",
+        "V(DONE_D2_B9)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    },
+    {
+      "filename": "res_sample_control.html",
+      "title": "sample control",
+      "signals": [
+        "V(SAMPLE_RESULT_B0)",
+        "V(SAMPLE_RESULT_B1)",
+        "V(SAMPLE_RESULT_B2)",
+        "V(SAMPLE_RESULT_B3)",
+        "V(SAMPLE_RESULT_B4)",
+        "V(SAMPLE_RESULT_B5)",
+        "V(SAMPLE_RESULT_B6)",
+        "V(SAMPLE_RESULT_B7)",
+        "V(SAMPLE_RESULT_B8)",
+        "V(SAMPLE_RESULT_B9)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    },
+    {
+      "filename": "res_qb_output.html",
+      "title": "qb output",
+      "signals": [
+        "P(BJ3|XBQ_R0C0)",
+        "P(BJ3|XBQ_R0C1)",
+        "P(BJ3|XBQ_R0C2)",
+        "P(BJ3|XBQ_R0C3)",
+        "P(BJ3|XBQ_R1C0)",
+        "P(BJ3|XBQ_R1C1)",
+        "P(BJ3|XBQ_R1C2)",
+        "P(BJ3|XBQ_R1C3)",
+        "P(BJ3|XBQ_R2C0)",
+        "P(BJ3|XBQ_R2C1)",
+        "P(BJ3|XBQ_R2C2)",
+        "P(BJ3|XBQ_R2C3)",
+        "P(BJ3|XBQ_R3C0)",
+        "P(BJ3|XBQ_R3C1)",
+        "P(BJ3|XBQ_R3C2)",
+        "P(BJ3|XBQ_R3C3)"
+      ],
+      "window_ps": [
+        0,
+        2100
+      ]
+    }
+  ]
+}

@@ -40,7 +40,13 @@ def main():
   parser.add_argument("--time-start-ps", type=float, help="First included source time, ps")
   parser.add_argument("--time-end-ps", type=float, help="Exclusive time limit, ps")
   parser.add_argument("--share-plotly", action="store_true", help="Keep plotly.min.js next to offline HTML")
+  parser.add_argument("--y-range", type=float, nargs=2, metavar=("MIN", "MAX"),
+                      help="Common stacked y limits in displayed units")
   args = parser.parse_args()
+  if args.y_range is not None:
+    lo, hi = args.y_range
+    if args.type != "stacked" or not (math.isfinite(lo) and math.isfinite(hi) and lo < hi):
+      parser.error("--y-range requires stacked layout and finite MIN < MAX")
   if args.time_start_ps is not None or args.time_end_ps is not None:
     if not args.source_events or not args.input.lower().endswith(".csv"):
       parser.error("Window export requires --source-events and CSV input")
@@ -269,6 +275,8 @@ def mark_source_events(fig, path, start=None, end=None):
                 "count_frame_1": "load F1", "count_frame_2": "load F2"}.get(role, role)
       if event.get("entry"):
         slot = f"{event['entry']} {slot}"
+      if event.get("sample_id"):
+        slot = f"S{event['sample_id']} · {role}" if op == "PLANE_COUNT" else f"S{event['sample_id']}"
       shapes.append(dict(type="line", xref="x", yref="paper", x0=x, x1=x, y0=0, y1=1,
                          line=dict(color=colors[op], width=1, dash="dot"), opacity=0.45))
       fig.add_annotation(xref="x", yref="paper", x=x, y=1, yshift=22, yanchor="bottom",
@@ -309,6 +317,8 @@ def stacked_layout(df, args):
       fig.layout.annotations[i].xanchor = "right"
     fig.update_yaxes(title_text=unit, row=i + 1, col=1)
   fig.update_layout(height=max(650, 160 * len(plots) + (265 if events else 120)))
+  if getattr(args, "y_range", None) is not None:
+    fig.update_yaxes(range=args.y_range, autorange=False)
   if events:
     mark_source_events(fig, events, getattr(args, "time_start_ps", None),
                        getattr(args, "time_end_ps", None))

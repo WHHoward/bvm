@@ -52,6 +52,32 @@ for group in spec['plot_groups']:
     missing = set(group['signals']) - known
     if missing:
         parser.error(f'探针缺失 {missing}')
+
+# 按组从完整窗口计算显示范围。单独重画某一笔时也纳入另一笔的输出窗。
+scales = {g['y_group'] for g in spec['plot_groups'] if g.get('y_group')}
+if scales:
+    members = [g for g in pages.values() if g.get('y_group') in scales]
+    cols = {s for g in members for s in g['signals']}
+    data = pd.read_csv(r/'raw.csv', usecols=['time', *cols], float_precision='round_trip')
+    ps = (data.time * 1e12).round(9)
+    for scale in scales:
+        shared = [g for g in members if g['y_group'] == scale]
+        kinds = {s[0] for g in shared for s in g['signals']}
+        if kinds not in ({'I'}, {'V'}):
+            parser.error('统一纵轴仅支持同类电流或电压')
+        factor, unit = (1e6, 'µA') if kinds == {'I'} else (1e3, 'mV')
+        ymin, ymax = math.inf, -math.inf
+        for g in shared:
+            start, end = g['window_ps']
+            values = data.loc[(ps >= start) & (ps < end), g['signals']].to_numpy()
+            if not values.size or not np.isfinite(values).all():
+                parser.error(f"空窗口或非有限值: {g['filename']}")
+            ymin = min(ymin, float(values.min()) * factor)
+            ymax = max(ymax, float(values.max()) * factor)
+        pad = 0.05 * (ymax - ymin if ymax > ymin else max(abs(ymin), 1.0))
+        for g in shared:
+            g.update(y_unit=unit, y_range=[ymin - pad, ymax + pad])
+    del data
 dest = Path(tempfile.mkdtemp(prefix='plots_', dir=r))
 print(dest, flush=True)
 (dest/'PLOT_GROUPS.json').write_text(json.dumps(spec, ensure_ascii=False, indent=2)+'\n')
@@ -101,10 +127,11 @@ for group in spec['plot_groups']:
                  "仅合并完全恒定平台；所有变化段保留原始采样。</span>")
     with (dest/'plot.log').open('a') as log:
         print(name, file=log, flush=True)
+        limits = ['--y-range', *map(np.format_float_positional, group['y_range'])] if group.get('y_group') else []
         subprocess.run([sys.executable, args.plotter, source, '-x', dest/name,
                         '-t', 'stacked', '-c', 'dark', '-j', '2pi', '--source-events', r/'EVENT_INDEX.csv',
                         '--time-start-ps', str(lo), '--time-end-ps', str(hi), '--share-plotly',
-                        '-w', title, '-s', *group['signals']], check=True, stdout=log, stderr=log)
+                        *limits, '-w', title, '-s', *group['signals']], check=True, stdout=log, stderr=log)
 PYTHON
 }
 

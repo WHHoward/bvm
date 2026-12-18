@@ -251,12 +251,14 @@ def square_layout(df, args):
 
 def mark_source_events(fig, path, start=None, end=None):
   import csv
-  colors = {"COUNT": "#ffca62", "READ": "#59ccff", "SHIFT": "#e596ff"}
+  colors = {"COUNT": "#ffca62", "PLANE_COUNT": "#ffca62",
+            "READ": "#59ccff", "READ_T1": "#59ccff", "SHIFT": "#e596ff",
+            "DONE": "#71e3ac", "SAMPLE": "#ff8b81"}
   shapes = []
   with open(path, newline="") as src:
     for event in csv.DictReader(src):
       op = event["operation"]
-      x = float(event["start_ps"])
+      x = float(event.get("source_start_ps") or event["start_ps"])
       if start is not None and not start <= x < end:
         continue
       role = event["role"]

@@ -1,0 +1,157 @@
+{
+  "case": "P32",
+  "revision": "R3",
+  "base": "6189c1edb1e5f4333f9a692ee95225eb49454f58",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 3800,
+  "weight_check_ps": [
+    350,
+    390
+  ],
+  "expected": {
+    "name": "P32",
+    "weights": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "inputs": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "weight_rowcodes_C0_to_C3": [
+      "1000",
+      "0100",
+      "0010",
+      "0001"
+    ],
+    "plane_sums_MSB_first": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "accumulated": [
+      1,
+      4,
+      12,
+      32
+    ],
+    "result": 32
+  },
+  "expected_B9_to_B0": "0000100000",
+  "local": [
+    1,
+    2,
+    2,
+    1
+  ],
+  "carry_sjtl_B1_to_B9": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "controls": {
+    "READ_T1": {
+      "source": "V_READ_SHARED",
+      "common_node": "CTRL_READ_RAW",
+      "receiver_count": 10,
+      "leaf_path": "2ohm -> dcsfq2 -> jtl2 -> READ_Bi",
+      "pulse_peak_mV": 1.2,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        2,
+        1
+      ]
+    },
+    "SHIFT": {
+      "source": "V_SHIFT_SHARED",
+      "common_node": "CTRL_SHIFT_RAW",
+      "receiver_count": 10,
+      "leaf_path": "jtl2 -> SHIFT_D2_Bi",
+      "pulse_peak_mV": 1.033916924,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        1,
+        1
+      ]
+    },
+    "DONE": {
+      "source": "V_DONE_SHARED",
+      "common_node": "CTRL_DONE_RAW",
+      "receiver_count": 10,
+      "leaf_path": "jtl2 -> DONE_D2_Bi",
+      "pulse_peak_mV": 1.033916924,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        1,
+        1
+      ]
+    },
+    "SAMPLE": {
+      "source": "V_SAMPLE_SHARED",
+      "common_node": "CTRL_SAMPLE_RAW",
+      "receiver_count": 10,
+      "leaf_path": "2ohm -> dcsfq2 -> jtl2 -> SAMPLE_RESULT_Bi",
+      "pulse_peak_mV": 1.2,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  "counts": {
+    "BVM": 16,
+    "BQ": 16,
+    "sJTL": 47,
+    "CB": 34,
+    "T1": 10,
+    "jtl2": 82,
+    "D2FF_FIG11_PROTO": 10,
+    "THmitll_DFF": 10,
+    "dcsfq2": 20
+  },
+  "jj_per_instance": {
+    "D2FF_FIG11_PROTO": 10,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "THmitll_DFF": 7,
+    "BVM": 5,
+    "sJTL": 1,
+    "T1": 11,
+    "CB": 2,
+    "BQ": 3
+  },
+  "JJ": 747,
+  "D2FF_caller_parameters": [
+    ".param L_OUT_ASSUMED=1.97p",
+    ".param L_INNER_ASSUMED=0.1p",
+    ".param R250_ASSUMED=2.7439617672",
+    ".param R259_ASSUMED=2.6486117444",
+    ".param IB_SIDE=161u",
+    ".param IB_CENTER=296u"
+  ],
+  "signals": 180,
+  "columns": 181,
+  "input_sha256": {
+    "stimulus.inc": "c56851cbae73ca6871d67a468ab057e8441fbe2f659d20e3e58a8112d53227c7",
+    "deck.cir": "873edd170cd5ee17e6602968d8c0b2ad69ce42ea3e89de057ca1b91dc5b90caa",
+    "PLOT_GROUPS.json": "bea5bd9c6bb24b53b95fa86f8764e467633ff8b89599defa17276799da5223e2",
+    "WRITE_INDEX.csv": "b69920f5332cc26b1bd0dc035ea7b0d0aab3b51674c8d66f03561352c44ed9d0",
+    "SOURCE_MANIFEST.json": "4d2df94a06ad6a4fbeba6e8be1d36e0d2926f327834e46e0b269111509419561",
+    "EVENT_INDEX.csv": "9e1d81591961d2714cb5d8be3f518040bd77fe0d065ce7d6483901e55f1a3f96",
+    "PROBE_MAP.csv": "52a8a5bc4994fb13f423de6126ff553225d0f1dbf24940bca617bf01fd97eceb",
+    "run.sh": "6cabb9de24d5aa6ebdd779b8f003a6829a41f598a7afc80d00afefa4eb079e32"
+  }
+}

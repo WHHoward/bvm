@@ -1,8 +1,6 @@
 # JoSIM 实验工作流 V1
 
-> Evidence-first amendment (2026-09-09): the default execution role is
-> `Experimental Operator + Evidence Packager`; scientific analysis is opt-in
-> via `SCIENTIFIC_REVIEW_AUTHORIZED`.
+> 2026-12-22 服务器 V2 补充。普通服务器结果按合同 §XV 本地登记；正式归档和既有任务遵守原冻结要求。科学解释仍需 `SCIENTIFIC_REVIEW_AUTHORIZED`。
 
 ## 1. 目的与适用范围
 
@@ -36,16 +34,13 @@ QA 和每个最终 ZIP version 一份 PACKAGE_QA。
 
 ## 2. 默认生命周期
 
-所有未来的新实验默认按下列顺序推进：
+普通服务器 QUICK/NORMAL 执行先预注册，声明 `delivery: server-local`，再：
 
-    PRE-REGISTER
-      → PREFLIGHT
-      → PHYSICAL SOLVE
-      → MECHANICAL QA
-      → STANDARD VISUALIZATION
-      → EVIDENCE PACKAGE
-      → COMMIT EXPERIMENT + PACKAGE
-      → STOP / AWAITING_SCIENTIFIC_REVIEW
+    预检 → 核验并冻结输入 → JoSIM → 机械 QA → 必要可视化
+      → 登记并回读验证 → STOP / AWAITING_SCIENTIFIC_REVIEW
+
+FORMAL、其他原有执行模式和明确要求归档的任务依 §12 完成打包、校验和提交后停止。
+只读查询不进入此执行链。
 
 `SCIENTIFIC ANALYSIS` 不在默认执行链中。只有用户明确给出
 `SCIENTIFIC_REVIEW_AUTHORIZED`，才在停止后的独立 review 阶段执行；该阶段
@@ -56,7 +51,7 @@ QA 和每个最终 ZIP version 一份 PACKAGE_QA。
 1. 只有冻结并已登记的 executed deck 才能进入物理运行；
 2. 按合同风险级别生成 standalone figure group；只有 preregistered comparison
    才要求追加 focused comparison；
-3. 完成 evidence package 和 Git commit 后必须停止。代理不得因为结果“看起来
+3. 完成登记或适用的完整交付后必须停止。代理不得因为结果“看起来
    符合预期”自动分析、扩展参数、改变路线或启动下一项实验。
 
 普通 Exploration 可以使用本流程的完整证据结构，但结果仍然只能保持在
@@ -102,9 +97,7 @@ QA 和每个最终 ZIP version 一份 PACKAGE_QA。
     interpretation_ceiling: <bounded statement>
     prohibited_followups: [<actions requiring new authorization>]
     scientific_review_authorization: NOT_GRANTED
-    package:
-      zip: handoff/<experiment_id>_raw_handoff.zip
-      commit_by_default: true
+    delivery: server-local  # 仅新普通服务器任务；FORMAL 及归档使用原 package 合同
     visual_authority:
       renderer: scripts/josim-plot2.py
       layout: sep_comb
@@ -149,7 +142,7 @@ QA 和每个最终 ZIP version 一份 PACKAGE_QA。
     ├── EVIDENCE_MANIFEST.md
     ├── SOURCE_MANIFEST.json
     ├── RAW_ANALYSIS_HANDOFF_MANIFEST.json
-    └── handoff/
+    └── handoff/  # 仅完整交付
         ├── <experiment_id>_raw_handoff.zip
         └── PACKAGE_QA.json
 
@@ -214,7 +207,7 @@ post-run preflight 失败的 artifact 必须标记为 ARTIFACT_INVALID，保留
 并按顺序执行 solver 检查、clean-worktree 检查、冻结 deck 检查和
 static preflight。它必须：
 
-- 使用项目记录的 build/josim-cli，记录版本和 binary hash；
+- 使用项目冻结的求解器，记录实际二进制、版本、SHA-256 和运行库；服务器可使用同一二进制的私有加载器，不能只记录包装器；
 - 拒绝覆盖已存在的 raw、log 或 metadata；
 - 记录实际 command、exit code 和运行时间；
 - 不生成新的 deck，不修改冻结 deck；
@@ -287,6 +280,9 @@ metric 或 acceptance evidence 时，才必须另外生成 focused comparison，
 manifest 记录 case 顺序、信号、单位、grid 和插值状态。FORMAL 保留
 standalone-first、claim-relevant full internal view 及需要的 comparisons。
 
+服务器当前 `bvm4x4_t1_d2ff_v1` 按合同 §VI 使用本系列 stacked，优先 SSH 查看；
+按需重画用原运行快照和独立图目录，不补跑 JoSIM。下列通用布局适用于其他未指定系列。
+
 若项目已有 visual authority，新的图必须继承其 renderer、layout、theme、
 signal order、phase unit 和 naming。BVM 默认 visual authority 为：
 
@@ -322,7 +318,7 @@ QUICK/NORMAL 的精简图组不得替代 raw 或缺失的 probe evidence。
 
 ## 11. 人工理解门
 
-标准 evidence-first 实验在 package 和 commit 完成后的默认状态是：
+本地证据登记或规定的完整交付完成后的默认状态是：
 
     state: AWAITING_SCIENTIFIC_REVIEW
     lifecycle: EXPERIMENT_COMPLETE
@@ -338,7 +334,9 @@ Formal/Authority，或执行任何由结果诱发的 follow-up。
 
 ## 12. Evidence package 与提交
 
-每个标准完成的 QUICK/NORMAL/FORMAL physical-solve work unit MUST 生成
+新普通服务器执行按合同 §XV 逐项登记、复核并保留原始证据，默认不产生 ZIP，
+不提交大文件，不复制到 Windows，不触发 Drive。登记与 Research Bridge 授权分离。
+完整交付和原合同规定打包的 physical-solve work unit MUST 生成
 immutable evidence ZIP 和 detached PACKAGE_QA。ZIP 至少包含 experiment.yaml、
 PREFLIGHT.md、experiment_risk_level、probe manifest、所有 authorized run 的
 `deck.cir`/`raw.csv`/`metadata.json`/`run.log`、experiment-local source closure
@@ -355,7 +353,7 @@ SHA-256。ZIP 提交后 immutable；后续 scientific review 只引用相同 pac
 
 ### 12.1 CIM Drive 分层归档
 
-CIM 用户授权的 `RAW_ANALYSIS_ONLY` 适用于 E2 混合权重批次及其后的 CIM Drive 归档。Drive ZIP 的成员为一个 `RAW_ANALYSIS_HANDOFF_MANIFEST.json` 和每个登记运行的 `raw.csv`、`probe_manifest.csv`、`manifest.json`。总 manifest 绑定实验 ID、GitHub 复现 commit、运行路径、配置、原始数据大小与 SHA-256、采样信息、探针端点和单位。
+只有明确授权执行 Drive 交付时才进入本节。CIM 用户授权的 `RAW_ANALYSIS_ONLY` 适用于 E2 混合权重批次及其后的 CIM Drive 归档。Drive ZIP 的成员为一个 `RAW_ANALYSIS_HANDOFF_MANIFEST.json` 和每个登记运行的 `raw.csv`、`probe_manifest.csv`、`manifest.json`。总 manifest 绑定实验 ID、GitHub 复现 commit、运行路径、配置、原始数据大小与 SHA-256、采样信息、探针端点和单位。
 
 GitHub 复现 commit 包含实验定义、网表、激励、冻结源、执行脚本、配置、日志、机械 QA 与索引。原始文件和 HTML 保留在本地。重新打开 ZIP 核验严格成员清单、CRC、成员哈希、原始数据哈希链和整包 SHA-256，并检查复现文件在所绑定 Git commit 中；ZIP 外保存 detached PACKAGE_QA。实际上传后读回文件 ID、父目录、大小及 SHA-256，归档回执随索引提交。
 
@@ -365,7 +363,7 @@ GitHub 复现 commit 包含实验定义、网表、激励、冻结源、执行�
 
 预注册和流程改动应先形成独立、可审阅的 commit；在 clean worktree 上才
 开始物理 run。实验完成后，代码、analysis、manifest 和报告的修改按主题
-使用聚焦 commit；raw/deck/log 不得被 cosmetic 重写。
+使用聚焦 commit，server-local 产物仅登记；raw/deck/log 不得被 cosmetic 重写。
 
 本规范不要求回头重构历史实验，也不授权任何具体的 canonical BVM 替换、
 QB/JTL/T1 实验、参数优化、sweep、timestep convergence 或论文级结论。

@@ -9,6 +9,16 @@ description: Interpret JoSIM raw evidence for phase, voltage-area, SFQ event, JT
 references/phase-evidence-contract.md；本入口只保留稳定判断边界，不复制完整
 算法或易变项目状态。
 
+## 服务器只读分析
+
+优先通过 Research Bridge 读取明确授权的 source、case、run_id 和文件版本。
+按探针映射选择原始时间窗，保留单位、方向、真实时间轴和分页边界；
+缺信号、断线、越界或未授权时报告缺口，禁止回退到同名 WSL 结果。
+min/max 只供导航。按输入 → 实际引脚接收 → 存储 → 进位与移位 →
+控制时序 → 最终输出逐段核对，数字吻合不能代替这些检查。
+分开列运行和文件 QA、直接观测、科学解释、物理判定、正式冻结结论。
+QA 通过不授予科学解释，不自动成为物理 PASS 或冻结基线。
+
 ## 不可替代的核心
 
 - raw CSV、网表、日志、版本和匹配控制是证据；图和摘要只是展示层。

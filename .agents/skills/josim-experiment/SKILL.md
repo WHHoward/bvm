@@ -11,29 +11,18 @@ scientific interpretation or follow-up work.
 
 ## Minimal bootstrap
 
-For ordinary BVM execution, read:
+For ordinary server execution, read `memory/EXECUTOR_NOW.md`, the active
+case and its configuration, and the necessary parts of `docs/EXPERIMENT_CONTRACT.md`
+and `docs/research/EXPERIMENT_WORKFLOW_V1.md`. Keep the existing runner.
 
-1. `memory/EXECUTOR_NOW.md`
-2. `memory/BVM_CURRENT_CONTEXT.md`
-3. the active platform README and env/config
-
-`memory/LUNA_EXECUTOR_MEMORY.md` is an optional historical execution/package
-reference, not routine startup context. Binding evidence rules are in
-`docs/EXPERIMENT_CONTRACT.md`; the current standard lifecycle is in
-`docs/research/EXPERIMENT_WORKFLOW_V1.md`. `docs/research/COMPACT_WORKFLOW_V2.md`
-is historical compatibility material.
-
-Reuse the active platform and `USER_CASE.env`/presets. Run exactly the authorized
-case set. If a valid raw already exists, fix its parser/analysis/report/plot
-without another solver run. Preserve decks, failures and raw. Separate solver
-execution, artifact validity, arithmetic, physical evidence, and scientific
-interpretation.
-
-Do not load scientific-audit, reviewer, or handoff skills for routine execution.
-Use `josim-evidence-audit` only for requested physical/SFQ interpretation,
-`josim-viz` when focused visualization is required, `josim-submit` when
-submission/package is requested or required, and `josim-handoff` for an actual
-Codex–Claude contract.
+For new QUICK/NORMAL work pre-registered as `server-local`: preflight → freeze
+and verify inputs → JoSIM → mechanical QA → necessary stacked figures →
+register and verify evidence locally → STOP. Preserve raw, deck, actual source
+closure, configuration, probes, logs, versions, hashes, QA and figure provenance.
+No routine ZIP, upload, large HTML archive, local copy, sweep or automatic next run.
+Use `josim-viz` for plots; use `josim-submit` only under contract §XV.
+If raw is valid, repair only QA/plots on the same evidence. Scientific review and
+explicit delegation each use their own entry. Never infer authorization from a result.
 
 ## Experiment risk level
 
@@ -52,11 +41,11 @@ grants neither additional solves nor scientific interpretation.
 The generic `scripts/bvm-exp.py` runner currently supports QUICK only. Do not
 label its QUICK output as NORMAL or FORMAL. A custom platform may register
 NORMAL in its own preflight and manifest. All risk levels still require exact
-run authorization, immutable raw/provenance, required QA and package integrity.
+run authorization, immutable raw/provenance, required QA, registration integrity and applicable package integrity.
 
 QUICK/NORMAL may use pre-registered focus probes, one compact classic figure set
 per run, consolidated canonical QA records without duplicate calculations, and
-one detached PACKAGE_QA per final ZIP version. These efficiencies may not remove
+one detached PACKAGE_QA per final ZIP version when a ZIP is required. These efficiencies may not remove
 raw data, required provenance, claim-relevant same-JJ evidence, registered
 controls, or any contract QA category. FORMAL requirements remain unchanged.
 

@@ -5,6 +5,16 @@ description: Render or inspect JoSIM waveform and netlist-derived topology evide
 
 # JoSIM 波形与拓扑可视化
 
+## 服务器 BVM 默认
+
+`bvm4x4_t1_d2ff_v1` 沿用 `scripts/josim-plot2.py -t stacked -c dark -j 2pi`，
+每信号一行。按 PLOT_GROUPS 默认生成全程 T1、D²FF、Result 及已登记 OUT 窗口。
+多笔保留每笔输出窗和同组统一纵轴。输入、进位、局部通路和控制接收按需追加。
+只允许已验证可无损恢复的恒定平台内部合并，不能省略变化点或更改物理量。
+用冻结快照的 `--html-only` 重画到新目录，单独发布图集，用 `bvm-view CASE RUN_ID`
+经 SSH 查看。保留共用 plotly.min.js。默认不下载或归档 HTML。
+下列 sep_comb 通用默认不替换该系列布局；正式审查仍需全部相应证据。
+
 这是项目唯一的可视化技能，统一负责 waveform、comparison、netlist-derived
 topology 和相关索引。普通实验按用户指定的图集和信号集合生成；对所选信号
 默认覆盖 raw 的完整 stored time range，只有用户要求或任务确实需要时才另加
@@ -22,8 +32,7 @@ zoom/window 图。保持 CLASSIC_LOCKED、sep_comb、dark、phase rad/(2π) turn
 - 图只描述 raw 中直接存在的信号；不能用图形峰值或相位阶跃替代
   josim-evidence-audit 的同 JJ phase/area、控制和传播证据。
 - plot 不运行 JoSIM、不改变 raw、不改变分类；如果 plot/renderer 失败且 raw
-  仍有效，修复并重画同一 raw，不重新 solve。只生成可再生的
-  plots/RESULT_OVERVIEW.html 或明确的 comparison 页面。
+  仍有效，修复并重画同一 raw，不重新 solve。以独立图目录保留旧版本与原始摘要。
 
 ## 拓扑图边界
 

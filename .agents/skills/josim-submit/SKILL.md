@@ -1,14 +1,15 @@
 ---
 name: josim-submit
-description: Submit and package an already-completed JoSIM/BVM experiment using the repository's established commit, delta/full package, mirror, checkpoint, and push conventions. Do not run new physics or interpret scientific results.
+description: On-demand JoSIM evidence delivery and archive verification only. No new physics or automatic external transfer.
 ---
 
-# Submit completed JoSIM/BVM evidence
+# 按需交付
 
-Use only when the user asks to commit, package, mirror, or push an already
-completed experiment, or when the active experiment contract explicitly
-requires that delivery. This skill does not run simulations, sweep parameters,
-design experiments, visualize/reinterpret results, or choose follow-up work.
+普通服务器执行在只追加登记和复核后停止，无需调用本技能。
+完整打包仅适用于正式基线或正式合同、已授权对外交付、跨机迁移、长期不可变归档、
+获准接口无法提供所需证据或用户明确要求导出。缺少授权不能靠导出绕过。
+打包、Git 提交、外传、镜像和下载各按实际授权执行。禁止覆盖旧包或批改历史索引。
+遵守合同 §XV，保留独立 PACKAGE_QA。不得调用求解器或做额外科学判断。
 
 Before acting, read `memory/LUNA_EXECUTOR_MEMORY.md` and the active series'
 README and local submit/package scripts. Inspect `git status`, HEAD/upstream, the

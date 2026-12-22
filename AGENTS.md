@@ -8,27 +8,22 @@ These rules apply to the whole repository.
 - Treat `memory/project-todo.md` as task authority when the active request places it in scope; an explicit user task does not authorize unrelated work from the todo.
 - Use repository-local skills from `.agents/skills/`; choose the smallest skill set that covers the request.
 
-## BVM experiment executor bootstrap
+## BVM server workflow V2 · choose one entry
 
-For ordinary BVM/JoSIM execution, read first:
+- **Ordinary execution**: start with `memory/EXECUTOR_NOW.md`, the authorized case and
+  its actual inputs, `josim-experiment` and applicable contract clauses. Use `josim-viz`
+  for the selected figures. Read other context only when relevant.
+- **Read-only research**: use approved run evidence and the exact source/run ID.
+  Read native time windows before interpreting plots. No solve, redraw, registration,
+  export or inferred permission. Report missing evidence. Apply `josim-evidence-audit`
+  when scientific review is explicitly authorized.
+- **Formal acceptance**: apply the complete contract, relevant evidence and
+  frozen task, full QA, independent verification and audit requirements. No silent
+  upgrade of an ordinary result. Consult history or delegation files only as needed.
 
-1. `memory/EXECUTOR_NOW.md`
-2. `memory/BVM_CURRENT_CONTEXT.md`
-3. the active experiment's README and env/config
-
-`memory/LUNA_EXECUTOR_MEMORY.md` is a historical execution/package reference,
-not mandatory full startup context. The active experiment-risk and evidence
-rules are in `docs/EXPERIMENT_CONTRACT.md`; the current standard lifecycle is
-`docs/research/EXPERIMENT_WORKFLOW_V1.md`. `docs/research/COMPACT_WORKFLOW_V2.md`
-is historical compatibility material, not the active workflow entry.
-
-Read `docs/HANDOVER.md` only when the task needs historical scientific context,
-route/status reconciliation, or physical claims. Do not load scientific,
-reviewer, or handoff skills for routine execution unless the request needs
-them. Reuse the existing platform and stop after the requested bounded
-delivery; do not start unrelated work from `memory/project-todo.md`.
-Active experiment contracts still determine mandatory QA/package/commit stages;
-this bootstrap narrows routing, not evidence-integrity requirements.
+See `SERVER_WORKFLOW_V2.md` for operations and `docs/research/EXPERIMENT_WORKFLOW_V1.md`
+for lifecycle. Only use `josim-submit` for applicable delivery tasks. No automatic
+sweeps, Drive uploads, mirrors, local downloads or server data grants.
 
 ## Experimental Work — Mandatory Contract
 
@@ -48,10 +43,10 @@ Existing-experiment read-only analysis MUST still obey the contract's raw
 immutability, provenance, evidence-label, visualization, QA and bounded-claim
 rules.
 
-For future experiments using the standard runner, the default role is
-`Experimental Operator + Evidence Packager`: PRE-REGISTER → PREFLIGHT →
-PHYSICAL SOLVE → MECHANICAL QA → STANDARD VISUALIZATION → EVIDENCE PACKAGE →
-COMMIT → STOP at `EXPERIMENT_COMPLETE / AWAITING_SCIENTIFIC_REVIEW`.
+For a new ordinary server-local run: pre-register → preflight → freeze and
+verify inputs → authorized JoSIM solve → mechanical QA → required visualization
+→ verify and register immutable evidence → STOP / AWAITING_SCIENTIFIC_REVIEW.
+Formal, prior frozen or export-required contracts retain their archive obligations.
 Scientific analysis requires the explicit token
 `SCIENTIFIC_REVIEW_AUTHORIZED`; an interesting, anomalous, successful or failed
 run never supplies that authorization and never triggers a follow-up solve.
@@ -124,10 +119,9 @@ The user retains final approval for route changes, metric freezes, and paper cla
 研究分三级（规范见 `research/WORKFLOW.md` §24）。Exploration 是默认模式；
 只有 Authority 级才要求完整 josim-handoff 冻结合同链：
 
-- **Exploration**（默认）：结果仍不是 authoritative claim；但使用标准
-  Compact runner 的新实验必须完成机械 QA、标准可视化、evidence ZIP、
-  PACKAGE_QA 和默认 Git commit。自定义/历史 fixture 不因本规则而批量迁移，
-  但不得把其旧 summary 当作新 evidence-first output。
+- **Exploration**（默认）：尚非权威主张。新普通服务器任务按合同 §XV 完成本地
+  证据登记与复核；需要完整交付或原协议要求时才走 ZIP、PACKAGE_QA、提交。
+  旧 summary 不得充当新的原始证据。
 - **Candidate**：exploration 出现值得继续依赖的结果时使用；clean rerun +
   完整 raw evidence + 独立机械复算一次；不要求 Sol final audit。
 - **Authority**：仅用于 metric freeze、scientific baseline、route

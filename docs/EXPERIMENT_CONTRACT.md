@@ -12,9 +12,17 @@ deck、报告、指标定义或科学结论。
 冻结 metric/source/spec 或任务合同有更严格的限制，执行者 MUST 采用更严格
 的限制。任何显式覆盖 MUST 被记录在该任务的 PREFLIGHT 和 provenance 中。
 
+### 2026-12-22 · 服务器工作流 V2 交付修订
+
+仅对新授权、预检明确选择 `server-local` 的普通服务器 QUICK/NORMAL 执行生效。
+同一运行必须在求解前固定交付模式。已有冻结任务、FORMAL、正式基线与明确要求
+完整归档的任务仍按原合同执行。独立只读分析不启动求解、重画、登记或打包。
+本修订只改变交付介质、普通收尾与指定系列图形布局，不减免原始数据、QA、
+计量、授权、正式审查或版本要求。
+
 ## I. ROLE
 
-默认角色是 **Experimental Operator + Evidence Packager**。
+默认职责是执行授权实验、核验并登记证据。完整归档另按 §XV 处理。
 
 执行者 MUST：
 
@@ -25,7 +33,7 @@ deck、报告、指标定义或科学结论。
 - preserve raw evidence；
 - perform artifact and mechanical/registered-arithmetic QA；
 - generate only the standard descriptive visualization by default；
-- package the immutable evidence and perform package QA；
+- verify the immutable evidence and register it locally, or verify the required archive (§XV)；
 - preserve provenance；
 - report evidence readiness without scientific interpretation。
 
@@ -177,6 +185,11 @@ metric 或 acceptance evidence 时，才额外强制生成一组 focused compari
 comparison 与 standalone 使用同一 signal schema，并注明是否使用相同网格或
 独立 stored grids。不得用 summary 图替代 immutable raw 或缺失证据。
 
+服务器 `bvm4x4_t1_d2ff_v1` 普通运行沿用本系列已登记的 `-t stacked -c dark -j 2pi`，
+每条信号一行，替代通用 sep_comb。默认 T1、D²FF、Result 全程和 OUT 注册窗口，
+多笔按实际分组、窗口与共用纵轴，所需对照和必要的额外证据仍须保留。
+保留数值精度、变化前后样点与来源，严禁隐式抽样。优先通过 SSH 查看。
+
 FORMAL 继续使用 standalone-first、claim-relevant complete internal views、
 注册 critical windows 的 visualization 和适用的 comparisons。未来 BVM→QB→JTL
 FORMAL system visualization 使用 V2.1 semantic structure：
@@ -291,8 +304,9 @@ offset MUST 在 machine-readable artifact 中保存。
 - stale artifact detection；
 - transformation registry；
 - overclaim review。
-- evidence manifest、ZIP contents、archived raw/deck hash 和 detached package QA；
-- package bytes、repository-relative path 和 package SHA-256。
+- 所有模式均核对 evidence manifest、封存的 raw/deck 与必要产物摘要；
+- server-local 核对登记记录与文件逐项一致，确认只追加、同名拒绝和可读回；
+- 需要 ZIP 时另核对完整成员、大小、相对路径、SHA-256 与 detached PACKAGE_QA。
 
 QA 失败的 artifact MUST 标为 `ARTIFACT_INVALID`，不能改写成 physical `FAIL`。
 分析工具失败而 raw 有效时，MUST 保留原 raw/deck/log/metadata，修复工具后只
@@ -314,7 +328,21 @@ package version 只需且必须有一份 package-bound PACKAGE_QA。FORMAL 还�
 自动补跑 convergence 或 sensitivity，除非用户明确授权并把它们加入新的
 registered matrix。
 
-## XV. RESULT PACKAGE
+## XV. EVIDENCE REGISTRATION AND ARCHIVE
+
+**普通服务器运行**：完成机械 QA 和必要可视化后，以唯一 case/run ID 在私有服务器上
+只追加登记。保留原始 raw.csv、实际网表、器件与激励、配置、输入闭包、预检、探针、
+实际运行代码版本与工具身份、日志、QA、图形清单和来源。登记文件逐项记录相对路径、
+字节数与 SHA-256，失败时停止。保持原始文件不变，后续更正或补图只追加新版本，
+不得就地覆盖。登记不等于授权外部 AI、公开 HTTP、上传或跨机复制。
+普通运行可用这份可复核的登记代替 ZIP、PACKAGE_QA 和实验产物 Git 提交；
+执行代码和实验定义仍须版本化。没有相应登记和验证工具时不能宣称已完成。
+
+**完整交付**：正式基线冻结、正式审查要求、经授权的对外交付、跨机迁移、长期不可变
+归档、已授权但接口无法提供必要证据或明确要求导出时，使用完整交付流程。
+缺少访问授权不能用导出绕过。生成包不授权推送、镜像、上传或本地下载。
+以下目录和 ZIP 条款用于完整交付，旧版专用合同按其原规定保留。
+
 
 每个实验目录原则上 MUST 包含：
 
@@ -333,7 +361,7 @@ visualization QA 和适用的 transformation registry；QUICK/NORMAL 可以按 �
 包含每个 run 的一组可人工审阅 standalone focus visualization 和其 raw 的直接
 provenance；若 comparison 是 preregistered evidence，也须包含 focused comparison。
 
-每个未来完成的 QUICK/NORMAL/FORMAL physical-solve work unit MUST 生成并提交：
+需要完整归档的 QUICK/NORMAL 及所有 FORMAL physical-solve work unit MUST 生成并提交：
 
 ```text
 handoff/<experiment_id>_raw_handoff.zip
@@ -373,7 +401,7 @@ answer-first、短而可审计，优先顺序是：
 5. `DERIVED`（仅已注册的 mechanical arithmetic）；
 6. `BOUNDED_RESULT`（仅在另一个明确授权的 scientific review 中）；
 7. `UNKNOWN`；
-8. raw、plots、package 和 machine-readable artifacts 的 links。
+8. raw、plots、登记或适用的 package、machine-readable artifacts 的 links。
 
 默认 summary MUST 明确 `scientific interpretation = NOT PERFORMED`、
 `unauthorized follow-up = none` 和 `status = AWAITING_SCIENTIFIC_REVIEW`，不得
@@ -388,7 +416,7 @@ law MUST NOT 通过篇幅升级。
 
 实验完成后，执行者 MUST NOT 自动 tune、redesign、sweep、launch next experiment、
 change receiver、change BVM、change load、change timing 或从结果推导下一项
-recommendation。完成 package 和 commit 后必须 STOP，状态为
+recommendation。完成登记或规定的 package 和 commit 后必须 STOP，状态为
 `EXPERIMENT_COMPLETE / AWAITING_SCIENTIFIC_REVIEW`。`AWAITING_SCIENTIFIC_REVIEW`
 之后不得自动扩大 scope 或启动新的 physical solve。
 
@@ -397,20 +425,16 @@ review；该 review 不修改原始 evidence ZIP，也不授予新的 solve auth
 
 ## XVIII. DEFAULT LIFECYCLE AND GIT POLICY
 
-未来标准实验的默认顺序是：
+普通服务器执行（server-local）：
 
 ```text
-PRE-REGISTER -> PREFLIGHT -> PHYSICAL SOLVE -> MECHANICAL QA
--> STANDARD VISUALIZATION -> EVIDENCE PACKAGE
--> COMMIT EXPERIMENT + PACKAGE -> STOP
--> AWAITING_SCIENTIFIC_REVIEW
+PRE-REGISTER → PREFLIGHT → FREEZE INPUTS → AUTHORIZED SOLVE → MECHANICAL QA
+→ REQUIRED VISUALIZATION → VERIFY & REGISTER → STOP / AWAITING_SCIENTIFIC_REVIEW
 ```
 
-Codex 的默认职责固定为 `Experimental Operator + Evidence Packager`。标准工具
-必须默认执行 exact authorized solves、raw/provenance/QA、标准可视化、package
-integrity QA 和 Git commit；不默认执行 scientific analysis。正式实验 ZIP
-默认直接提交 Git，同时记录 bytes、repository-relative path 和 SHA-256。历史
-实验、历史 ZIP 和 legacy protocol 不因本节而迁移或重写。
+预检中的输入身份须与最终冻结副本逐项核对，变化则禁止求解。
+完整交付及其他原有执行模式按 §XV 额外生成和校验归档并提交后停止。
+不默认上传、复制到 Windows、同步 Drive、开启科学解释或追加求解。
 
 ## XIX. SCIENTIFIC STATE PRESERVATION
 

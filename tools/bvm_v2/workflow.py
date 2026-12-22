@@ -232,7 +232,14 @@ def execute(root,c,head):
                 checker_sha256=sha(Path(__file__).read_bytes()),command='josim -m -o raw.csv deck.cir')
     store_new(root,audit+'/metadata.json',encode(plan))
     qa=raw_qa(root,run,plan)
-    os.chmod(run_path/'raw.csv',0o400,follow_symlinks=False)
+    # Linux glibc 2.31 lacks the no-follow chmod flag. Use the already
+    # verified descriptor, never reopen a path for permission changes.
+    with opened(root,run+'/raw.csv') as (src,_):
+        raw_fd=os.dup(src.fileno())
+    try:
+        os.fchmod(raw_fd,0o400)
+    finally:
+        os.close(raw_fd)
     print('Raw checks passed; drawing default pages',flush=True)
     result=sp.run(['bash',str(run_path/'run.sh'),'--html-only',str(run_path)],
                    cwd=case,env=env,stdout=sp.PIPE,stderr=sp.STDOUT)

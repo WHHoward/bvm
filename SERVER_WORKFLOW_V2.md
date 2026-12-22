@@ -1,27 +1,30 @@
 # BVM 服务器工作流 V2
 
-新工作从服务器的 `active` 开始。WSL 主工作树保存备用和历史证据。正式版本仍归 [WHHoward/bvm](https://github.com/WHHoward/bvm)。当前变更只在本地 `server-workflow-v2` 分支，合并或推送须由用户确认。
+在 Windows 本地运行 Codex，通过已有 SSH 别名 `wenhao` 操作服务器 `active`。Remote SSH 仅用于查看文件和摘要，不在服务器启动 Codex，不复制凭据或另设代理。正式版本归 [WHHoward/bvm](https://github.com/WHHoward/bvm)，经本地 WSL 中转同步。
 
 ## 进入与核对
 
 ```bash
 ssh wenhao
-cd ~/projects/bvm-8380c30b/active
+cd /home/wenhao/projects/bvm-8380c30b/active
 git status -sb
 git rev-parse HEAD
+cat AGENTS.md memory/EXECUTOR_NOW.md SERVER_WORKFLOW_V2.md
+# 按任务读取相关技能，例如实验执行、绘图
+cat .agents/skills/josim-experiment/SKILL.md .agents/skills/josim-viz/SKILL.md
 V=tools/bvm_v2/v2
 C=M207_T200
 ID=20261222_161807_kUoj0h
 "$V" verify "$C" "$ID"
 ```
 
-在此目录启动 `~/.local/bin/codex`，让它读取这里的 AGENTS.md 和 .agents/skills。查历史时再读完整交接材料。
+每次科研任务前，本地 Codex 都要经 SSH 实际读取上述远端规则和适用技能。新增网表、配置、Git 输入提交、求解、机械 QA、绘图、登记与发布均在服务器完成，沿用 `tools/bvm_v2/v2`。SSH 不通时停止并说明，不回退到 WSL 仿真。
 同一 Git 库的 `../JoSIM` 保持迁移基准 `8380c30b`，`../replay` 保持 M207 输入 `07137c10`。
 `../bvm check` 只检查旧复现。不要在这两个旧工作树切换分支、套用新流程或修改旧结果。
 
 ## 看图
 
-在 Windows 的查看器目录双击 `M207_T200.cmd`，或在 PowerShell 执行：
+首选双击 Windows 桌面「BVM 实验图集」。如需单独查看 M207，可在旧查看器目录双击 `M207_T200.cmd`，或在 PowerShell 执行：
 
 ```powershell
 .\bvm-view.cmd M207_T200 20261222_161807_kUoj0h
@@ -63,7 +66,7 @@ MCP 时间按 s，双端包含。按相同版本、信号和窗口传回 next_cu
 ## 新实验只在另行授权后执行
 
 普通服务器任务先冻结问题、指标、输入和证据要求。按 [实验合同](docs/EXPERIMENT_CONTRACT.md) 和 [流程](docs/research/EXPERIMENT_WORKFLOW_V1.md) 明确风险级别。
-目前本地执行器仅支持当前系列的 R3 NORMAL、12 路 PWL 驱动、已登记的四类默认图、完整哈希及共用 `run_full_state.sh`。新用例必须在预检文件分别写明
+目前服务器执行器仅支持当前系列的 R3 NORMAL、12 路 PWL 驱动、已登记的四类默认图、完整哈希及共用 `run_full_state.sh`。新用例必须在预检文件分别写明
 `experiment_risk_level: NORMAL`、`delivery: server-local`、`authorized_case: 实际用例名`，且执行前已明确授权。
 预检还须包含合同声明、精确求解范围、时间网格与允许间隔、探针、方向、0/1 对照和必要容差。不得为跳过旧合同而给历史用例补标。
 其他系列、正式任务或特殊检查用各自的冻结协议。

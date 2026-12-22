@@ -1,7 +1,7 @@
 # Executor Now · Server V2 · 2026-12-22
 
-普通实验只读本页、当前用例、相关技能和必要合同。服务器 `active` 为主执行与开发工作树，
-WSL 为备用与历史参考。GitHub WHHoward/bvm 是正式版本来源；V2 尚待用户确认合并。
+Codex 在本地运行。科研任务前通过 SSH 连接 `wenhao`，在服务器 `active` 读取 AGENTS.md、本页、SERVER_WORKFLOW_V2.md、相关技能和必要合同。
+服务器承担开发与求解，WSL 用于历史参考及 WHHoward/bvm 的 Git 同步中转。
 [操作说明](../SERVER_WORKFLOW_V2.md) · [科研背景](BVM_CURRENT_CONTEXT.md) · [旧入口](archives/EXECUTOR_NOW-20261210.md)
 
 - 当前 `bvm4x4_t1_d2ff_v1` 为 747 JJ，4×4 BVM + 十位 T1 + D²FF + 结果 DFF。

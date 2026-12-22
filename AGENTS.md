@@ -86,11 +86,10 @@ run never supplies that authorization and never triggers a follow-up solve.
 - Keep execution, artifact validity, physical verdict, and audit disposition separate. A correctly executed experiment may validly return physical `FAIL`; an invalid artifact is not a physical failure.
 - Update `memory/project-todo.md`, `docs/HANDOVER.md`, or paper-level claims only after an accepted audit. If Codex changes core task outputs, record it as co-execution and require another independent review.
 
-## Controller escalation policy
+## Review and escalation
 
-The root controller can handle routine orchestration, but
-**model identity is not scientific authority**. Escalate when any of the
-following applies:
+Use one Codex session for routine work. Model identity does not grant scientific
+authority. Pause for the appropriate review when any of the following applies:
 
 1. New evidence conflicts with an ACCEPTED historical result
 2. HANDOVER / todo / request / receipt / audit statuses contradict each other
@@ -105,12 +104,9 @@ following applies:
 11. A final audit disposition is involved
 12. A paper-level claim is involved
 
-Upgrade routing:
-
-- routine orchestration → root controller (model selection in .codex/config.toml)
-- state / context / orchestration ambiguity → `josim_controller_review`
-- engineering / debugging / conflicting execution evidence → `josim_reviewer`
-- route / metric / physics / contract / final audit → `josim_architect`
+Check conflicting records against the original evidence. If independent review
+is required, request it and wait for the result. Do not approve your own work
+or silently substitute a self-check for an independent audit.
 
 The user retains final approval for route changes, metric freezes, and paper claims.
 
@@ -126,8 +122,7 @@ The user retains final approval for route changes, metric freezes, and paper cla
   完整 raw evidence + 独立机械复算一次；不要求核心审阅层 final audit。
 - **Authority**：仅用于 metric freeze、scientific baseline、route
   selection、BVM→receiver→JTL Gate、T1 Gate 和 paper-level quantitative
-  claim；才使用冻结 contract、independent verification 和 `josim_architect`
-  final audit。
+  claim；才使用冻结 contract、independent verification 和独立的最终审计。
 
 工作流/协调时间预算默认不超过研究投入的 20%；连续第二个
 workflow-maintenance successor 默认禁止（除非直接影响 scientific evidence

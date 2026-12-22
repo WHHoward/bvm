@@ -64,27 +64,11 @@ independence:
 
 这时不能再把同一轮 Codex 审计称为独立复核，应由 Claude 反向复核，或安排第三方/后续独立审计。只运行只读校验、独立计算或新增审计文件，不算参与实现。
 
-### 3.2 角色路由与升级
+### 3.2 审阅范围与独立性
 
-按**角色层级**分派工作，不把某个特定模型名称写入合同；运行环境决定核心、工程审阅和机械检查层各自映射到的模型。
-
-主会话与子任务的默认模型由 `.codex/config.toml` 定义，命名角色使用 `.codex/agents/*.toml`。
-
-| 角色 | 职责 |
-|---|---|
-| `josim_architect` | 架构、电路/计量方向、合同设计、物理解释与最终审计裁决 |
-| 主控制器 | Codex 日常 root controller：checkin、mailbox、routine planning、依赖/状态调度、routine receipt triage、Claude orchestration、已定义路线的任务推进 |
-| `josim_controller_review` | controller escalation：长上下文状态调和、历史/约束一致性 review、路线连续性 review |
-| 专项角色 | scout、explorer、docs、verifier 做只读检查，tester 仅执行获准的最小测试 |
-| `josim_reviewer` | 复杂工程 review、debugging、相互矛盾的执行证据与根因分析 |
-| **Claude Code + 配置的 DeepSeek** | implementation、simulation、testing、execution、evidence packaging |
-
-> **Running as the root controller does not grant scientific authority.**
-
-调用时选择命名角色，职责与权限按 [角色说明](../.codex/agents/README.md) 和现有合同执行。
-控制器有状态或上下文歧义时调用 `josim_controller_review`。若未注册所需角色，先使用确定性工具，
-必要的低风险只读检查可用相应能力的只读角色代替。禁止用回退结果替代最终物理审计。
-历史返回码保留旧拼写，仅标识调度动作。
+日常工作由当前 Codex 会话处理，不按模型分派。下表区分检查范围与裁决权限。
+已明确委派的任务仍遵守原合同和交接边界。涉及冲突或超出授权范围时停止并说明。
+需要独立复核时，必须取得独立审阅结果，不能用执行者自检代替。
 
 | 层级 | 可承担的工作 | 不可承担的工作 |
 |---|---|---|
@@ -512,7 +496,7 @@ BVM→receiver→JTL→T1 研究推进。目标是简化 workflow，而不是继
 |---|---|---|---|
 | **Exploration**（默认） | 常规研究、screening、设计迭代 | 无 task request / ACK / receipt / audit / evidence bundle；Claude 可直接建立独立 test/exploration fixture、运行 JoSIM、分析和迭代；至少保存 input/netlist、command、raw evidence、analysis script 和简短 note（含 Observed / Derived / Inference / Unknown / Next） | 结果不得自动升级为 authoritative claim |
 | **Candidate** | exploration 出现值得继续依赖的结果 | clean rerun；保存完整 raw evidence；独立机械复算/检查一次 | 不要求核心审阅层 final audit |
-| **Authority** | metric freeze、scientific baseline、route selection、BVM→receiver→JTL Gate、T1 Gate、paper-level quantitative claim | 完整冻结 contract、independent verification、`josim_architect` final audit | 只有这些才走完整 handoff 链 |
+| **Authority** | metric freeze、scientific baseline、route selection、BVM→receiver→JTL Gate、T1 Gate、paper-level quantitative claim | 完整冻结 contract、independent verification、独立的最终审计 | 只有这些才走完整 handoff 链 |
 
 ### 预算与守则
 

@@ -1,14 +1,14 @@
-# Executor Now · Server V2 · 2026-12-22
+# BVM 服务器执行入口
 
-Codex 在本地运行。科研任务前通过 SSH 连接 `wenhao`，在服务器 `active` 读取 AGENTS.md、本页、SERVER_WORKFLOW_V2.md、相关技能和必要合同。
-服务器承担开发与求解，WSL 用于历史参考及 WHHoward/bvm 的 Git 同步中转。
-[操作说明](../SERVER_WORKFLOW_V2.md) · [科研背景](BVM_CURRENT_CONTEXT.md) · [旧入口](archives/EXECUTOR_NOW-20261210.md)
+在 Windows 本地运行 Codex，通过 SSH 别名 `wenhao` 进入服务器 `active`。核对目录、Git 状态和 HEAD，读取 [AGENTS.md](../AGENTS.md)、本页、[服务器工作流 V2](../SERVER_WORKFLOW_V2.md) 与任务适用的技能和合同。SSH 不通时停止。
 
-- 当前 `bvm4x4_t1_d2ff_v1` 为 747 JJ，4×4 BVM + 十位 T1 + D²FF + 结果 DFF。
-  已有 T200 连续 900→540、900→0 及 M900_T180 单笔记录。T180 连续 PENDING。
-  M207_T200 服务器工程复现通过，物理判读 PENDING。
-- 用户与 ChatGPT 决定科研问题和下一步。普通执行依合同预检、冻结输入、限定求解、
-  机械 QA、必要 stacked 图、当地登记并停止。只读分析不求解。正式审查走完整证据链。
-- 保留 raw、失败记录、版本和来源，不能因后处理失败重新求解。优先 SSH 看图，
-  Research Bridge 逐次授权。完整归档按需，默认不上传、下载或追加实验。
-- 207→0→450→207 仍是待讨论的设想，未授权配置或运行。
+- **执行**　只通过 `tools/bvm_v2/v2` 执行用户明确授权的用例。预检、冻结、求解、机械 QA、必要图形、登记与发布完成后停止。有效 raw 保留，修复后处理时不得重求解。
+- **查阅**　[运行索引](../research/README.md) 记录输入提交和运行 ID。桌面「BVM 实验图集」按需看图。只读查询不触发新求解、重画或导出。
+- **授权**　Research Bridge 依照两端一致的 `bvm-published-r2` 策略读取。符合条件的同系列新运行完成登记、机械 QA 和默认图集发布后纳入只读范围。以 `list_experiments` 实际返回为准。科学解释须单独授权。
+- **版本**　日常只在服务器提交。未经明确授权，不同步 WSL，不推送 GitHub，不下载或上传实验产物。
+
+## 已登记的服务器运行
+
+[当前系列](BVM_CURRENT_CONTEXT.md) 为 747 JJ 的 4×4 BVM、十位 T1、D²FF 和结果 DFF。
+M207_T200 复现和 SEQ207_0_450_207_T200 四笔连续仿真均已完成，机械 QA 通过，物理判读 PENDING。
+旧任务清单中关于四笔实验尚未执行、仅 M207 获准读取的文字是当时的记录。后续研究问题和下一步由用户与 ChatGPT 决定。

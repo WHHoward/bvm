@@ -1,6 +1,12 @@
 # JoSIM × BVM repository instructions
 
-These rules apply to the whole repository.
+These rules apply to the whole repository. For BVM server work, run Codex locally
+on Windows and use the existing SSH alias `wenhao` to work in
+`/home/wenhao/projects/bvm-8380c30b/active`. Verify the working directory, Git
+status and HEAD. Read this file, `memory/EXECUTOR_NOW.md` and `SERVER_WORKFLOW_V2.md`
+there. Stop if SSH is unavailable. Keep solver runs and results on the server.
+Do not sync WSL or push Git without explicit authorization. Never install model
+credentials or start a remote Codex session on the server.
 
 ## Project context
 
@@ -23,7 +29,9 @@ These rules apply to the whole repository.
 
 See `SERVER_WORKFLOW_V2.md` for operations and `docs/research/EXPERIMENT_WORKFLOW_V1.md`
 for lifecycle. Only use `josim-submit` for applicable delivery tasks. No automatic
-sweeps, Drive uploads, mirrors, local downloads or server data grants.
+sweeps, Drive uploads, mirrors, local downloads or changes to access policies.
+Use `tools/bvm_v2/v2` for this series. See `research/README.md` for the run
+index and the existing read-only Research Bridge policy.
 
 ## Experimental Work — Mandatory Contract
 
@@ -75,16 +83,16 @@ run never supplies that authorization and never triggers a follow-up solve.
 - Do not update every summary file mechanically. Update the lowest evidence layer first and only the higher layers affected by the change.
 - Cleanup or deletion requires an explicit, exact target; ordinary project summarization never authorizes deletion.
 
-## Codex–Claude handoff
+## Historical delegation
 
-- Use `research/WORKFLOW.md` and `.agents/skills/josim-handoff/` when Codex delegates implementation or experiment execution to Claude Code.
-- `workflowdiscuss/` is a historical design archive, not authority; do not read it by default or infer active requirements from archived proposals/reviews.
-- Mailbox operating rule (single canonical copy): `research/mailbox/README.md`. Mailbox is notification/index only — never authority; answer `NO_PENDING_WORK` when no relevant unprocessed message exists, and never start unrequested research from the todo list.
-- LITE Scientific Implementation delivery snapshots are executor-created by default (`EXECUTOR`-owned, immutable, attempt-bound, per `research/WORKFLOW-lite.md` §8); FROZEN / Scientific Gate snapshots remain Codex-controlled. Snapshot ownership never confers scientific authority.
-- Codex owns SHA-256-sealed task requests and audit verdicts; Claude owns preflight ACKs, in-scope implementation/run artifacts, and execution receipts. The hash seal detects content changes but is not identity authentication. The user retains final approval for route changes, metric freezes, and paper claims.
-- An `ISSUED` request is immutable. Claude must ACK before editing, remain inside `scope.write_paths`, and stop when authorization or scope must expand.
-- Keep execution, artifact validity, physical verdict, and audit disposition separate. A correctly executed experiment may validly return physical `FAIL`; an invalid artifact is not a physical failure.
-- Update `memory/project-todo.md`, `docs/HANDOVER.md`, or paper-level claims only after an accepted audit. If Codex changes core task outputs, record it as co-execution and require another independent review.
+Ordinary V2 work has no mailbox, role assignment, ACK or receipt step. Only an
+explicit delegation or review of a historical request activates the corresponding
+protocol. Use the paths in `research/README.md` at the relevant task revision.
+Keep sealed requests, scope limits, snapshots, independent audit requirements
+and existing verdicts intact. Mailbox messages never authorize work.
+Update scientific status in `memory/project-todo.md`, `docs/HANDOVER.md` or
+paper claims only after accepted audit. Record co-execution and require
+independent review when an auditor changes core outputs.
 
 ## Review and escalation
 
@@ -112,9 +120,9 @@ or silently substitute a self-check for an independent audit.
 
 The user retains final approval for route changes, metric freezes, and paper claims.
 
-## Research tiers (2026-08-19, scientific-throughput-first)
+## Research tiers
 
-研究分三级（规范见 `research/WORKFLOW.md` §24）。Exploration 是默认模式；
+研究分级沿用历史协议 §24，入口见 `research/README.md`。Exploration 是默认模式；
 只有 Authority 级才要求完整 josim-handoff 冻结合同链：
 
 - **Exploration**（默认）：尚非权威主张。新普通服务器任务按合同 §XV 完成本地
@@ -126,9 +134,7 @@ The user retains final approval for route changes, metric freezes, and paper cla
   selection、BVM→receiver→JTL Gate、T1 Gate 和 paper-level quantitative
   claim；才使用冻结 contract、independent verification 和独立的最终审计。
 
-工作流/协调时间预算默认不超过研究投入的 20%；连续第二个
-workflow-maintenance successor 默认禁止（除非直接影响 scientific evidence
-correctness）。既有 ACCEPTED scientific authority 保持不变；
+既有 ACCEPTED scientific authority 保持不变；
 SOURCE-SPEC-SEAL-002 保留 legacy invalid/noncanonical 状态，不继续修、
 不创建 A02、不得阻塞 receiver exploration。Receiver exploration 可消费
 ACCEPTED STABLE-LOAD-001 raw/analysis evidence，但 source authority 来自

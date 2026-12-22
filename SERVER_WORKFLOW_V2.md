@@ -1,6 +1,6 @@
 # BVM 服务器工作流 V2
 
-在 Windows 本地运行 Codex，通过已有 SSH 别名 `wenhao` 操作服务器 `active`。Remote SSH 仅用于查看文件和摘要，不在服务器启动 Codex，不复制凭据或另设代理。正式版本归 [WHHoward/bvm](https://github.com/WHHoward/bvm)，经本地 WSL 中转同步。
+在 Windows 本地运行 Codex，通过已有 SSH 别名 `wenhao` 操作服务器 `active`。Remote SSH 仅用于查看文件和摘要，不在服务器启动 Codex，不复制凭据或另设代理。服务器工作树的 Git 远端是 [WHHoward/bvm](https://github.com/WHHoward/bvm)。默认只在服务器提交，WSL 保留作历史参考。同步和推送都需另行授权。
 
 ## 进入与核对
 
@@ -21,6 +21,19 @@ ID=20261222_161807_kUoj0h
 每次科研任务前，本地 Codex 都要经 SSH 实际读取上述远端规则和适用技能。新增网表、配置、Git 输入提交、求解、机械 QA、绘图、登记与发布均在服务器完成，沿用 `tools/bvm_v2/v2`。SSH 不通时停止并说明，不回退到 WSL 仿真。
 同一 Git 库的 `../JoSIM` 保持迁移基准 `8380c30b`，`../replay` 保持 M207 输入 `07137c10`。
 `../bvm check` 只检查旧复现。不要在这两个旧工作树切换分支、套用新流程或修改旧结果。
+
+## 查看修改记录
+
+Windows 的 `BVM-server` 是控制目录。实验提交保存在 SSH 工作区 `active` 的 `master` 分支。
+在该工作区的终端查看最近提交和改动文件，或从 Windows 运行下面的只读命令。
+
+```powershell
+ssh wenhao "cd /home/wenhao/projects/bvm-8380c30b/active && git status -sb && git log -8 --oneline --decorate --stat"
+```
+
+VS Code「源代码管理」中的更改列表只列未提交文件，已提交的记录在提交图里。
+领先数以服务器本地缓存的 `origin/master` 为准。GitHub 当前分支可能已有新提交。
+输入提交、运行 ID 和证据位置见[运行索引说明](research/README.md)。
 
 ## 看图
 
@@ -87,6 +100,6 @@ MCP 时间按 s，双端包含。按相同版本、信号和窗口传回 next_cu
 - `"$V" index "$C" "$ID"` 输出可提交的索引，核对 `research/run-index/CASE/RUN_ID.json`。只提交授权的源码、输入、配置、探针、项目规范和小型摘要；用 git diff --cached 复查，不做全目录添加。
 - 完整 raw、日志、HTML、Plotly、临时文件、运行库、Python 和 ZIP 留在服务器。默认不打包、不上传 Drive、不下载、不推送。
 - 正式基线、对外交付、迁移、长期归档、获准接口无法交付证据或明确导出时才按需归档。`"$V" archive "$C" "$ID" LABEL` 仅预览。加 `--write` 才写入 `../v2-store/archives/CASE/RUN_ID/LABEL/` 并逐成员回读、复算哈希、生成包外 PACKAGE_QA。Git 默认只提交经审核的索引、相对路径和摘要。它不推送或对外发送；正式冻结还需合同要求的独立审核及提交。不要重用标签或改写旧包。
-- Git 远端 origin 为原仓库，完整提交图与稀疏文件检出分开看。缺少的历史大对象需从 WSL 或经批准的 GitHub 通道获取。服务器直连 GitHub 尚待网络核实。日常优先在服务器本地分支提交，再由 WSL 通过现有 SSH 取回待审分支，先看差异，由用户决定是否合并和推送。
+- Git 远端 origin 为原仓库，完整提交图与稀疏文件检出分开看。缺少的历史大对象需从 WSL 或经批准的 GitHub 通道获取。服务器直连 GitHub 尚待网络核实。日常只在服务器本地分支提交。仅当用户明确要求同步时才通过 WSL 中转，并另行确认推送范围。
 
 **工程 QA、原始波形观测、科学解释、物理验收和正式冻结相互独立。** 新实验及未批准的混合序列不因本指南而自动获得授权。

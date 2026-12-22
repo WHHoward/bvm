@@ -88,8 +88,10 @@ run never supplies that authorization and never triggers a follow-up solve.
 
 ## Review and escalation
 
-Use one Codex session for routine work. Model identity does not grant scientific
-authority. Pause for the appropriate review when any of the following applies:
+The main session coordinates routine work. Built-in subagents may help with
+independent subtasks when permitted. Do not assign models by role or expand
+the authorized scope. Delegation does not grant scientific authority.
+Pause for the appropriate review when any of the following applies:
 
 1. New evidence conflicts with an ACCEPTED historical result
 2. HANDOVER / todo / request / receipt / audit statuses contradict each other

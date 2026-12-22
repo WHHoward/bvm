@@ -1,0 +1,266 @@
+"""Local operator only. The Bridge never imports or invokes this module.
+For newly registered R3 cases using the shared run_full_state.sh and 12 PWL sources.
+"""
+import argparse
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess as sp
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from vault import (BASE, STORE, SERIES, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
+                   fetch, identify, opened, store_new, pieces, Denied)
+from registry import INPUTS, register, publish, verify, filemap, plot_files
+from index_run import emit
+
+def git(tree,*args):
+    return sp.check_output(['git','--no-optional-locks','-C',tree,*args],text=True).strip()
+
+def quiet_env(root):
+    env=dict(PATH=str(root/'python/bin')+':/usr/bin:/bin',LC_ALL='C.UTF-8',TZ='Asia/Shanghai',
+             PYTHONNOUSERSITE='1',PYTHONDONTWRITEBYTECODE='1',JOSIM=str(root/'josim'),
+             PLOTTER=str(root/'active/scripts/josim-plot2.py'),HOME=str(Path.home()),
+             MKL_THREADING_LAYER='SEQUENTIAL',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',
+             OPENBLAS_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1',GIT_OPTIONAL_LOCKS='0')
+    return env
+
+def preflight(root,c,head):
+    need(re.fullmatch(CASE,c) and re.fullmatch('[0-9a-f]{40}',head),'BAD_SELECTOR')
+    tree=root/'active'
+    need(git(tree,'rev-parse','HEAD')==head and not git(tree,'status','--porcelain'),'REQUIRE_CLEAN_INPUT_HEAD')
+    rel=SERIES+'/'+c
+    case=tree/rel
+    text=fetch(root,'active/'+rel+'/PREFLIGHT.md').decode()
+    need('This experiment is governed by docs/EXPERIMENT_CONTRACT.md.' in text and
+         re.findall('^delivery: (.+)$',text,re.M)==['server-local'] and
+         re.findall('^authorized_case: (.+)$',text,re.M)==[c] and
+         re.findall('^experiment_risk_level: (.+)$',text,re.M)==['NORMAL'],'NOT_SERVER_LOCAL_NORMAL')
+    need((case/'run.sh').is_symlink() and os.readlink(case/'run.sh')=='../run_full_state.sh','RUNNER')
+    manifest=json.loads((case/'CASE_MANIFEST.json').read_bytes())
+    src=json.loads((case/'SOURCE_MANIFEST.json').read_bytes())
+    need(manifest['case']==c and manifest['revision']=='R3' and manifest['dt_ps']>0 and manifest['stop_ps']>0)
+    need(manifest['columns']==manifest['signals']+1)
+    sources={'sources_work/'+f:v['sha256'] for f,v in src['sources'].items()}
+    need(set(sources)=={'sources_work/'+x.name for x in (case/'sources_work').iterdir()})
+    expected=manifest['input_sha256']|sources
+    need(set(expected)==(set(INPUTS)-{'CASE_MANIFEST.json'})|set(sources))
+    # The old runner uses mkdir -p. Check the stage's parent without following links.
+    with directory(root, ['active',*pieces(rel)]) as case_fd:
+        if 'results' in os.listdir(case_fd):
+            with directory(root, ['active',*pieces(rel),'results']):
+                pass
+    hashes={}
+    for n in [*INPUTS,*sources,'PREFLIGHT.md']:
+        target=SERIES+'/run_full_state.sh' if n=='run.sh' else rel+'/'+n
+        git(tree,'ls-files','--error-unmatch','--',target)
+        h=identify(root,'active/'+target)['sha256']
+        if n in expected:need(expected[n]==h,'INPUT_HASH_MISMATCH')
+        if n!='PREFLIGHT.md':hashes[n]=h
+    for name,path in [('runner','active/'+SERIES+'/run_full_state.sh'),
+                      ('solver','solver/josim-cli'),('plotter','active/scripts/josim-plot2.py')]:
+        need(identify(root,path)['sha256']==src[name+'_sha256'],'TOOL_HASH_MISMATCH')
+    for line in fetch(root,'solver.sha256').decode().splitlines():
+        h,f=line.split('  ',1)
+        need(f.startswith('solver/') and identify(root,f)['sha256']==h,'LIBRARY_HASH_MISMATCH')
+    need((root/'josim').is_file() and os.access(root/'josim',os.X_OK))
+    groups=json.loads((case/'PLOT_GROUPS.json').read_bytes())
+    pages=groups['default_pages']
+    states=['res_t1_state.html','res_d2ff_state.html','res_result_state.html']
+    need(4<=len(pages)<=16 and len(set(pages))==len(pages) and set(states)<=set(pages))
+    signals=list(csv.DictReader((case/'PROBE_MAP.csv').read_text().splitlines()))
+    header=[s['signal'] for s in signals]
+    need(header[0]=='time' and len(header)==manifest['columns']==len(set(header)))
+    spec={x['filename']:x for x in groups['plot_groups']}
+    for page in pages:
+        need(re.fullmatch(PAGE,page) and page in spec and set(spec[page]['signals'])<=set(header))
+        if page in states:
+            need(spec[page].get('merge_exact_plateaus') and spec[page]['window_ps']==[0,manifest['stop_ps']])
+        else:
+            need(all(f'V(OUT_B{i})' in spec[page]['signals'] for i in range(10)),'NON_OUTPUT_DEFAULT')
+    return dict(case=c,execution_head=head,input_sha256=hashes,delivery='server-local',
+        experiment_risk_level='NORMAL',execution_host='remote_lab',physical_review='PENDING',
+        preflight_sha256=sha(text.encode()),driver_sha256=identify(root,'josim')['sha256'],
+        tool_sha256={'build/josim-cli':src['solver_sha256'],'scripts/josim-plot2.py':src['plotter_sha256']},
+        default_pages=pages)
+
+def raw_qa(root,run,meta):
+    import numpy as np
+    import pandas as pd
+    def body(f):return fetch(root,run+'/'+f).decode()
+    need(filemap(root,run)==meta['input_sha256'],'SNAPSHOT_MISMATCH')
+    for n,h in meta['input_sha256'].items():
+        need(identify(root,run+'/'+n)['sha256']==h,'INPUT_CHANGED')
+    manifest=json.loads(body('CASE_MANIFEST.json'))
+    probe=list(csv.DictReader(body('PROBE_MAP.csv').splitlines()))
+    sig=list(csv.DictReader(body('probe_manifest.csv').splitlines()))
+    names=[v['signal'] for v in probe]
+    need(names==[v['signal'] for v in sig] and len(names)==len(set(names))==manifest['columns'])
+    need(all(p['unit']==q['unit'] and int(q['column'])==i+1 and
+             p['unit'] in ('s','V','A','rad') and (not p['signal'].startswith('P(') or p['unit']=='rad')
+             for i,(p,q) in enumerate(zip(probe,sig))),'PROBE_UNITS')
+    need(not re.search(r'(?im)\b(?:error|warn(?:ing)?|fatal|nan|inf)\b',body('josim.log')),'REVIEW_SOLVER_LOG')
+    pwl={}
+    for line in body('stimulus.inc').splitlines():
+        if line.startswith(('I_WL_','I_BL_','I_SE_')):
+            key='I('+line.split()[0]+')'
+            words=line.split('PWL(')[1].split(')')[0].split()
+            times=[float(t.removesuffix('p')) for t in words[::2]]
+            amps=[float(v.removesuffix('u'))*1e-6 for v in words[1::2]]
+            need(len(times)==len(amps) and np.all(np.diff(times)>0))
+            pwl[key]=(times,amps)
+    need(len(pwl)==12,'UNSUPPORTED_DRIVES')
+    errs={key:0.0 for key in pwl}
+    grid=[]
+    pin=identify(root,run+'/raw.csv')
+    with opened(root,run+'/raw.csv',pin) as (f,_):
+        for frame in pd.read_csv(f,chunksize=5000,float_precision='round_trip'):
+            need(list(frame)==names and np.isfinite(frame.to_numpy()).all(),'RAW_INVALID')
+            t=(frame.time.to_numpy()*1e12).round(9)
+            grid.append(t)
+            for k,arr in pwl.items():
+                errs[k]=max(errs[k],float(np.max(np.abs(frame[k].to_numpy()-np.interp(t,*arr)))))
+    t=np.concatenate(grid)
+    dt=manifest['dt_ps']
+    need(t.size>1 and t[0]==0 and manifest['stop_ps']-2*dt-1e-8<=t[-1]<=manifest['stop_ps']+1e-8,'COVERAGE')
+    steps=np.diff(t)
+    need((steps>0).all() and np.max(abs(t/dt-np.rint(t/dt)))<=1e-5,'GRID')
+    gaps=np.where(steps>dt+1e-8)[0]
+    need(len(gaps)<=100 and max(errs.values())<=1e-12,'DRIVE_OR_GRID')
+    actual=[[float(t[i]),float(t[i+1])] for i in gaps]
+    need(actual==manifest.get('allowed_gaps_ps',[[0.17,0.19]] if dt==0.01 and len(gaps) else []),'UNREGISTERED_GAPS')
+    events=list(csv.DictReader(body('EVENT_INDEX.csv').splitlines()))
+    need(events and all(0<=float(e['source_start_ps'])<=float(e['checkpoint_start_ps'])<
+         float(e['checkpoint_end_ps_exclusive'])<=manifest['stop_ps'] for e in events),'CHECKPOINTS')
+    return dict(case=meta['case'],server_run=meta['server_run'],solver_exit=0,raw_sha256=pin['sha256'],
+        bytes=pin['size'],rows=len(t),columns=len(names),nonfinite=0,monotonic=True,
+        source_max_abs_error_A=errs,gaps_ps=actual,first_ps=t[0],last_ps=t[-1],
+        event_windows=len(events),phase='raw rad, no unwrap/integration or event inference',
+        interpretation='NOT_PERFORMED',physical_review='PENDING')
+
+def visual_qa(root,run,group,qa,meta):
+    import numpy as np
+    import pandas as pd
+    import base64
+    prefix=run+'/'+group+'/'
+    pages=plot_files(root,run,group)
+    need(list(pages)==meta['default_pages'])
+    raw=root/run/'raw.csv'
+    groups=json.loads(fetch(root,prefix+'PLOT_GROUPS.json'))['plot_groups']
+    events=list(csv.DictReader(fetch(root,run+'/EVENT_INDEX.csv').decode().splitlines()))
+    states={}; hashes={}; ranges={}
+    def decode(v):
+        if isinstance(v,list):return np.array(v)
+        need(v['dtype']=='f8')
+        return np.frombuffer(base64.b64decode(v['bdata'],validate=True),dtype='<f8')
+    for g in groups:
+        name=g['filename']
+        start,end=g['window_ps']
+        cols=['time',*g['signals']]
+        frame=pd.read_csv(raw,usecols=cols,float_precision='round_trip')[cols]
+        t=(frame.time*1e12).round(9)
+        source=frame[(t>=start)&(t<end)]
+        need(len(source)>0)
+        if g.get('merge_exact_plateaus'):
+            dest=name[:-5]+'.csv'
+            derived=pd.read_csv(root/prefix/dest,float_precision='round_trip')
+            need(list(derived)==cols)
+            a=np.ascontiguousarray(source.to_numpy()).view(np.uint64)
+            b=np.ascontiguousarray(derived.to_numpy()).view(np.uint64)
+            edges=(a[1:,1:]!=a[:-1,1:]).any(axis=1)
+            keep=np.r_[True,edges]|np.r_[edges,True]
+            need(np.array_equal(a[keep],b),'STATE_ROUNDTRIP')
+            source=derived
+            states[dest]=dict(rows=len(source),sha256=identify(root,prefix+dest)['sha256'])
+        data=fetch(root,prefix+name,96*1024*1024)
+        hashes[name]=sha(data)
+        s=data.decode()
+        at=s.rindex('Plotly.newPlot(')+len('Plotly.newPlot(')
+        decoder=json.JSONDecoder()
+        payload=[]
+        for _ in range(3):
+            while s[at] in ' ,\t\r\n':at+=1
+            obj,at=decoder.raw_decode(s,at)
+            payload.append(obj)
+        _,traces,layout=payload
+        need([a['name'] for a in traces]==cols[1:],'PLOT_LABELS')
+        need([float(a['x0']) for a in layout.get('shapes',[])]==
+             [float(e['source_start_ps']) for e in events if start<=float(e['source_start_ps'])<end],'SOURCE_MARKERS')
+        for trace in traces:
+            k=trace['name']
+            need(k.startswith(('I(','V(')))
+            need(np.array_equal(decode(trace['x']),source.time.to_numpy()*1e12) and
+                 np.array_equal(decode(trace['y']),source[k].to_numpy()*(1e6 if k[0]=='I' else 1e3)),'PLOT_VALUES')
+        if g.get('y_group'):
+            limits=g['y_range']
+            need(limits==ranges.setdefault(g['y_group'],limits) and
+                 all(layout['yaxis'+(str(i) if i>1 else '')]['range']==limits for i in range(1,len(traces)+1)),
+                 'Y_RANGE')
+    need(identify(root,run+'/raw.csv')['sha256']==qa['raw_sha256'],'RAW_CHANGED')
+    qa.update(states=states,html_sha256=hashes,shared_y_ranges=ranges,plot_exit=0,mechanical='PASS')
+
+def execute(root,c,head):
+    # Explicit operator action. Only one attempt per committed case. The original
+    # run.sh owns its input snapshot, include closure and unique result directory.
+    os.umask(0o077)
+    env=quiet_env(root)
+    tree=root/'active'
+    case=tree/SERIES/c
+    plan=preflight(root,c,head)
+    attempt=f'{STORE}/attempts/{c}/{head}'
+    store_new(root,attempt+'/plan.json',encode(plan))
+    res=sp.run(['bash','run.sh'],cwd=case,env=env,stdout=sp.PIPE,stderr=sp.STDOUT)
+    store_new(root,attempt+'/solver.log',res.stdout)
+    need(res.returncode==0,'SOLVE_FAILED_RETAIN_EVIDENCE')
+    loc=re.findall(rb'(?m)^CSV: (.+)/raw\.csv$',res.stdout)
+    need(len(loc)==1,'RUN_NOT_FOUND')
+    run_path=Path(os.fsdecode(loc[0]))
+    rid=run_path.name
+    need(re.fullmatch(RUN,rid) and run_path==case/'results'/rid,'INVALID_RUN')
+    run=str(run_path.relative_to(root))
+    audit=f'{STORE}/checks/{c}/{rid}'
+    print('Retained run',c,rid,flush=True)
+    pre=fetch(root,'active/'+SERIES+'/'+c+'/PREFLIGHT.md')
+    need(sha(pre)==plan['preflight_sha256'] and git(tree,'rev-parse','HEAD')==head)
+    store_new(root,audit+'/PREFLIGHT.md',pre)
+    solver_log=fetch(root,run+'/josim.log').decode()
+    ver=re.search(r'(?m)^v[0-9.]+[a-zA-Z0-9.-]*',solver_log)
+    need(ver,'MISSING_SOLVER_ID')
+    plan.update(server_run=rid,solver=ver[0],python=sys.version.split()[0],
+                checker_sha256=sha(Path(__file__).read_bytes()),command='josim -m -o raw.csv deck.cir')
+    store_new(root,audit+'/metadata.json',encode(plan))
+    qa=raw_qa(root,run,plan)
+    os.chmod(run_path/'raw.csv',0o400,follow_symlinks=False)
+    print('Raw checks passed; drawing default pages',flush=True)
+    result=sp.run(['bash',str(run_path/'run.sh'),'--html-only',str(run_path)],
+                   cwd=case,env=env,stdout=sp.PIPE,stderr=sp.STDOUT)
+    store_new(root,audit+'/run.log',res.stdout+result.stdout)
+    need(result.returncode==0,'PLOT_FAILED_KEEP_RAW')
+    gpath=Path(os.fsdecode(result.stdout.splitlines()[0]))
+    need(gpath.parent==run_path and re.fullmatch(GROUP,gpath.name))
+    group=gpath.name
+    visual_qa(root,run,group,qa,plan)
+    store_new(root,audit+'/qa.json',encode(qa))
+    store_new(root,audit+'/RESULT_BRIEF.md',
+              f'# {c} / {rid}\n\nMechanical QA PASS. Physical review PENDING. No follow-up authorized.\nRaw SHA-256 {qa["raw_sha256"]}\n'.encode())
+    register(root,c,rid,group)
+    verify(root,c,rid)
+    emit(root,c,rid,True)
+    publish(root,c,rid,group)
+    print('STOP. AWAITING_SCIENTIFIC_REVIEW. bvm-view',c,rid,'--plots',group)
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('action',choices=['check','run'])
+    ap.add_argument('case')
+    ap.add_argument('input_commit')
+    args=ap.parse_args()
+    if args.action=='run':
+        os.nice(12)
+        os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+        execute(BASE,args.case,args.input_commit)
+    else:
+        preflight(BASE,args.case,args.input_commit)
+        print('Preflight OK. No solve requested.')

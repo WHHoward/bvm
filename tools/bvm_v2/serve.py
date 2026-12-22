@@ -21,7 +21,11 @@ class Display:
         need(set(req)=={'case','run','group','port','local'})
         c,rid,g=req['case'],req['run'],req['group']
         valid(c,rid,g)
-        need(g is not None)
+        if g is None:
+            from vault import record
+            g=record(base,c,rid)[0]['group']
+            valid(c,rid,g)
+        self.group=g
         for p in (req['local'],req['port']):
             need(type(p) is int and 1024 <= p < 65536)
         self.base=base
@@ -119,7 +123,7 @@ def main():
     d=Display(BASE,req)
     with Local(('127.0.0.1',req['port']),Handler) as http:
         http.display=d
-        print(json.dumps(dict(url=d.url,pages=d.page_names)),flush=True)
+        print(json.dumps(dict(url=d.url,pages=d.page_names,group=d.group)),flush=True)
         http.timeout=1
         while time.monotonic()-d.last < IDLE:
             ready,_,_=select.select([0,http],[],[],1)

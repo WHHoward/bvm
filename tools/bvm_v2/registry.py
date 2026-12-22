@@ -105,7 +105,12 @@ def register(root, c, rid, group, legacy=False):
         for n in pages:
             need(qa['html_sha256'][n]==files[group+'/'+n]['sha256'])
     status=dict(l.split('=',1) for l in fetch(root,run+'/run.txt').decode().splitlines() if '=' in l)
-    need(all(status.get(k)=='0' for k in ('exit','solver_exit','plot_exit')))
+    need(all(status.get(k)=='0' for k in ('exit','solver_exit')))
+    # The V2 launcher performs QA before its separate --html-only pass.
+    need(status.get('plot_exit')==('0' if legacy else 'not_requested'))
+    if not legacy:
+        need(meta['preflight_sha256']==files['PREFLIGHT.md']['sha256'])
+        need(meta['delivery']=='server-local' and qa['plot_exit']==0)
     for field in ('started','finished'):
         need(datetime.fromisoformat(status[field]).tzinfo is not None)
     item=dict(schema=2,case=c,run_id=rid,base=run,group=group,files=files,

@@ -53,13 +53,20 @@ def directory(root, names, create=False):
     need(root.is_absolute())
     fd = os.open('/', DF)
     try:
-        for part in root.parts[1:]:
+        for i,part in enumerate(root.parts[1:]):
             need(part not in ('.','..'))
+            parent_dev = os.fstat(fd).st_dev
             nxt = os.open(part, DF, dir_fd=fd)
             os.close(fd)
             fd = nxt
             st = os.fstat(fd)
-            need(st.st_uid in (0, UID))
+            # On this lab host /home is a separate, admin-managed mount (0755).
+            # Permit transit here only. The next component must be our own home.
+            traverse_home = (i==0 and part=='home' and st.st_dev!=parent_dev
+                             and not st.st_mode & 0o022 and root.is_relative_to(Path.home()))
+            need(st.st_uid in (0, UID) or traverse_home)
+            if i==1 and root.parts[1]=='home':
+                need(st.st_uid==UID and not st.st_mode & 0o022)
         base = os.fstat(fd)
         need(base.st_uid == UID and not base.st_mode & 0o022)
         for name in names:

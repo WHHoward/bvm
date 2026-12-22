@@ -1,0 +1,153 @@
+"""Shared, descriptor-based file checks for private BVM evidence. Linux only."""
+from contextlib import contextmanager
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+
+BASE = Path(__file__).resolve().parents[3]
+SERIES = 'test/exploration/bvm-sfq-cim/manual/bvm4x4_t1_d2ff_v1'
+STORE = 'v2-store'
+M207 = ('M207_T200', '20261222_161807_kUoj0h', 'plots_l0dm79b0')
+CASE = r'[A-Za-z][A-Za-z0-9_]{0,79}'
+RUN = r'[0-9]{8}_[0-9]{6}_[a-zA-Z0-9]{6}'
+GROUP = r'plots_[A-Za-z0-9_-]{4,48}'
+PAGE = r'res(?:_[A-Za-z0-9_]+)?\.html'
+JS = 'plotly.min.js'
+DF = os.O_DIRECTORY | os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC
+UID = os.getuid()
+
+class Denied(Exception):
+    pass
+
+def need(ok, code='ACCESS_DENIED'):
+    if not ok:
+        raise Denied(code)
+
+def valid(case, run, group=None):
+    for value, rule in [(case, CASE), (run, RUN)] + ([(group, GROUP)] if group is not None else []):
+        need(isinstance(value, str) and re.fullmatch(rule, value))
+
+def pieces(s):
+    need(type(s) is str and 0 < len(s) < 600)
+    fields = s.split('/')
+    need(len(fields) <= 24 and all(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.+-]{0,139}', f)
+                                    and not f.endswith('.') for f in fields))
+    return fields
+
+def fingerprint(s):
+    return hashlib.sha256(str((s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)).encode()).hexdigest()[:24]
+
+def encode(data):
+    return json.dumps(data, ensure_ascii=False, separators=(',',':'), allow_nan=False).encode('utf-8')
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+@contextmanager
+def directory(root, names, create=False):
+    # Never follow even a parent symlink. All paths below the private project must
+    # be on the same device, owned by the invoking user and not group writable.
+    need(root.is_absolute())
+    fd = os.open('/', DF)
+    try:
+        for part in root.parts[1:]:
+            need(part not in ('.','..'))
+            nxt = os.open(part, DF, dir_fd=fd)
+            os.close(fd)
+            fd = nxt
+            st = os.fstat(fd)
+            need(st.st_uid in (0, UID))
+        base = os.fstat(fd)
+        need(base.st_uid == UID and not base.st_mode & 0o022)
+        for name in names:
+            if create:
+                try:
+                    os.mkdir(name, 0o700, dir_fd=fd)
+                except FileExistsError:
+                    pass
+            nxt = os.open(name, DF, dir_fd=fd)
+            os.close(fd)
+            fd = nxt
+            st = os.fstat(fd)
+            need(st.st_uid == UID and st.st_dev == base.st_dev and not st.st_mode & 0o022)
+        yield fd
+    finally:
+        os.close(fd)
+
+def regular(st, dev):
+    need(stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and st.st_uid == UID
+         and st.st_dev == dev and not st.st_mode & 0o022)
+
+@contextmanager
+def opened(root, path, pin=None):
+    *parents, leaf = pieces(path)
+    with directory(root, parents) as d:
+        dev = os.fstat(d).st_dev
+        before = os.stat(leaf, dir_fd=d, follow_symlinks=False)
+        regular(before, dev)
+        fd = os.open(leaf, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_NOCTTY, dir_fd=d)
+        with os.fdopen(fd, 'rb') as f:
+            st = os.fstat(fd)
+            regular(st, dev)
+            v = fingerprint(st)
+            need(v == fingerprint(before), 'FILE_CHANGED')
+            if pin is not None:
+                need(v == pin['version'] and st.st_size == pin['size'], 'FILE_CHANGED')
+            yield f, st
+            need(v == fingerprint(os.fstat(fd)) and
+                 v == fingerprint(os.stat(leaf, dir_fd=d, follow_symlinks=False)), 'FILE_CHANGED')
+
+def fetch(root, path, cap=1048576, pin=None):
+    with opened(root, path, pin) as (f, st):
+        need(st.st_size <= cap, 'SIZE_LIMIT')
+        data = f.read(cap+1)
+        need(len(data) == st.st_size, 'FILE_CHANGED')
+        if pin is not None:
+            need(sha(data) == pin['sha256'], 'FILE_CHANGED')
+        return data
+
+def digest(f):
+    h=hashlib.sha256()
+    for chunk in iter(lambda:f.read(1048576),b''):
+        h.update(chunk)
+    return h.hexdigest()
+
+def identify(root, path):
+    with opened(root, path) as (f, st):
+        return dict(path=path, size=st.st_size, version=fingerprint(st),
+                    sha256=digest(f))
+
+def store_new(root, path, data):
+    """Owner-only append. A partial write is never visible at the final name."""
+    import secrets
+    *dirs, leaf = pieces(path)
+    need(dirs and dirs[0] == STORE)
+    with directory(root, dirs, create=True) as d:
+        tmp = '.tmp-' + secrets.token_hex(12)
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=d)
+        try:
+            with os.fdopen(fd, 'wb') as f:
+                f.write(data)
+                f.flush()
+                os.fchmod(fd, 0o400)
+                os.fsync(fd)
+            os.link(tmp, leaf, src_dir_fd=d, dst_dir_fd=d, follow_symlinks=False)
+        finally:
+            os.unlink(tmp, dir_fd=d)
+        os.fsync(d)
+    need(fetch(root, path, len(data)) == data, 'READBACK_FAILED')
+
+def record_path(case, rid):
+    valid(case,rid)
+    return f'{STORE}/registry/{case}/{rid}.json'
+
+def record(root, case, rid, digest=None):
+    body = fetch(root, record_path(case,rid))
+    if digest is not None:
+        need(sha(body) == digest, 'REGISTRATION_CHANGED')
+    obj = json.loads(body)
+    need(obj['case']==case and obj['run_id']==rid and obj['schema']==2)
+    return obj, sha(body)

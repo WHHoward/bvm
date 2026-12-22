@@ -1,0 +1,174 @@
+"""Local operator CLI. Never imported by the SSH reader or HTTP server."""
+import argparse
+import csv
+from datetime import datetime, timezone
+import io
+import json
+import os
+from pathlib import Path
+import re
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from vault import (BASE, SERIES, STORE, M207, PAGE, JS, Denied, need, valid, pieces,
+                   sha, fetch, encode, identify, opened, store_new, record, record_path)
+
+INPUTS = ('CASE_MANIFEST.json','SOURCE_MANIFEST.json','EVENT_INDEX.csv','PROBE_MAP.csv',
+          'PLOT_GROUPS.json','WRITE_INDEX.csv','run.sh','deck.cir','stimulus.inc')
+PINNED_JS = '122e3be346d66616944d0b83eaaf7242581508c3c1cfa0995a17af0d83eff770'
+MAX_PAGE = 96*1024*1024
+
+def filemap(root, run):
+    hashes = {}
+    for line in fetch(root, run+'/inputs.sha256').decode().splitlines():
+        h, name = line.split('  ',1)
+        ps = pieces(name)
+        need(name in INPUTS or (len(ps)==2 and ps[0]=='sources_work' and
+                               name.endswith(('.cir','.inc'))))
+        need(name not in hashes and re.fullmatch('[0-9a-f]{64}',h))
+        hashes[name] = h
+    need(set(INPUTS) <= hashes.keys() and len(INPUTS) < len(hashes) <= 100)
+    return hashes
+
+def plot_files(root, run, group):
+    prefix = run+'/'+group+'/'
+    groups = json.loads(fetch(root,prefix+'PLOT_GROUPS.json'))['plot_groups']
+    spec = json.loads(fetch(root,run+'/PLOT_GROUPS.json'))['plot_groups']
+    allowed = {s['filename']:s['signals'] for s in spec}
+    pages = {}
+    need(0 < len(groups) <= 32)
+    for g in groups:
+        n = g['filename']
+        need(re.fullmatch(PAGE,n) and n not in pages and allowed.get(n)==g['signals'])
+        a,b = g['window_ps']
+        need(type(a) in (int,float) and type(b) in (int,float) and 0<=a<b<=10**9)
+        pages[n] = [a,b]
+    return pages
+
+def published_path(c, rid, group):
+    valid(c,rid,group)
+    return f'{STORE}/publications/{c}/{rid}/{group}.json'
+
+def register(root, c, rid, group, legacy=False):
+    valid(c,rid,group)
+    # Only an explicit one-time import can refer to the original locked run.
+    if legacy:
+        need((c,rid,group)==M207)
+    src = 'replay' if legacy else 'active'
+    run = f'{src}/{SERIES}/{c}/results/{rid}'
+    audit = 'audit' if legacy else f'{STORE}/checks/{c}/{rid}'
+    hashes = filemap(root,run)
+    qa = json.loads(fetch(root,audit+'/qa.json'))
+    meta = json.loads(fetch(root,audit+'/metadata.json'))
+    for m in (qa,meta):
+        need(m['case']==c and m['server_run']==rid)
+    need(qa['solver_exit']==0 and qa['plot_exit']==0 and qa['nonfinite']==0 and qa['monotonic'] is True)
+    need(hashes==meta['input_sha256'] and re.fullmatch('[0-9a-f]{40}',meta['execution_head']))
+    if legacy:
+        need(qa['migration']=='PASS' and qa['reference_equal_every_byte'] is True)
+        need(qa['raw_sha256']=='f0aff09edd2456826fbb7a84dcb64aaf0f311acd16edd18a896f23b5a6ac9588')
+    else:
+        need(qa['mechanical']=='PASS' and meta['delivery']=='server-local')
+        need(meta['experiment_risk_level'] in ('QUICK','NORMAL'))
+    entries = {s:run+'/'+s for s in [*hashes,'inputs.sha256','run.txt','josim.log','probe_manifest.csv','raw.csv']}
+    entries.update({'qa.json':audit+'/qa.json','metadata.json':audit+'/metadata.json',
+                    'PREFLIGHT.md':'acceptance/PREFLIGHT.md' if legacy else audit+'/PREFLIGHT.md',
+                    'RESULT_BRIEF.md':'RESULT_BRIEF.md' if legacy else audit+'/RESULT_BRIEF.md',
+                    'run.log':'run.log' if legacy else audit+'/run.log'})
+    pages = plot_files(root,run,group)
+    plot_names = [JS,'PLOT_GROUPS.json','plot.log','PROBE_MAP.csv','EVENT_INDEX.csv',*pages]
+    for name in qa['states']:
+        need(name in ('res_t1_state.csv','res_d2ff_state.csv','res_result_state.csv'))
+        plot_names.append(name)
+    for n in plot_names:
+        entries[group+'/'+n] = run+'/'+group+'/'+n
+    files = {n:identify(root,path) for n,path in entries.items()}
+    for n,h in hashes.items():
+        need(files[n]['sha256']==h,'INPUT_CHANGED')
+    need(files['raw.csv']['sha256']==qa['raw_sha256'] and files['raw.csv']['size']==qa['bytes'],'RAW_CHANGED')
+    need(files[group+'/'+JS]['sha256']==PINNED_JS,'WRONG_JS')
+    for n,v in qa['states'].items():
+        need(files[group+'/'+n]['sha256']==v['sha256'],'STATE_CHANGED')
+    if legacy:
+        expected=json.loads(fetch(root,'inbox/html_compare.json'))
+        need(set(expected)==set(pages))
+        for n in pages:
+            need(expected[n]['server_sha256']==files[group+'/'+n]['sha256'])
+    else:
+        need(set(pages)==set(qa['html_sha256']))
+        for n in pages:
+            need(qa['html_sha256'][n]==files[group+'/'+n]['sha256'])
+    status=dict(l.split('=',1) for l in fetch(root,run+'/run.txt').decode().splitlines() if '=' in l)
+    need(all(status.get(k)=='0' for k in ('exit','solver_exit','plot_exit')))
+    for field in ('started','finished'):
+        need(datetime.fromisoformat(status[field]).tzinfo is not None)
+    item=dict(schema=2,case=c,run_id=rid,base=run,group=group,files=files,
+              created=status['started'],finished=status['finished'],execution_head=meta['execution_head'],
+              registered=datetime.now(timezone.utc).isoformat(),rows=qa['rows'],columns=qa['columns'],
+              raw_sha256=qa['raw_sha256'],mechanical='PASS',physical_review='PENDING',
+              lifecycle='AWAITING_SCIENTIFIC_REVIEW',next_solve_authorized=False,
+              origin='imported-migration' if legacy else 'server-local')
+    # Recheck each identity before the atomic commit. No overwriting an existing run.
+    for pin in files.values():
+        with opened(root,pin['path'],pin):
+            pass
+    data=encode(item)
+    store_new(root,record_path(c,rid),data)
+    record(root,c,rid,sha(data))
+    return sha(data)
+
+def verify(root,c,rid):
+    item,identity=record(root,c,rid)
+    for pin in item['files'].values():
+        need(identify(root,pin['path'])==pin,'FILE_CHANGED')
+    return identity
+
+def publish(root,c,rid,group):
+    valid(c,rid,group)
+    item,digest=record(root,c,rid)
+    run=item['base']
+    need(run in [f'{s}/{SERIES}/{c}/results/{rid}' for s in ('active','replay')])
+    pins=item['files']
+    with opened(root,run+'/raw.csv',pins['raw.csv']):
+        pages=plot_files(root,run,group)
+        if group!=item['group']:
+            # A redraw must still be tied to the same immutable input and raw.
+            need(identify(root,run+'/raw.csv')==pins['raw.csv'],'RAW_CHANGED')
+            for n in ('run.sh','PLOT_GROUPS.json','PROBE_MAP.csv','EVENT_INDEX.csv'):
+                need(identify(root,run+'/'+n)==pins[n],'INPUT_CHANGED')
+        dest=f'{STORE}/plots/{c}/{rid}/{group}'
+        result={}
+        for name in [JS,*pages]:
+            key=group+'/'+name
+            pin=pins[key] if group==item['group'] else None
+            data=fetch(root,run+'/'+key,MAX_PAGE,pin)
+            if name==JS:
+                need(sha(data)==PINNED_JS,'WRONG_JS')
+            else:
+                need(b'src="plotly.min.js"' in data and b'Plotly.newPlot(' in data)
+                need(re.findall(rb'<script\b[^>]*\bsrc\s*=\s*["\x27]([^"\x27]+)',data,re.I)==[b'plotly.min.js'])
+            store_new(root,dest+'/'+name,data)
+            result[name]=dict(size=len(data),sha256=sha(data))
+    obj=dict(case=c,run_id=rid,group=group,registry_sha256=digest,raw_sha256=item['raw_sha256'],
+             windows_ps=pages,files=result)
+    store_new(root,published_path(c,rid,group),encode(obj))
+    return list(pages)
+
+def main():
+    os.umask(0o077)
+    p=argparse.ArgumentParser()
+    p.add_argument('action',choices=['import-m207','register','verify','publish'])
+    p.add_argument('case')
+    p.add_argument('run_id')
+    p.add_argument('group',nargs='?')
+    a=p.parse_args()
+    c,rid,g=a.case,a.run_id,a.group
+    if a.action=='verify':
+        print('verified',verify(BASE,c,rid))
+    elif a.action=='publish':
+        print('published',publish(BASE,c,rid,g or record(BASE,c,rid)[0]['group']))
+    else:
+        need(g is not None)
+        print('registered',register(BASE,c,rid,g,legacy=a.action=='import-m207'))
+
+if __name__=='__main__':
+    main()

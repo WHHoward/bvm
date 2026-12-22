@@ -66,14 +66,15 @@ def main():
         print('Server data disabled. Restart only for rollback.')
         return
     client=(HERE/'lab_client.py').read_bytes()
+    save(phase/'lab_policy.py',(HERE/'lab_policy.py').read_bytes())
     save(phase/'lab_client.py',client)
     save(phase/'adapter_v2.py',build(phase))
     save(r/'server_stage_v2.py',new)
     if a.action=='stage':
         require(a.grant,'Supply the reviewed local grant file')
-        g=json.loads(a.grant.read_text(encoding='utf-8-sig'))
-        require(g['root']=='lab.bvm.runs' and g['experiment']=='M207_T200/20261222_161807_kUoj0h'
-                and g['scope']=='m207-r1' and g['enabled'] is True and re.fullmatch('[a-f0-9]{64}',g['sha256']),'Invalid grant')
+        sys.path.insert(0,str(HERE))
+        from lab_policy import parse_grant
+        g=parse_grant(a.grant.read_bytes())
         data=(json.dumps(g,indent=2)+'\n').encode()
         if grant.exists() and json.loads(grant.read_bytes()).get('enabled') is False:replace(grant,data)
         else:save(grant,data)

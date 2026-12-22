@@ -1,0 +1,46 @@
+"""Shared local/remote, read-only BVM policy. No user-supplied filesystem paths."""
+from datetime import datetime, timezone
+import hashlib
+import json
+import re
+
+ROOT = 'lab.bvm.runs'
+SCOPE = 'bvm-published-r2'
+SERIES_NAME = 'bvm4x4_t1_d2ff_v1'
+LEGACY = 'M207_T200/20261222_161807_kUoj0h'
+SEQUENCE = 'SEQ207_0_450_207_T200/20261222_194643_ulOzKZ'
+RUN_KEY = r'[A-Za-z][A-Za-z0-9_]{0,79}/[0-9]{8}_[0-9]{6}_[a-zA-Z0-9]{6}'
+DIGEST = r'[0-9a-f]{64}'
+
+def parse_grant(data):
+    if len(data)>8192:
+        raise ValueError('oversize grant')
+    g=json.loads(data.decode('utf-8-sig'))
+    if (type(g) is not dict or set(g)!={'root','enabled','scope','series','pins','future_after_utc','exclude'}
+        or g['enabled'] is not True or g['root']!=ROOT or g['scope']!=SCOPE or g['series']!=SERIES_NAME
+        or type(g['pins']) is not dict or set(g['pins'])!={LEGACY,SEQUENCE}
+        or not all(re.fullmatch(DIGEST,h) for h in g['pins'].values())
+        or type(g['exclude']) is not list or not all(re.fullmatch(RUN_KEY,x) for x in g['exclude'])):
+        raise ValueError('grant disabled or malformed')
+    if g['future_after_utc'] is not None:
+        cutoff=datetime.fromisoformat(g['future_after_utc'])
+        if cutoff.tzinfo!=timezone.utc or cutoff<datetime.fromisoformat('2026-12-22T11:57:32+00:00'):
+            raise ValueError('invalid cutoff')
+    return g
+
+def policy_id(g):
+    return hashlib.sha256(json.dumps(g,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+def permits(g,item):
+    exp=item['experiment']
+    if (not re.fullmatch(RUN_KEY,exp) or exp!=item['case']+'/'+item['run_id'] or exp in g['exclude']
+        or item['root']!=ROOT or item['source']!='remote_lab' or item['series']!=SERIES_NAME
+        or item['mechanical']!='PASS' or not re.fullmatch(DIGEST,item['registration_sha256'])
+        or not re.fullmatch(DIGEST,item['raw_sha256'])):
+        return False
+    if exp in g['pins']:
+        return g['pins'][exp]==item['registration_sha256']
+    cutoff=g['future_after_utc']
+    return (cutoff is not None and item['origin']=='server-local' and item['published'] is True
+            and item['experiment_risk_level']=='NORMAL'
+            and datetime.fromisoformat(item['registered'])>datetime.fromisoformat(cutoff))

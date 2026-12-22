@@ -47,7 +47,7 @@ ID=20261222_161807_kUoj0h
 
 ## 让 ChatGPT 查数据
 
-现有 Research Bridge 只允许远端 `lab.bvm.runs` 的 `M207_T200/20261222_161807_kUoj0h`。先 list_roots，再 list_experiments 和 get_experiment_files。不要把工作目录、主机名或命令作为参数。配置用 get_experiment_config，摘要和 QA 用 get_experiment_result，日志用 get_experiment_logs。运行内 file 与含实验前缀的 path 要区分。
+Research Bridge 的 `lab.bvm.runs` 按所有者授权保留 M207_T200/20261222_161807_kUoj0h 和 SEQ207_0_450_207_T200/20261222_194643_ulOzKZ 的登记摘要。两端启用相同的 `bvm-published-r2` 策略时，授权生效后新登记的同系列 V2 server-local NORMAL 运行在机械 QA 通过、默认图集发布且摘要相符后自动纳入只读范围。先 list_roots，再 list_experiments 和 get_experiment_files。不要把工作目录、主机名或命令作为参数。配置用 get_experiment_config，摘要和 QA 用 get_experiment_result，日志用 get_experiment_logs。运行内 file 与含实验前缀的 path 要区分。
 
 ```json
 {"root":"lab.bvm.runs","experiment":"M207_T200/20261222_161807_kUoj0h","file":"EVENT_INDEX.csv"}
@@ -61,7 +61,7 @@ ID=20261222_161807_kUoj0h
 
 MCP 时间按 s，双端包含。按相同版本、信号和窗口传回 next_cursor 续页。一次最多 12 列、500 点、20,000 字节，先读小窗。
 本根只提供 raw 模式。P(...) 保留 rad。三张派生表是平台去冗余后的电流轨迹，不能按行号跨表对齐。
-来源、单位或授权不明时停止并说明缺口，不回退到 WSL。新增运行、补图、写索引和完成登记均不授予 ChatGPT 权限。
+来源、单位或授权不明时停止并说明缺口，不回退到 WSL。授权仅适用于已批准的配置、QA、过滤日志、原始和三张状态表的分窗查询。补图、写索引或仅完成登记不授予额外权限。两端 grant 的 exclude 可排除指定 CASE/RUN_ID，future_after_utc 设为 null 可关闭未来授权，enabled 设为 false 可停用本根。两端策略不一致时拒绝读取。该授权不包含求解、改写、打包或科学判读。
 
 ## 新实验只在另行授权后执行
 

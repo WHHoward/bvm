@@ -15,6 +15,7 @@ from vault import SERIES,STORE,sha,encode,record,Denied
 from workflow import execute,preflight,git
 from registry import verify,register
 from archive import archive
+from redraw import redraw
 
 def fixture(root):
     actual=Path(__file__).resolve().parents[2]
@@ -91,6 +92,13 @@ with tempfile.TemporaryDirectory(prefix='bvm-synthetic-') as tmp:
     assert len(list((w/'plots'/c/rid/rec['group']).iterdir()))==5
     reject(lambda:register(root,c,rid,rec['group']))
     assert verify(root,c,rid)==reg
+    fresh=redraw(root,c,rid,['res_t1_state.html'],[5,15])
+    assert fresh!=rec['group'] and verify(root,c,rid)==reg
+    dest=w/'plots'/c/rid/fresh
+    assert {x.name for x in dest.iterdir()}=={'res_t1_state.html','plotly.min.js'}
+    reject(lambda:redraw(root,c,rid,['res_t1_state.html'],[0,25]))
+    reject(lambda:redraw(root,c,rid,['../../x']))
+    assert not list(root.rglob('*.zip'))
     print('PASS: synthetic data only, ordinary run registered with zero ZIP files.')
     archive(root,c,rid,'test')
     assert not list(root.rglob('*.zip'))

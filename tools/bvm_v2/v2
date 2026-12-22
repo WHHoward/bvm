@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Local server operator; not callable from the bridge.
+set -euo pipefail
+umask 077
+V=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+P=$(cd -- "$V/../../.." && pwd)
+export PATH="$P/python/bin:/usr/bin:/bin"
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 MKL_THREADING_LAYER=SEQUENTIAL
+cpu=$("$P/python/bin/python3" -I -B -c 'import os; print(min(os.sched_getaffinity(0)))')
+command=${1:-help}
+if [[ $# -gt 0 ]]; then shift;fi
+function run_module {
+    local module=$1;shift
+    exec nice -n 8 taskset -c "$cpu" "$P/python/bin/python3" -I -B "$V/$module.py" "$@"
+}
+case "$command" in
+ check|run) run_module workflow "$command" "$@" ;;
+ verify|publish) run_module registry "$command" "$@" ;;
+ archive|redraw) run_module "$command" "$@" ;;
+ index) run_module index_run "$@" ;;
+ *) echo 'v2 check|run CASE INPUT_COMMIT'
+    echo 'v2 verify|index CASE RUN_ID'
+    echo 'v2 redraw CASE RUN_ID [--page res.html] [--window-ps START END]'
+    echo 'v2 publish CASE RUN_ID [plots_ID]'
+    echo 'v2 archive CASE RUN_ID LABEL [--write]' ;;
+esac

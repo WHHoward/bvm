@@ -1,0 +1,29 @@
+experiment_id: SEQ207_0_450_207_T200
+experiment_risk_level: NORMAL
+delivery: server-local
+question: Does one mixed-weight load support four consecutive results 207, 0, 450, 207 with natural clearing?
+source_class: exploratory
+authority_boundary:
+  evidence: [frozen_inputs, raw, logs, mechanical_qa, descriptive_figures]
+  not_proven: [physical_correctness, convergence, hardware_operation]
+run_set:
+  - condition: SEQ207_0_450_207_T200
+    state: single_continuous_transient
+changed: [SE_sequence, repeated_control_schedule, bias_hold_endpoint, stop_time, event_and_plot_windows]
+frozen: [M207_T200_topology, model_closure, parameters, bias, load, polarity, write, pulse_shapes, probes, solver, runner, plotter]
+topology: R3 C2 Local1221 Carry557111111 747JJ in deck.cir and SOURCE_MANIFEST.json
+stimulus: stimulus.inc and WRITE_INDEX.csv per PREFLIGHT.md
+timing_ps: {dt: 0.01, save_start: 0, save_step: 0.01, stop: 7200}
+windows: [EVENT_INDEX.csv, PLOT_GROUPS.json]
+probes: [PROBE_MAP.csv]
+expected_qa: [identity, snapshot, solver, probes, finite, native_grid, PWL, windows, plateau_roundtrip, plot_values, axes, raw_hash, registration]
+interpretation_ceiling: mechanical QA only
+prohibited_followups: [rerun, sweep, scientific_review, external_grant, export]
+scientific_review_authorization: NOT_GRANTED
+visual_authority: {renderer: scripts/josim-plot2.py, layout: stacked, color: dark, phase: 2pi}
+human_gate:
+  state: AWAITING_SCIENTIFIC_REVIEW
+  user_reviewed: false
+  next_step_authorized: false
+  automatic_next_experiment: false
+  next_action: STOP

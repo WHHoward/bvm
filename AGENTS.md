@@ -86,9 +86,9 @@ run never supplies that authorization and never triggers a follow-up solve.
 - Keep execution, artifact validity, physical verdict, and audit disposition separate. A correctly executed experiment may validly return physical `FAIL`; an invalid artifact is not a physical failure.
 - Update `memory/project-todo.md`, `docs/HANDOVER.md`, or paper-level claims only after an accepted audit. If Codex changes core task outputs, record it as co-execution and require another independent review.
 
-## Controller escalation policy (2026-08-18)
+## Controller escalation policy
 
-A low-cost root controller (Luna Max) can handle routine orchestration, but
+The root controller can handle routine orchestration, but
 **model identity is not scientific authority**. Escalate when any of the
 following applies:
 
@@ -107,10 +107,10 @@ following applies:
 
 Upgrade routing:
 
-- routine orchestration → Luna root controller
-- state / context / orchestration ambiguity → `josim_controller_review` (Terra Medium)
-- engineering / debugging / conflicting execution evidence → `josim_reviewer` (Terra High)
-- route / metric / physics / contract / final audit → `josim_architect` (Sol XHigh)
+- routine orchestration → root controller (model selection in .codex/config.toml)
+- state / context / orchestration ambiguity → `josim_controller_review`
+- engineering / debugging / conflicting execution evidence → `josim_reviewer`
+- route / metric / physics / contract / final audit → `josim_architect`
 
 The user retains final approval for route changes, metric freezes, and paper claims.
 
@@ -123,10 +123,10 @@ The user retains final approval for route changes, metric freezes, and paper cla
   证据登记与复核；需要完整交付或原协议要求时才走 ZIP、PACKAGE_QA、提交。
   旧 summary 不得充当新的原始证据。
 - **Candidate**：exploration 出现值得继续依赖的结果时使用；clean rerun +
-  完整 raw evidence + 独立机械复算一次；不要求 Sol final audit。
+  完整 raw evidence + 独立机械复算一次；不要求核心审阅层 final audit。
 - **Authority**：仅用于 metric freeze、scientific baseline、route
   selection、BVM→receiver→JTL Gate、T1 Gate 和 paper-level quantitative
-  claim；才使用冻结 contract、independent verification 和 Sol XHigh
+  claim；才使用冻结 contract、independent verification 和 `josim_architect`
   final audit。
 
 工作流/协调时间预算默认不超过研究投入的 20%；连续第二个

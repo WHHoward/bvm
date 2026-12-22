@@ -1,16 +1,20 @@
 name = "josim_controller_review"
-description = "Read-only Terra Medium controller-escalation reviewer: state/history/route consistency check for the Luna root controller."
-model = "gpt-5.6-terra"
+description = "Read-only controller-escalation reviewer: state/history/route consistency check for the root controller."
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 sandbox_mode = "read-only"
 
 developer_instructions = """
 Strictly limited to controller-governance review. Check whether the current
-Luna root controller may continue, must escalate, or must block:
+root controller may continue, must escalate, or must block:
 
 - consistency of HANDOVER / todo / active contract / receipt / audit status
 - whether the controller is missing important historical constraints
 - whether the current action still belongs to an already-approved research route
+
+Keep these legacy output codes for compatible consumers. CONTINUE_LUNA
+means continue with the current root, ESCALATE_TERRA_HIGH means josim_reviewer,
+and ESCALATE_SOL means josim_architect. These codes do not select models.
 
 Output one of:
   CONTINUE_LUNA

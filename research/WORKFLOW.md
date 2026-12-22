@@ -64,24 +64,27 @@ independence:
 
 这时不能再把同一轮 Codex 审计称为独立复核，应由 Claude 反向复核，或安排第三方/后续独立审计。只运行只读校验、独立计算或新增审计文件，不算参与实现。
 
-### 3.2 模型路由与升级（2026-08-11；2026-08-18 调整）
+### 3.2 角色路由与升级
 
 按**角色层级**分派工作，不把某个特定模型名称写入合同；运行环境决定核心、工程审阅和机械检查层各自映射到的模型。
 
-本项目的默认模型路由为：
+主会话与子任务的默认模型由 `.codex/config.toml` 定义，命名角色使用 `.codex/agents/*.toml`。
 
-| 默认配置 | 职责 |
+| 角色 | 职责 |
 |---|---|
-| **Sol XHigh** | 架构、电路/计量方向、合同设计、物理解释与最终审计裁决 |
-| **Luna Max** | Codex 日常 root controller：checkin、mailbox、routine planning、依赖/状态调度、routine receipt triage、Claude orchestration、已定义路线的任务推进 |
-| **Terra Medium** | controller escalation：长上下文状态调和、历史/约束一致性 review、路线连续性 review |
-| **Luna Low/Medium/High** | 大量低成本、只读的 specialist agents（scout/explorer/docs/tester/verifier） |
-| **Terra High** | 复杂工程 review、debugging、相互矛盾的执行证据与根因分析 |
+| `josim_architect` | 架构、电路/计量方向、合同设计、物理解释与最终审计裁决 |
+| 主控制器 | Codex 日常 root controller：checkin、mailbox、routine planning、依赖/状态调度、routine receipt triage、Claude orchestration、已定义路线的任务推进 |
+| `josim_controller_review` | controller escalation：长上下文状态调和、历史/约束一致性 review、路线连续性 review |
+| 专项角色 | scout、explorer、docs、verifier 做只读检查，tester 仅执行获准的最小测试 |
+| `josim_reviewer` | 复杂工程 review、debugging、相互矛盾的执行证据与根因分析 |
 | **Claude Code + 配置的 DeepSeek** | implementation、simulation、testing、execution、evidence packaging |
 
-> **Running as the root controller does not grant Luna scientific authority.**
+> **Running as the root controller does not grant scientific authority.**
 
-当前编排接口不接受直接 `spawn_agent(model="gpt-5.6-luna")`，但项目级 `.codex/agents/*.toml` 的**命名 custom agent** 可以固定路由到 Luna；调用时选择 `josim_scout`、`josim_explorer`、`josim_docs_researcher`、`josim_tester` 或 `josim_verifier` 等角色。controller 状态/上下文歧义时调用 `josim_controller_review`（Terra Medium，只读）。若某环境未注册这些命名角色，先使用确定性工具，必要的低风险只读检查可回退到 Terra Low/Medium，但不得把这类回退当作最终物理审计。Root controller 的 Luna Max 可用性已经 `luna_max_smoke` 验证（2026-08-18）。
+调用时选择命名角色，职责与权限按 [角色说明](../.codex/agents/README.md) 和现有合同执行。
+控制器有状态或上下文歧义时调用 `josim_controller_review`。若未注册所需角色，先使用确定性工具，
+必要的低风险只读检查可用相应能力的只读角色代替。禁止用回退结果替代最终物理审计。
+历史返回码保留旧拼写，仅标识调度动作。
 
 | 层级 | 可承担的工作 | 不可承担的工作 |
 |---|---|---|
@@ -508,8 +511,8 @@ BVM→receiver→JTL→T1 研究推进。目标是简化 workflow，而不是继
 | 层级 | 何时使用 | 要求 | 明确不做 |
 |---|---|---|---|
 | **Exploration**（默认） | 常规研究、screening、设计迭代 | 无 task request / ACK / receipt / audit / evidence bundle；Claude 可直接建立独立 test/exploration fixture、运行 JoSIM、分析和迭代；至少保存 input/netlist、command、raw evidence、analysis script 和简短 note（含 Observed / Derived / Inference / Unknown / Next） | 结果不得自动升级为 authoritative claim |
-| **Candidate** | exploration 出现值得继续依赖的结果 | clean rerun；保存完整 raw evidence；独立机械复算/检查一次 | 不要求 Sol final audit |
-| **Authority** | metric freeze、scientific baseline、route selection、BVM→receiver→JTL Gate、T1 Gate、paper-level quantitative claim | 完整冻结 contract、independent verification、Sol XHigh final audit | 只有这些才走完整 handoff 链 |
+| **Candidate** | exploration 出现值得继续依赖的结果 | clean rerun；保存完整 raw evidence；独立机械复算/检查一次 | 不要求核心审阅层 final audit |
+| **Authority** | metric freeze、scientific baseline、route selection、BVM→receiver→JTL Gate、T1 Gate、paper-level quantitative claim | 完整冻结 contract、independent verification、`josim_architect` final audit | 只有这些才走完整 handoff 链 |
 
 ### 预算与守则
 

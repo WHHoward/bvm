@@ -89,7 +89,14 @@ def register(root, c, rid, group, legacy=False):
     for n,v in qa['states'].items():
         need(files[group+'/'+n]['sha256']==v['sha256'],'STATE_CHANGED')
     if legacy:
-        expected=json.loads(fetch(root,'inbox/html_compare.json'))
+        # Read the hash-pinned local archive rather than a mutable staging copy.
+        import zipfile
+        frozen=fetch(root,'delivery/M207_T200-ChatGPT.zip',6*1024*1024)
+        need(sha(frozen)=='81aeabffc2b0d2392e5ed4830fdc32af9135f708a1cf096515936d64e58a2836')
+        with zipfile.ZipFile(io.BytesIO(frozen)) as z:
+            expected=json.loads(z.read('analysis/html_compare.json'))
+            need(z.read('analysis/qa.json')==fetch(root,'audit/qa.json'))
+            need(z.read('analysis/metadata.json')==fetch(root,'audit/metadata.json'))
         need(set(expected)==set(pages))
         for n in pages:
             need(expected[n]['server_sha256']==files[group+'/'+n]['sha256'])

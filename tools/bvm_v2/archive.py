@@ -35,10 +35,16 @@ def archive(root, case, rid, label, write=False):
                                   'PROBE_MAP.csv','probe_manifest.csv','SOURCE_MANIFEST.json','stimulus.inc'])}
     need(required<=entries.keys())
     need(any(k.endswith('.html') for k in entries))
+    # JSON is valid YAML 1.2. Keep the actual experiment definition and
+    # preflight unmodified; this index only points to their exact members.
+    pre=rec['files']['PREFLIGHT.md']
+    levels=re.findall(rb'(?m)^experiment_risk_level: (NORMAL|QUICK|FORMAL)\b',fetch(root,pre['path'],pin=pre))
+    need(len(levels)==1,'RISK_UNDECLARED')
     extras={
         'EVIDENCE_MANIFEST.md':(f'# {case} / {rid}\n\nServer-local immutable evidence. See RESULT_BRIEF.md and analysis/qa.json. '
                                  f'Input commit {rec["execution_head"]}. Physical review {rec["physical_review"]}.\n').encode(),
-        'experiment.json':encode(dict(case=case,run_id=rid,execution_head=rec['execution_head'],
+        'experiment.yaml':encode(dict(experiment_id=case+'_'+rid,case=case,run_id=rid,
+                                      experiment_risk_level=levels[0].decode(),execution_head=rec['execution_head'],
                                       definition=rdir+'CASE_MANIFEST.json',preflight='PREFLIGHT.md')),
         'analysis/visualization.json':encode(dict(raw_sha256=rec['raw_sha256'],group=group,
                                     files={k:p['sha256'] for k,p in entries.items() if k.startswith('plots/')})),
@@ -76,6 +82,7 @@ def archive(root, case, rid, label, write=False):
             with z.open(k) as member:
                 need(digest(member)==h,'ARCHIVE_INVALID')
         need(json.loads(z.read(manifest))['run_id']==rid)
+        need(json.loads(z.read('experiment.yaml'))['experiment_risk_level']==levels[0].decode())
         need(json.loads(z.read('analysis/qa.json'))['raw_sha256']==hashes[raw])
     qa=dict(status='PASS',run_id=rid,case=case,archive=pin,member_count=len(hashes),
             raw_sha256=hashes[raw],deck_sha256=hashes[rdir+'deck.cir'],qa_sha256=hashes['analysis/qa.json'],

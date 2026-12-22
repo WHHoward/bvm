@@ -361,7 +361,10 @@ visualization QA 和适用的 transformation registry；QUICK/NORMAL 可以按 �
 包含每个 run 的一组可人工审阅 standalone focus visualization 和其 raw 的直接
 provenance；若 comparison 是 preregistered evidence，也须包含 focused comparison。
 
-需要完整归档的 QUICK/NORMAL 及所有 FORMAL physical-solve work unit MUST 生成并提交：
+需要完整归档的 QUICK/NORMAL 及所有 FORMAL physical-solve work unit MUST 生成并核验下列产物。
+新服务器任务按用户指定的 Git 边界在私有服务器保存完整包及包外 QA，Git 默认只提交经审核的
+小型登记、相对定位与包摘要，不将大包或服务器内网信息默认推到 GitHub。
+旧冻结合同对归档、提交位置有更严格约定时仍按原约定，冲突时停下确认，不静默跳过。
 
 ```text
 handoff/<experiment_id>_raw_handoff.zip

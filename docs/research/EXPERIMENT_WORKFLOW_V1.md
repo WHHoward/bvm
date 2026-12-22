@@ -347,8 +347,9 @@ visualization manifest/QA、per-run navigation、`EVIDENCE_MANIFEST.md` 和
 version 对应一份 PACKAGE_QA；member/scope/bytes 改变后要生成新版本和新 QA。
 失败时不得 commit，必须标 `ARTIFACT_INVALID` 并 STOP。
 
-ZIP 默认直接提交 Git，并记录 package bytes、repository-relative path 和
-SHA-256。ZIP 提交后 immutable；后续 scientific review 只引用相同 package SHA。
+新服务器任务按合同 §XV 在服务器保留原包与包外 QA，Git 默认仅提交获准的轻量索引、
+字节数、相对路径和 SHA-256。其他冻结工作流沿用约定的提交方式。归档不可改写；
+后续 scientific review 只引用相同 package SHA。
 历史实验、历史 ZIP 和 legacy protocol 不批量迁移。
 
 ### 12.1 CIM Drive 分层归档

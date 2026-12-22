@@ -2,26 +2,37 @@
 
 Engineering context only; verify the live HEAD, source hashes, and active env
 before execution. This file is not scientific authority or solve authorization.
-Last reconciled for the 4×4 BUS400 platform work, 2026-10-09.
+## Current integrated line · 2026-12-22
+
+[Series](../test/exploration/bvm-sfq-cim/manual/bvm4x4_t1_d2ff_v1/README.md) ·
+[RUN_INDEX](../test/exploration/bvm-sfq-cim/manual/bvm4x4_t1_d2ff_v1/RUN_INDEX.csv) ·
+[Server replay](../research/run-index/M207_T200/20261222_161807_kUoj0h.json)
+
+R3 共 747 JJ，4×4 BVM + 十位 T1 + D²FF + 结果 DFF。根据用户确认的进展，
+T200 两笔 900→540、900→0 和 M900_T180 单笔已验证。原登记表仍标注
+physical_review=PENDING，不能据此把物理审查或正式冻结升级为 PASS。T180 连续尚未验证。
+M207_T200 服务器运行 20261222_161807_kUoj0h 与 WSL 20261218_163437_jCOfvu
+原始波形逐字节一致。迁移工程 PASS。服务器主执行，WSL 保留作参考，SSH 按需看图。
+lab.bvm.runs 仅授权该次服务器复现。没有自动复制个人记忆或批准新增运行。
 
 ## Role split
 
 User + ChatGPT own experiment design, scientific interpretation, and next-step
 decisions. Codex owns the explicitly requested implementation, exact solve set,
-immutable evidence, mechanical QA, requested classic plots, and packaging; then
+immutable evidence, mechanical QA, required classic plots, registration and authorized delivery; then
 stops. No interpretation, sweep, or follow-up solve is inferred from results.
 
-## Current platforms and sources
+## Historical platforms and sources · BUS400, 2026-10-09
 
 - The existing 2×2 row/column platform has COLUMN_MERGE and T1_C1 study evidence.
   Reuse its own manifests and current source hashes; do not infer new 4×4 behavior
   from the smaller topology.
-- The current array platform is
+- The earlier diagonal array platform was
   `test/exploration/bvm-4x4-diagonal-array-v1-20261009/`: 16 canonical BVMs, one
   independent QB per BVM, four shared row WLs, four shared column BLs, 16
   independent SEs, seven ascending-row serial diagonals, one CB per cell, and
   independent 2 Ω diagonal terminals. MERGE order is serial, not a balanced tree.
-- Current source family actually used there:
+- Source family used there:
   - BVM: `circuits/bvm/bvm_cell_0923.cir`
   - QB: `circuits/qb/BQ_0928.cir`
   - CB: `circuits/CB/CB_0928.cir`
@@ -34,7 +45,7 @@ stops. No interpretation, sweep, or follow-up solve is inferred from results.
   Zero and multi-stage forms are renderable but are not physically validated
   unless a later task explicitly authorizes runs.
 
-## 4×4 evidence status and electrical semantics
+## Historical diagonal-array evidence and electrical semantics
 
 - A001–A006 used 200 µA shared WL/BL source totals. User + ChatGPT raw review
   classified them `LOW_DRIVE_BASELINE / FUNCTION_NOT_ESTABLISHED`. Their artifact
@@ -44,7 +55,7 @@ stops. No interpretation, sweep, or follow-up solve is inferred from results.
   not a per-cell current. Use raw `I(R_WL|XBVM_*)`, `I(R_BL|XBVM_*)`, and
   `I(R_SE|XBVM_*)` to report actual branch currents; equal sharing is only a
   diagnostic reference.
-- The 4×4 default and registered terminal-mode cases have `T1_MODE=OFF`,
+- Only those earlier terminal-mode array cases have `T1_MODE=OFF`,
   `CBU_MODE=OFF`, `CARRY_MODE=NONE`; T1, bias, and clock are not electrically
   instantiated. `config/T1_PARAMS.env` is reference-only. Reserved future modes
   stay fail-closed.

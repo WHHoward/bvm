@@ -1,35 +1,14 @@
-# Executor Now
+# Executor Now · Server V2 · 2026-12-22
 
-Current routine JoSIM/BVM entry point. Read this short note, then
-`memory/BVM_CURRENT_CONTEXT.md` and only the active experiment's README/env.
+普通实验只读本页、当前用例、相关技能和必要合同。服务器 `active` 为主执行与开发工作树，
+WSL 为备用与历史参考。GitHub WHHoward/bvm 是正式版本来源；V2 尚待用户确认合并。
+[操作说明](../SERVER_WORKFLOW_V2.md) · [科研背景](BVM_CURRENT_CONTEXT.md) · [旧入口](archives/EXECUTOR_NOW-20261210.md)
 
-The user-selected CIM architecture route and C2 stage design baseline are
-registered in the [CIM closeout](../test/exploration/bvm-sfq-cim/BVM_READING_CLOSEOUT.md)
-and [frozen source and protocol manifest](../test/exploration/bvm-sfq-cim/BVM_STAGE_BASELINE.yaml).
-New implementation or solves require the next task's authorization.
-`memory/LUNA_EXECUTOR_MEMORY.md` is an optional detailed history/submit reference.
-
-- User + ChatGPT own design, scientific interpretation, and next-experiment choices.
-  Codex owns only authorized implementation, exact solves, mechanical QA,
-  requested classic plots, and bounded evidence packaging; stop when complete.
-- Reuse the current platform's `USER_CASE.env`/presets and `try.sh`; do not make a
-  worktree or parallel platform unless explicitly requested.
-- Historical 4×4 reference platform:
-  `test/exploration/bvm-4x4-diagonal-array-v1-20261009/`. It uses 16 BVMs,
-  independent QB, shared row WL/column BL, cell-local SE, seven serial diagonal
-  outputs, and configurable per-level sJTL count. Canonical includes are
-  `bvm_cell_0923.cir`, `BQ_0928.cir`, `sJTL_0923.cir`, `CB_0928.cir`, and
-  `jjmit.cir`; verify their manifest hashes before use.
-- A001–A006 are the 200u shared-bus low-drive baseline: artifact/mechanical QA
-  remains valid, but normal 4×4 function was not established. Their raw and ZIPs
--  are immutable. The 400u BUS400 batch A007/A008 is complete with artifact and
-  mechanical/plot QA PASS; interpretation is pending user review. The 400u is a
-  tested bus-source total, not an optimal setting or per-cell current claim;
-  measured per-cell branch arithmetic lives in the run metrics.
-- In 4×4, T1/CBU/DFF are not connected; `T1_PARAMS.env` is reference-only.
-- Never overwrite raw, add an unrequested run/sweep, infer physical function from
-  arithmetic/plots, or continue past the authorized batch. Record provenance and
-  keep artifact validity separate from scientific verdict.
-- Active standards: `docs/EXPERIMENT_CONTRACT.md` and
-  `docs/research/EXPERIMENT_WORKFLOW_V1.md`; risk levels are QUICK/NORMAL/FORMAL
-  and distinct from research tiers.
+- 当前 `bvm4x4_t1_d2ff_v1` 为 747 JJ，4×4 BVM + 十位 T1 + D²FF + 结果 DFF。
+  已有 T200 连续 900→540、900→0 及 M900_T180 单笔记录。T180 连续 PENDING。
+  M207_T200 服务器工程复现通过，物理判读 PENDING。
+- 用户与 ChatGPT 决定科研问题和下一步。普通执行依合同预检、冻结输入、限定求解、
+  机械 QA、必要 stacked 图、当地登记并停止。只读分析不求解。正式审查走完整证据链。
+- 保留 raw、失败记录、版本和来源，不能因后处理失败重新求解。优先 SSH 看图，
+  Research Bridge 逐次授权。完整归档按需，默认不上传、下载或追加实验。
+- 207→0→450→207 仍是待讨论的设想，未授权配置或运行。

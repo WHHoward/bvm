@@ -9,6 +9,9 @@ SCOPE = 'bvm-published-r2'
 SERIES_NAME = 'bvm4x4_t1_d2ff_v1'
 A1_CASE = 'A1_T1_REDUCER_11B'
 A1_SERIES = 't1_reducer_11b_v1'
+A2_CASES = ('A2_DOT8_MAX1800','A2_DOT8_SEQ1107_990')
+A2_SERIES = 'a2_dot8_v1'
+PINNED_CASES = {A1_CASE:A1_SERIES, **dict.fromkeys(A2_CASES,A2_SERIES)}
 LEGACY = 'M207_T200/20261222_161807_kUoj0h'
 SEQUENCE = 'SEQ207_0_450_207_T200/20261222_194643_ulOzKZ'
 RUN_KEY = r'[A-Za-z][A-Za-z0-9_]{0,79}/[0-9]{8}_[0-9]{6}_[a-zA-Z0-9]{6}'
@@ -25,8 +28,9 @@ def parse_grant(data):
         or type(g['exclude']) is not list or not all(re.fullmatch(RUN_KEY,x) for x in g['exclude'])):
         raise ValueError('grant disabled or malformed')
     extra=set(g['pins'])-{LEGACY,SEQUENCE}
-    if len(extra)>1 or any(not x.startswith(A1_CASE+'/') or not re.fullmatch(RUN_KEY,x) for x in extra):
-        raise ValueError('only one exact A1 pin permitted')
+    cases={x.split('/')[0] for x in extra}
+    if len(cases)!=len(extra) or not cases<=PINNED_CASES.keys() or any(not re.fullmatch(RUN_KEY,x) for x in extra):
+        raise ValueError('only one exact pin per approved standalone case')
     if g['future_after_utc'] is not None:
         cutoff=datetime.fromisoformat(g['future_after_utc'])
         if cutoff.tzinfo!=timezone.utc or cutoff<datetime.fromisoformat('2026-12-22T11:57:32+00:00'):
@@ -38,13 +42,13 @@ def policy_id(g):
 
 def permits(g,item):
     exp=item['experiment']
-    a1=item['case']==A1_CASE
+    pinned_series=PINNED_CASES.get(item['case'])
     if (not re.fullmatch(RUN_KEY,exp) or exp!=item['case']+'/'+item['run_id'] or exp in g['exclude']
-        or item['root']!=ROOT or item['source']!='remote_lab' or item['series']!=(A1_SERIES if a1 else SERIES_NAME)
+        or item['root']!=ROOT or item['source']!='remote_lab' or item['series']!=(pinned_series or SERIES_NAME)
         or item['mechanical']!='PASS' or not re.fullmatch(DIGEST,item['registration_sha256'])
         or not re.fullmatch(DIGEST,item['raw_sha256'])):
         return False
-    if a1:
+    if pinned_series:
         return (exp in g['pins'] and g['pins'][exp]==item['registration_sha256']
                 and item['origin']=='server-local' and item['published'] is True
                 and item['experiment_risk_level']=='NORMAL')

@@ -1,5 +1,5 @@
 """Local operator only. The Bridge never imports or invokes this module.
-R3 and the standalone A1 reducer use the same immutable run_full_state.sh.
+R3, A1 and A2 use the same immutable run_full_state.sh.
 """
 import argparse
 import csv
@@ -11,7 +11,7 @@ import re
 import subprocess as sp
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from vault import (BASE, STORE, SERIES, A1, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
+from vault import (BASE, STORE, SERIES, A1, A2, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
                    fetch, identify, opened, store_new, pieces, Denied)
 from registry import INPUTS, register, publish, verify, filemap, plot_files
 from index_run import emit
@@ -42,7 +42,7 @@ def preflight(root,c,head):
     need((case/'run.sh').is_symlink() and os.readlink(case/'run.sh')==link,'RUNNER')
     manifest=json.loads((case/'CASE_MANIFEST.json').read_bytes())
     src=json.loads((case/'SOURCE_MANIFEST.json').read_bytes())
-    need(manifest['case']==c and manifest['revision']==('A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
+    need(manifest['case']==c and manifest['revision']==('A2' if c in A2 else 'A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
     need(manifest['columns']==manifest['signals']+1)
     sources={'sources_work/'+f:v['sha256'] for f,v in src['sources'].items()}
     need(set(sources)=={'sources_work/'+x.name for x in (case/'sources_work').iterdir()})
@@ -70,7 +70,7 @@ def preflight(root,c,head):
     groups=json.loads((case/'PLOT_GROUPS.json').read_bytes())
     pages=groups['default_pages']
     states=['res_t1_state.html','res_d2ff_state.html','res_result_state.html']
-    if c==A1:
+    if c==A1 or c in A2:
         states=[n+'.html' for n in A1_STATES]
     need(4<=len(pages)<=16 and len(set(pages))==len(pages) and set(states)<=set(pages))
     signals=list(csv.DictReader((case/'PROBE_MAP.csv').read_text().splitlines()))
@@ -79,6 +79,9 @@ def preflight(root,c,head):
     spec={x['filename']:x for x in groups['plot_groups']}
     if c==A1:
         from a1_reducer import check_case
+        check_case(case,manifest,header,pages,spec)
+    if c in A2:
+        from a2_dot8 import check_case
         check_case(case,manifest,header,pages,spec)
     for page in pages:
         need(re.fullmatch(PAGE,page) and page in spec and set(spec[page]['signals'])<=set(header))
@@ -119,7 +122,12 @@ def raw_qa(root,run,meta):
             amps=[float(v.removesuffix(suffix))*scale for v in words[1::2]]
             need(len(times)==len(amps) and np.all(np.diff(times)>0))
             pwl[key]=(times,amps)
-    need(len(pwl)==(56 if reducer else 12),'UNSUPPORTED_DRIVES')
+    if meta['case'] in A2:
+        expected={f'I(I_{kind}_{x}_{axis}{i})' for x in 'AB' for i in range(4)
+                  for kind,axis in [('WL','R'),('BL','C'),('SE','R')]}
+        need(set(pwl)==expected,'A2_DRIVES')
+    else:
+        need(len(pwl)==(56 if reducer else 12),'UNSUPPORTED_DRIVES')
     errs={key:0.0 for key in pwl}
     grid=[]
     pin=identify(root,run+'/raw.csv')

@@ -95,3 +95,20 @@ for x in ['Other/'+rid,A1_CASE+'/20270101_000000_Other1']:
     except ValueError:continue
     raise AssertionError('Unexpected extra grant')
 print('PASS: only one A1 registration can be pinned')
+
+from lab_policy import A2_CASES,A2_SERIES
+pinned=single
+for case in A2_CASES:
+    key=case+'/'+rid
+    row=a1|dict(case=case,experiment=key,series=A2_SERIES)
+    assert not permits(pinned,row)
+    pinned=parse_grant(encode(pinned|dict(pins=pinned['pins']|{key:'1'*64})))
+    assert permits(pinned,row) and permits(pinned,a1)
+    assert not permits(pinned,row|dict(series=SERIES_NAME))
+    assert not permits(pinned,row|dict(registration_sha256='2'*64))
+    assert not permits(pinned,row|dict(published=False))
+    assert not permits(pinned|dict(exclude=[key]),row)
+    try:parse_grant(encode(pinned|dict(pins=pinned['pins']|{case+'/20270101_000000_Other1':'3'*64})))
+    except ValueError:continue
+    raise AssertionError('duplicate A2 grant')
+print('PASS: A2 exact pins only')

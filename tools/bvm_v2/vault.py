@@ -14,7 +14,12 @@ A1 = 'A1_T1_REDUCER_11B'
 A1_SERIES = 'test/exploration/bvm-sfq-cim/manual/t1_reducer_11b_v1'
 A1_STATES = ('res_dff_a_state', 'res_dff_b_state', 'res_t1_state')
 
+A2 = ('A2_DOT8_MAX1800','A2_DOT8_SEQ1107_990')
+A2_SERIES = 'test/exploration/bvm-sfq-cim/manual/a2_dot8_v1'
+
 def series_for(case):
+    if case in A2:
+        return A2_SERIES
     return A1_SERIES if case == A1 else SERIES
 
 STORE = 'v2-store'

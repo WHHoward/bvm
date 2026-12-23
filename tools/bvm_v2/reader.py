@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import lab_policy as policy
-from vault import (directory, valid, CASE, RUN, STORE, M207, SERIES, A1, A1_STATES, series_for, fetch, opened, need, Denied, record, encode)
+from vault import (directory, valid, CASE, RUN, STORE, M207, SERIES, A1, A2, A1_STATES, series_for, fetch, opened, need, Denied, record, encode)
 
 ROOT=policy.ROOT
 GRANT=STORE+'/bridge/grant.json'
@@ -202,7 +202,7 @@ class Run:
         legacy=exp==policy.LEGACY
         prefix='replay' if legacy else 'active'
         series=series_for(c)
-        if c==A1:
+        if c==A1 or c in A2:
             need(pin is not None,'RUN_NOT_AUTHORIZED')
         else:
             need(series==SERIES and series.split('/')[-1]==policy.SERIES_NAME)
@@ -215,7 +215,7 @@ class Run:
             pub=json.loads(fetch(root,f'{STORE}/publications/{exp}/{group}.json',131072))
             need((pub['case'],pub['run_id'],pub['group'])==(c,rid,group)
                  and pub['registry_sha256']==identity and pub['raw_sha256']==item['raw_sha256'])
-        self.config,self.logs,self.waves=allowed_files(group,legacy,c==A1)
+        self.config,self.logs,self.waves=allowed_files(group,legacy,c==A1 or c in A2)
         self.all=self.config+RESULT+self.logs+self.waves
         self.pins={}
         for name in self.all:
@@ -283,7 +283,7 @@ class Run:
         hdr=parse(f.readline(MAX_LINE+1))
         first=f.tell()
         manifest=list(csv.DictReader(io.StringIO(self.file('probe_manifest.csv').decode())))
-        width=12 if self.item['case']==A1 and n.endswith('/res_t1_state.csv') else 11
+        width=12 if self.item['case'] in (A1,*A2) and n.endswith('/res_t1_state.csv') else 11
         need(hdr[0]=='time' and len(manifest)==self.item['columns'] and len(hdr)==(width if state else len(manifest)),'HEADER_MISMATCH')
         if not state:
             need(all(int(x['column'])==i+1 and x['signal']==hdr[i] for i,x in enumerate(manifest)),'HEADER_MISMATCH')

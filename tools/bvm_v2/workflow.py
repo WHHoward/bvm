@@ -1,5 +1,5 @@
 """Local operator only. The Bridge never imports or invokes this module.
-R3, A1 and A2 use the same immutable run_full_state.sh.
+R3, A1, A2 and A3 use the same immutable run_full_state.sh.
 """
 import argparse
 import csv
@@ -11,7 +11,7 @@ import re
 import subprocess as sp
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from vault import (BASE, STORE, SERIES, A1, A2, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
+from vault import (BASE, STORE, SERIES, A1, A2, A3, DUAL, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
                    fetch, identify, opened, store_new, pieces, Denied)
 from registry import INPUTS, register, publish, verify, filemap, plot_files
 from index_run import emit
@@ -43,7 +43,7 @@ def preflight(root,c,head):
     need((case/'run.sh').is_symlink() and os.readlink(case/'run.sh')==link,'RUNNER')
     manifest=json.loads((case/'CASE_MANIFEST.json').read_bytes())
     src=json.loads((case/'SOURCE_MANIFEST.json').read_bytes())
-    need(manifest['case']==c and manifest['revision']==('A2' if c in A2 else 'A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
+    need(manifest['case']==c and manifest['revision']==('A3' if c in A3 else 'A2' if c in A2 else 'A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
     need(manifest['columns']==manifest['signals']+1)
     sources={'sources_work/'+f:v['sha256'] for f,v in src['sources'].items()}
     need(set(sources)=={'sources_work/'+x.name for x in (case/'sources_work').iterdir()})
@@ -71,7 +71,7 @@ def preflight(root,c,head):
     groups=json.loads((case/'PLOT_GROUPS.json').read_bytes())
     pages=groups['default_pages']
     states=['res_t1_state.html','res_d2ff_state.html','res_result_state.html']
-    if c==A1 or c in A2:
+    if c==A1 or c in DUAL:
         states=[n+'.html' for n in A1_STATES]
     need(4<=len(pages)<=16 and len(set(pages))==len(pages) and set(states)<=set(pages))
     signals=list(csv.DictReader((case/'PROBE_MAP.csv').read_text().splitlines()))
@@ -84,6 +84,13 @@ def preflight(root,c,head):
     if c in A2:
         from a2_dot8 import check_case
         check_case(case,manifest,header,pages,spec)
+    extra={}
+    if c in A3:
+        from a3_pipeline import check_case
+        for file in ('PREDICTION.json','experiment.yaml'):
+            git(tree,'ls-files','--error-unmatch','--',rel+'/'+file)
+            identify(root,'active/'+rel+'/'+file)
+        extra['prediction_sha256']=check_case(case,manifest,header,pages,spec)
     for page in pages:
         need(re.fullmatch(PAGE,page) and page in spec and set(spec[page]['signals'])<=set(header))
         if page in states:
@@ -94,7 +101,7 @@ def preflight(root,c,head):
         experiment_risk_level='NORMAL',execution_host='remote_lab',physical_review='PENDING',
         preflight_sha256=sha(text.encode()),driver_sha256=identify(root,'josim')['sha256'],
         tool_sha256={'build/josim-cli':src['solver_sha256'],'scripts/josim-plot2.py':src['plotter_sha256']},
-        default_pages=pages)
+        default_pages=pages,**extra)
 
 def raw_qa(root,run,meta,*,plot_data=None):
     import numpy as np
@@ -122,7 +129,7 @@ def raw_qa(root,run,meta,*,plot_data=None):
             amps=[float(v.removesuffix(suffix))*scale for v in words[1::2]]
             need(len(times)==len(amps) and np.all(np.diff(times)>0))
             pwl[key]=(times,amps)
-    if meta['case'] in A2:
+    if meta['case'] in DUAL:
         expected={f'I(I_{kind}_{x}_{axis}{i})' for x in 'AB' for i in range(4)
                   for kind,axis in [('WL','R'),('BL','C'),('SE','R')]}
         need(set(pwl)==expected,'A2_DRIVES')
@@ -217,8 +224,12 @@ def visual_qa(root,run,group,qa,meta,reference=None):
             payload.append(obj)
         _,traces,layout=payload
         need([a['name'] for a in traces]==cols[1:],'PLOT_LABELS')
-        need([float(a['x0']) for a in layout.get('shapes',[])]==
-             [float(e['source_start_ps']) for e in events if start<=float(e['source_start_ps'])<end],'SOURCE_MARKERS')
+        selector=g.get('a3_markers','all') if meta['case'] in A3 else 'all'
+        markers=[float(e['source_start_ps']) for e in events if start<=float(e['source_start_ps'])<end
+                 and (selector=='all' or selector==e['module'])]
+        if meta['case'] in A3:
+            markers=list(dict.fromkeys(markers))
+        need([float(a['x0']) for a in layout.get('shapes',[])]==markers,'SOURCE_MARKERS')
         for trace in traces:
             k=trace['name']
             need(k.startswith(('I(','V(')))
@@ -260,6 +271,10 @@ def execute(root,c,head):
     pre=fetch(root,'active/'+series_for(c)+'/'+c+'/PREFLIGHT.md')
     need(sha(pre)==plan['preflight_sha256'] and git(tree,'rev-parse','HEAD')==head)
     store_new(root,audit+'/PREFLIGHT.md',pre)
+    if c in A3:
+        prediction=fetch(root,'active/'+series_for(c)+'/'+c+'/PREDICTION.json')
+        need(sha(prediction)==plan['prediction_sha256'],'A3_PREDICTION_CHANGED')
+        store_new(root,audit+'/PREDICTION.json',prediction)
     solver_log=fetch(root,run+'/josim.log').decode()
     ver=re.search(r'(?m)^v[0-9.]+[a-zA-Z0-9.-]*',solver_log)
     need(ver,'MISSING_SOLVER_ID')

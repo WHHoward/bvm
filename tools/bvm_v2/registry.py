@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from vault import (BASE, A1, A2, A1_STATES, series_for, STORE, M207, PAGE, JS, Denied, need, valid, pieces,
+from vault import (BASE, A1, A3, DUAL, A1_STATES, series_for, STORE, M207, PAGE, JS, Denied, need, valid, pieces,
                    sha, fetch, encode, identify, opened, store_new, record, record_path)
 
 INPUTS = ('CASE_MANIFEST.json','SOURCE_MANIFEST.json','EVENT_INDEX.csv','PROBE_MAP.csv',
@@ -80,16 +80,20 @@ def register(root, c, rid, group, legacy=False):
                     'PREFLIGHT.md':'acceptance/PREFLIGHT.md' if legacy else audit+'/PREFLIGHT.md',
                     'RESULT_BRIEF.md':'RESULT_BRIEF.md' if legacy else audit+'/RESULT_BRIEF.md',
                     'run.log':'run.log' if legacy else audit+'/run.log'})
+    if c in A3:
+        entries['PREDICTION.json']=audit+'/PREDICTION.json'
     pages = plot_files(root,run,group)
     plot_names = [JS,'PLOT_GROUPS.json','plot.log','PROBE_MAP.csv','EVENT_INDEX.csv',*pages]
     for name in qa['states']:
-        allowed = tuple(x+'.csv' for x in A1_STATES) if c==A1 or c in A2 else ('res_t1_state.csv','res_d2ff_state.csv','res_result_state.csv')
+        allowed = tuple(x+'.csv' for x in A1_STATES) if c==A1 or c in DUAL else ('res_t1_state.csv','res_d2ff_state.csv','res_result_state.csv')
         need(name in allowed)
         plot_names.append(name)
     for n in plot_names:
         entries[group+'/'+n] = run+'/'+group+'/'+n
     with _pool() as pool:
         files = dict(zip(entries, pool.map(lambda path: identify(root,path), entries.values())))
+    if c in A3:
+        need(files['PREDICTION.json']['sha256']==meta['prediction_sha256'],'A3_SNAPSHOT')
     for n,h in hashes.items():
         need(files[n]['sha256']==h,'INPUT_CHANGED')
     need(files['raw.csv']['sha256']==qa['raw_sha256'] and files['raw.csv']['size']==qa['bytes'],'RAW_CHANGED')

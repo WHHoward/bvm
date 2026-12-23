@@ -148,8 +148,12 @@ def render_page(data, run_path, dest, env, group):
         d=Path(tmp)
         source=(dest if plateau else d)/Path(name).with_suffix('.csv')
         n=export_csv(frame,source,plateau)
+        event_file=run_path/'EVENT_INDEX.csv'
+        if 'a3_markers' in group:
+            from a3_pipeline import markers
+            event_file=markers(event_file,d/'markers.csv',group['a3_markers'])
         res=sp.run([sys.executable,env['PLOTTER'],str(source),'-x',str(d/name),
-                    '-t','stacked','-c','dark','-j','2pi','--source-events',str(run_path/'EVENT_INDEX.csv'),
+                    '-t','stacked','-c','dark','-j','2pi','--source-events',str(event_file),
                     '--time-start-ps',str(lo),'--time-end-ps',str(hi),'--share-plotly',
                     *limits,'-w',title,'-s',*group['signals']],env=env,
                    stdout=sp.PIPE,stderr=sp.STDOUT)

@@ -7,12 +7,11 @@ P=$(cd -- "$V/../../.." && pwd)
 export PATH="$P/python/bin:/usr/bin:/bin"
 export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 MKL_THREADING_LAYER=SEQUENTIAL
-cpu=$("$P/python/bin/python3" -I -B -c 'import os; print(min(os.sched_getaffinity(0)))')
 command=${1:-help}
 if [[ $# -gt 0 ]]; then shift;fi
 function run_module {
     local module=$1;shift
-    exec nice -n 8 taskset -c "$cpu" "$P/python/bin/python3" -I -B "$V/$module.py" "$@"
+    exec "$P/python/bin/python3" -I -B "$V/$module.py" "$@"
 }
 case "$command" in
  check|run) run_module workflow "$command" "$@" ;;

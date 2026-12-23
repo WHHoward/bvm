@@ -22,12 +22,24 @@
 在服务器 active 下用安装好的私有运行时运行。测试仅在临时目录生成自有数据，运行时禁止指向历史实验。test_workflow 使用合成数据、独立临时 Git 和替身程序，绝不调用真实求解器。
 
 ```bash
+umask 077
 export TMPDIR="$(cd ../v2-store/staging && pwd)"
 export MKL_THREADING_LAYER=SEQUENTIAL MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
-for t in test_vault test_reader test_workflow; do
-  nice -n 12 ../python/bin/python3 -I -B "tools/bvm_v2/$t.py" || break
+for t in test_vault test_reader test_lab_policy test_postprocess test_workflow; do
+  ../python/bin/python3 -I -B "tools/bvm_v2/$t.py" || break
 done
 tools/bvm_v2/v2 verify M207_T200 20261222_161807_kUoj0h
 ```
 
 Windows 桥主机的本地 MCP 集成检查使用现有 Bridge Python 环境，运行 `tools/bvm_v2/test_bridge.py <ResearchBridge目录> --live`。该测试要求本次单独授权仍有效。不应因测试失败自行重新授权、切换数据来源或重新求解。
+
+## 2026-12-23 · A2 后处理对照
+
+以 `459af4bd` 为基线。新旧两版对每个用例各计时三轮，使用校验过的独立副本。表内为各用例耗时中位数，包含 raw QA、全部默认图、图形 QA、隔离登记及回读、索引、隔离发布和同步前的文件复核。排除复制准备、求解、联网和实际 Git 推送。
+
+| 用例 | 原流程 | 并行流程 |
+| --- | ---: | ---: |
+| A2_DOT8_MAX1800 | 60.18 s | 15.72 s |
+| A2_DOT8_SEQ1107_990 | 117.81 s | 34.30 s |
+
+原始文件摘要保持一致。新旧解析对照覆盖 283,399,350 个 float64 值，位模式全部相同。6 份派生状态 CSV 逐字节一致，9 张 HTML 仅替换随机 Plotly 元素 UUID 后逐字节一致。图组探针表补齐末列名称，数据行未改。机械 QA 的数值与判定相同，HTML 哈希按实际文件重新计算。独立测试确认错误时标、错误驱动、损坏的状态表和图页均被拒绝。并行会增加内存需求，实测时间也受存储负载影响。未运行真实仿真，未测求解加速。

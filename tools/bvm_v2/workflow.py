@@ -15,6 +15,7 @@ from vault import (BASE, STORE, SERIES, A1, A2, A1_STATES, series_for, CASE, GRO
                    fetch, identify, opened, store_new, pieces, Denied)
 from registry import INPUTS, register, publish, verify, filemap, plot_files
 from index_run import emit
+import postprocess
 
 def git(tree,*args):
     return sp.check_output(['git','--no-optional-locks','-C',tree,*args],text=True).strip()
@@ -95,9 +96,8 @@ def preflight(root,c,head):
         tool_sha256={'build/josim-cli':src['solver_sha256'],'scripts/josim-plot2.py':src['plotter_sha256']},
         default_pages=pages)
 
-def raw_qa(root,run,meta):
+def raw_qa(root,run,meta,*,plot_data=None):
     import numpy as np
-    import pandas as pd
     def body(f):return fetch(root,run+'/'+f).decode()
     need(filemap(root,run)==meta['input_sha256'],'SNAPSHOT_MISMATCH')
     for n,h in meta['input_sha256'].items():
@@ -128,17 +128,14 @@ def raw_qa(root,run,meta):
         need(set(pwl)==expected,'A2_DRIVES')
     else:
         need(len(pwl)==(56 if reducer else 12),'UNSUPPORTED_DRIVES')
-    errs={key:0.0 for key in pwl}
-    grid=[]
     pin=identify(root,run+'/raw.csv')
-    with opened(root,run+'/raw.csv',pin) as (f,_):
-        for frame in pd.read_csv(f,chunksize=5000,float_precision='round_trip'):
-            need(list(frame)==names and np.isfinite(frame.to_numpy()).all(),'RAW_INVALID')
-            t=(frame.time.to_numpy()*1e12).round(9)
-            grid.append(t)
-            for k,arr in pwl.items():
-                errs[k]=max(errs[k],float(np.max(np.abs(frame[k].to_numpy()-np.interp(t,*arr)))))
-    t=np.concatenate(grid)
+    plot_cols=postprocess.plan(root/run)[-1] if plot_data is not None else ['time']
+    cols=list(dict.fromkeys([*plot_cols,*pwl]))
+    # Finite-value validation still covers every probe before selecting columns.
+    data=postprocess.read_checked(root,run,pin,names,cols)
+    t=(data.time.to_numpy()*1e12).round(9)
+    errs={k:float(np.max(np.abs(data[k].to_numpy()-np.interp(t,*arr))))
+          for k,arr in pwl.items()}
     dt=manifest['dt_ps']
     need(t.size>1 and t[0]==0 and manifest['stop_ps']-2*dt-1e-8<=t[-1]<=manifest['stop_ps']+1e-8,'COVERAGE')
     steps=np.diff(t)
@@ -160,16 +157,27 @@ def raw_qa(root,run,meta):
     if reducer:
         qa['source_max_abs_error_V']=qa.pop('source_max_abs_error_A')
         qa['source_tolerance_V']=tolerance
+    if plot_data is not None:
+        plot_data.append(data[plot_cols])
     return qa
 
-def visual_qa(root,run,group,qa,meta):
+def read_reference(root,run,meta):
+    # One independent pandas scan of the original, not of the render projection.
+    import pandas as pd
+    spec=json.loads(fetch(root,run+'/PLOT_GROUPS.json'))
+    groups={g['filename']:g for g in spec['plot_groups']}
+    cols=list(dict.fromkeys(['time']+[s for n in meta['default_pages'] for s in groups[n]['signals']]))
+    with opened(root,run+'/raw.csv') as (f,_):
+        return pd.read_csv(f,usecols=cols,float_precision='round_trip')
+
+
+def visual_qa(root,run,group,qa,meta,reference=None):
     import numpy as np
     import pandas as pd
     import base64
     prefix=run+'/'+group+'/'
     pages=plot_files(root,run,group)
     need(list(pages)==meta['default_pages'])
-    raw=root/run/'raw.csv'
     groups=json.loads(fetch(root,prefix+'PLOT_GROUPS.json'))['plot_groups']
     events=list(csv.DictReader(fetch(root,run+'/EVENT_INDEX.csv').decode().splitlines()))
     states={}; hashes={}; ranges={}
@@ -177,13 +185,14 @@ def visual_qa(root,run,group,qa,meta):
         if isinstance(v,list):return np.array(v)
         need(v['dtype']=='f8')
         return np.frombuffer(base64.b64decode(v['bdata'],validate=True),dtype='<f8')
+    frame=read_reference(root,run,meta) if reference is None else reference
+    need(len(frame)==qa['rows'],'REFERENCE_ROWS')
+    t=(frame.time*1e12).round(9)
     for g in groups:
         name=g['filename']
         start,end=g['window_ps']
         cols=['time',*g['signals']]
-        frame=pd.read_csv(raw,usecols=cols,float_precision='round_trip')[cols]
-        t=(frame.time*1e12).round(9)
-        source=frame[(t>=start)&(t<end)]
+        source=frame.loc[(t>=start)&(t<end),cols]
         need(len(source)>0)
         if g.get('merge_exact_plateaus'):
             dest=name[:-5]+'.csv'
@@ -233,7 +242,11 @@ def execute(root,c,head):
     plan=preflight(root,c,head)
     attempt=f'{STORE}/attempts/{c}/{head}'
     store_new(root,attempt+'/plan.json',encode(plan))
-    res=sp.run(['bash','run.sh'],cwd=case,env=env,stdout=sp.PIPE,stderr=sp.STDOUT)
+    # Inherit scheduler policy and affinity. Cap numerical library threads
+    # separately from the child process used for the unchanged JoSIM binary.
+    solver_env=env.copy()
+    solver_env.pop('OMP_NUM_THREADS',None)
+    res=sp.run(['bash','run.sh'],cwd=case,env=solver_env,stdout=sp.PIPE,stderr=sp.STDOUT)
     store_new(root,attempt+'/solver.log',res.stdout)
     need(res.returncode==0,'SOLVE_FAILED_RETAIN_EVIDENCE')
     loc=re.findall(rb'(?m)^CSV: (.+)/raw\.csv$',res.stdout)
@@ -250,10 +263,15 @@ def execute(root,c,head):
     solver_log=fetch(root,run+'/josim.log').decode()
     ver=re.search(r'(?m)^v[0-9.]+[a-zA-Z0-9.-]*',solver_log)
     need(ver,'MISSING_SOLVER_ID')
-    plan.update(server_run=rid,solver=ver[0],python=sys.version.split()[0],
+    plan.update(postprocessor_sha256=sha(Path(postprocess.__file__).read_bytes()),
+                scheduler=dict(allowed_cpus=len(os.sched_getaffinity(0)),
+                               nice=os.getpriority(os.PRIO_PROCESS,0),
+                               worker_limit=postprocess.workers()),
+                server_run=rid,solver=ver[0],python=sys.version.split()[0],
                 checker_sha256=sha(Path(__file__).read_bytes()),command='josim -m -o raw.csv deck.cir')
     store_new(root,audit+'/metadata.json',encode(plan))
-    qa=raw_qa(root,run,plan)
+    plot_data=[]
+    qa=raw_qa(root,run,plan,plot_data=plot_data)
     # Linux glibc 2.31 lacks the no-follow chmod flag. Use the already
     # verified descriptor, never reopen a path for permission changes.
     with opened(root,run+'/raw.csv') as (src,_):
@@ -263,14 +281,17 @@ def execute(root,c,head):
     finally:
         os.close(raw_fd)
     print('Raw checks passed; drawing default pages',flush=True)
-    result=sp.run(['bash',str(run_path/'run.sh'),'--html-only',str(run_path)],
-                   cwd=case,env=env,stdout=sp.PIPE,stderr=sp.STDOUT)
-    store_new(root,audit+'/run.log',res.stdout+result.stdout)
-    need(result.returncode==0,'PLOT_FAILED_KEEP_RAW')
-    gpath=Path(os.fsdecode(result.stdout.splitlines()[0]))
+    try:
+        gpath,reference,log=postprocess.draw(run_path,env,plot_data.pop(),
+                                             lambda:read_reference(root,run,plan))
+    except Exception as exc:
+        store_new(root,audit+'/run.log',res.stdout+b'\nPLOT_FAILED_KEEP_RAW: '+str(exc).encode())
+        raise
+    store_new(root,audit+'/run.log',res.stdout+log)
     need(gpath.parent==run_path and re.fullmatch(GROUP,gpath.name))
     group=gpath.name
-    visual_qa(root,run,group,qa,plan)
+    visual_qa(root,run,group,qa,plan,reference)
+    del reference
     store_new(root,audit+'/qa.json',encode(qa))
     store_new(root,audit+'/RESULT_BRIEF.md',
               f'# {c} / {rid}\n\nMechanical QA PASS. Physical review PENDING. No follow-up authorized.\nRaw SHA-256 {qa["raw_sha256"]}\n'.encode())
@@ -287,8 +308,6 @@ if __name__=='__main__':
     ap.add_argument('input_commit')
     args=ap.parse_args()
     if args.action=='run':
-        os.nice(12)
-        os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
         execute(BASE,args.case,args.input_commit)
     else:
         preflight(BASE,args.case,args.input_commit)

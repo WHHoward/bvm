@@ -12,7 +12,7 @@ import tempfile
 import shutil
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from vault import SERIES,STORE,sha,encode,record,Denied
-from workflow import execute,preflight,git
+from workflow import preflight,git,raw_qa,visual_qa
 from registry import verify,register
 from archive import archive
 from redraw import redraw
@@ -25,6 +25,12 @@ def fixture(root):
     h=g/c
     (h/'sources_work').mkdir(parents=True)
     (tree/'scripts').mkdir()
+    # Test the real launcher and its scheduling, strictly inside this fixture.
+    tools=tree/'tools/bvm_v2'
+    tools.mkdir(parents=True)
+    for src in (actual/'tools/bvm_v2').iterdir():
+        if src.name=='v2' or src.suffix=='.py':
+            shutil.copy2(src,tools/src.name)
     (root/'python/bin').mkdir(parents=True)
     (root/'python/bin/python3').symlink_to(sys.executable)
     (root/'solver').mkdir()
@@ -59,7 +65,12 @@ def fixture(root):
         w=csv.writer(f)
         w.writerow(labels)
         for i in range(20):w.writerow([str(i)+'e-12']+[0.0001 if i==10 else 0]*40+[0]*12)
-    (root/'josim').write_text('#!/bin/sh\nset -eu\necho v0.0.synthetic\ncp "$(dirname "$0")/mock.csv" raw.csv\n')
+    (root/'josim').write_text('''#!/bin/sh
+set -eu
+echo v0.0.synthetic
+python3 -I -B -c 'import os;print("policy",os.nice(0),len(os.sched_getaffinity(0)),os.getenv("OMP_NUM_THREADS"))'
+cp "$(dirname "$0")/mock.csv" raw.csv
+''')
     (root/'josim').chmod(0o700)
     (h/'SOURCE_MANIFEST.json').write_bytes(encode(dict(runner_sha256=sha((h/'run.sh').read_bytes()),
         plotter_sha256=sha((tree/'scripts/josim-plot2.py').read_bytes()),solver_sha256=sha(b'not an executable'),
@@ -81,12 +92,61 @@ with tempfile.TemporaryDirectory(prefix='bvm-synthetic-') as tmp:
     root=Path(tmp)
     c,head=fixture(root)
     reject(lambda:preflight(root,c,'0'*40))
-    execute(root,c,head)
+    cli=root/'active/tools/bvm_v2/v2'
+    assert (root/'josim').read_bytes().startswith(b'#!/bin/sh')
+    subprocess.run([cli,'check',c,head],cwd=root/'active',check=True)
+    subprocess.run([cli,'run',c,head],cwd=root/'active',check=True)
     w=root/STORE
     (p,)=list((w/'registry'/c).glob('*.json'))
     rid=p.stem
     rec,reg=record(root,c,rid)
     assert rec['physical_review']=='PENDING' and rec['mechanical']=='PASS'
+    run=root/rec['base']
+    policy=f'policy {os.nice(0)} {len(os.sched_getaffinity(0))} None'
+    assert policy in (run/'josim.log').read_text()
+    print('PASS: synthetic child inherited nice, CPU mask and no OMP cap:',policy)
+    manifest=json.loads((root/rec['files']['metadata.json']['path']).read_bytes())
+    qa=json.loads((root/rec['files']['qa.json']['path']).read_bytes())
+    assert manifest['postprocessor_sha256']==sha((cli.parent/'postprocess.py').read_bytes())
+    # Corrupt only an unregistered disposable copy, never the canonical plot.
+    bad=run/'plots_tampered'
+    shutil.copytree(run/rec['group'],bad)
+    out=bad/'res.html'
+    clean=out.read_bytes()
+    assert b'V(OUT_B0)' in clean
+    out.write_bytes(clean.replace(b'V(OUT_B0)',b'V(OUT_X0)'))
+    reject(lambda:visual_qa(root,rec['base'],bad.name,qa,manifest))
+    out.write_bytes(clean)
+    state=bad/'res_t1_state.csv'
+    table=list(csv.reader(state.read_text().splitlines()))
+    table[1][1]='1.2345'
+    with state.open('w',newline='') as handle:
+        csv.writer(handle).writerows(table)
+    reject(lambda:visual_qa(root,rec['base'],bad.name,qa,manifest))
+    print('PASS: independent QA rejects corrupted trace labels and state values')
+    with (run/rec['group']/'PROBE_MAP.csv').open() as handle:
+        plotted=list(csv.DictReader(handle))
+    assert 'html_pages' in plotted[0] and all(None not in row for row in plotted)
+    assert next(r for r in plotted if r['signal']=='V(OUT_B0)')['html_pages']=='res.html'
+
+    # Negative tests on an isolated copy. No access to other runs or real raw.
+    broken=root/'bad_raw'
+    shutil.copytree(run,broken)
+    import postprocess
+    from unittest.mock import patch
+    with (broken/'raw.csv').open() as handle:
+        table=list(csv.reader(handle))
+    test_file=broken/'raw.csv'
+    test_file.chmod(0o600)
+    with patch.object(postprocess,'BLOCK',512):
+        for row,col,val in [(10,-1,'1e-6'),(11,0,table[10][0]),(12,0,'1.11e-11')]:
+            old=table[row][col]
+            table[row][col]=val
+            with test_file.open('w',newline='') as handle:
+                csv.writer(handle).writerows(table)
+            reject(lambda:raw_qa(root,'bad_raw',manifest))
+            table[row][col]=old
+    print('PASS: PWL error, repeated time and off-grid timestamp rejected')
     assert not list(root.rglob('*.zip')) and not (w/'archives').exists()
     assert (root/'active/research/run-index'/c/p.name).exists()
     assert len(list((w/'plots'/c/rid/rec['group']).iterdir()))==5

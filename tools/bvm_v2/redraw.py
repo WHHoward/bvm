@@ -40,8 +40,6 @@ def redraw(root,c,rid,pages,window=None):
 
 if __name__=='__main__':
     os.umask(0o077)
-    os.nice(12)
-    os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     p=argparse.ArgumentParser()
     p.add_argument('case');p.add_argument('run_id')
     p.add_argument('--page',action='append',default=[])

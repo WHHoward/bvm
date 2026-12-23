@@ -1,5 +1,6 @@
 """Local operator CLI. Never imported by the SSH reader or HTTP server."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import csv
 from datetime import datetime, timezone
 import io
@@ -48,6 +49,11 @@ def published_path(c, rid, group):
     valid(c,rid,group)
     return f'{STORE}/publications/{c}/{rid}/{group}.json'
 
+def _pool():
+    # Each member still goes through the descriptor, hash and version checks.
+    return ThreadPoolExecutor(max_workers=min(4,len(os.sched_getaffinity(0))))
+
+
 def register(root, c, rid, group, legacy=False):
     valid(c,rid,group)
     # Only an explicit one-time import can refer to the original locked run.
@@ -82,7 +88,8 @@ def register(root, c, rid, group, legacy=False):
         plot_names.append(name)
     for n in plot_names:
         entries[group+'/'+n] = run+'/'+group+'/'+n
-    files = {n:identify(root,path) for n,path in entries.items()}
+    with _pool() as pool:
+        files = dict(zip(entries, pool.map(lambda path: identify(root,path), entries.values())))
     for n,h in hashes.items():
         need(files[n]['sha256']==h,'INPUT_CHANGED')
     need(files['raw.csv']['sha256']==qa['raw_sha256'] and files['raw.csv']['size']==qa['bytes'],'RAW_CHANGED')
@@ -107,7 +114,7 @@ def register(root, c, rid, group, legacy=False):
             need(qa['html_sha256'][n]==files[group+'/'+n]['sha256'])
     status=dict(l.split('=',1) for l in fetch(root,run+'/run.txt').decode().splitlines() if '=' in l)
     need(all(status.get(k)=='0' for k in ('exit','solver_exit')))
-    # The V2 launcher performs QA before its separate --html-only pass.
+    # The runner only solves. V2 validates raw before its separate rendering pass.
     need(status.get('plot_exit')==('0' if legacy else 'not_requested'))
     if not legacy:
         need(meta['preflight_sha256']==files['PREFLIGHT.md']['sha256'])
@@ -131,8 +138,14 @@ def register(root, c, rid, group, legacy=False):
 
 def verify(root,c,rid):
     item,identity=record(root,c,rid)
-    for pin in item['files'].values():
+    def check(pin):
         need(identify(root,pin['path'])==pin,'FILE_CHANGED')
+    with _pool() as pool:
+        list(pool.map(check,item['files'].values()))
+    # Catch a replacement of an early member while the larger ones were read.
+    for pin in item['files'].values():
+        with opened(root,pin['path'],pin):
+            pass
     return identity
 
 def publish(root,c,rid,group):
@@ -149,18 +162,22 @@ def publish(root,c,rid,group):
             for n in ('run.sh','PLOT_GROUPS.json','PROBE_MAP.csv','EVENT_INDEX.csv'):
                 need(identify(root,run+'/'+n)==pins[n],'INPUT_CHANGED')
         dest=f'{STORE}/plots/{c}/{rid}/{group}'
-        result={}
-        for name in [JS,*pages]:
+        def copy_page(name):
             key=group+'/'+name
             pin=pins[key] if group==item['group'] else None
             data=fetch(root,run+'/'+key,MAX_PAGE,pin)
+            # fetch already checked SHA-256 for pinned files. Redraws need a new digest.
+            checksum=pin['sha256'] if pin is not None else sha(data)
             if name==JS:
-                need(sha(data)==PINNED_JS,'WRONG_JS')
+                need(checksum==PINNED_JS,'WRONG_JS')
             else:
                 need(b'src="plotly.min.js"' in data and b'Plotly.newPlot(' in data)
                 need(re.findall(rb'<script\b[^>]*\bsrc\s*=\s*["\x27]([^"\x27]+)',data,re.I)==[b'plotly.min.js'])
             store_new(root,dest+'/'+name,data)
-            result[name]=dict(size=len(data),sha256=sha(data))
+            return name,dict(size=len(data),sha256=checksum)
+        # The publication manifest is written only after every fsync and readback.
+        with _pool() as pool:
+            result=dict(pool.map(copy_page,[JS,*pages]))
     obj=dict(case=c,run_id=rid,group=group,registry_sha256=digest,raw_sha256=item['raw_sha256'],
              windows_ps=pages,files=result)
     store_new(root,published_path(c,rid,group),encode(obj))

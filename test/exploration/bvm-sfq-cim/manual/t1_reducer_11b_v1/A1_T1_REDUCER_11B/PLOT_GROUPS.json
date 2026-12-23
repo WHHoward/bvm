@@ -1,0 +1,744 @@
+{
+  "default_pages": [
+    "res_dff_a_state.html",
+    "res_dff_b_state.html",
+    "res_t1_state.html",
+    "res_input_g1.html",
+    "res_carry_g1.html",
+    "res_out_g1.html",
+    "res_input_g2.html",
+    "res_carry_g2.html",
+    "res_out_g2.html",
+    "res_input_g3.html",
+    "res_carry_g3.html",
+    "res_out_g3.html",
+    "res_input_g4.html",
+    "res_carry_g4.html",
+    "res_out_g4.html"
+  ],
+  "plot_groups": [
+    {
+      "filename": "res_dff_a_state.html",
+      "title": "A · Result DFF 存储电流",
+      "signals": [
+        "I(L3|XDA_B0)",
+        "I(L3|XDA_B1)",
+        "I(L3|XDA_B2)",
+        "I(L3|XDA_B3)",
+        "I(L3|XDA_B4)",
+        "I(L3|XDA_B5)",
+        "I(L3|XDA_B6)",
+        "I(L3|XDA_B7)",
+        "I(L3|XDA_B8)",
+        "I(L3|XDA_B9)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "DFF",
+      "merge_exact_plateaus": true
+    },
+    {
+      "filename": "res_dff_b_state.html",
+      "title": "B · Result DFF 存储电流",
+      "signals": [
+        "I(L3|XDB_B0)",
+        "I(L3|XDB_B1)",
+        "I(L3|XDB_B2)",
+        "I(L3|XDB_B3)",
+        "I(L3|XDB_B4)",
+        "I(L3|XDB_B5)",
+        "I(L3|XDB_B6)",
+        "I(L3|XDB_B7)",
+        "I(L3|XDB_B8)",
+        "I(L3|XDB_B9)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "DFF",
+      "merge_exact_plateaus": true
+    },
+    {
+      "filename": "res_t1_state.html",
+      "title": "11 位 T1 存储电流",
+      "signals": [
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "I(L9|XT1_B7)",
+        "I(L9|XT1_B8)",
+        "I(L9|XT1_B9)",
+        "I(L9|XT1_B10)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "T1",
+      "merge_exact_plateaus": true
+    },
+    {
+      "filename": "res_input_g1.html",
+      "title": "G1 · 207 + 900 · T1 实际输入",
+      "signals": [
+        "V(T1_I_B0)",
+        "V(T1_I_B1)",
+        "V(T1_I_B2)",
+        "V(T1_I_B3)",
+        "V(T1_I_B4)",
+        "V(T1_I_B5)",
+        "V(T1_I_B6)",
+        "V(T1_I_B7)",
+        "V(T1_I_B8)",
+        "V(T1_I_B9)",
+        "V(T1_I_B10)"
+      ],
+      "window_ps": [
+        840,
+        1860
+      ],
+      "y_group": "input",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_carry_g1.html",
+      "title": "G1 · 207 + 900 · 进位与溢出",
+      "signals": [
+        "V(C_B0)",
+        "V(C_B1)",
+        "V(C_B2)",
+        "V(C_B3)",
+        "V(C_B4)",
+        "V(C_B5)",
+        "V(C_B6)",
+        "V(C_B7)",
+        "V(C_B8)",
+        "V(C_B9)",
+        "V(C_B10)",
+        "V(OVF_OUT)"
+      ],
+      "window_ps": [
+        840,
+        1860
+      ],
+      "y_group": "carry",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_out_g1.html",
+      "title": "G1 · 207 + 900 · OUT 理论值 1107",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(OUT_B10)",
+        "V(READ_B0)"
+      ],
+      "window_ps": [
+        1640,
+        1860
+      ],
+      "y_group": "out",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_input_g2.html",
+      "title": "G2 · 900 + 900 · T1 实际输入",
+      "signals": [
+        "V(T1_I_B0)",
+        "V(T1_I_B1)",
+        "V(T1_I_B2)",
+        "V(T1_I_B3)",
+        "V(T1_I_B4)",
+        "V(T1_I_B5)",
+        "V(T1_I_B6)",
+        "V(T1_I_B7)",
+        "V(T1_I_B8)",
+        "V(T1_I_B9)",
+        "V(T1_I_B10)"
+      ],
+      "window_ps": [
+        2640,
+        3660
+      ],
+      "y_group": "input",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_carry_g2.html",
+      "title": "G2 · 900 + 900 · 进位与溢出",
+      "signals": [
+        "V(C_B0)",
+        "V(C_B1)",
+        "V(C_B2)",
+        "V(C_B3)",
+        "V(C_B4)",
+        "V(C_B5)",
+        "V(C_B6)",
+        "V(C_B7)",
+        "V(C_B8)",
+        "V(C_B9)",
+        "V(C_B10)",
+        "V(OVF_OUT)"
+      ],
+      "window_ps": [
+        2640,
+        3660
+      ],
+      "y_group": "carry",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_out_g2.html",
+      "title": "G2 · 900 + 900 · OUT 理论值 1800",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(OUT_B10)",
+        "V(READ_B0)"
+      ],
+      "window_ps": [
+        3440,
+        3660
+      ],
+      "y_group": "out",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_input_g3.html",
+      "title": "G3 · 511 + 513 · T1 实际输入",
+      "signals": [
+        "V(T1_I_B0)",
+        "V(T1_I_B1)",
+        "V(T1_I_B2)",
+        "V(T1_I_B3)",
+        "V(T1_I_B4)",
+        "V(T1_I_B5)",
+        "V(T1_I_B6)",
+        "V(T1_I_B7)",
+        "V(T1_I_B8)",
+        "V(T1_I_B9)",
+        "V(T1_I_B10)"
+      ],
+      "window_ps": [
+        4440,
+        5460
+      ],
+      "y_group": "input",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_carry_g3.html",
+      "title": "G3 · 511 + 513 · 进位与溢出",
+      "signals": [
+        "V(C_B0)",
+        "V(C_B1)",
+        "V(C_B2)",
+        "V(C_B3)",
+        "V(C_B4)",
+        "V(C_B5)",
+        "V(C_B6)",
+        "V(C_B7)",
+        "V(C_B8)",
+        "V(C_B9)",
+        "V(C_B10)",
+        "V(OVF_OUT)"
+      ],
+      "window_ps": [
+        4440,
+        5460
+      ],
+      "y_group": "carry",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_out_g3.html",
+      "title": "G3 · 511 + 513 · OUT 理论值 1024",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(OUT_B10)",
+        "V(READ_B0)"
+      ],
+      "window_ps": [
+        5240,
+        5460
+      ],
+      "y_group": "out",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_input_g4.html",
+      "title": "G4 · 900 + 0 · T1 实际输入",
+      "signals": [
+        "V(T1_I_B0)",
+        "V(T1_I_B1)",
+        "V(T1_I_B2)",
+        "V(T1_I_B3)",
+        "V(T1_I_B4)",
+        "V(T1_I_B5)",
+        "V(T1_I_B6)",
+        "V(T1_I_B7)",
+        "V(T1_I_B8)",
+        "V(T1_I_B9)",
+        "V(T1_I_B10)"
+      ],
+      "window_ps": [
+        6240,
+        7260
+      ],
+      "y_group": "input",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_carry_g4.html",
+      "title": "G4 · 900 + 0 · 进位与溢出",
+      "signals": [
+        "V(C_B0)",
+        "V(C_B1)",
+        "V(C_B2)",
+        "V(C_B3)",
+        "V(C_B4)",
+        "V(C_B5)",
+        "V(C_B6)",
+        "V(C_B7)",
+        "V(C_B8)",
+        "V(C_B9)",
+        "V(C_B10)",
+        "V(OVF_OUT)"
+      ],
+      "window_ps": [
+        6240,
+        7260
+      ],
+      "y_group": "carry",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_out_g4.html",
+      "title": "G4 · 900 + 0 · OUT 理论值 900",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(OUT_B10)",
+        "V(READ_B0)"
+      ],
+      "window_ps": [
+        7040,
+        7260
+      ],
+      "y_group": "out",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_control_src.html",
+      "title": "control_src",
+      "signals": [
+        "V(SRC_SAMPLE_A)",
+        "V(SRC_SAMPLE_B)",
+        "V(SRC_READ)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "control_src",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_data_src_A.html",
+      "title": "data_src_A",
+      "signals": [
+        "V(SRC_LOAD_A_B0)",
+        "V(SRC_LOAD_A_B1)",
+        "V(SRC_LOAD_A_B2)",
+        "V(SRC_LOAD_A_B3)",
+        "V(SRC_LOAD_A_B4)",
+        "V(SRC_LOAD_A_B5)",
+        "V(SRC_LOAD_A_B6)",
+        "V(SRC_LOAD_A_B7)",
+        "V(SRC_LOAD_A_B8)",
+        "V(SRC_LOAD_A_B9)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "data_src_A",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_bare_q_A.html",
+      "title": "bare_q_A",
+      "signals": [
+        "V(Q_A_B0)",
+        "V(Q_A_B1)",
+        "V(Q_A_B2)",
+        "V(Q_A_B3)",
+        "V(Q_A_B4)",
+        "V(Q_A_B5)",
+        "V(Q_A_B6)",
+        "V(Q_A_B7)",
+        "V(Q_A_B8)",
+        "V(Q_A_B9)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "bare_q_A",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_operand_A.html",
+      "title": "operand_A",
+      "signals": [
+        "V(A_B0)",
+        "V(A_B1)",
+        "V(A_B2)",
+        "V(A_B3)",
+        "V(A_B4)",
+        "V(A_B5)",
+        "V(A_B6)",
+        "V(A_B7)",
+        "V(A_B8)",
+        "V(A_B9)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "operand_A",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_load_pin_A.html",
+      "title": "load_pin_A",
+      "signals": [
+        "V(DATA_A_B0)",
+        "V(DATA_A_B1)",
+        "V(DATA_A_B2)",
+        "V(DATA_A_B3)",
+        "V(DATA_A_B4)",
+        "V(DATA_A_B5)",
+        "V(DATA_A_B6)",
+        "V(DATA_A_B7)",
+        "V(DATA_A_B8)",
+        "V(DATA_A_B9)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "load_pin_A",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_sample_pin_A.html",
+      "title": "sample_pin_A",
+      "signals": [
+        "V(SAMPLE_A_B0)",
+        "V(SAMPLE_A_B1)",
+        "V(SAMPLE_A_B2)",
+        "V(SAMPLE_A_B3)",
+        "V(SAMPLE_A_B4)",
+        "V(SAMPLE_A_B5)",
+        "V(SAMPLE_A_B6)",
+        "V(SAMPLE_A_B7)",
+        "V(SAMPLE_A_B8)",
+        "V(SAMPLE_A_B9)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "sample_pin_A",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_data_src_B.html",
+      "title": "data_src_B",
+      "signals": [
+        "V(SRC_LOAD_B_B0)",
+        "V(SRC_LOAD_B_B1)",
+        "V(SRC_LOAD_B_B2)",
+        "V(SRC_LOAD_B_B3)",
+        "V(SRC_LOAD_B_B4)",
+        "V(SRC_LOAD_B_B5)",
+        "V(SRC_LOAD_B_B6)",
+        "V(SRC_LOAD_B_B7)",
+        "V(SRC_LOAD_B_B8)",
+        "V(SRC_LOAD_B_B9)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "data_src_B",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_bare_q_B.html",
+      "title": "bare_q_B",
+      "signals": [
+        "V(Q_B_B0)",
+        "V(Q_B_B1)",
+        "V(Q_B_B2)",
+        "V(Q_B_B3)",
+        "V(Q_B_B4)",
+        "V(Q_B_B5)",
+        "V(Q_B_B6)",
+        "V(Q_B_B7)",
+        "V(Q_B_B8)",
+        "V(Q_B_B9)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "bare_q_B",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_operand_B.html",
+      "title": "operand_B",
+      "signals": [
+        "V(B_B0)",
+        "V(B_B1)",
+        "V(B_B2)",
+        "V(B_B3)",
+        "V(B_B4)",
+        "V(B_B5)",
+        "V(B_B6)",
+        "V(B_B7)",
+        "V(B_B8)",
+        "V(B_B9)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "operand_B",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_load_pin_B.html",
+      "title": "load_pin_B",
+      "signals": [
+        "V(DATA_B_B0)",
+        "V(DATA_B_B1)",
+        "V(DATA_B_B2)",
+        "V(DATA_B_B3)",
+        "V(DATA_B_B4)",
+        "V(DATA_B_B5)",
+        "V(DATA_B_B6)",
+        "V(DATA_B_B7)",
+        "V(DATA_B_B8)",
+        "V(DATA_B_B9)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "load_pin_B",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_sample_pin_B.html",
+      "title": "sample_pin_B",
+      "signals": [
+        "V(SAMPLE_B_B0)",
+        "V(SAMPLE_B_B1)",
+        "V(SAMPLE_B_B2)",
+        "V(SAMPLE_B_B3)",
+        "V(SAMPLE_B_B4)",
+        "V(SAMPLE_B_B5)",
+        "V(SAMPLE_B_B6)",
+        "V(SAMPLE_B_B7)",
+        "V(SAMPLE_B_B8)",
+        "V(SAMPLE_B_B9)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "sample_pin_B",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_bias_1.html",
+      "title": "bias_1",
+      "signals": [
+        "V(BIAS1_B0)",
+        "V(BIAS1_B1)",
+        "V(BIAS1_B2)",
+        "V(BIAS1_B3)",
+        "V(BIAS1_B4)",
+        "V(BIAS1_B5)",
+        "V(BIAS1_B6)",
+        "V(BIAS1_B7)",
+        "V(BIAS1_B8)",
+        "V(BIAS1_B9)",
+        "V(BIAS1_B10)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "bias_1",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_bias_2.html",
+      "title": "bias_2",
+      "signals": [
+        "V(BIAS2_B0)",
+        "V(BIAS2_B1)",
+        "V(BIAS2_B2)",
+        "V(BIAS2_B3)",
+        "V(BIAS2_B4)",
+        "V(BIAS2_B5)",
+        "V(BIAS2_B6)",
+        "V(BIAS2_B7)",
+        "V(BIAS2_B8)",
+        "V(BIAS2_B9)",
+        "V(BIAS2_B10)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "bias_2",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_bias_3.html",
+      "title": "bias_3",
+      "signals": [
+        "V(BIAS3_B0)",
+        "V(BIAS3_B1)",
+        "V(BIAS3_B2)",
+        "V(BIAS3_B3)",
+        "V(BIAS3_B4)",
+        "V(BIAS3_B5)",
+        "V(BIAS3_B6)",
+        "V(BIAS3_B7)",
+        "V(BIAS3_B8)",
+        "V(BIAS3_B9)",
+        "V(BIAS3_B10)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "bias_3",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_read_pin.html",
+      "title": "read_pin",
+      "signals": [
+        "V(READ_B0)",
+        "V(READ_B1)",
+        "V(READ_B2)",
+        "V(READ_B3)",
+        "V(READ_B4)",
+        "V(READ_B5)",
+        "V(READ_B6)",
+        "V(READ_B7)",
+        "V(READ_B8)",
+        "V(READ_B9)",
+        "V(READ_B10)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "read_pin",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_sum.html",
+      "title": "sum",
+      "signals": [
+        "V(S_B0)",
+        "V(S_B1)",
+        "V(S_B2)",
+        "V(S_B3)",
+        "V(S_B4)",
+        "V(S_B5)",
+        "V(S_B6)",
+        "V(S_B7)",
+        "V(S_B8)",
+        "V(S_B9)",
+        "V(S_B10)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "sum",
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_carry_mid.html",
+      "title": "carry_mid",
+      "signals": [
+        "V(CARRY_MID_B1)",
+        "V(CARRY_MID_B2)",
+        "V(CARRY_MID_B3)",
+        "V(CARRY_MID_B4)",
+        "V(CARRY_MID_B5)",
+        "V(CARRY_MID_B6)",
+        "V(CARRY_MID_B7)",
+        "V(CARRY_MID_B8)",
+        "V(CARRY_MID_B9)",
+        "V(CARRY_MID_B10)"
+      ],
+      "window_ps": [
+        0,
+        7600
+      ],
+      "y_group": "carry_mid",
+      "merge_exact_plateaus": false
+    }
+  ]
+}

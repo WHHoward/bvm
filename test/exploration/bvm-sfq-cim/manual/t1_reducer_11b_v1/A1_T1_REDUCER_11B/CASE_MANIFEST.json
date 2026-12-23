@@ -1,0 +1,263 @@
+{
+  "case": "A1_T1_REDUCER_11B",
+  "series": "t1_reducer_11b_v1",
+  "revision": "A1",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "base": "b5cf80327eb4bb299e64d516c5b33df5c679bb0e",
+  "physical_review": "PENDING",
+  "operands": [
+    [
+      207,
+      900
+    ],
+    [
+      900,
+      900
+    ],
+    [
+      511,
+      513
+    ],
+    [
+      900,
+      0
+    ]
+  ],
+  "expected": [
+    {
+      "group": 1,
+      "operands": [
+        207,
+        900
+      ],
+      "expected_result": 1107,
+      "expected_B10_to_B0": "10001010011",
+      "expected_carry_C0_to_C10": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "expected_OVF_OUT": 0
+    },
+    {
+      "group": 2,
+      "operands": [
+        900,
+        900
+      ],
+      "expected_result": 1800,
+      "expected_B10_to_B0": "11100001000",
+      "expected_carry_C0_to_C10": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "expected_OVF_OUT": 0
+    },
+    {
+      "group": 3,
+      "operands": [
+        511,
+        513
+      ],
+      "expected_result": 1024,
+      "expected_B10_to_B0": "10000000000",
+      "expected_carry_C0_to_C10": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "expected_OVF_OUT": 0
+    },
+    {
+      "group": 4,
+      "operands": [
+        900,
+        0
+      ],
+      "expected_result": 900,
+      "expected_B10_to_B0": "01110000100",
+      "expected_carry_C0_to_C10": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_OVF_OUT": 0
+    }
+  ],
+  "expected_result_sequence": [
+    1107,
+    1800,
+    1024,
+    900
+  ],
+  "dt_ps": 0.01,
+  "stop_ps": 7600,
+  "allowed_gaps_ps": [
+    [
+      0.17,
+      0.19
+    ]
+  ],
+  "event_count": 16,
+  "source_ps": {
+    "LOAD_AB": [
+      400,
+      2200,
+      4000,
+      5800
+    ],
+    "SAMPLE_A": [
+      900,
+      2700,
+      4500,
+      6300
+    ],
+    "SAMPLE_B": [
+      1300,
+      3100,
+      4900,
+      6700
+    ],
+    "READ": [
+      1700,
+      3500,
+      5300,
+      7100
+    ]
+  },
+  "checkpoints": {
+    "reference": "next source or stop",
+    "offsets_ps": [
+      -40,
+      -10
+    ],
+    "interval": "[start,end)"
+  },
+  "counts": {
+    "T1": 11,
+    "THmitll_DFF": 20,
+    "jtl2": 84,
+    "dcsfq2": 51,
+    "sJTL": 24,
+    "CB": 30
+  },
+  "jj_per_instance": {
+    "T1": 11,
+    "THmitll_DFF": 7,
+    "jtl2": 2,
+    "dcsfq2": 3,
+    "sJTL": 1,
+    "CB": 2
+  },
+  "JJ": 666,
+  "signals": 233,
+  "columns": 234,
+  "receiver_branches": {
+    "data": 20,
+    "SAMPLE_A": 10,
+    "SAMPLE_B": 10,
+    "READ": 11
+  },
+  "carry_sjtl_B1_to_B10": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "cb_fanin_B0_to_B10": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    1
+  ],
+  "terminal_ohms": {
+    "OUT_B0": 12,
+    "OUT_B1": 12,
+    "OUT_B2": 12,
+    "OUT_B3": 12,
+    "OUT_B4": 12,
+    "OUT_B5": 12,
+    "OUT_B6": 12,
+    "OUT_B7": 12,
+    "OUT_B8": 12,
+    "OUT_B9": 12,
+    "OUT_B10": 12,
+    "OVF_OUT": 12
+  },
+  "intermediate_test_loads": [],
+  "source_tolerance_V": 1e-09,
+  "default_pages": [
+    "res_dff_a_state.html",
+    "res_dff_b_state.html",
+    "res_t1_state.html",
+    "res_input_g1.html",
+    "res_carry_g1.html",
+    "res_out_g1.html",
+    "res_input_g2.html",
+    "res_carry_g2.html",
+    "res_out_g2.html",
+    "res_input_g3.html",
+    "res_carry_g3.html",
+    "res_out_g3.html",
+    "res_input_g4.html",
+    "res_carry_g4.html",
+    "res_out_g4.html"
+  ],
+  "input_sha256": {
+    "deck.cir": "2c68fbca7ca0128ece084d5a1260bb1aed2d7abac96d93ccb288d55a5013ba82",
+    "stimulus.inc": "08bb3606f543fc49fb06bf6627bc7e92a19f8b571f3885b27592756294beb85a",
+    "WRITE_INDEX.csv": "e139074c07b4cfd41d30228fcaeba18dcba5a6c4b694bf5e7fe9864051e95026",
+    "EVENT_INDEX.csv": "586a93b0444185d8f8c25b2c91b4e61ee15c405dd494fa6edbb6dab245b589f2",
+    "PROBE_MAP.csv": "374d6ce2f3ed2cc003f07df10d6f3a8d597310f7e987d9aefaaace1e589295f0",
+    "PLOT_GROUPS.json": "a97976572d53b7fb2f85edb120e61404106e9cc70e4ccb73bd5ef12044d4a080",
+    "SOURCE_MANIFEST.json": "99eb9c69ef109d1f5016c17a211a41023ec68e5f7cad7b5efca8006b2789d609",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  }
+}

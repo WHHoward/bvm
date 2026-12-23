@@ -1,0 +1,29 @@
+experiment_id: A1_T1_REDUCER_11B
+experiment_risk_level: NORMAL
+delivery: server-local
+question: Can two loaded DFF words be reduced and read repeatedly without external reset?
+source_class: exploratory
+authority_boundary:
+  evidence: [frozen_inputs, raw, logs, mechanical_qa, descriptive_figures]
+  not_proven: [correctness, recovery, SFQ_reception, convergence, hardware_operation]
+run_set:
+  - condition: A1_T1_REDUCER_11B
+    state: single_continuous_transient
+changed: [standalone_DFF_banks, combining_inputs, carry_only_bit_10, destructive_readout]
+frozen: [models, cell_parameters, bias, receiver_shape, terminal_loads, solver, step, runner, plotter]
+topology: deck.cir and SOURCE_MANIFEST.json under PREFLIGHT.md
+stimulus: positive voltage PWL to ground per stimulus.inc and WRITE_INDEX.csv
+timing_ps: {dt: 0.01, save_start: 0, save_step: 0.01, stop: 7600, load_offset: 0, sample_a: 500, sample_b: 900, read: 1300, period: 1800}
+windows: [EVENT_INDEX.csv, PLOT_GROUPS.json]
+probes: [PROBE_MAP.csv]
+expected_qa: [identity, topology, ports, snapshot, solver, probes, finite, grid, PWL, windows, plateau_roundtrip, plot_values, axes, raw_hash, registration]
+interpretation_ceiling: mechanical QA only
+prohibited_followups: [repeat, reset_insertion, tuning, sweep, automatic_review, additional_data_grants]
+scientific_review_authorization: NOT_GRANTED
+visual_authority: {renderer: scripts/josim-plot2.py, layout: stacked, color: dark, phase: 2pi}
+human_gate:
+  state: AWAITING_SCIENTIFIC_REVIEW
+  user_reviewed: false
+  next_step_authorized: false
+  automatic_next_experiment: false
+  next_action: STOP

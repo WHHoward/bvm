@@ -4,9 +4,9 @@ These rules apply to the whole repository. For BVM server work, run Codex locall
 on Windows and use the existing SSH alias `wenhao` to work in
 `/home/wenhao/projects/bvm-8380c30b/active`. Verify the working directory, Git
 status and HEAD. Read this file, `memory/EXECUTOR_NOW.md` and `SERVER_WORKFLOW_V2.md`
-there. Stop if SSH is unavailable. Keep solver runs and results on the server.
-Do not sync WSL or push Git without explicit authorization. Never install model
-credentials or start a remote Codex session on the server.
+there. Stop remote work if SSH is unavailable. WSL is for historical reference
+only. Never use it for solving, synchronization or Git transport. Do not start
+Codex, copy model credentials or configure a proxy for Codex on the server.
 
 ## Project context
 
@@ -30,8 +30,42 @@ credentials or start a remote Codex session on the server.
 See `SERVER_WORKFLOW_V2.md` for operations and `docs/research/EXPERIMENT_WORKFLOW_V1.md`
 for lifecycle. Only use `josim-submit` for applicable delivery tasks. No automatic
 sweeps, Drive uploads, mirrors, local downloads or changes to access policies.
-Use `tools/bvm_v2/v2` for this series. See `research/README.md` for the run
-index and the existing read-only Research Bridge policy.
+
+## Server execution and publication
+
+- Run only the exact experiment the user authorized. From the Windows control
+  directory use `python.exe -I -B .\BVM-Experiment.py run <CASE> <INPUT_SHA>`.
+  The equivalent server entry is `~/.local/bin/bvm-experiment run <CASE> <INPUT_SHA>`.
+  Choose one. It calls `tools/bvm_v2/v2 check` and one `v2 run`. Never repeat
+  a solve for connectivity, plotting, indexing or Git recovery.
+- Check live GitHub master and review all changes before freezing one clean
+  input commit. The owner has granted standing permission to fast-forward
+  public `WHHoward/bvm` master with only that experiment's inputs, configuration
+  and separate verified `research/run-index/CASE/RUN_ID.json` commit. Honor
+  any task-specific exception. The wrapper always attempts sync on success,
+  so do not use it for a run explicitly marked server-only with no push.
+  Other pushes require separate explicit approval.
+- The server checks registration, mechanical QA, default publication and
+  frozen inputs, then commits the index, dry-runs, pushes directly over SSH
+  with the dedicated writable Deploy Key and verifies the remote tip.
+  Windows sends commands and receives status only. No Git or SSH agent relay.
+  Keep raw and derived waveforms, logs, HTML, Plotly, ZIPs, runtimes, internal
+  addresses and credentials out of the push.
+- For verified completed runs with pending sync, use `sync <CASE> <RUN_ID>`
+  through the same entry. For read-only checks use `audit <CASE> <RUN_ID>`
+  for ordinary runs and `tools/bvm_v2/v2 verify` for the legacy M207 replay.
+  Check retained evidence first if completion is uncertain. Stop on unrelated
+  changes, divergent history, missing evidence or scope mismatch. Never force
+  push, rewrite history or bypass the guard.
+- Research Bridge `lab.bvm.runs` uses the independent `bvm-published-r2`
+  read-only policy. It covers two pinned runs and eligible new registered
+  `bvm4x4_t1_d2ff_v1` server-local NORMAL runs with mechanical PASS and a
+  matching default publication. Check `list_roots`, `list_experiments` and
+  `get_experiment_files`. GitHub synchronization and gallery access do not
+  grant Bridge permissions, scientific review or further solves.
+- Report case, run ID, desktop gallery and mechanical QA, then GitHub status
+  and input/index commit IDs. Report physical review separately. See
+  `SERVER_WORKFLOW_V2.md` for exact scope and recovery procedures.
 
 ## Experimental Work — Mandatory Contract
 
@@ -53,7 +87,8 @@ rules.
 
 For a new ordinary server-local run: pre-register → preflight → freeze and
 verify inputs → authorized JoSIM solve → mechanical QA → required visualization
-→ verify and register immutable evidence → STOP / AWAITING_SCIENTIFIC_REVIEW.
+→ register and verify evidence → publish the gallery → complete authorized Git
+closeout or report a sync blocker → STOP / AWAITING_SCIENTIFIC_REVIEW.
 Formal, prior frozen or export-required contracts retain their archive obligations.
 Scientific analysis requires the explicit token
 `SCIENTIFIC_REVIEW_AUTHORIZED`; an interesting, anomalous, successful or failed

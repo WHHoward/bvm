@@ -1,4 +1,4 @@
-"""Exact approvals for two A3 schedules on the frozen A2 dual-Local netlist."""
+"""Exact approvals for A3 schedules on the frozen A2 dual-Local netlist."""
 import csv
 import json
 
@@ -7,11 +7,15 @@ from vault import A1_STATES, A3, need, sha
 
 MODEL = 'eb974b40059423d82cf608d8cfaa92e4bbca4b21'
 BASELINE = '3667d58861d84ad6247e3be4d7bfb70690f5e06d'
-# Independently exported, absolute-time records before either solve.
+# Independently exported, absolute-time records before each solve.
 PINS = ('6634cdb5e33190e958ae0954971362e1d3f6dca8f09725acf23dd70ccea90ec9',
-        'ee2f54e2aeaa1d92ab1bd2cece39040fb68f81a13972dccb7d5e2e9eae6700da')
+        'ee2f54e2aeaa1d92ab1bd2cece39040fb68f81a13972dccb7d5e2e9eae6700da',
+        '219c4078cfa2202626dca3478502c4c164f54c4acb192b07fdb66198d631f381')
 DRIVES = ('ec6a1a119e200af692997593192ed72245bb5ca4225c8465c67d7faad15c66d8',
-          '1e9c9a1e1299fe0d10cd5632499a2710c75f3afb057c326e0883d76baa4227e9')
+          '1e9c9a1e1299fe0d10cd5632499a2710c75f3afb057c326e0883d76baa4227e9',
+          '04327f440d07cf512fd8c07c9da3faeb0895f1c3ebc7d80f47f2fe91ed537cd7')
+DENSE = 'A3_S2_SEQ1800_0_1440_0'
+DENSE_PARENT = '2a270c65b14434ece41d20b19d36b8b03f438d05'
 WEIGHTS = [[15]*4, [3,6,9,12]]
 X = [[[15]*4, [10,6,9,5]], [[9]*4, [15]*4], [[15]*4, [10,6,9,5]]]
 STATES = [s+'.html' for s in A1_STATES]
@@ -20,6 +24,7 @@ PAGES = STATES + ['res_first.html','res_second.html','res_third.html']
 
 def events(pred):
     """One local or reduction state per row. A SAMPLE and its ACCEPT share a source."""
+    weights, inputs = (pred['weights'],pred['inputs']) if pred['case']==DENSE else (WEIGHTS,X)
     slots = pred['slots']
     order = {}
     rows = []
@@ -38,9 +43,9 @@ def events(pred):
         if side in 'AB':
             k = 'AB'.index(side)
             if name == 'COUNT':
-                actual = ''.join(str((v >> int(plane)) & 1) for v in X[tx-1][k])
+                actual = ''.join(str((v >> int(plane)) & 1) for v in inputs[tx-1][k])
                 need(mask == actual, 'A3_MASK')
-                contribution = sum(w for w,b in zip(WEIGHTS[k],mask) if b == '1')
+                contribution = sum(w for w,b in zip(weights[k],mask) if b == '1')
                 t1 += contribution
             elif name == 'READ':
                 d2,t1 = t1,0
@@ -85,7 +90,7 @@ def events(pred):
             row['next_related_ps'] = nxt
             if nxt > row['end_ps_exclusive']:
                 row['hold_check_start_ps'],row['hold_check_end_ps_exclusive'] = nxt-40,nxt-10
-    need(len(rows)==87 and all(s==[0,0,0] for s in order.values()),'A3_THEORY')
+    need(len(rows)==29*len(inputs) and all(s==[0,0,0] for s in order.values()),'A3_THEORY')
     return rows
 
 
@@ -120,18 +125,21 @@ def audit_pwl(text, pred):
 
 def check_case(case, m, header, pages, spec):
     i = A3.index(case.name)
-    stop = (6900,6100)[i]
+    stop = (6900,6100,7630)[i]
+    dense = case.name==DENSE
+    expected = [1800,0,1440,0] if dense else [1107,990,1107]
+    weights = [[15]*4,[15]*4] if dense else WEIGHTS
     data = (case/'PREDICTION.json').read_bytes()
     pred = json.loads(data)
     need(sha(data)==PINS[i] and pred['model_commit']==MODEL and pred==m['prediction'], 'A3_PREDICTION')
     need(m['dt_ps']==0.01 and m['stop_ps']==stop and m['JJ']==1780 and m['counts']==CELLS and
-         m['weights']==WEIGHTS and m['expected_result_sequence']==[1107,990,1107] and
-         m['event_count']==87 and m['physical_review']=='PENDING', 'A3_CASE')
+         m['weights']==weights and m['expected_result_sequence']==expected and
+         m['event_count']==29*len(expected) and m['physical_review']=='PENDING', 'A3_CASE')
     src = json.loads((case/'SOURCE_MANIFEST.json').read_bytes())
     sources = {f:v['sha256'] for f,v in src['sources'].items()}
     need(sha(json.dumps(sources,sort_keys=True).encode()) ==
          'b50154bf849791410a422b6ef0b298b175e8d2c71b817f01cf39e8c9b7ac1228', 'A3_CELLS')
-    need(src['baseline_commit']==BASELINE and src['model_commit']==MODEL and
+    need(src['baseline_commit']==(DENSE_PARENT if dense else BASELINE) and src['model_commit']==MODEL and
          src['preregistration_sha256']['PREDICTION.json']==PINS[i], 'A3_PROVENANCE')
     need(set(src['preregistration_sha256'])=={'PREDICTION.json','PREFLIGHT.md','experiment.yaml'},'A3_PREREG')
     for f,h in src['preregistration_sha256'].items():
@@ -141,15 +149,16 @@ def check_case(case, m, header, pages, spec):
     tran = f'.tran 0.01p {stop}p 0 0.01p 0'.encode()
     need(deck.count(tran)==1 and sha(deck.replace(tran,b'.tran 0.01p 5680p 0 0.01p 0')) ==
          '965b702f211e30691667f3b764ac0819b35d17e72118ddad9a04aec4f91dcdfc', 'A3_DECK')
-    need(sha((case/'WRITE_INDEX.csv').read_bytes()) ==
-         '02f62f15100cb1020205effebc51f001999631986b4411bdaf4cd0e772fa8146', 'A3_WRITE')
+    write_pin = ('292df127f069d5603e47fc44f461e12a147e9e11221677ba71899ac792737b19' if dense else
+                 '02f62f15100cb1020205effebc51f001999631986b4411bdaf4cd0e772fa8146')
+    need(sha((case/'WRITE_INDEX.csv').read_bytes())==write_pin,'A3_WRITE')
     need(len(header)==325 and header[1:]==[l.split()[1] for l in deck.decode().splitlines()
                                              if l.startswith('.print ')], 'A3_PROBES')
     need(sha((case/'stimulus.inc').read_bytes())==DRIVES[i], 'A3_EXACT_PWL')
     need(audit_pwl((case/'stimulus.inc').read_text(), pred)==m['pwl_rising_ps'], 'A3_SOURCES')
     actual = list(csv.DictReader((case/'EVENT_INDEX.csv').read_text().splitlines()))
     need(actual==[{k:str(v) for k,v in row.items()} for row in events(pred)], 'A3_WINDOWS')
-    need(pages==PAGES, 'A3_PAGES')
+    need(pages==(PAGES+['res_fourth.html'] if dense else PAGES), 'A3_PAGES')
     for f,x,coil,n,bank in zip(STATES,('XLA_RESULT','XLB_RESULT','XT1'),('L3','L3','L9'),
                                (10,10,11),('LocalA','LocalB','Reducer')):
         g=spec[f]

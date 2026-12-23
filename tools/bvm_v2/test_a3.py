@@ -21,7 +21,13 @@ for c in (*A2,*A3):
                        {v['filename']:v for v in g['plot_groups']})
     if c in A3:
         rows=list(csv.DictReader((case/'EVENT_INDEX.csv').read_text().splitlines()))
-        assert len(rows)==87
+        assert len(rows)==(116 if c==a3_pipeline.DENSE else 87)
+        if c==a3_pipeline.DENSE:
+            for tx in ('2','4'):
+                zero=[r for r in rows if r['transaction']==tx]
+                assert len(zero)==29
+                assert [r['SE_R0_to_R3'] for r in zero if r['plane'] and r['action'].startswith('COUNT_')]==['0000']*8
+                assert [r['expected_OUT'] for r in zero if r['action']=='REDUCE_READ']==['0']
         if c==A3[1]:
             assert [(r['source_start_ps'],r['SE_R0_to_R3']) for r in rows if
                     r['module']=='LocalA' and r['action']=='COUNT_P1'][1:]==[('2650','0000'),('4180','1111')]

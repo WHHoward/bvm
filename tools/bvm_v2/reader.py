@@ -12,13 +12,13 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import lab_policy as policy
-from vault import (directory, valid, CASE, RUN, STORE, M207, SERIES, fetch, opened, need, Denied, record, encode)
+from vault import (directory, valid, CASE, RUN, STORE, M207, SERIES, A1, A1_STATES, series_for, fetch, opened, need, Denied, record, encode)
 
 ROOT=policy.ROOT
 GRANT=STORE+'/bridge/grant.json'
 RESULT=('RESULT_BRIEF.md','metadata.json','qa.json')
 
-def allowed_files(group,legacy):
+def allowed_files(group,legacy,a1=False):
     config=('EVENT_INDEX.csv','PROBE_MAP.csv','WRITE_INDEX.csv','probe_manifest.csv','PLOT_GROUPS.json',
             'CASE_MANIFEST.json','SOURCE_MANIFEST.json')
     if legacy:
@@ -27,6 +27,8 @@ def allowed_files(group,legacy):
     if not legacy:
         logs+=('run.log',)
     waves=('raw.csv',)+tuple(group+'/res_'+k+'_state.csv' for k in ('t1','d2ff','result'))
+    if a1:
+        waves=('raw.csv',)+tuple(group+'/'+k+'.csv' for k in A1_STATES)
     return config+(group+'/PLOT_GROUPS.json',),logs,waves
 
 PAGE={'offset','limit'}
@@ -199,7 +201,12 @@ class Run:
         valid(c,rid,group)
         legacy=exp==policy.LEGACY
         prefix='replay' if legacy else 'active'
-        need(item['base']==f'{prefix}/{SERIES}/{c}/results/{rid}' and SERIES.split('/')[-1]==policy.SERIES_NAME)
+        series=series_for(c)
+        if c==A1:
+            need(pin is not None,'RUN_NOT_AUTHORIZED')
+        else:
+            need(series==SERIES and series.split('/')[-1]==policy.SERIES_NAME)
+        need(item['base']==f'{prefix}/{series}/{c}/results/{rid}')
         need(item['mechanical']=='PASS' and item['lifecycle']=='AWAITING_SCIENTIFIC_REVIEW')
         if legacy:
             need(pin and group==M207[2] and item['origin']=='imported-migration')
@@ -208,7 +215,7 @@ class Run:
             pub=json.loads(fetch(root,f'{STORE}/publications/{exp}/{group}.json',131072))
             need((pub['case'],pub['run_id'],pub['group'])==(c,rid,group)
                  and pub['registry_sha256']==identity and pub['raw_sha256']==item['raw_sha256'])
-        self.config,self.logs,self.waves=allowed_files(group,legacy)
+        self.config,self.logs,self.waves=allowed_files(group,legacy,c==A1)
         self.all=self.config+RESULT+self.logs+self.waves
         self.pins={}
         for name in self.all:
@@ -238,7 +245,7 @@ class Run:
         self.common=dict(root=ROOT,source='remote_lab',case=c,run_id=rid,experiment=exp,
                          registration_sha256=identity,raw_sha256=item['raw_sha256'],
                          commit=item['execution_head'],physical_review=item['physical_review'],
-                         series=policy.SERIES_NAME,mechanical=item['mechanical'],registered=item['registered'],
+                         series=series.split('/')[-1],mechanical=item['mechanical'],registered=item['registered'],
                          origin=item['origin'],published=not legacy,experiment_risk_level='NORMAL' if not legacy else 'legacy')
         if legacy:
             self.common.pop('published')
@@ -276,7 +283,8 @@ class Run:
         hdr=parse(f.readline(MAX_LINE+1))
         first=f.tell()
         manifest=list(csv.DictReader(io.StringIO(self.file('probe_manifest.csv').decode())))
-        need(hdr[0]=='time' and len(manifest)==self.item['columns'] and len(hdr)==(11 if state else len(manifest)),'HEADER_MISMATCH')
+        width=12 if self.item['case']==A1 and n.endswith('/res_t1_state.csv') else 11
+        need(hdr[0]=='time' and len(manifest)==self.item['columns'] and len(hdr)==(width if state else len(manifest)),'HEADER_MISMATCH')
         if not state:
             need(all(int(x['column'])==i+1 and x['signal']==hdr[i] for i,x in enumerate(manifest)),'HEADER_MISMATCH')
         seen={}; cols=[]

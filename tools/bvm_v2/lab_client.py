@@ -26,7 +26,8 @@ def active():
 def roots():
     g=active()
     if not g:return []
-    return [dict(root=ROOT,source='remote_lab',operations=list(OPS),scope=g['scope'],series=g['series'],
+    pinned=[policy.A1_SERIES] if any(x.startswith(policy.A1_CASE+'/') for x in g['pins']) else []
+    return [dict(root=ROOT,source='remote_lab',operations=list(OPS),scope=g['scope'],series=g['series'],pinned_only_series=pinned,
         purpose='Use list_experiments for approved runs, then get_experiment_files for exact paths. Native seconds, raw mode, filtered logs. No WSL fallback.')]
 
 def error(kind):

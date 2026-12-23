@@ -76,3 +76,22 @@ with TemporaryDirectory() as tmp:
     save(reader.GRANT,grant)
     check(True)
     print('PASS: owner policy, future publication, scope, failure and revocation checks')
+
+# A1 cannot be admitted by the R3 cutoff or by a different run's digest.
+from lab_policy import A1_CASE, A1_SERIES
+key=A1_CASE+'/'+rid
+a1=dict(case=A1_CASE,run_id=rid,experiment=key,series=A1_SERIES,root=ROOT,source='remote_lab',
+        mechanical='PASS',published=True,origin='server-local',experiment_risk_level='NORMAL',
+        registered=t,registration_sha256='1'*64,raw_sha256='2'*64)
+assert not permits(grant,a1)
+single=parse_grant(encode(grant|dict(pins=grant['pins']|{key:'1'*64})))
+assert permits(single,a1)
+for delta in [dict(published=False),dict(mechanical='FAIL'),dict(series=SERIES_NAME),
+              dict(registration_sha256='0'*64),dict(origin='other')]:
+    assert not permits(single,a1|delta)
+assert not permits(single|dict(exclude=[key]),a1)
+for x in ['Other/'+rid,A1_CASE+'/20270101_000000_Other1']:
+    try:parse_grant(encode(single|dict(pins=single['pins']|{x:'3'*64})))
+    except ValueError:continue
+    raise AssertionError('Unexpected extra grant')
+print('PASS: only one A1 registration can be pinned')

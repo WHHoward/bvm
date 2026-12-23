@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from vault import (BASE, SERIES, STORE, M207, PAGE, JS, Denied, need, valid, pieces,
+from vault import (BASE, A1, A1_STATES, series_for, STORE, M207, PAGE, JS, Denied, need, valid, pieces,
                    sha, fetch, encode, identify, opened, store_new, record, record_path)
 
 INPUTS = ('CASE_MANIFEST.json','SOURCE_MANIFEST.json','EVENT_INDEX.csv','PROBE_MAP.csv',
@@ -54,7 +54,7 @@ def register(root, c, rid, group, legacy=False):
     if legacy:
         need((c,rid,group)==M207)
     src = 'replay' if legacy else 'active'
-    run = f'{src}/{SERIES}/{c}/results/{rid}'
+    run = f'{src}/{series_for(c)}/{c}/results/{rid}'
     audit = 'audit' if legacy else f'{STORE}/checks/{c}/{rid}'
     hashes = filemap(root,run)
     qa = json.loads(fetch(root,audit+'/qa.json'))
@@ -77,7 +77,8 @@ def register(root, c, rid, group, legacy=False):
     pages = plot_files(root,run,group)
     plot_names = [JS,'PLOT_GROUPS.json','plot.log','PROBE_MAP.csv','EVENT_INDEX.csv',*pages]
     for name in qa['states']:
-        need(name in ('res_t1_state.csv','res_d2ff_state.csv','res_result_state.csv'))
+        allowed = tuple(x+'.csv' for x in A1_STATES) if c==A1 else ('res_t1_state.csv','res_d2ff_state.csv','res_result_state.csv')
+        need(name in allowed)
         plot_names.append(name)
     for n in plot_names:
         entries[group+'/'+n] = run+'/'+group+'/'+n
@@ -138,7 +139,7 @@ def publish(root,c,rid,group):
     valid(c,rid,group)
     item,digest=record(root,c,rid)
     run=item['base']
-    need(run in [f'{s}/{SERIES}/{c}/results/{rid}' for s in ('active','replay')])
+    need(run in [f'{s}/{series_for(c)}/{c}/results/{rid}' for s in ('active','replay')])
     pins=item['files']
     with opened(root,run+'/raw.csv',pins['raw.csv']):
         pages=plot_files(root,run,group)

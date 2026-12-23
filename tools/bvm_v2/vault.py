@@ -9,6 +9,14 @@ import stat
 
 BASE = Path(__file__).resolve().parents[3]
 SERIES = 'test/exploration/bvm-sfq-cim/manual/bvm4x4_t1_d2ff_v1'
+# The standalone reducer is an exact case, never a caller-supplied path.
+A1 = 'A1_T1_REDUCER_11B'
+A1_SERIES = 'test/exploration/bvm-sfq-cim/manual/t1_reducer_11b_v1'
+A1_STATES = ('res_dff_a_state', 'res_dff_b_state', 'res_t1_state')
+
+def series_for(case):
+    return A1_SERIES if case == A1 else SERIES
+
 STORE = 'v2-store'
 M207 = ('M207_T200', '20261222_161807_kUoj0h', 'plots_l0dm79b0')
 CASE = r'[A-Za-z][A-Za-z0-9_]{0,79}'

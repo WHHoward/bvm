@@ -1,5 +1,5 @@
 """Local operator only. The Bridge never imports or invokes this module.
-For newly registered R3 cases using the shared run_full_state.sh and 12 PWL sources.
+R3 and the standalone A1 reducer use the same immutable run_full_state.sh.
 """
 import argparse
 import csv
@@ -11,7 +11,7 @@ import re
 import subprocess as sp
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from vault import (BASE, STORE, SERIES, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
+from vault import (BASE, STORE, SERIES, A1, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
                    fetch, identify, opened, store_new, pieces, Denied)
 from registry import INPUTS, register, publish, verify, filemap, plot_files
 from index_run import emit
@@ -31,17 +31,18 @@ def preflight(root,c,head):
     need(re.fullmatch(CASE,c) and re.fullmatch('[0-9a-f]{40}',head),'BAD_SELECTOR')
     tree=root/'active'
     need(git(tree,'rev-parse','HEAD')==head and not git(tree,'status','--porcelain'),'REQUIRE_CLEAN_INPUT_HEAD')
-    rel=SERIES+'/'+c
+    rel=series_for(c)+'/'+c
     case=tree/rel
     text=fetch(root,'active/'+rel+'/PREFLIGHT.md').decode()
     need('This experiment is governed by docs/EXPERIMENT_CONTRACT.md.' in text and
          re.findall('^delivery: (.+)$',text,re.M)==['server-local'] and
          re.findall('^authorized_case: (.+)$',text,re.M)==[c] and
          re.findall('^experiment_risk_level: (.+)$',text,re.M)==['NORMAL'],'NOT_SERVER_LOCAL_NORMAL')
-    need((case/'run.sh').is_symlink() and os.readlink(case/'run.sh')=='../run_full_state.sh','RUNNER')
+    link=os.path.relpath(tree/SERIES/'run_full_state.sh',case)
+    need((case/'run.sh').is_symlink() and os.readlink(case/'run.sh')==link,'RUNNER')
     manifest=json.loads((case/'CASE_MANIFEST.json').read_bytes())
     src=json.loads((case/'SOURCE_MANIFEST.json').read_bytes())
-    need(manifest['case']==c and manifest['revision']=='R3' and manifest['dt_ps']>0 and manifest['stop_ps']>0)
+    need(manifest['case']==c and manifest['revision']==('A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
     need(manifest['columns']==manifest['signals']+1)
     sources={'sources_work/'+f:v['sha256'] for f,v in src['sources'].items()}
     need(set(sources)=={'sources_work/'+x.name for x in (case/'sources_work').iterdir()})
@@ -69,16 +70,21 @@ def preflight(root,c,head):
     groups=json.loads((case/'PLOT_GROUPS.json').read_bytes())
     pages=groups['default_pages']
     states=['res_t1_state.html','res_d2ff_state.html','res_result_state.html']
+    if c==A1:
+        states=[n+'.html' for n in A1_STATES]
     need(4<=len(pages)<=16 and len(set(pages))==len(pages) and set(states)<=set(pages))
     signals=list(csv.DictReader((case/'PROBE_MAP.csv').read_text().splitlines()))
     header=[s['signal'] for s in signals]
     need(header[0]=='time' and len(header)==manifest['columns']==len(set(header)))
     spec={x['filename']:x for x in groups['plot_groups']}
+    if c==A1:
+        from a1_reducer import check_case
+        check_case(case,manifest,header,pages,spec)
     for page in pages:
         need(re.fullmatch(PAGE,page) and page in spec and set(spec[page]['signals'])<=set(header))
         if page in states:
             need(spec[page].get('merge_exact_plateaus') and spec[page]['window_ps']==[0,manifest['stop_ps']])
-        else:
+        elif c!=A1:
             need(all(f'V(OUT_B{i})' in spec[page]['signals'] for i in range(10)),'NON_OUTPUT_DEFAULT')
     return dict(case=c,execution_head=head,input_sha256=hashes,delivery='server-local',
         experiment_risk_level='NORMAL',execution_host='remote_lab',physical_review='PENDING',
@@ -103,15 +109,17 @@ def raw_qa(root,run,meta):
              for i,(p,q) in enumerate(zip(probe,sig))),'PROBE_UNITS')
     need(not re.search(r'(?im)\b(?:error|warn(?:ing)?|fatal|nan|inf)\b',body('josim.log')),'REVIEW_SOLVER_LOG')
     pwl={}
+    reducer=meta['case']==A1
     for line in body('stimulus.inc').splitlines():
-        if line.startswith(('I_WL_','I_BL_','I_SE_')):
-            key='I('+line.split()[0]+')'
+        if line.startswith('V_' if reducer else ('I_WL_','I_BL_','I_SE_')):
+            key='V('+line.split()[1]+')' if reducer else 'I('+line.split()[0]+')'
             words=line.split('PWL(')[1].split(')')[0].split()
             times=[float(t.removesuffix('p')) for t in words[::2]]
-            amps=[float(v.removesuffix('u'))*1e-6 for v in words[1::2]]
+            suffix,scale=('m',1e-3) if reducer else ('u',1e-6)
+            amps=[float(v.removesuffix(suffix))*scale for v in words[1::2]]
             need(len(times)==len(amps) and np.all(np.diff(times)>0))
             pwl[key]=(times,amps)
-    need(len(pwl)==12,'UNSUPPORTED_DRIVES')
+    need(len(pwl)==(56 if reducer else 12),'UNSUPPORTED_DRIVES')
     errs={key:0.0 for key in pwl}
     grid=[]
     pin=identify(root,run+'/raw.csv')
@@ -128,17 +136,23 @@ def raw_qa(root,run,meta):
     steps=np.diff(t)
     need((steps>0).all() and np.max(abs(t/dt-np.rint(t/dt)))<=1e-5,'GRID')
     gaps=np.where(steps>dt+1e-8)[0]
-    need(len(gaps)<=100 and max(errs.values())<=1e-12,'DRIVE_OR_GRID')
+    # JoSIM prints six digits after the decimal in scientific notation.
+    tolerance=1e-9 if reducer else 1e-12  # V for A1, A for R3
+    need(len(gaps)<=100 and max(errs.values())<=tolerance,'DRIVE_OR_GRID')
     actual=[[float(t[i]),float(t[i+1])] for i in gaps]
     need(actual==manifest.get('allowed_gaps_ps',[[0.17,0.19]] if dt==0.01 and len(gaps) else []),'UNREGISTERED_GAPS')
     events=list(csv.DictReader(body('EVENT_INDEX.csv').splitlines()))
     need(events and all(0<=float(e['source_start_ps'])<=float(e['checkpoint_start_ps'])<
          float(e['checkpoint_end_ps_exclusive'])<=manifest['stop_ps'] for e in events),'CHECKPOINTS')
-    return dict(case=meta['case'],server_run=meta['server_run'],solver_exit=0,raw_sha256=pin['sha256'],
+    qa=dict(case=meta['case'],server_run=meta['server_run'],solver_exit=0,raw_sha256=pin['sha256'],
         bytes=pin['size'],rows=len(t),columns=len(names),nonfinite=0,monotonic=True,
         source_max_abs_error_A=errs,gaps_ps=actual,first_ps=t[0],last_ps=t[-1],
         event_windows=len(events),phase='raw rad, no unwrap/integration or event inference',
         interpretation='NOT_PERFORMED',physical_review='PENDING')
+    if reducer:
+        qa['source_max_abs_error_V']=qa.pop('source_max_abs_error_A')
+        qa['source_tolerance_V']=tolerance
+    return qa
 
 def visual_qa(root,run,group,qa,meta):
     import numpy as np
@@ -207,7 +221,7 @@ def execute(root,c,head):
     os.umask(0o077)
     env=quiet_env(root)
     tree=root/'active'
-    case=tree/SERIES/c
+    case=tree/series_for(c)/c
     plan=preflight(root,c,head)
     attempt=f'{STORE}/attempts/{c}/{head}'
     store_new(root,attempt+'/plan.json',encode(plan))
@@ -222,7 +236,7 @@ def execute(root,c,head):
     run=str(run_path.relative_to(root))
     audit=f'{STORE}/checks/{c}/{rid}'
     print('Retained run',c,rid,flush=True)
-    pre=fetch(root,'active/'+SERIES+'/'+c+'/PREFLIGHT.md')
+    pre=fetch(root,'active/'+series_for(c)+'/'+c+'/PREFLIGHT.md')
     need(sha(pre)==plan['preflight_sha256'] and git(tree,'rev-parse','HEAD')==head)
     store_new(root,audit+'/PREFLIGHT.md',pre)
     solver_log=fetch(root,run+'/josim.log').decode()

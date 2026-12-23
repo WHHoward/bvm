@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from vault import BASE, directory, fetch, record, need, sha, valid
+from vault import BASE, series_for, directory, fetch, record, need, sha, valid
 
 def portable(root,case,rid):
     rec,_=record(root,case,rid)
@@ -19,7 +19,7 @@ def portable(root,case,rid):
     need(all(re.fullmatch('[a-f0-9]{64}',x) for x in (solver,plotter)))
     v=meta['solver'].split()[0]
     need(re.fullmatch(r'v[0-9.]+[a-zA-Z0-9.-]*',v))
-    return dict(schema=2,series='bvm4x4_t1_d2ff_v1',case=case,run_id=rid,
+    return dict(schema=2,series=series_for(case).split('/')[-1],case=case,run_id=rid,
                 execution_host='remote_lab',git_input_commit=rec['execution_head'],
                 started=rec['created'],finished=rec['finished'],delivery=rec['origin'],
                 deck_sha256=files['deck.cir']['sha256'],inputs_manifest_sha256=files['inputs.sha256']['sha256'],

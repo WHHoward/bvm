@@ -1,0 +1,31 @@
+experiment_id: SEQ900_540_T180_CTRL90
+experiment_risk_level: NORMAL
+delivery: server-local
+question: "What states and outputs follow one load and the fixed T180_CTRL90 sequence 900, 540?"
+source_class: exploratory
+reference_case: SEQ900_540_T200
+reference_inputs_commit: f0294fff729986ac61bdd054a1072297f7e42104
+authority_boundary:
+  evidence: [frozen_inputs, raw, logs, mechanical_qa, descriptive_figures]
+  not_proven: [physical_correctness, convergence, hardware_operation]
+run_set:
+  - condition: SEQ900_540_T180_CTRL90
+    state: single_continuous_transient
+changed: [schedule, stop_time, event_and_plot_windows]
+frozen: [topology, model_closure, parameters, bias, load, polarity, write, weights, inputs, pulse_shapes, probes, solver, runner, plotter]
+topology: R3 C2 Local1221 Carry557111111 747JJ in deck.cir and SOURCE_MANIFEST.json
+stimulus: stimulus.inc and WRITE_INDEX.csv per PREFLIGHT.md
+timing_ps: {dt: 0.01, save_start: 0, save_step: 0.01, stop: 3460, control: 90, count_to_read: 180, plane: 360, task: 1530}
+windows: [EVENT_INDEX.csv, PLOT_GROUPS.json]
+probes: [PROBE_MAP.csv]
+expected_qa: [identity, snapshot, solver, probes, finite, native_grid, PWL, windows, plateau_roundtrip, plot_values, axes, raw_hash, registration]
+interpretation_ceiling: mechanical QA only
+prohibited_followups: [rerun, sweep, automatic_scientific_review, new_grants, archive_upload]
+scientific_review_authorization: NOT_GRANTED
+visual_authority: {renderer: scripts/josim-plot2.py, layout: stacked, color: dark, phase: 2pi}
+human_gate:
+  state: AWAITING_SCIENTIFIC_REVIEW
+  user_reviewed: false
+  next_step_authorized: false
+  automatic_next_experiment: false
+  next_action: STOP

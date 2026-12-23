@@ -1,0 +1,29 @@
+experiment_id: A2_DOT8_MAX1800
+experiment_risk_level: NORMAL
+delivery: server-local
+question: Can two parallel four-row dot products feed the A1 reducer via the original Result DFFs?
+source_class: exploratory
+authority_boundary:
+  evidence: [frozen_inputs, raw, logs, mechanical_qa, descriptive_figures]
+  not_proven: [physical_correctness, convergence, recovery, performance, hardware_operation]
+run_set:
+  - condition: A2_DOT8_MAX1800
+    state: single_continuous_transient
+changed: [dual_local_integration, cascade_load, separate_sampling, reduction_schedule]
+frozen: [cell_parameters, bias, pulse_shapes, Local1221, Carry557111111, Carry5571111111, solver, step, runner, plotter]
+topology: deck.cir with sources_work per SOURCE_MANIFEST.json and PREFLIGHT.md
+stimulus: stimulus.inc and WRITE_INDEX.csv per PREFLIGHT.md
+timing_ps: {dt: 0.01, save_start: 0, save_step: 0.01, stop: 3040, first_count: 400, count_read: 180, control: 90, sample_a: 1840, sample_b: 2240, reduce_read: 2640, period: 2640}
+windows: [EVENT_INDEX.csv, PLOT_GROUPS.json]
+probes: [PROBE_MAP.csv]
+expected_qa: [identity, topology, ports, snapshot, solver, probes, finite, grid, PWL, windows, plateau_roundtrip, plot_values, axes, raw_hash, registration]
+interpretation_ceiling: mechanical QA only
+prohibited_followups: [rerun, reset_insertion, tuning, sweep, scientific_review, additional_data_grants]
+scientific_review_authorization: NOT_GRANTED
+visual_authority: {renderer: scripts/josim-plot2.py, layout: stacked, color: dark, phase: 2pi}
+human_gate:
+  state: AWAITING_SCIENTIFIC_REVIEW
+  user_reviewed: false
+  next_step_authorized: false
+  automatic_next_experiment: false
+  next_action: STOP

@@ -1,0 +1,1642 @@
+{
+  "case": "A3_S1_SEQ1107_990_1107",
+  "base": "6756cb8bc8087a2e10268516fbdbf90aeb3080c6",
+  "series": "a2_dot8_v1",
+  "revision": "A3",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "physical_review": "PENDING",
+  "parents": [
+    {
+      "case": "A2_DOT8_SEQ1107_990",
+      "run_id": "20261223_120323_kkuG6t",
+      "actual_inputs_commit": "3667d58861d84ad6247e3be4d7bfb70690f5e06d"
+    }
+  ],
+  "dt_ps": 0.01,
+  "stop_ps": 6900,
+  "allowed_gaps_ps": [
+    [
+      0.17,
+      0.19
+    ]
+  ],
+  "signals": 324,
+  "columns": 325,
+  "event_count": 87,
+  "weight_check_ps": [
+    350,
+    390
+  ],
+  "weights": [
+    [
+      15,
+      15,
+      15,
+      15
+    ],
+    [
+      3,
+      6,
+      9,
+      12
+    ]
+  ],
+  "weight_loads_per_local": 1,
+  "samples": [
+    {
+      "sample_id": 1,
+      "local": {
+        "A": {
+          "inputs": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "masks": [
+            "1111",
+            "1111",
+            "1111",
+            "1111"
+          ],
+          "plane_sums": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "after_COUNT": [
+            60,
+            180,
+            420,
+            900
+          ],
+          "after_SHIFT": [
+            120,
+            360,
+            840
+          ],
+          "expected_result": 900
+        },
+        "B": {
+          "inputs": [
+            10,
+            6,
+            9,
+            5
+          ],
+          "masks": [
+            "1010",
+            "0101",
+            "1100",
+            "0011"
+          ],
+          "plane_sums": [
+            12,
+            18,
+            9,
+            21
+          ],
+          "after_COUNT": [
+            12,
+            42,
+            93,
+            207
+          ],
+          "after_SHIFT": [
+            24,
+            84,
+            186
+          ],
+          "expected_result": 207
+        }
+      },
+      "expected_reducer": [
+        0,
+        900,
+        1107,
+        0
+      ],
+      "expected_output_bits": [
+        0,
+        1,
+        4,
+        6,
+        10
+      ],
+      "expected_B10_to_B0": "10001010011"
+    },
+    {
+      "sample_id": 2,
+      "local": {
+        "A": {
+          "inputs": [
+            9,
+            9,
+            9,
+            9
+          ],
+          "masks": [
+            "1111",
+            "0000",
+            "0000",
+            "1111"
+          ],
+          "plane_sums": [
+            60,
+            0,
+            0,
+            60
+          ],
+          "after_COUNT": [
+            60,
+            120,
+            240,
+            540
+          ],
+          "after_SHIFT": [
+            120,
+            240,
+            480
+          ],
+          "expected_result": 540
+        },
+        "B": {
+          "inputs": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "masks": [
+            "1111",
+            "1111",
+            "1111",
+            "1111"
+          ],
+          "plane_sums": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "after_COUNT": [
+            30,
+            90,
+            210,
+            450
+          ],
+          "after_SHIFT": [
+            60,
+            180,
+            420
+          ],
+          "expected_result": 450
+        }
+      },
+      "expected_reducer": [
+        0,
+        540,
+        990,
+        0
+      ],
+      "expected_output_bits": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "expected_B10_to_B0": "01111011110"
+    },
+    {
+      "sample_id": 3,
+      "local": {
+        "A": {
+          "inputs": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "masks": [
+            "1111",
+            "1111",
+            "1111",
+            "1111"
+          ],
+          "plane_sums": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "after_COUNT": [
+            60,
+            180,
+            420,
+            900
+          ],
+          "after_SHIFT": [
+            120,
+            360,
+            840
+          ],
+          "expected_result": 900
+        },
+        "B": {
+          "inputs": [
+            10,
+            6,
+            9,
+            5
+          ],
+          "masks": [
+            "1010",
+            "0101",
+            "1100",
+            "0011"
+          ],
+          "plane_sums": [
+            12,
+            18,
+            9,
+            21
+          ],
+          "after_COUNT": [
+            12,
+            42,
+            93,
+            207
+          ],
+          "after_SHIFT": [
+            24,
+            84,
+            186
+          ],
+          "expected_result": 207
+        }
+      },
+      "expected_reducer": [
+        0,
+        900,
+        1107,
+        0
+      ],
+      "expected_output_bits": [
+        0,
+        1,
+        4,
+        6,
+        10
+      ],
+      "expected_B10_to_B0": "10001010011"
+    }
+  ],
+  "expected_result_sequence": [
+    1107,
+    990,
+    1107
+  ],
+  "timing_ps": {
+    "period": 1930,
+    "first_count": 400,
+    "B_skew": 0,
+    "plane": 360,
+    "count_to_read": 180,
+    "ctrl": 90,
+    "sample_a_to_b": 400,
+    "sample_b_to_reduce_read": 400,
+    "reduce_read_guard": 400
+  },
+  "source_ps": {
+    "LocalA": {
+      "COUNT": [
+        400,
+        760,
+        1120,
+        1480,
+        2330,
+        2690,
+        3050,
+        3410,
+        4260,
+        4620,
+        4980,
+        5340
+      ],
+      "READ": [
+        580,
+        940,
+        1300,
+        1660,
+        2510,
+        2870,
+        3230,
+        3590,
+        4440,
+        4800,
+        5160,
+        5520
+      ],
+      "SHIFT": [
+        670,
+        1030,
+        1390,
+        2600,
+        2960,
+        3320,
+        4530,
+        4890,
+        5250
+      ],
+      "DONE": [
+        1750,
+        3680,
+        5610
+      ],
+      "SAMPLE_A": [
+        1840,
+        3770,
+        5700
+      ]
+    },
+    "LocalB": {
+      "COUNT": [
+        400,
+        760,
+        1120,
+        1480,
+        2330,
+        2690,
+        3050,
+        3410,
+        4260,
+        4620,
+        4980,
+        5340
+      ],
+      "READ": [
+        580,
+        940,
+        1300,
+        1660,
+        2510,
+        2870,
+        3230,
+        3590,
+        4440,
+        4800,
+        5160,
+        5520
+      ],
+      "SHIFT": [
+        670,
+        1030,
+        1390,
+        2600,
+        2960,
+        3320,
+        4530,
+        4890,
+        5250
+      ],
+      "DONE": [
+        1750,
+        3680,
+        5610
+      ],
+      "SAMPLE_B": [
+        2240,
+        4170,
+        6100
+      ]
+    },
+    "Reducer": {
+      "ACCEPT_A": [
+        1840,
+        3770,
+        5700
+      ],
+      "ACCEPT_B": [
+        2240,
+        4170,
+        6100
+      ],
+      "REDUCE_READ": [
+        2640,
+        4570,
+        6500
+      ]
+    }
+  },
+  "checkpoints": {
+    "reference": "module reservation end, then optional hold to next module operation",
+    "offsets_ps": [
+      -40,
+      -10
+    ],
+    "interval": "[start,end)"
+  },
+  "JJ": 1780,
+  "counts": {
+    "BVM": 32,
+    "BQ": 32,
+    "sJTL": 118,
+    "CB": 98,
+    "T1": 31,
+    "jtl2": 188,
+    "D2FF_FIG11_PROTO": 20,
+    "THmitll_DFF": 20,
+    "dcsfq2": 51
+  },
+  "jj_per_instance": {
+    "D2FF_FIG11_PROTO": 10,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "THmitll_DFF": 7,
+    "BVM": 5,
+    "sJTL": 1,
+    "T1": 11,
+    "CB": 2,
+    "BQ": 3
+  },
+  "JJ_by_cell": {
+    "BVM": 160,
+    "BQ": 96,
+    "sJTL": 118,
+    "CB": 196,
+    "T1": 341,
+    "jtl2": 376,
+    "D2FF_FIG11_PROTO": 200,
+    "THmitll_DFF": 140,
+    "dcsfq2": 153
+  },
+  "partition_JJ": {
+    "local_A": 747,
+    "local_B": 747,
+    "reducer": 286
+  },
+  "D2FF_caller_parameters": [
+    ".param L_OUT_ASSUMED=1.97p",
+    ".param L_INNER_ASSUMED=0.1p",
+    ".param R250_ASSUMED=2.7439617672",
+    ".param R259_ASSUMED=2.6486117444",
+    ".param IB_SIDE=161u",
+    ".param IB_CENTER=296u"
+  ],
+  "carry_local_sjtl": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "carry_reducer_sjtl": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "controller_fanout": {
+    "A_READ": 10,
+    "A_SHIFT": 10,
+    "A_DONE": 10,
+    "A_SAMPLE": 10,
+    "B_READ": 10,
+    "B_SHIFT": 10,
+    "B_DONE": 10,
+    "B_SAMPLE": 10,
+    "REDUCE_READ": 11
+  },
+  "expected_control_receptions": {
+    "local_each": {
+      "READ": 120,
+      "SHIFT": 90,
+      "DONE": 30,
+      "SAMPLE": 30
+    },
+    "REDUCE_READ": 33
+  },
+  "source_tolerance_A": 1e-12,
+  "focus": "All storage, array and reducer boundaries, carry, control pins and 24 drive currents. No phase-based claims.",
+  "default_pages": [
+    "res_dff_a_state.html",
+    "res_dff_b_state.html",
+    "res_t1_state.html",
+    "res_first.html",
+    "res_second.html",
+    "res_third.html"
+  ],
+  "input_sha256": {
+    "stimulus.inc": "ec6a1a119e200af692997593192ed72245bb5ca4225c8465c67d7faad15c66d8",
+    "deck.cir": "dcfca0d70ed8b869fc0e5eeb3ae20e354d6eadbef38727fb5e4201f275206b73",
+    "PLOT_GROUPS.json": "013bfeece80d22d41178b81f5f2042d1a5e85d59f0ccd421477ea73bb8276359",
+    "WRITE_INDEX.csv": "02f62f15100cb1020205effebc51f001999631986b4411bdaf4cd0e772fa8146",
+    "SOURCE_MANIFEST.json": "b6544c6bab1355bd0a615283554da97c396e8c7fba2f9d942cd49db352e3abb5",
+    "EVENT_INDEX.csv": "9a94a4fcce7e69c599e20c9bf441b4a6894935408ff98749ba8a8cb37af73b81",
+    "PROBE_MAP.csv": "419b8d31f4f0a931277e67736948972c4b6a8fc2698201802975ca17c681b41f",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "circuit_revision": "A2",
+  "prediction": {
+    "model": "BVM-Sim V1.2a",
+    "model_commit": "eb974b40059423d82cf608d8cfaa92e4bbca4b21",
+    "strategy": "S1",
+    "first_count_ps": 400,
+    "case": "A3_S1_SEQ1107_990_1107",
+    "evidence": "pre-solve analytical prediction only",
+    "file_sha256": {
+      "architecture/a2.py": "ad69ab52fd2101e4e4de8bcfd24ff5163705ece91cb822188f5876b676f0475c",
+      "results/v12a/ANALYSIS.md": "217b58e8db2306de14e13b3ce8ab8f6456d1b38d6befe8c671a5e098b3d2d270",
+      "results/v12a/transactions.csv": "28511a2223c4c3e77cf0aceb41709409cec80cab3cce1946883cb7dbb61205c0",
+      "results/v12a/boundary.csv": "9fd8565e7d815ef5df76aa7c0bc27848e37b00c7505b4f20b843c37e6494bca0",
+      "results/v12a/timeline.csv": "3622295f99a18196e245892c651ca17a1ed5082a651b9c3d1552d260827a0572"
+    },
+    "transactions": [
+      {
+        "tx": 1,
+        "start_A_ps": 400,
+        "start_B_ps": 400,
+        "sample_A_ps": 1840,
+        "sample_B_ps": 2240,
+        "local_A_free_ps": 1930,
+        "local_B_free_ps": 2330,
+        "read_ps": 2640,
+        "reducer_free_ps": 3040,
+        "release_ps": 3040,
+        "nominal_peak_fs": 2667540,
+        "expected_A": 900,
+        "expected_B": 207,
+        "expected_OUT": 1107
+      },
+      {
+        "tx": 2,
+        "start_A_ps": 2330,
+        "start_B_ps": 2330,
+        "sample_A_ps": 3770,
+        "sample_B_ps": 4170,
+        "local_A_free_ps": 3860,
+        "local_B_free_ps": 4260,
+        "read_ps": 4570,
+        "reducer_free_ps": 4970,
+        "release_ps": 4970,
+        "nominal_peak_fs": 4597540,
+        "expected_A": 540,
+        "expected_B": 450,
+        "expected_OUT": 990
+      },
+      {
+        "tx": 3,
+        "start_A_ps": 4260,
+        "start_B_ps": 4260,
+        "sample_A_ps": 5700,
+        "sample_B_ps": 6100,
+        "local_A_free_ps": 5790,
+        "local_B_free_ps": 6190,
+        "read_ps": 6500,
+        "reducer_free_ps": 6900,
+        "release_ps": 6900,
+        "nominal_peak_fs": 6527540,
+        "expected_A": 900,
+        "expected_B": 207,
+        "expected_OUT": 1107
+      }
+    ],
+    "slot_fields": [
+      "transaction",
+      "module",
+      "operation",
+      "source_ps",
+      "reservation_end_ps",
+      "SE_R0_to_R3"
+    ],
+    "slots": [
+      [
+        1,
+        "LocalA",
+        "COUNT_P3",
+        400,
+        580,
+        "1111"
+      ],
+      [
+        1,
+        "LocalB",
+        "COUNT_P3",
+        400,
+        580,
+        "1010"
+      ],
+      [
+        1,
+        "LocalA",
+        "READ_P3",
+        580,
+        670,
+        ""
+      ],
+      [
+        1,
+        "LocalB",
+        "READ_P3",
+        580,
+        670,
+        ""
+      ],
+      [
+        1,
+        "LocalA",
+        "SHIFT_P3",
+        670,
+        760,
+        ""
+      ],
+      [
+        1,
+        "LocalB",
+        "SHIFT_P3",
+        670,
+        760,
+        ""
+      ],
+      [
+        1,
+        "LocalA",
+        "COUNT_P2",
+        760,
+        940,
+        "1111"
+      ],
+      [
+        1,
+        "LocalB",
+        "COUNT_P2",
+        760,
+        940,
+        "0101"
+      ],
+      [
+        1,
+        "LocalA",
+        "READ_P2",
+        940,
+        1030,
+        ""
+      ],
+      [
+        1,
+        "LocalB",
+        "READ_P2",
+        940,
+        1030,
+        ""
+      ],
+      [
+        1,
+        "LocalA",
+        "SHIFT_P2",
+        1030,
+        1120,
+        ""
+      ],
+      [
+        1,
+        "LocalB",
+        "SHIFT_P2",
+        1030,
+        1120,
+        ""
+      ],
+      [
+        1,
+        "LocalA",
+        "COUNT_P1",
+        1120,
+        1300,
+        "1111"
+      ],
+      [
+        1,
+        "LocalB",
+        "COUNT_P1",
+        1120,
+        1300,
+        "1100"
+      ],
+      [
+        1,
+        "LocalA",
+        "READ_P1",
+        1300,
+        1390,
+        ""
+      ],
+      [
+        1,
+        "LocalB",
+        "READ_P1",
+        1300,
+        1390,
+        ""
+      ],
+      [
+        1,
+        "LocalA",
+        "SHIFT_P1",
+        1390,
+        1480,
+        ""
+      ],
+      [
+        1,
+        "LocalB",
+        "SHIFT_P1",
+        1390,
+        1480,
+        ""
+      ],
+      [
+        1,
+        "LocalA",
+        "COUNT_P0",
+        1480,
+        1660,
+        "1111"
+      ],
+      [
+        1,
+        "LocalB",
+        "COUNT_P0",
+        1480,
+        1660,
+        "0011"
+      ],
+      [
+        1,
+        "LocalA",
+        "READ_P0",
+        1660,
+        1750,
+        ""
+      ],
+      [
+        1,
+        "LocalB",
+        "READ_P0",
+        1660,
+        1750,
+        ""
+      ],
+      [
+        1,
+        "LocalA",
+        "DONE",
+        1750,
+        1840,
+        ""
+      ],
+      [
+        1,
+        "LocalB",
+        "DONE",
+        1750,
+        1840,
+        ""
+      ],
+      [
+        1,
+        "LocalA",
+        "SAMPLE_A",
+        1840,
+        1930,
+        ""
+      ],
+      [
+        1,
+        "Reducer",
+        "ACCEPT_A",
+        1840,
+        2240,
+        ""
+      ],
+      [
+        1,
+        "LocalB",
+        "SAMPLE_B",
+        2240,
+        2330,
+        ""
+      ],
+      [
+        1,
+        "Reducer",
+        "ACCEPT_B",
+        2240,
+        2640,
+        ""
+      ],
+      [
+        2,
+        "LocalA",
+        "COUNT_P3",
+        2330,
+        2510,
+        "1111"
+      ],
+      [
+        2,
+        "LocalB",
+        "COUNT_P3",
+        2330,
+        2510,
+        "1111"
+      ],
+      [
+        2,
+        "LocalA",
+        "READ_P3",
+        2510,
+        2600,
+        ""
+      ],
+      [
+        2,
+        "LocalB",
+        "READ_P3",
+        2510,
+        2600,
+        ""
+      ],
+      [
+        2,
+        "LocalA",
+        "SHIFT_P3",
+        2600,
+        2690,
+        ""
+      ],
+      [
+        2,
+        "LocalB",
+        "SHIFT_P3",
+        2600,
+        2690,
+        ""
+      ],
+      [
+        1,
+        "Reducer",
+        "REDUCE_READ",
+        2640,
+        3040,
+        ""
+      ],
+      [
+        2,
+        "LocalA",
+        "COUNT_P2",
+        2690,
+        2870,
+        "0000"
+      ],
+      [
+        2,
+        "LocalB",
+        "COUNT_P2",
+        2690,
+        2870,
+        "1111"
+      ],
+      [
+        2,
+        "LocalA",
+        "READ_P2",
+        2870,
+        2960,
+        ""
+      ],
+      [
+        2,
+        "LocalB",
+        "READ_P2",
+        2870,
+        2960,
+        ""
+      ],
+      [
+        2,
+        "LocalA",
+        "SHIFT_P2",
+        2960,
+        3050,
+        ""
+      ],
+      [
+        2,
+        "LocalB",
+        "SHIFT_P2",
+        2960,
+        3050,
+        ""
+      ],
+      [
+        2,
+        "LocalA",
+        "COUNT_P1",
+        3050,
+        3230,
+        "0000"
+      ],
+      [
+        2,
+        "LocalB",
+        "COUNT_P1",
+        3050,
+        3230,
+        "1111"
+      ],
+      [
+        2,
+        "LocalA",
+        "READ_P1",
+        3230,
+        3320,
+        ""
+      ],
+      [
+        2,
+        "LocalB",
+        "READ_P1",
+        3230,
+        3320,
+        ""
+      ],
+      [
+        2,
+        "LocalA",
+        "SHIFT_P1",
+        3320,
+        3410,
+        ""
+      ],
+      [
+        2,
+        "LocalB",
+        "SHIFT_P1",
+        3320,
+        3410,
+        ""
+      ],
+      [
+        2,
+        "LocalA",
+        "COUNT_P0",
+        3410,
+        3590,
+        "1111"
+      ],
+      [
+        2,
+        "LocalB",
+        "COUNT_P0",
+        3410,
+        3590,
+        "1111"
+      ],
+      [
+        2,
+        "LocalA",
+        "READ_P0",
+        3590,
+        3680,
+        ""
+      ],
+      [
+        2,
+        "LocalB",
+        "READ_P0",
+        3590,
+        3680,
+        ""
+      ],
+      [
+        2,
+        "LocalA",
+        "DONE",
+        3680,
+        3770,
+        ""
+      ],
+      [
+        2,
+        "LocalB",
+        "DONE",
+        3680,
+        3770,
+        ""
+      ],
+      [
+        2,
+        "LocalA",
+        "SAMPLE_A",
+        3770,
+        3860,
+        ""
+      ],
+      [
+        2,
+        "Reducer",
+        "ACCEPT_A",
+        3770,
+        4170,
+        ""
+      ],
+      [
+        2,
+        "LocalB",
+        "SAMPLE_B",
+        4170,
+        4260,
+        ""
+      ],
+      [
+        2,
+        "Reducer",
+        "ACCEPT_B",
+        4170,
+        4570,
+        ""
+      ],
+      [
+        3,
+        "LocalA",
+        "COUNT_P3",
+        4260,
+        4440,
+        "1111"
+      ],
+      [
+        3,
+        "LocalB",
+        "COUNT_P3",
+        4260,
+        4440,
+        "1010"
+      ],
+      [
+        3,
+        "LocalA",
+        "READ_P3",
+        4440,
+        4530,
+        ""
+      ],
+      [
+        3,
+        "LocalB",
+        "READ_P3",
+        4440,
+        4530,
+        ""
+      ],
+      [
+        3,
+        "LocalA",
+        "SHIFT_P3",
+        4530,
+        4620,
+        ""
+      ],
+      [
+        3,
+        "LocalB",
+        "SHIFT_P3",
+        4530,
+        4620,
+        ""
+      ],
+      [
+        2,
+        "Reducer",
+        "REDUCE_READ",
+        4570,
+        4970,
+        ""
+      ],
+      [
+        3,
+        "LocalA",
+        "COUNT_P2",
+        4620,
+        4800,
+        "1111"
+      ],
+      [
+        3,
+        "LocalB",
+        "COUNT_P2",
+        4620,
+        4800,
+        "0101"
+      ],
+      [
+        3,
+        "LocalA",
+        "READ_P2",
+        4800,
+        4890,
+        ""
+      ],
+      [
+        3,
+        "LocalB",
+        "READ_P2",
+        4800,
+        4890,
+        ""
+      ],
+      [
+        3,
+        "LocalA",
+        "SHIFT_P2",
+        4890,
+        4980,
+        ""
+      ],
+      [
+        3,
+        "LocalB",
+        "SHIFT_P2",
+        4890,
+        4980,
+        ""
+      ],
+      [
+        3,
+        "LocalA",
+        "COUNT_P1",
+        4980,
+        5160,
+        "1111"
+      ],
+      [
+        3,
+        "LocalB",
+        "COUNT_P1",
+        4980,
+        5160,
+        "1100"
+      ],
+      [
+        3,
+        "LocalA",
+        "READ_P1",
+        5160,
+        5250,
+        ""
+      ],
+      [
+        3,
+        "LocalB",
+        "READ_P1",
+        5160,
+        5250,
+        ""
+      ],
+      [
+        3,
+        "LocalA",
+        "SHIFT_P1",
+        5250,
+        5340,
+        ""
+      ],
+      [
+        3,
+        "LocalB",
+        "SHIFT_P1",
+        5250,
+        5340,
+        ""
+      ],
+      [
+        3,
+        "LocalA",
+        "COUNT_P0",
+        5340,
+        5520,
+        "1111"
+      ],
+      [
+        3,
+        "LocalB",
+        "COUNT_P0",
+        5340,
+        5520,
+        "0011"
+      ],
+      [
+        3,
+        "LocalA",
+        "READ_P0",
+        5520,
+        5610,
+        ""
+      ],
+      [
+        3,
+        "LocalB",
+        "READ_P0",
+        5520,
+        5610,
+        ""
+      ],
+      [
+        3,
+        "LocalA",
+        "DONE",
+        5610,
+        5700,
+        ""
+      ],
+      [
+        3,
+        "LocalB",
+        "DONE",
+        5610,
+        5700,
+        ""
+      ],
+      [
+        3,
+        "LocalA",
+        "SAMPLE_A",
+        5700,
+        5790,
+        ""
+      ],
+      [
+        3,
+        "Reducer",
+        "ACCEPT_A",
+        5700,
+        6100,
+        ""
+      ],
+      [
+        3,
+        "LocalB",
+        "SAMPLE_B",
+        6100,
+        6190,
+        ""
+      ],
+      [
+        3,
+        "Reducer",
+        "ACCEPT_B",
+        6100,
+        6500,
+        ""
+      ],
+      [
+        3,
+        "Reducer",
+        "REDUCE_READ",
+        6500,
+        6900,
+        ""
+      ]
+    ],
+    "boundary_fields": [
+      "transaction",
+      "source",
+      "absolute_ps",
+      "next_tx",
+      "bank",
+      "next_op",
+      "absolute_next_ps",
+      "SE_mask",
+      "next_slot"
+    ],
+    "boundary": [
+      [
+        1,
+        "SAMPLE_A",
+        1840,
+        2,
+        "LocalA",
+        "COUNT_P3",
+        2330,
+        "1111",
+        "active_source"
+      ],
+      [
+        1,
+        "SAMPLE_A",
+        1840,
+        2,
+        "LocalB",
+        "COUNT_P3",
+        2330,
+        "1111",
+        "active_source"
+      ],
+      [
+        1,
+        "SAMPLE_B",
+        2240,
+        2,
+        "LocalA",
+        "COUNT_P3",
+        2330,
+        "1111",
+        "active_source"
+      ],
+      [
+        1,
+        "SAMPLE_B",
+        2240,
+        2,
+        "LocalB",
+        "COUNT_P3",
+        2330,
+        "1111",
+        "active_source"
+      ],
+      [
+        1,
+        "REDUCE_READ",
+        2640,
+        2,
+        "LocalA",
+        "SHIFT_P3",
+        2600,
+        "",
+        "active_source"
+      ],
+      [
+        1,
+        "REDUCE_READ",
+        2640,
+        2,
+        "LocalB",
+        "SHIFT_P3",
+        2600,
+        "",
+        "active_source"
+      ],
+      [
+        2,
+        "SAMPLE_A",
+        3770,
+        3,
+        "LocalA",
+        "COUNT_P3",
+        4260,
+        "1111",
+        "active_source"
+      ],
+      [
+        2,
+        "SAMPLE_A",
+        3770,
+        3,
+        "LocalB",
+        "COUNT_P3",
+        4260,
+        "1010",
+        "active_source"
+      ],
+      [
+        2,
+        "SAMPLE_B",
+        4170,
+        3,
+        "LocalA",
+        "COUNT_P3",
+        4260,
+        "1111",
+        "active_source"
+      ],
+      [
+        2,
+        "SAMPLE_B",
+        4170,
+        3,
+        "LocalB",
+        "COUNT_P3",
+        4260,
+        "1010",
+        "active_source"
+      ],
+      [
+        2,
+        "REDUCE_READ",
+        4570,
+        3,
+        "LocalA",
+        "SHIFT_P3",
+        4530,
+        "",
+        "active_source"
+      ],
+      [
+        2,
+        "REDUCE_READ",
+        4570,
+        3,
+        "LocalB",
+        "SHIFT_P3",
+        4530,
+        "",
+        "active_source"
+      ]
+    ]
+  },
+  "pwl_rising_ps": {
+    "I_SE_A_R0": [
+      400,
+      760,
+      1120,
+      1480,
+      2330,
+      3410,
+      4260,
+      4620,
+      4980,
+      5340
+    ],
+    "I_SE_A_R1": [
+      400,
+      760,
+      1120,
+      1480,
+      2330,
+      3410,
+      4260,
+      4620,
+      4980,
+      5340
+    ],
+    "I_SE_A_R2": [
+      400,
+      760,
+      1120,
+      1480,
+      2330,
+      3410,
+      4260,
+      4620,
+      4980,
+      5340
+    ],
+    "I_SE_A_R3": [
+      400,
+      760,
+      1120,
+      1480,
+      2330,
+      3410,
+      4260,
+      4620,
+      4980,
+      5340
+    ],
+    "V_READ_A": [
+      580,
+      940,
+      1300,
+      1660,
+      2510,
+      2870,
+      3230,
+      3590,
+      4440,
+      4800,
+      5160,
+      5520
+    ],
+    "V_SHIFT_A": [
+      670,
+      1030,
+      1390,
+      2600,
+      2960,
+      3320,
+      4530,
+      4890,
+      5250
+    ],
+    "V_DONE_A": [
+      1750,
+      3680,
+      5610
+    ],
+    "V_SAMPLE_A": [
+      1840,
+      3770,
+      5700
+    ],
+    "I_SE_B_R0": [
+      400,
+      1120,
+      2330,
+      2690,
+      3050,
+      3410,
+      4260,
+      4980
+    ],
+    "I_SE_B_R1": [
+      760,
+      1120,
+      2330,
+      2690,
+      3050,
+      3410,
+      4620,
+      4980
+    ],
+    "I_SE_B_R2": [
+      400,
+      1480,
+      2330,
+      2690,
+      3050,
+      3410,
+      4260,
+      5340
+    ],
+    "I_SE_B_R3": [
+      760,
+      1480,
+      2330,
+      2690,
+      3050,
+      3410,
+      4620,
+      5340
+    ],
+    "V_READ_B": [
+      580,
+      940,
+      1300,
+      1660,
+      2510,
+      2870,
+      3230,
+      3590,
+      4440,
+      4800,
+      5160,
+      5520
+    ],
+    "V_SHIFT_B": [
+      670,
+      1030,
+      1390,
+      2600,
+      2960,
+      3320,
+      4530,
+      4890,
+      5250
+    ],
+    "V_DONE_B": [
+      1750,
+      3680,
+      5610
+    ],
+    "V_SAMPLE_B": [
+      2240,
+      4170,
+      6100
+    ],
+    "V_REDUCE_READ": [
+      2640,
+      4570,
+      6500
+    ]
+  },
+  "nominal_peak_ps": [
+    2667.54,
+    4597.54,
+    6527.54
+  ]
+}

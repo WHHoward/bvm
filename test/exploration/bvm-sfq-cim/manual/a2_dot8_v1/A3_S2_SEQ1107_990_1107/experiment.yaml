@@ -1,0 +1,27 @@
+experiment_id: A3_S2_SEQ1107_990_1107
+experiment_risk_level: NORMAL
+delivery: server-local
+source_class: exploratory
+question: Can the original A2 topology support the scheduled overlap?
+run_set:
+  - condition: A3_S2_SEQ1107_990_1107
+    state: single_continuous_transient
+prediction: PREDICTION.json
+model_commit: eb974b40059423d82cf608d8cfaa92e4bbca4b21
+circuit_input_commit: 3667d58861d84ad6247e3be4d7bfb70690f5e06d
+baseline_run: 20261223_120323_kkuG6t
+changed: [operation_schedule, continuous_task_length]
+frozen: [topology, parameters, bias, loads, waveforms, probe_set, integration_step, solver, runner, plotter]
+timing_ps: {dt: 0.01, save_start: 0, save_step: 0.01, stop: 6100, II: 1530, B_skew: 400, first_count_A: [400, 1930, 3460], first_count_B: [800, 2330, 3860], sample_A: [1840, 3370, 4900], sample_B: [2240, 3770, 5300], reduce_read: [2640, 4170, 5700]}
+sources: [deck.cir, stimulus.inc, SOURCE_MANIFEST.json, CASE_MANIFEST.json]
+windows: [EVENT_INDEX.csv, PLOT_GROUPS.json, WRITE_INDEX.csv]
+probes: [PROBE_MAP.csv]
+expected_qa: [snapshot, identity, terminal_loads, hashes, prediction, module_windows, finite, grid, drives, axes, markers, plot_values, registration]
+visual_authority: {renderer: scripts/josim-plot2.py, layout: stacked, color: dark, phase: 2pi}
+interpretation_ceiling: mechanical QA only
+scientific_review_authorization: NOT_GRANTED
+human_gate:
+  state: AWAITING_SCIENTIFIC_REVIEW
+  user_reviewed: false
+  next_step_authorized: false
+  automatic_next_experiment: false

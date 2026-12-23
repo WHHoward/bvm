@@ -1,0 +1,403 @@
+{
+  "case": "A2_DOT8_SEQ1107_990",
+  "base": "c3856b0c2c51370808343de3d28d1564e489494f",
+  "series": "a2_dot8_v1",
+  "revision": "A2",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "physical_review": "PENDING",
+  "parents": [
+    {
+      "case": "SEQ900_540_T180_CTRL90",
+      "run_id": "20261223_100850_3mZpFE",
+      "actual_inputs_commit": "a253b6dad7a40e4367b5f8f9d66407b6b2cb0140"
+    },
+    {
+      "case": "SEQ207_0_450_207_T180_CTRL90",
+      "run_id": "20261223_101240_GD5HEP",
+      "actual_inputs_commit": "5f6f3e437f52c4b6e0df11201b2ba15dc6624007"
+    },
+    {
+      "case": "A1_T1_REDUCER_11B",
+      "run_id": "20261223_111006_2SIMMw",
+      "actual_inputs_commit": "f8eacc54a058cd9498d96178023c415a05944250"
+    }
+  ],
+  "dt_ps": 0.01,
+  "stop_ps": 5680,
+  "allowed_gaps_ps": [
+    [
+      0.17,
+      0.19
+    ]
+  ],
+  "signals": 324,
+  "columns": 325,
+  "event_count": 30,
+  "weight_check_ps": [
+    350,
+    390
+  ],
+  "weights": [
+    [
+      15,
+      15,
+      15,
+      15
+    ],
+    [
+      3,
+      6,
+      9,
+      12
+    ]
+  ],
+  "weight_loads_per_local": 1,
+  "samples": [
+    {
+      "sample_id": 1,
+      "local": {
+        "A": {
+          "inputs": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "masks": [
+            "1111",
+            "1111",
+            "1111",
+            "1111"
+          ],
+          "plane_sums": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "after_COUNT": [
+            60,
+            180,
+            420,
+            900
+          ],
+          "after_SHIFT": [
+            120,
+            360,
+            840
+          ],
+          "expected_result": 900
+        },
+        "B": {
+          "inputs": [
+            10,
+            6,
+            9,
+            5
+          ],
+          "masks": [
+            "1010",
+            "0101",
+            "1100",
+            "0011"
+          ],
+          "plane_sums": [
+            12,
+            18,
+            9,
+            21
+          ],
+          "after_COUNT": [
+            12,
+            42,
+            93,
+            207
+          ],
+          "after_SHIFT": [
+            24,
+            84,
+            186
+          ],
+          "expected_result": 207
+        }
+      },
+      "expected_reducer": [
+        0,
+        900,
+        1107,
+        0
+      ],
+      "expected_output_bits": [
+        0,
+        1,
+        4,
+        6,
+        10
+      ],
+      "expected_B10_to_B0": "10001010011"
+    },
+    {
+      "sample_id": 2,
+      "local": {
+        "A": {
+          "inputs": [
+            9,
+            9,
+            9,
+            9
+          ],
+          "masks": [
+            "1111",
+            "0000",
+            "0000",
+            "1111"
+          ],
+          "plane_sums": [
+            60,
+            0,
+            0,
+            60
+          ],
+          "after_COUNT": [
+            60,
+            120,
+            240,
+            540
+          ],
+          "after_SHIFT": [
+            120,
+            240,
+            480
+          ],
+          "expected_result": 540
+        },
+        "B": {
+          "inputs": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "masks": [
+            "1111",
+            "1111",
+            "1111",
+            "1111"
+          ],
+          "plane_sums": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "after_COUNT": [
+            30,
+            90,
+            210,
+            450
+          ],
+          "after_SHIFT": [
+            60,
+            180,
+            420
+          ],
+          "expected_result": 450
+        }
+      },
+      "expected_reducer": [
+        0,
+        540,
+        990,
+        0
+      ],
+      "expected_output_bits": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "expected_B10_to_B0": "01111011110"
+    }
+  ],
+  "expected_result_sequence": [
+    1107,
+    990
+  ],
+  "timing_ps": {
+    "period": 2640,
+    "first_count": 400,
+    "plane": 360,
+    "count_to_read": 180,
+    "ctrl": 90,
+    "sample_gap": 400,
+    "reduce_recovery": 400
+  },
+  "source_ps": {
+    "COUNT": [
+      400,
+      760,
+      1120,
+      1480,
+      3040,
+      3400,
+      3760,
+      4120
+    ],
+    "READ": [
+      580,
+      940,
+      1300,
+      1660,
+      3220,
+      3580,
+      3940,
+      4300
+    ],
+    "SHIFT": [
+      670,
+      1030,
+      1390,
+      3310,
+      3670,
+      4030
+    ],
+    "DONE": [
+      1750,
+      4390
+    ],
+    "SAMPLE_A": [
+      1840,
+      4480
+    ],
+    "SAMPLE_B": [
+      2240,
+      4880
+    ],
+    "REDUCE_READ": [
+      2640,
+      5280
+    ]
+  },
+  "checkpoints": {
+    "reference": "next source event or stop",
+    "offsets_ps": [
+      -40,
+      -10
+    ],
+    "interval": "[start,end)"
+  },
+  "JJ": 1780,
+  "counts": {
+    "BVM": 32,
+    "BQ": 32,
+    "sJTL": 118,
+    "CB": 98,
+    "T1": 31,
+    "jtl2": 188,
+    "D2FF_FIG11_PROTO": 20,
+    "THmitll_DFF": 20,
+    "dcsfq2": 51
+  },
+  "jj_per_instance": {
+    "D2FF_FIG11_PROTO": 10,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "THmitll_DFF": 7,
+    "BVM": 5,
+    "sJTL": 1,
+    "T1": 11,
+    "CB": 2,
+    "BQ": 3
+  },
+  "JJ_by_cell": {
+    "BVM": 160,
+    "BQ": 96,
+    "sJTL": 118,
+    "CB": 196,
+    "T1": 341,
+    "jtl2": 376,
+    "D2FF_FIG11_PROTO": 200,
+    "THmitll_DFF": 140,
+    "dcsfq2": 153
+  },
+  "partition_JJ": {
+    "local_A": 747,
+    "local_B": 747,
+    "reducer": 286
+  },
+  "D2FF_caller_parameters": [
+    ".param L_OUT_ASSUMED=1.97p",
+    ".param L_INNER_ASSUMED=0.1p",
+    ".param R250_ASSUMED=2.7439617672",
+    ".param R259_ASSUMED=2.6486117444",
+    ".param IB_SIDE=161u",
+    ".param IB_CENTER=296u"
+  ],
+  "carry_local_sjtl": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "carry_reducer_sjtl": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "controller_fanout": {
+    "A_READ": 10,
+    "A_SHIFT": 10,
+    "A_DONE": 10,
+    "A_SAMPLE": 10,
+    "B_READ": 10,
+    "B_SHIFT": 10,
+    "B_DONE": 10,
+    "B_SAMPLE": 10,
+    "REDUCE_READ": 11
+  },
+  "expected_control_receptions": {
+    "local_each": {
+      "READ": 80,
+      "SHIFT": 60,
+      "DONE": 20,
+      "SAMPLE": 20
+    },
+    "REDUCE_READ": 22
+  },
+  "source_tolerance_A": 1e-12,
+  "focus": "All storage, array and reducer boundaries, carry, control pins and 24 drive currents. No phase-based claims.",
+  "default_pages": [
+    "res_dff_a_state.html",
+    "res_dff_b_state.html",
+    "res_t1_state.html",
+    "res_first.html",
+    "res_second.html"
+  ],
+  "input_sha256": {
+    "stimulus.inc": "9eb952a4ec68a6bcfecf07354360b4068937ffe4b03d3c9bc72cd75973d8df71",
+    "deck.cir": "965b702f211e30691667f3b764ac0819b35d17e72118ddad9a04aec4f91dcdfc",
+    "PLOT_GROUPS.json": "7435c97783ecb9bd312822b104d33feda07cc91d58b89c28b316bec62b2e2f68",
+    "WRITE_INDEX.csv": "02f62f15100cb1020205effebc51f001999631986b4411bdaf4cd0e772fa8146",
+    "SOURCE_MANIFEST.json": "49262336c7837a5ab5cf65f732ff924cfd003e9e0b4155b9beca0e10863cf9fc",
+    "EVENT_INDEX.csv": "934fde91945e34ac244c7063c45d727b3430011933fa4d768f4e4eca6f3b03d9",
+    "PROBE_MAP.csv": "0737da9fd949970848978db0baf1fec41acb650902381e9df43a0ef6c80fc449",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  }
+}

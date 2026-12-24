@@ -1,0 +1,326 @@
+{
+  "experiment_id": "CT12_NOCB_SINGLE_PWL_JTL_D2_S0_T08",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "source_class": "exploratory",
+  "question": "Stage-resolved response to a single ideal voltage drive",
+  "run_set": [
+    "CT12_NOCB_SINGLE_PWL_JTL_D2_S0_T08"
+  ],
+  "topology": "CT12",
+  "expanded": {
+    "JJ": 121,
+    "counts": {
+      "sJTL": 9,
+      "CB": 4,
+      "jtl2": 18,
+      "D2FF_FIG11_PROTO": 2,
+      "THmitll_DFF": 2,
+      "dcsfq2": 4,
+      "T1": 2
+    },
+    "jj_per_instance": {
+      "sJTL": 1,
+      "CB": 2,
+      "dcsfq2": 3,
+      "jtl2": 2,
+      "T1": 11,
+      "THmitll_DFF": 7,
+      "D2FF_FIG11_PROTO": 10
+    },
+    "removed": [
+      "RCT_D CT_D CT_D_IN 2",
+      "XCT_DC_D CT_D_IN CT_D_DRV dcsfq2"
+    ]
+  },
+  "changed": [
+    "active DC/SFQ and 2 ohm feed removed",
+    "V_D"
+  ],
+  "frozen": [
+    "all cell sources",
+    "loads",
+    "biases",
+    "controls",
+    "step"
+  ],
+  "theory": {
+    "s": 0,
+    "preset_ps": [],
+    "data_ps": [
+      180,
+      188
+    ],
+    "N": 2,
+    "delta_source_ps": 8,
+    "count_B1": 0,
+    "count_B2": 1,
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "gate": {
+    "CT12_NOCB_SINGLE_PWL_JTL_D1_S0": {
+      "run_id": "20261224_222337_r6JDvO",
+      "seal": "518337a5656a5390081b8a33e04810842fa7e039590e4cf9539cbcc930e4ff68",
+      "raw_sha256": "3360bac6907b95b21608dce0018e5b0003a6a72ce8db1dc176b1db328576b21f",
+      "input_commit": "0b296a11aefc3dcb122dff9aa6741a92f5676cbe",
+      "gate": "PASS",
+      "stage_activity": {
+        "B01|XCT_JTL_D": {
+          "times_ps": [
+            182.38
+          ],
+          "delta_ps": "N/A",
+          "consistent": true
+        },
+        "B02|XCT_JTL_D": {
+          "times_ps": [
+            183.82
+          ],
+          "delta_ps": "N/A",
+          "consistent": true
+        },
+        "BJ1|XLB_SJTL_3_C1": {
+          "times_ps": [
+            185.17
+          ],
+          "delta_ps": "N/A",
+          "consistent": true
+        },
+        "B_J1|XLB_T1_B1": {
+          "times_ps": [
+            187.37
+          ],
+          "delta_ps": "N/A",
+          "consistent": true
+        }
+      },
+      "areas": {
+        "preset": [],
+        "test": [
+          {
+            "trigger_ps": 180,
+            "area_Wb": 2.0678339284000004e-15,
+            "area_phi0": 1.000000038881267
+          }
+        ]
+      },
+      "initial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "carry_area_phi0": {
+        "LB_C_B1": 0.008047057924244832,
+        "LB_CARRY_B2_LINK_1": 0.001765417782782844,
+        "LB_CARRY_B2_LINK_2": 0.0004093931758199693,
+        "LB_CARRY_B2_LINK_3": 9.627038485230772e-05,
+        "LB_CARRY_B2_LINK_4": 2.268985314610965e-05,
+        "LB_CARRY_MID_B2": 5.314129381736363e-06,
+        "LB_TS_CARRY_B2": 1.1543384167455844e-06,
+        "LB_T1_I_B2": 4.1888468939132617e-07
+      },
+      "carry_JJ": {
+        "B_J11|XLB_T1_B1": {
+          "baseline_rad": 0.2598186,
+          "raw_rad": [
+            0.2598186,
+            0.3364132
+          ],
+          "delta_rad": 0.07659460000000001,
+          "turns": 0.012190409204146489,
+          "crossings": [],
+          "pos_travel": 0.15907063871853952,
+          "neg_travel": -0.14688022951439308,
+          "residual": -1.081127863448994e-08
+        },
+        "BJ1|XLB_SJTL_CARRY_B2": {
+          "baseline_rad": 0.7159142,
+          "raw_rad": [
+            0.7159142,
+            0.7339335
+          ],
+          "delta_rad": 0.01801930000000007,
+          "turns": 0.002867860666055801,
+          "crossings": [],
+          "pos_travel": 0.04740964740600892,
+          "neg_travel": -0.04454178673995312,
+          "residual": 7.374103897384715e-09
+        },
+        "B_J1|XLB_T1_B2": {
+          "baseline_rad": 0.9070461,
+          "raw_rad": [
+            0.9070461,
+            0.9070472
+          ],
+          "delta_rad": 1.1000000000871424e-06,
+          "turns": 1.7507043741495402e-07,
+          "crossings": [],
+          "pos_travel": 9.788029000176814e-06,
+          "neg_travel": -9.612958562761859e-06,
+          "residual": 4.978169659808131e-09
+        }
+      },
+      "flags": []
+    },
+    "CT12_NOCB_SINGLE_PWL_JTL_D1_S1": {
+      "run_id": "20261224_222413_Mrrp94",
+      "seal": "8a30840de48c6a01738ebcf2e0f73a06757299660dfd8b4de6486b8c586f75e0",
+      "raw_sha256": "2c427df723080b2935d0f4ddc03a26e76e779f034a7a8f3bf3edba798ecc4b38",
+      "input_commit": "e073476bb78a93275e08378d73488d08ff4b4bef",
+      "gate": "PASS",
+      "stage_activity": {
+        "B01|XCT_JTL_D": {
+          "times_ps": [
+            182.38
+          ],
+          "delta_ps": "N/A",
+          "consistent": true
+        },
+        "B02|XCT_JTL_D": {
+          "times_ps": [
+            183.82
+          ],
+          "delta_ps": "N/A",
+          "consistent": true
+        },
+        "BJ1|XLB_SJTL_3_C1": {
+          "times_ps": [
+            185.19
+          ],
+          "delta_ps": "N/A",
+          "consistent": true
+        },
+        "B_J1|XLB_T1_B1": {
+          "times_ps": [
+            187.56
+          ],
+          "delta_ps": "N/A",
+          "consistent": true
+        }
+      },
+      "areas": {
+        "preset": [
+          {
+            "trigger_ps": 80,
+            "area_Wb": 2.0678339284000004e-15,
+            "area_phi0": 1.000000038881267
+          }
+        ],
+        "test": [
+          {
+            "trigger_ps": 180,
+            "area_Wb": 2.0678339284000004e-15,
+            "area_phi0": 1.000000038881267
+          }
+        ]
+      },
+      "initial": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "carry_area_phi0": {
+        "LB_C_B1": 0.9919528326033757,
+        "LB_CARRY_B2_LINK_1": 0.9982340952977123,
+        "LB_CARRY_B2_LINK_2": 0.9995884948053013,
+        "LB_CARRY_B2_LINK_3": 0.9998947254962071,
+        "LB_CARRY_B2_LINK_4": 0.9999390927629735,
+        "LB_CARRY_MID_B2": 0.9998324981099665,
+        "LB_TS_CARRY_B2": 0.999305555155352,
+        "LB_T1_I_B2": 0.9940886548646217
+      },
+      "carry_JJ": {
+        "B_J11|XLB_T1_B1": {
+          "baseline_rad": 0.3364132,
+          "raw_rad": [
+            0.3364132,
+            6.543004
+          ],
+          "delta_rad": 6.2065908,
+          "turns": 0.9878096055686811,
+          "crossings": [
+            [
+              194.45,
+              0,
+              1
+            ]
+          ],
+          "pos_travel": 1.098223824803513,
+          "neg_travel": -0.11041421923483208,
+          "residual": 8.727372702299618e-08
+        },
+        "BJ1|XLB_SJTL_CARRY_B2": {
+          "baseline_rad": 0.7339335,
+          "raw_rad": [
+            0.7339335,
+            6.999098
+          ],
+          "delta_rad": 6.2651645,
+          "turns": 0.9971318994588629,
+          "crossings": [
+            [
+              196.75,
+              0,
+              1
+            ]
+          ],
+          "pos_travel": 1.0904721355537395,
+          "neg_travel": -0.09334023609487663,
+          "residual": -7.15762117353691e-08
+        },
+        "B_J1|XLB_T1_B2": {
+          "baseline_rad": 0.9070472,
+          "raw_rad": [
+            0.9070472,
+            7.132129
+          ],
+          "delta_rad": 6.2250818,
+          "turns": 0.9907525396213934,
+          "crossings": [
+            [
+              211.54,
+              0,
+              1
+            ]
+          ],
+          "pos_travel": 1.3125483328617487,
+          "neg_travel": -0.32179579324035534,
+          "residual": 8.584781452380952e-08
+        }
+      },
+      "flags": []
+    }
+  },
+  "windows": "EVENT_INDEX.csv",
+  "probes": "PROBE_MAP.csv",
+  "raw": "results/<ID>/raw.csv",
+  "physical_review": "PENDING",
+  "authority_boundary": "Engineering screen only",
+  "diagnostic_authorization": "SCIENTIFIC_REVIEW_AUTHORIZED",
+  "next_step_authorized": false
+}

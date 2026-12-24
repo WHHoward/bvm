@@ -17,10 +17,14 @@ PARENTS=(
 )
 CARRY=[5,5,7,1,1,1,1,1,1]
 # (parent index, data-delay variant, added carry stages per selected path)
-VARIANTS=((0,0,4),(0,1,0),(1,0,4),(1,1,0),(0,0,2),(1,0,2))
+VARIANTS=((0,0,4),(0,1,0),(1,0,4),(1,1,0),(0,0,2),(1,0,2),(0,0,1),(1,0,1))
 CARRY_REFERENCES=(
     (TS[0],"20261224_130338_NFKH9x","e7b75148524cac40e00c74648d13221d9a6ae48e"),
     (TS[2],"20261224_142609_hmsHCd","0f5ef66cfe8d86fee183a0d2e84e0754bb9a82e1"),
+)
+TWO_STAGE_REFERENCES=(
+    (TS[4],"20261224_154834_yA6wO3","cf07459414e6f27e104c066b265d5acde9ca3e22"),
+    (TS[5],"20261224_155718_lOAtWR","a7ecf7f8f14410c2e90da774fe9e6cec5da332a3"),
 )
 LONG_PATHS=(((1880,"B",513),(2290,"A",129),(3050,"B",259)),((3010,"A",540),))
 
@@ -268,7 +272,7 @@ def instruments(i,deck,original,long9,short):
 def build(index,head):
     name=TS[index]
     long9,i,extra=VARIANTS[index]
-    short=extra==2
+    short=extra in (1,2)
     PARENT,RUN,PIN=PARENTS[long9]
     SOURCE=Path(A2_SERIES)/PARENT
     def original(name):
@@ -294,7 +298,7 @@ def build(index,head):
     probes,plots,header=instruments(i,deck,original,long9,short)
     stats=verify(i,deck,files,original,extra)
     if short:
-        c,rid,pin=CARRY_REFERENCES[long9]
+        c,rid,pin=(TWO_STAGE_REFERENCES if extra==1 else CARRY_REFERENCES)[long9]
         prior,_=record(BASE,c,rid)
         need(prior["execution_head"]==pin and prior["mechanical"]=="PASS","TS_REFERENCE")
         reference=Path(A2_SERIES)/c
@@ -303,8 +307,16 @@ def build(index,head):
         old_deck=frozen(pin,reference,"deck.cir")
         need(sha(old_deck)==prior["files"]["deck.cir"]["sha256"])
         electrical=lambda rows:[r for r in rows if not r.startswith(".print ")]
-        need(electrical(change(i,original,4))==electrical(old_deck.decode().splitlines()),"TS_COMPARE4")
-        need(stats["JJ"]==1792 and stats["carry_local_sjtl"]==[7,7,9,1,1,1,1,1,1],"TS_SHORT")
+        need(electrical(change(i,original,2*extra))==electrical(old_deck.decode().splitlines()),"TS_REFERENCE_CHAIN")
+        total,depth=(1786,[6,6,8]) if extra==1 else (1792,[7,7,9])
+        need(stats["JJ"]==total and stats["carry_local_sjtl"]==depth+[1]*6,"TS_SHORT")
+        if extra==1:
+            # Nothing in the probe projection, native plot windows or schedule may drift.
+            need([s for s in deck if s.startswith(".print ")]==
+                 [s for s in old_deck.decode().splitlines() if s.startswith(".print ")],"TS_PRINT")
+            for f,data in (("PROBE_MAP.csv",probes),("PLOT_GROUPS.json",dump(plots)),
+                           ("EVENT_INDEX.csv",original("EVENT_INDEX.csv").replace(PARENT.encode(),c.encode()))):
+                need(sha(data)==prior["files"][f]["sha256"]==sha(frozen(pin,reference,f)),"TS_MISMATCH_"+f)
         _,_,probe_pin=CARRY_REFERENCES[1]
         ts03=frozen(probe_pin,Path(A2_SERIES)/TS[2],"PROBE_MAP.csv")
         need(set(header)=={r["signal"] for r in csv.DictReader(ts03.decode().splitlines())},"TS_PROBES")
@@ -396,7 +408,7 @@ No functional classification or pulse diagnostics.
     if short:
         text+=f"""
 Reference {c} / {rid} at {pin}. Same six Carry CB inputs as the
-four-stage reference. Two new sJTL per path after the original Carry tail.
+{"two" if extra==1 else "four"}-stage reference. {"One" if extra==1 else "Two"} new sJTL per path after the original Carry tail.
 No data delay. Confirm the unchanged stimulus and 499 TS03 signal names.
 Long carry windows (COUNT ps, Local, theoretical word) {LONG_PATHS[long9]}.
 Record voltage sources separately from all ten loaded READ pins per Local.
@@ -444,6 +456,6 @@ def check_case(case,m,header,pages,spec):
     for k,data in files.items():
         need((case/k).read_bytes()==data,"TS_CONTENT_"+k)
     need(m["dt_ps"]==0.01 and m["stop_ps"]==6100 and m["physical_review"]=="PENDING")
-    expected=((485,24),(485,24),(500,26),(500,26),(500,30),(500,27))
+    expected=((485,24),(485,24),(500,26),(500,26),(500,30),(500,27),(500,30),(500,27))
     need((len(header),len(pages))==expected[i] and set(pages)==set(spec))
     return sha(files["PREDICTION.json"])

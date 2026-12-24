@@ -1,0 +1,114 @@
+{
+  "experiment_id": "CT07_SHORT_S0_Z00",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "question": "Compressed COUNT comparison",
+  "source_class": "exploratory",
+  "authority_boundary": "CT07 engineering equivalence only; no physical verdict",
+  "parent": "TS07_LONG10_CARRY_DELAY1",
+  "run_set": [
+    "CT07_SHORT_S0_Z00"
+  ],
+  "changed": [
+    "COUNT timing",
+    "preset",
+    "stop",
+    "silent READ"
+  ],
+  "frozen": [
+    "134 JJ topology",
+    "bias ramps and loads",
+    "device parameters",
+    "driver shape",
+    "solver",
+    "step"
+  ],
+  "topology": {
+    "counts": {
+      "CB": 6,
+      "sJTL": 10,
+      "jtl2": 19,
+      "D2FF_FIG11_PROTO": 2,
+      "THmitll_DFF": 2,
+      "dcsfq2": 6,
+      "T1": 2
+    },
+    "jj_per_instance": {
+      "sJTL": 1,
+      "CB": 2,
+      "dcsfq2": 3,
+      "jtl2": 2,
+      "T1": 11,
+      "THmitll_DFF": 7,
+      "D2FF_FIG11_PROTO": 10
+    },
+    "JJ": 134
+  },
+  "probe_map": "PROBE_MAP.csv",
+  "windows": {
+    "init": [
+      50,
+      75
+    ],
+    "preset": [
+      75,
+      150
+    ],
+    "initial": [
+      150,
+      165
+    ],
+    "count": [
+      165,
+      300
+    ],
+    "integral": [
+      165,
+      330
+    ],
+    "final": [
+      300,
+      340
+    ]
+  },
+  "theory": {
+    "s": 0,
+    "data_ps": [
+      180
+    ],
+    "carry_ps": [
+      180
+    ],
+    "preset_ps": [],
+    "read_ps": "N/A",
+    "Nd": 1,
+    "Nc": 1,
+    "target_interval_ps": 0,
+    "correction_fs": 0,
+    "interval_kind": "C-D",
+    "count_state": 0,
+    "count_end_B2_expected": 1,
+    "carry_count": 1,
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "calibration": {
+    "state": 0,
+    "correction_fs": 0,
+    "data_delay_fs": 24730,
+    "data_reference": "20261224_171042_zWxnxy",
+    "carry_delay_fs": 24730,
+    "carry_reference": "20261224_171221_0r7mKk"
+  },
+  "raw": "results/<ID>/raw.csv",
+  "physical_review": "PENDING",
+  "diagnostic_authorization": "SCIENTIFIC_REVIEW_AUTHORIZED",
+  "next_step_authorized": false,
+  "reference": {
+    "case": "CT05_DC_S0_Z00",
+    "run_id": "20261224_180920_Z7XhOx",
+    "input_commit": "cdb2616b9cd50cabc8d195b2bf7343ae8f836c89",
+    "raw_sha256": "01490c184c615a585d3c3f2f99b793df7ecd8d1a7049b5e5a6286fd3be228e90",
+    "baseline": "27083069aef56b9444d2161acbd49a7d112a6d2d"
+  }
+}

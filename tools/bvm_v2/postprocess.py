@@ -149,6 +149,13 @@ def render_page(data, run_path, dest, env, group):
         source=(dest if plateau else d)/Path(name).with_suffix('.csv')
         n=export_csv(frame,source,plateau)
         event_file=run_path/'EVENT_INDEX.csv'
+        if group.get('ct_triggers'):
+            with event_file.open() as src, (d/'ct_markers.csv').open('x') as out:
+                reader=csv.DictReader(src)
+                writer=csv.DictWriter(out,reader.fieldnames)
+                writer.writeheader()
+                writer.writerows(e for e in reader if e['source_start_ps'])
+            event_file=d/'ct_markers.csv'
         if 'a3_markers' in group:
             from a3_pipeline import markers
             event_file=markers(event_file,d/'markers.csv',group['a3_markers'])

@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import lab_policy as policy
-from vault import (directory, valid, CASE, RUN, STORE, M207, SERIES, A1, A5, TS, DUAL, A1_STATES, series_for, fetch, opened, need, Denied, record, encode)
+from vault import (directory, valid, CASE, RUN, STORE, M207, SERIES, A1, A5, TS, CT, DUAL, A1_STATES, series_for, fetch, opened, need, Denied, record, encode)
 
 ROOT=policy.ROOT
 GRANT=STORE+'/bridge/grant.json'
@@ -202,7 +202,7 @@ class Run:
         legacy=exp==policy.LEGACY
         prefix='replay' if legacy else 'active'
         series=series_for(c)
-        if c==A1 or c in DUAL:
+        if c==A1 or c in DUAL+CT:
             need(pin is not None,'RUN_NOT_AUTHORIZED')
         else:
             need(series==SERIES and series.split('/')[-1]==policy.SERIES_NAME)
@@ -216,7 +216,7 @@ class Run:
             need((pub['case'],pub['run_id'],pub['group'])==(c,rid,group)
                  and pub['registry_sha256']==identity and pub['raw_sha256']==item['raw_sha256'])
         self.config,self.logs,self.waves=allowed_files(group,legacy,c==A1 or c in DUAL)
-        if c in A5+TS:
+        if c in A5+TS+CT:
             self.waves=('raw.csv',)
         self.all=self.config+RESULT+self.logs+self.waves
         self.pins={}

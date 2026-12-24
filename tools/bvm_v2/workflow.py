@@ -11,7 +11,7 @@ import re
 import subprocess as sp
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from vault import (BASE, STORE, SERIES, A1, A2, A3, A4, A5, TS, DUAL, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
+from vault import (BASE, STORE, SERIES, A1, A2, A3, A4, A5, TS, CT, DUAL, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
                    fetch, identify, opened, store_new, pieces, Denied)
 from registry import INPUTS, register, publish, verify, filemap, plot_files
 from index_run import emit
@@ -43,7 +43,7 @@ def preflight(root,c,head):
     need((case/'run.sh').is_symlink() and os.readlink(case/'run.sh')==link,'RUNNER')
     manifest=json.loads((case/'CASE_MANIFEST.json').read_bytes())
     src=json.loads((case/'SOURCE_MANIFEST.json').read_bytes())
-    need(manifest['case']==c and manifest['revision']==('TS' if c in TS else 'A5' if c in A5 else 'A4' if c in A4 else 'A3' if c in A3 else 'A2' if c in A2 else 'A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
+    need(manifest['case']==c and manifest['revision']==('CT' if c in CT else 'TS' if c in TS else 'A5' if c in A5 else 'A4' if c in A4 else 'A3' if c in A3 else 'A2' if c in A2 else 'A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
     need(manifest['columns']==manifest['signals']+1)
     sources={'sources_work/'+f:v['sha256'] for f,v in src['sources'].items()}
     need(set(sources)=={'sources_work/'+x.name for x in (case/'sources_work').iterdir()})
@@ -73,13 +73,16 @@ def preflight(root,c,head):
     states=['res_t1_state.html','res_d2ff_state.html','res_result_state.html']
     if c==A1 or c in DUAL:
         states=[n+'.html' for n in A1_STATES]
-    if c in A5:
+    if c in A5+CT:
         states=[]
-    need(4<=len(pages)<=(30 if c in TS[4:] else 26 if c in TS[2:] else 24 if c in TS else 16) and len(set(pages))==len(pages) and set(states)<=set(pages))
+    need((3 if c in CT else 4)<=len(pages)<=(30 if c in TS[4:] else 26 if c in TS[2:] else 24 if c in TS else 16) and len(set(pages))==len(pages) and set(states)<=set(pages))
     signals=list(csv.DictReader((case/'PROBE_MAP.csv').read_text().splitlines()))
     header=[s['signal'] for s in signals]
     need(header[0]=='time' and len(header)==manifest['columns']==len(set(header)))
     spec={x['filename']:x for x in groups['plot_groups']}
+    if c in CT:
+        from ct_v1 import check_case
+        check_case(case,manifest,header)
     if c==A1:
         from a1_reducer import check_case
         check_case(case,manifest,header,pages,spec)
@@ -109,7 +112,7 @@ def preflight(root,c,head):
         need(re.fullmatch(PAGE,page) and page in spec and set(spec[page]['signals'])<=set(header))
         if page in states:
             need(spec[page].get('merge_exact_plateaus') and spec[page]['window_ps']==[0,manifest['stop_ps']])
-        elif c!=A1 and c not in A5+TS:
+        elif c!=A1 and c not in A5+TS+CT:
             need(all(f'V(OUT_B{i})' in spec[page]['signals'] for i in range(10)),'NON_OUTPUT_DEFAULT')
     return dict(case=c,execution_head=head,input_sha256=hashes,delivery='server-local',
         experiment_risk_level='NORMAL',execution_host='remote_lab',physical_review='PENDING',
@@ -133,7 +136,8 @@ def raw_qa(root,run,meta,*,plot_data=None,diagnostic_frame=None):
              for i,(p,q) in enumerate(zip(probe,sig))),'PROBE_UNITS')
     need(not re.search(r'(?im)\b(?:error|warn(?:ing)?|fatal|nan|inf)\b',body('josim.log')),'REVIEW_SOLVER_LOG')
     pwl={}
-    reducer=meta['case']==A1
+    ct=meta['case'] in CT
+    reducer=meta['case']==A1 or ct
     for line in body('stimulus.inc').splitlines():
         if line.startswith('V_' if reducer else ('I_WL_','I_BL_','I_SE_')):
             key='V('+line.split()[1]+')' if reducer else 'I('+line.split()[0]+')'
@@ -143,7 +147,9 @@ def raw_qa(root,run,meta,*,plot_data=None,diagnostic_frame=None):
             amps=[float(v.removesuffix(suffix))*scale for v in words[1::2]]
             need(len(times)==len(amps) and np.all(np.diff(times)>0))
             pwl[key]=(times,amps)
-    if meta['case'] in DUAL:
+    if ct:
+        need(set(pwl)==set(manifest['sources_V']),'CT_DRIVES')
+    elif meta['case'] in DUAL:
         expected={f'I(I_{kind}_{x}_{axis}{i})' for x in 'AB' for i in range(4)
                   for kind,axis in [('WL','R'),('BL','C'),('SE','R')]}
         need(set(pwl)==expected,'A2_DRIVES')
@@ -168,7 +174,7 @@ def raw_qa(root,run,meta,*,plot_data=None,diagnostic_frame=None):
     actual=[[float(t[i]),float(t[i+1])] for i in gaps]
     need(actual==manifest.get('allowed_gaps_ps',[[0.17,0.19]] if dt==0.01 and len(gaps) else []),'UNREGISTERED_GAPS')
     events=list(csv.DictReader(body('EVENT_INDEX.csv').splitlines()))
-    need(events and all(0<=float(e['source_start_ps'])<=float(e['checkpoint_start_ps'])<
+    need(events and all(0<=float(e['start_ps'] if ct else e['source_start_ps'])<=float(e['checkpoint_start_ps'])<
          float(e['checkpoint_end_ps_exclusive'])<=manifest['stop_ps'] for e in events),'CHECKPOINTS')
     qa=dict(case=meta['case'],server_run=meta['server_run'],solver_exit=0,raw_sha256=pin['sha256'],
         bytes=pin['size'],rows=len(t),columns=len(names),nonfinite=0,monotonic=True,
@@ -241,7 +247,7 @@ def visual_qa(root,run,group,qa,meta,reference=None):
         _,traces,layout=payload
         need([a['name'] for a in traces]==cols[1:],'PLOT_LABELS')
         selector=g.get('a3_markers','all') if meta['case'] in A3+A4+A5+TS else 'all'
-        markers=[float(e['source_start_ps']) for e in events if start<=float(e['source_start_ps'])<end
+        markers=[float(e['source_start_ps']) for e in events if e['source_start_ps'] and start<=float(e['source_start_ps'])<end
                  and (selector=='all' or selector==e['module'])]
         if meta['case'] in A3+A4+A5+TS:
             markers=list(dict.fromkeys(markers))

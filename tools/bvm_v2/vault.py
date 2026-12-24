@@ -27,10 +27,14 @@ TS = ('TS01_LONG10_CARRY_DELAY4','TS02_LONG10_LOCAL_HIGH_FIRST',
       'TS03_LONG9_CARRY_DELAY4','TS04_LONG9_LOCAL_HIGH_FIRST',
       'TS05_LONG10_CARRY_DELAY2','TS06_LONG9_CARRY_DELAY2',
       'TS07_LONG10_CARRY_DELAY1','TS08_LONG9_CARRY_DELAY1')
+CT = ('CT01_D1_S0', 'CT01_D1_S1', 'CT02_C1_S0', 'CT02_C1_S1', 'CT03_D2_S0_T20', 'CT03_D2_S1_T20', 'CT04_C2_S0_T20', 'CT04_C2_S1_T20', 'CT05_DC_S0_M20', 'CT05_DC_S0_Z00', 'CT05_DC_S0_P20', 'CT05_DC_S1_M20', 'CT05_DC_S1_Z00', 'CT05_DC_S1_P20')
+CT_SERIES = 'test/exploration/bvm-sfq-cim/manual/cb_t1_collision_v1'
 DUAL = A2 + A3 + A4 + A5 + TS
 A2_SERIES = 'test/exploration/bvm-sfq-cim/manual/a2_dot8_v1'
 
 def series_for(case):
+    if case in CT:
+        return CT_SERIES
     if case in DUAL:
         return A2_SERIES
     return A1_SERIES if case == A1 else SERIES

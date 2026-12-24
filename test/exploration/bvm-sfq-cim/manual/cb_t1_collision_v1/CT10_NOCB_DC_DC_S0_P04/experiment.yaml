@@ -1,0 +1,155 @@
+{
+  "experiment_id": "CT10_NOCB_DC_DC_S0_P04",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "source_class": "exploratory",
+  "question": "How do the specified loaded paths behave without active input CBs?",
+  "run_set": [
+    "CT10_NOCB_DC_DC_S0_P04"
+  ],
+  "reference_commit": "4deb87b16938820b8dc8df5683b794878fe44212",
+  "topology": "CT10",
+  "expanded": {
+    "JJ": 124,
+    "counts": {
+      "sJTL": 8,
+      "CB": 4,
+      "jtl2": 17,
+      "D2FF_FIG11_PROTO": 2,
+      "THmitll_DFF": 2,
+      "dcsfq2": 6,
+      "T1": 2
+    },
+    "jj_per_instance": {
+      "sJTL": 1,
+      "CB": 2,
+      "dcsfq2": 3,
+      "jtl2": 2,
+      "T1": 11,
+      "THmitll_DFF": 7,
+      "D2FF_FIG11_PROTO": 10
+    },
+    "edits": {
+      "XLB_CB_3_C1": [
+        "XLB_CB_3_C1 LB_LINK_3_C1 LB_T1_I_B1 CB",
+        null
+      ],
+      "XLB_CB_CARRY_B1": [
+        "XLB_CB_CARRY_B1 LB_TS_CARRY_B1 LB_T1_I_B1 CB",
+        null
+      ],
+      "XCT_DC_D": [
+        "XCT_DC_D CT_D_IN CT_D_DRV dcsfq2",
+        "XCT_DC_D CT_D_IN LB_T1_I_B1 dcsfq2"
+      ],
+      "XCT_JTL_D": [
+        "XCT_JTL_D CT_D_DRV CT_D_LINK jtl2",
+        null
+      ],
+      "XLB_SJTL_3_C1": [
+        "XLB_SJTL_3_C1 CT_D_LINK LB_LINK_3_C1 sJTL",
+        null
+      ],
+      "XCT_DC_C": [
+        "XCT_DC_C CT_C_IN CT_C_DRV dcsfq2",
+        "XCT_DC_C CT_C_IN LB_T1_I_B1 dcsfq2"
+      ],
+      "XCT_JTL_C": [
+        "XCT_JTL_C CT_C_DRV CT_C_LINK jtl2",
+        null
+      ],
+      "XLB_TS_CARRY_B1_S1": [
+        "XLB_TS_CARRY_B1_S1 CT_C_LINK LB_TS_CARRY_B1 sJTL",
+        null
+      ]
+    }
+  },
+  "changed": [
+    "active input paths",
+    "stimuli"
+  ],
+  "frozen": [
+    "all cell sources",
+    "silent controls",
+    "loads",
+    "bias",
+    "time grid"
+  ],
+  "theory": {
+    "s": 0,
+    "Nd": 1,
+    "Nc": 1,
+    "data_ps": [
+      180
+    ],
+    "carry_ps": [
+      184
+    ],
+    "preset_ps": [],
+    "delta_source_ps": 4,
+    "count_B1": 0,
+    "count_B2": 1,
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "gate": {
+    "CT10_NOCB_DC_D1_S0": {
+      "run_id": "20261224_212415_y2xFFm",
+      "seal": "5be25bf0262c05a1cf539be13489bc999df550587728b17ef88cc391d63c5425",
+      "raw_sha256": "24e2f86f2dd9288723a88caaef337e78c172e57dc5267d75260c657e8924fe0d",
+      "gate": "HOLD"
+    },
+    "CT10_NOCB_DC_D1_S1": {
+      "run_id": "20261224_212451_hosIql",
+      "seal": "d7dd34171a7dcc73f60c28639fbffae7a3cf360a20438b13bd8969db68586d5b",
+      "raw_sha256": "e6730d7a5de7339b09521e324a3cf98b77d8827e6584628cc543da889ecfdb32",
+      "gate": "HOLD"
+    },
+    "CT10_NOCB_DC_C1_S0": {
+      "run_id": "20261224_212526_WGzH2K",
+      "seal": "499be9edcc69edfd7649855dde918a4e3e6db96d79dedf80e97656fc0816721b",
+      "raw_sha256": "aa20b5fb19196aaeb65b33afb887f8dd61ad45db8492bdce664e067ae440c503",
+      "gate": "HOLD"
+    },
+    "CT10_NOCB_DC_C1_S1": {
+      "run_id": "20261224_212602_xmHJaC",
+      "seal": "8f179f172fabd0c1ad12575590cfc35c1306a3b96cd0d1dba758a42282b33b96",
+      "raw_sha256": "4bdaab38fd2b9216fa3283daae62bed8ef59b277eeb83945388ba618a5af0006",
+      "gate": "HOLD"
+    }
+  },
+  "windows": "EVENT_INDEX.csv",
+  "probes": "PROBE_MAP.csv",
+  "raw": "results/<ID>/raw.csv",
+  "authority_boundary": "engineering screen only",
+  "physical_review": "PENDING",
+  "next_step_authorized": false,
+  "diagnostic_authorization": "SCIENTIFIC_REVIEW_AUTHORIZED",
+  "continuation": {
+    "reference": "ef559e39ad9927f0137516c512f02bdc77a83c11",
+    "original_index_sha256": "bb9bf8eab4453ecb2dea6ed46300c2575e262120a6d16bf3bbbe8972ef0ea506",
+    "gate_sha256": "d121e0304b6a4fadaf35ed68c4d9e6b9666b8b8221663e068230517ba5b063e4",
+    "basis": "Owner authorized these sixteen held A/B dual-input cases once each to study feedback. No change to the original single-launch HOLD or to circuit parameters.",
+    "scope": [
+      "CT09_NOCB_JTL_DC_S0_Z00",
+      "CT09_NOCB_JTL_DC_S0_P04",
+      "CT09_NOCB_JTL_DC_S0_P06",
+      "CT09_NOCB_JTL_DC_S0_P20",
+      "CT09_NOCB_JTL_DC_S1_Z00",
+      "CT09_NOCB_JTL_DC_S1_P04",
+      "CT09_NOCB_JTL_DC_S1_P06",
+      "CT09_NOCB_JTL_DC_S1_P20",
+      "CT10_NOCB_DC_DC_S0_Z00",
+      "CT10_NOCB_DC_DC_S0_P04",
+      "CT10_NOCB_DC_DC_S0_P06",
+      "CT10_NOCB_DC_DC_S0_P20",
+      "CT10_NOCB_DC_DC_S1_Z00",
+      "CT10_NOCB_DC_DC_S1_P04",
+      "CT10_NOCB_DC_DC_S1_P06",
+      "CT10_NOCB_DC_DC_S1_P20"
+    ],
+    "physical_review": "PENDING"
+  }
+}

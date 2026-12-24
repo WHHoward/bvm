@@ -237,6 +237,9 @@ def probes(cells,models,stim):
 
 
 def build(case,head,calibration):
+    if case.startswith(("CT07_","CT08_")):
+        from ct_short import build as short_build
+        return short_build(case,head,calibration)
     files,lines,cells,models,biases,stats=circuit()
     need(stats["JJ"]==134)
     a=schedule(case,calibration.get("correction_fs",0))

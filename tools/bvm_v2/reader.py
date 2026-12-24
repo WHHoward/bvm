@@ -126,7 +126,7 @@ def text_page(data,leaf,a):
 
 def read_grant(root):
     try:
-        return policy.parse_grant(fetch(root,GRANT,8192))
+        return policy.parse_grant(fetch(root,GRANT,9216))
     except (OSError,ValueError,TypeError,KeyError,Denied):
         raise Denied('ROOT_DISABLED') from None
 

@@ -8,7 +8,7 @@ import pandas as pd
 
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE),str(HERE.parents[1]/"scripts")]
-from vault import BASE, CT, fetch, identify, need, opened, record
+from vault import BASE, CT, CT07, CT08, fetch, identify, need, opened, record
 from ct_v1 import DATA, CARRY, TARGET
 from bvmtools.sfq import PHI0
 from bvmtools.phase import continuous_unwrap
@@ -38,6 +38,7 @@ def peaks(ps,v):
 
 def measure(case,rid):
     need(case in CT)
+    short=case in CT07+CT08
     reg,seal=record(BASE,case,rid)
     need(reg["mechanical"]=="PASS" and reg["physical_review"]=="PENDING")
     manifest=reg["files"]["CASE_MANIFEST.json"]
@@ -61,22 +62,30 @@ def measure(case,rid):
     def check(ok,label):
         if not ok:
             reasons.append(label)
+    initial=(150,165) if short else (400,460)
     state={}
     for k,(key,(low,high)) in enumerate(zip(CURRENTS,BANDS)):
-        ua=df[key].to_numpy()[idx(400,460)]*1e6
+        ua=df[key].to_numpy()[idx(*initial)]*1e6
         expected=high if k==0 and a["s"] else low
         state[key]=[float(ua.min()),float(np.median(ua)),float(ua.max())]
         check(abs(ua-expected).max()<=(high-low)/3,"INITIAL "+key)
     quiet={}
     for n in QUIET:
-        quiet[n]=float(abs(df[f"V({n})"].to_numpy()[idx(400,460)]).max()*1e3)
+        quiet[n]=float(abs(df[f"V({n})"].to_numpy()[idx(*initial)]).max()*1e3)
         check(quiet[n]<.30,"QUIET "+n)
+    if short:
+        for key,(low,high) in zip(CURRENTS,BANDS):
+            ua=df[key].to_numpy()[idx(50,75)]*1e6
+            check(abs(ua-low).max()<=(high-low)/3,"BIAS "+key)
+        for n in QUIET:
+            check(abs(df[f"V({n})"].to_numpy()[idx(50,75)]).max()*1e3<.30,"BIAS "+n)
     evidence={}
     for x in PATHS:
         nodes,jjs=launch_nodes(x)
         main=a["data_ps" if x=="D" else "carry_ps"]
-        for slot,lo,hi,triggers in (("preset",180,400,a["preset_ps"] if x=="D" else []),
-                                   ("test",460,650,main)):
+        prep,formal=((75,150),(165,330)) if short else ((180,400),(460,650))
+        for slot,lo,hi,triggers in (("preset",*prep,a["preset_ps"] if x=="D" else []),
+                                   ("test",*formal,main)):
             label=x+"_"+slot
             mask=idx(lo,hi)
             ts=t[mask]
@@ -120,7 +129,7 @@ def measure(case,rid):
                                  input_peaks_ps=timings[-1])
         for name in nodes:
             v=df[f"V({name})"].to_numpy()
-            outside=(idx(140,180)|idx(400,460)|idx(650,1000))
+            outside=(idx(50,75)|idx(150,165)|idx(330,350)) if short else (idx(140,180)|idx(400,460)|idx(650,1000))
             check(not peaks(ps[outside],v[outside]),"EXTRA "+name)
     d=evidence["D_test"]["input_peaks_ps"]
     c=evidence["C_test"]["input_peaks_ps"]

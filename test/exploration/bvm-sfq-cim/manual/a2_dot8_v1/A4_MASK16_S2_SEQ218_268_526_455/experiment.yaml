@@ -1,0 +1,59 @@
+{
+  "experiment_id": "A4_MASK16_S2_SEQ218_268_526_455",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "source_class": "exploratory",
+  "strategy": "S2",
+  "question": "Compare directed stress, timing and transaction ownership against the preregistered reference",
+  "run_set": [
+    {
+      "condition": "A4_MASK16_S2_SEQ218_268_526_455",
+      "transient_count": 1,
+      "continuous": true
+    }
+  ],
+  "changed": [
+    "weights",
+    "input vectors",
+    "source schedule",
+    "stop"
+  ],
+  "frozen": [
+    "circuit",
+    "sources",
+    "load",
+    "bias",
+    "pulse shapes",
+    "time step",
+    "probe set",
+    "tools"
+  ],
+  "source": "SOURCE_MANIFEST.json",
+  "timing_ps": {
+    "step": 0.01,
+    "stop": 7630
+  },
+  "windows": [
+    "EVENT_INDEX.csv",
+    "PLOT_GROUPS.json"
+  ],
+  "probes": [
+    "PROBE_MAP.csv"
+  ],
+  "expected_qa": [
+    "identity",
+    "JJ",
+    "labels",
+    "finite",
+    "grid",
+    "PWL",
+    "roundtrip",
+    "publication"
+  ],
+  "scientific_review_authorization": "NOT_GRANTED",
+  "interpretation_ceiling": "mechanical QA only",
+  "human_gate": {
+    "state": "AWAITING_SCIENTIFIC_REVIEW",
+    "next_step_authorized": false
+  }
+}

@@ -1,0 +1,820 @@
+{
+  "default_pages": [
+    "res_dff_a_state.html",
+    "res_dff_b_state.html",
+    "res_t1_state.html",
+    "res_first.html",
+    "res_second.html",
+    "res_third.html",
+    "res_fourth.html"
+  ],
+  "plot_groups": [
+    {
+      "filename": "res_dff_a_state.html",
+      "title": "Local A · Result DFF 存储电流",
+      "signals": [
+        "I(L3|XLA_RESULT_B0)",
+        "I(L3|XLA_RESULT_B1)",
+        "I(L3|XLA_RESULT_B2)",
+        "I(L3|XLA_RESULT_B3)",
+        "I(L3|XLA_RESULT_B4)",
+        "I(L3|XLA_RESULT_B5)",
+        "I(L3|XLA_RESULT_B6)",
+        "I(L3|XLA_RESULT_B7)",
+        "I(L3|XLA_RESULT_B8)",
+        "I(L3|XLA_RESULT_B9)"
+      ],
+      "y_group": "local_result",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": true,
+      "a3_markers": "ResultA"
+    },
+    {
+      "filename": "res_dff_b_state.html",
+      "title": "Local B · Result DFF 存储电流",
+      "signals": [
+        "I(L3|XLB_RESULT_B0)",
+        "I(L3|XLB_RESULT_B1)",
+        "I(L3|XLB_RESULT_B2)",
+        "I(L3|XLB_RESULT_B3)",
+        "I(L3|XLB_RESULT_B4)",
+        "I(L3|XLB_RESULT_B5)",
+        "I(L3|XLB_RESULT_B6)",
+        "I(L3|XLB_RESULT_B7)",
+        "I(L3|XLB_RESULT_B8)",
+        "I(L3|XLB_RESULT_B9)"
+      ],
+      "y_group": "local_result",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": true,
+      "a3_markers": "ResultB"
+    },
+    {
+      "filename": "res_t1_state.html",
+      "title": "Reducer · 11 位 T1 存储电流",
+      "signals": [
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "I(L9|XT1_B7)",
+        "I(L9|XT1_B8)",
+        "I(L9|XT1_B9)",
+        "I(L9|XT1_B10)"
+      ],
+      "y_group": "reducer",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": true,
+      "a3_markers": "Reducer"
+    },
+    {
+      "filename": "res_first.html",
+      "title": "TX1 REDUCE_READ / theory 218",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(OUT_B10)",
+        "V(REDUCE_READ_B0)"
+      ],
+      "y_group": "outputs",
+      "window_ps": [
+        2580,
+        2700
+      ],
+      "merge_exact_plateaus": false,
+      "a3_markers": "all"
+    },
+    {
+      "filename": "res_second.html",
+      "title": "TX2 REDUCE_READ / theory 268",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(OUT_B10)",
+        "V(REDUCE_READ_B0)"
+      ],
+      "y_group": "outputs",
+      "window_ps": [
+        4110,
+        4230
+      ],
+      "merge_exact_plateaus": false,
+      "a3_markers": "all"
+    },
+    {
+      "filename": "res_third.html",
+      "title": "TX3 REDUCE_READ / theory 526",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(OUT_B10)",
+        "V(REDUCE_READ_B0)"
+      ],
+      "y_group": "outputs",
+      "window_ps": [
+        5640,
+        5760
+      ],
+      "merge_exact_plateaus": false,
+      "a3_markers": "all"
+    },
+    {
+      "filename": "res_fourth.html",
+      "title": "TX4 REDUCE_READ / theory 455",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(OUT_B10)",
+        "V(REDUCE_READ_B0)"
+      ],
+      "y_group": "outputs",
+      "window_ps": [
+        7170,
+        7290
+      ],
+      "merge_exact_plateaus": false,
+      "a3_markers": "all"
+    },
+    {
+      "filename": "res_a_bvm_state.html",
+      "title": "Local A · bvm_state",
+      "signals": [
+        "I(L_M2|XLA_BVM_R0C0)",
+        "I(L_M2|XLA_BVM_R0C1)",
+        "I(L_M2|XLA_BVM_R0C2)",
+        "I(L_M2|XLA_BVM_R0C3)",
+        "I(L_M2|XLA_BVM_R1C0)",
+        "I(L_M2|XLA_BVM_R1C1)",
+        "I(L_M2|XLA_BVM_R1C2)",
+        "I(L_M2|XLA_BVM_R1C3)",
+        "I(L_M2|XLA_BVM_R2C0)",
+        "I(L_M2|XLA_BVM_R2C1)",
+        "I(L_M2|XLA_BVM_R2C2)",
+        "I(L_M2|XLA_BVM_R2C3)",
+        "I(L_M2|XLA_BVM_R3C0)",
+        "I(L_M2|XLA_BVM_R3C1)",
+        "I(L_M2|XLA_BVM_R3C2)",
+        "I(L_M2|XLA_BVM_R3C3)"
+      ],
+      "y_group": "bvm_state",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_a_array_drive.html",
+      "title": "Local A · array_drive",
+      "signals": [
+        "I(I_WL_A_R0)",
+        "I(I_WL_A_R1)",
+        "I(I_WL_A_R2)",
+        "I(I_WL_A_R3)",
+        "I(I_BL_A_C0)",
+        "I(I_BL_A_C1)",
+        "I(I_BL_A_C2)",
+        "I(I_BL_A_C3)",
+        "I(I_SE_A_R0)",
+        "I(I_SE_A_R1)",
+        "I(I_SE_A_R2)",
+        "I(I_SE_A_R3)"
+      ],
+      "y_group": "array_drive",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_a_array_column_output.html",
+      "title": "Local A · array_column_output",
+      "signals": [
+        "V(LA_LINK_3_C0)",
+        "V(LA_LINK_3_C1)",
+        "V(LA_LINK_3_C2)",
+        "V(LA_LINK_3_C3)"
+      ],
+      "y_group": "array_column_output",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_a_t1_state.html",
+      "title": "Local A · t1_state",
+      "signals": [
+        "I(L9|XLA_T1_B0)",
+        "I(L9|XLA_T1_B1)",
+        "I(L9|XLA_T1_B2)",
+        "I(L9|XLA_T1_B3)",
+        "I(L9|XLA_T1_B4)",
+        "I(L9|XLA_T1_B5)",
+        "I(L9|XLA_T1_B6)",
+        "I(L9|XLA_T1_B7)",
+        "I(L9|XLA_T1_B8)",
+        "I(L9|XLA_T1_B9)"
+      ],
+      "y_group": "t1_state",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_a_d2ff_state.html",
+      "title": "Local A · d2ff_state",
+      "signals": [
+        "I(L7|XLA_D2_B0)",
+        "I(L7|XLA_D2_B1)",
+        "I(L7|XLA_D2_B2)",
+        "I(L7|XLA_D2_B3)",
+        "I(L7|XLA_D2_B4)",
+        "I(L7|XLA_D2_B5)",
+        "I(L7|XLA_D2_B6)",
+        "I(L7|XLA_D2_B7)",
+        "I(L7|XLA_D2_B8)",
+        "I(L7|XLA_D2_B9)"
+      ],
+      "y_group": "d2ff_state",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_a_t1_input.html",
+      "title": "Local A · t1_input",
+      "signals": [
+        "V(LA_T1_I_B0)",
+        "V(LA_T1_I_B1)",
+        "V(LA_T1_I_B2)",
+        "V(LA_T1_I_B3)",
+        "V(LA_T1_I_B4)",
+        "V(LA_T1_I_B5)",
+        "V(LA_T1_I_B6)",
+        "V(LA_T1_I_B7)",
+        "V(LA_T1_I_B8)",
+        "V(LA_T1_I_B9)"
+      ],
+      "y_group": "t1_input",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_a_t1_carry.html",
+      "title": "Local A · t1_carry",
+      "signals": [
+        "V(LA_C_B0)",
+        "V(LA_C_B1)",
+        "V(LA_C_B2)",
+        "V(LA_C_B3)",
+        "V(LA_C_B4)",
+        "V(LA_C_B5)",
+        "V(LA_C_B6)",
+        "V(LA_C_B7)",
+        "V(LA_C_B8)",
+        "V(LA_C_B9)"
+      ],
+      "y_group": "t1_carry",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_a_read_control.html",
+      "title": "Local A · read_control",
+      "signals": [
+        "V(LA_READ_B0)",
+        "V(LA_READ_B1)",
+        "V(LA_READ_B2)",
+        "V(LA_READ_B3)",
+        "V(LA_READ_B4)",
+        "V(LA_READ_B5)",
+        "V(LA_READ_B6)",
+        "V(LA_READ_B7)",
+        "V(LA_READ_B8)",
+        "V(LA_READ_B9)"
+      ],
+      "y_group": "read_control",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_a_shift_control.html",
+      "title": "Local A · shift_control",
+      "signals": [
+        "V(LA_SHIFT_D2_B0)",
+        "V(LA_SHIFT_D2_B1)",
+        "V(LA_SHIFT_D2_B2)",
+        "V(LA_SHIFT_D2_B3)",
+        "V(LA_SHIFT_D2_B4)",
+        "V(LA_SHIFT_D2_B5)",
+        "V(LA_SHIFT_D2_B6)",
+        "V(LA_SHIFT_D2_B7)",
+        "V(LA_SHIFT_D2_B8)",
+        "V(LA_SHIFT_D2_B9)"
+      ],
+      "y_group": "shift_control",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_a_done_control.html",
+      "title": "Local A · done_control",
+      "signals": [
+        "V(LA_DONE_D2_B0)",
+        "V(LA_DONE_D2_B1)",
+        "V(LA_DONE_D2_B2)",
+        "V(LA_DONE_D2_B3)",
+        "V(LA_DONE_D2_B4)",
+        "V(LA_DONE_D2_B5)",
+        "V(LA_DONE_D2_B6)",
+        "V(LA_DONE_D2_B7)",
+        "V(LA_DONE_D2_B8)",
+        "V(LA_DONE_D2_B9)"
+      ],
+      "y_group": "done_control",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_a_sample_control.html",
+      "title": "Local A · sample_control",
+      "signals": [
+        "V(LA_SAMPLE_RESULT_B0)",
+        "V(LA_SAMPLE_RESULT_B1)",
+        "V(LA_SAMPLE_RESULT_B2)",
+        "V(LA_SAMPLE_RESULT_B3)",
+        "V(LA_SAMPLE_RESULT_B4)",
+        "V(LA_SAMPLE_RESULT_B5)",
+        "V(LA_SAMPLE_RESULT_B6)",
+        "V(LA_SAMPLE_RESULT_B7)",
+        "V(LA_SAMPLE_RESULT_B8)",
+        "V(LA_SAMPLE_RESULT_B9)"
+      ],
+      "y_group": "sample_control",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_a_operand.html",
+      "title": "Local A · operand",
+      "signals": [
+        "V(A_B0)",
+        "V(A_B1)",
+        "V(A_B2)",
+        "V(A_B3)",
+        "V(A_B4)",
+        "V(A_B5)",
+        "V(A_B6)",
+        "V(A_B7)",
+        "V(A_B8)",
+        "V(A_B9)"
+      ],
+      "y_group": "operand",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_b_bvm_state.html",
+      "title": "Local B · bvm_state",
+      "signals": [
+        "I(L_M2|XLB_BVM_R0C0)",
+        "I(L_M2|XLB_BVM_R0C1)",
+        "I(L_M2|XLB_BVM_R0C2)",
+        "I(L_M2|XLB_BVM_R0C3)",
+        "I(L_M2|XLB_BVM_R1C0)",
+        "I(L_M2|XLB_BVM_R1C1)",
+        "I(L_M2|XLB_BVM_R1C2)",
+        "I(L_M2|XLB_BVM_R1C3)",
+        "I(L_M2|XLB_BVM_R2C0)",
+        "I(L_M2|XLB_BVM_R2C1)",
+        "I(L_M2|XLB_BVM_R2C2)",
+        "I(L_M2|XLB_BVM_R2C3)",
+        "I(L_M2|XLB_BVM_R3C0)",
+        "I(L_M2|XLB_BVM_R3C1)",
+        "I(L_M2|XLB_BVM_R3C2)",
+        "I(L_M2|XLB_BVM_R3C3)"
+      ],
+      "y_group": "bvm_state",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_b_array_drive.html",
+      "title": "Local B · array_drive",
+      "signals": [
+        "I(I_WL_B_R0)",
+        "I(I_WL_B_R1)",
+        "I(I_WL_B_R2)",
+        "I(I_WL_B_R3)",
+        "I(I_BL_B_C0)",
+        "I(I_BL_B_C1)",
+        "I(I_BL_B_C2)",
+        "I(I_BL_B_C3)",
+        "I(I_SE_B_R0)",
+        "I(I_SE_B_R1)",
+        "I(I_SE_B_R2)",
+        "I(I_SE_B_R3)"
+      ],
+      "y_group": "array_drive",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_b_array_column_output.html",
+      "title": "Local B · array_column_output",
+      "signals": [
+        "V(LB_LINK_3_C0)",
+        "V(LB_LINK_3_C1)",
+        "V(LB_LINK_3_C2)",
+        "V(LB_LINK_3_C3)"
+      ],
+      "y_group": "array_column_output",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_b_t1_state.html",
+      "title": "Local B · t1_state",
+      "signals": [
+        "I(L9|XLB_T1_B0)",
+        "I(L9|XLB_T1_B1)",
+        "I(L9|XLB_T1_B2)",
+        "I(L9|XLB_T1_B3)",
+        "I(L9|XLB_T1_B4)",
+        "I(L9|XLB_T1_B5)",
+        "I(L9|XLB_T1_B6)",
+        "I(L9|XLB_T1_B7)",
+        "I(L9|XLB_T1_B8)",
+        "I(L9|XLB_T1_B9)"
+      ],
+      "y_group": "t1_state",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_b_d2ff_state.html",
+      "title": "Local B · d2ff_state",
+      "signals": [
+        "I(L7|XLB_D2_B0)",
+        "I(L7|XLB_D2_B1)",
+        "I(L7|XLB_D2_B2)",
+        "I(L7|XLB_D2_B3)",
+        "I(L7|XLB_D2_B4)",
+        "I(L7|XLB_D2_B5)",
+        "I(L7|XLB_D2_B6)",
+        "I(L7|XLB_D2_B7)",
+        "I(L7|XLB_D2_B8)",
+        "I(L7|XLB_D2_B9)"
+      ],
+      "y_group": "d2ff_state",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_b_t1_input.html",
+      "title": "Local B · t1_input",
+      "signals": [
+        "V(LB_T1_I_B0)",
+        "V(LB_T1_I_B1)",
+        "V(LB_T1_I_B2)",
+        "V(LB_T1_I_B3)",
+        "V(LB_T1_I_B4)",
+        "V(LB_T1_I_B5)",
+        "V(LB_T1_I_B6)",
+        "V(LB_T1_I_B7)",
+        "V(LB_T1_I_B8)",
+        "V(LB_T1_I_B9)"
+      ],
+      "y_group": "t1_input",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_b_t1_carry.html",
+      "title": "Local B · t1_carry",
+      "signals": [
+        "V(LB_C_B0)",
+        "V(LB_C_B1)",
+        "V(LB_C_B2)",
+        "V(LB_C_B3)",
+        "V(LB_C_B4)",
+        "V(LB_C_B5)",
+        "V(LB_C_B6)",
+        "V(LB_C_B7)",
+        "V(LB_C_B8)",
+        "V(LB_C_B9)"
+      ],
+      "y_group": "t1_carry",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_b_read_control.html",
+      "title": "Local B · read_control",
+      "signals": [
+        "V(LB_READ_B0)",
+        "V(LB_READ_B1)",
+        "V(LB_READ_B2)",
+        "V(LB_READ_B3)",
+        "V(LB_READ_B4)",
+        "V(LB_READ_B5)",
+        "V(LB_READ_B6)",
+        "V(LB_READ_B7)",
+        "V(LB_READ_B8)",
+        "V(LB_READ_B9)"
+      ],
+      "y_group": "read_control",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_b_shift_control.html",
+      "title": "Local B · shift_control",
+      "signals": [
+        "V(LB_SHIFT_D2_B0)",
+        "V(LB_SHIFT_D2_B1)",
+        "V(LB_SHIFT_D2_B2)",
+        "V(LB_SHIFT_D2_B3)",
+        "V(LB_SHIFT_D2_B4)",
+        "V(LB_SHIFT_D2_B5)",
+        "V(LB_SHIFT_D2_B6)",
+        "V(LB_SHIFT_D2_B7)",
+        "V(LB_SHIFT_D2_B8)",
+        "V(LB_SHIFT_D2_B9)"
+      ],
+      "y_group": "shift_control",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_b_done_control.html",
+      "title": "Local B · done_control",
+      "signals": [
+        "V(LB_DONE_D2_B0)",
+        "V(LB_DONE_D2_B1)",
+        "V(LB_DONE_D2_B2)",
+        "V(LB_DONE_D2_B3)",
+        "V(LB_DONE_D2_B4)",
+        "V(LB_DONE_D2_B5)",
+        "V(LB_DONE_D2_B6)",
+        "V(LB_DONE_D2_B7)",
+        "V(LB_DONE_D2_B8)",
+        "V(LB_DONE_D2_B9)"
+      ],
+      "y_group": "done_control",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_b_sample_control.html",
+      "title": "Local B · sample_control",
+      "signals": [
+        "V(LB_SAMPLE_RESULT_B0)",
+        "V(LB_SAMPLE_RESULT_B1)",
+        "V(LB_SAMPLE_RESULT_B2)",
+        "V(LB_SAMPLE_RESULT_B3)",
+        "V(LB_SAMPLE_RESULT_B4)",
+        "V(LB_SAMPLE_RESULT_B5)",
+        "V(LB_SAMPLE_RESULT_B6)",
+        "V(LB_SAMPLE_RESULT_B7)",
+        "V(LB_SAMPLE_RESULT_B8)",
+        "V(LB_SAMPLE_RESULT_B9)"
+      ],
+      "y_group": "sample_control",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_b_operand.html",
+      "title": "Local B · operand",
+      "signals": [
+        "V(B_B0)",
+        "V(B_B1)",
+        "V(B_B2)",
+        "V(B_B3)",
+        "V(B_B4)",
+        "V(B_B5)",
+        "V(B_B6)",
+        "V(B_B7)",
+        "V(B_B8)",
+        "V(B_B9)"
+      ],
+      "y_group": "operand",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_reduce_input.html",
+      "title": "Reducer · T1 inputs",
+      "signals": [
+        "V(T1_I_B0)",
+        "V(T1_I_B1)",
+        "V(T1_I_B2)",
+        "V(T1_I_B3)",
+        "V(T1_I_B4)",
+        "V(T1_I_B5)",
+        "V(T1_I_B6)",
+        "V(T1_I_B7)",
+        "V(T1_I_B8)",
+        "V(T1_I_B9)",
+        "V(T1_I_B10)"
+      ],
+      "y_group": "reduce_input",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_reduce_carry.html",
+      "title": "Reducer · carry",
+      "signals": [
+        "V(C_B0)",
+        "V(C_B1)",
+        "V(C_B2)",
+        "V(C_B3)",
+        "V(C_B4)",
+        "V(C_B5)",
+        "V(C_B6)",
+        "V(C_B7)",
+        "V(C_B8)",
+        "V(C_B9)",
+        "V(C_B10)"
+      ],
+      "y_group": "reduce_carry",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_reduce_read.html",
+      "title": "Reducer · READ pins",
+      "signals": [
+        "V(REDUCE_READ_B0)",
+        "V(REDUCE_READ_B1)",
+        "V(REDUCE_READ_B2)",
+        "V(REDUCE_READ_B3)",
+        "V(REDUCE_READ_B4)",
+        "V(REDUCE_READ_B5)",
+        "V(REDUCE_READ_B6)",
+        "V(REDUCE_READ_B7)",
+        "V(REDUCE_READ_B8)",
+        "V(REDUCE_READ_B9)",
+        "V(REDUCE_READ_B10)"
+      ],
+      "y_group": "reduce_read",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_overflow.html",
+      "title": "Local spills and overflows · Reducer overflow",
+      "signals": [
+        "V(LA_SHIFT_SPILL)",
+        "V(LA_OVF_OUT)",
+        "V(LB_SHIFT_SPILL)",
+        "V(LB_OVF_OUT)",
+        "V(OVF_OUT)"
+      ],
+      "y_group": "overflow",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_overlap.html",
+      "title": "Cross-module control and input references",
+      "window_ps": [
+        0,
+        7630
+      ],
+      "signals": [
+        "V(REDUCE_READ_B0)",
+        "V(LA_SHIFT_D2_B0)",
+        "V(LB_SHIFT_D2_B0)",
+        "V(LA_READ_B0)",
+        "V(LB_READ_B0)",
+        "V(LA_T1_I_B0)",
+        "V(LB_T1_I_B0)",
+        "V(T1_I_B0)"
+      ],
+      "merge_exact_plateaus": false
+    }
+  ]
+}

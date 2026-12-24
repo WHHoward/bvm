@@ -1,0 +1,124 @@
+{
+  "case": "CT11_NOCB_SINGLE_JTL_D2_S0_T08",
+  "base": "23eaf0ba6491a3fe177c99f3b3bfe6ea5084d062",
+  "revision": "CT",
+  "series": "cb_t1_collision_v1",
+  "delivery": "server-local",
+  "experiment_risk_level": "NORMAL",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 350,
+  "columns": 248,
+  "signals": 247,
+  "topology": "CT11",
+  "sources_V": [
+    "V(LB_BIAS1_B1)",
+    "V(LB_BIAS2_B1)",
+    "V(LB_BIAS3_B1)",
+    "V(LB_BIAS1_B2)",
+    "V(LB_BIAS2_B2)",
+    "V(LB_BIAS3_B2)",
+    "V(CT_D)",
+    "V(LB_CTRL_READ_RAW)",
+    "V(LB_CTRL_SHIFT_RAW)",
+    "V(LB_CTRL_DONE_RAW)",
+    "V(LB_CTRL_SAMPLE_RAW)"
+  ],
+  "input_sha256": {
+    "deck.cir": "1d5efa20a39df5079fff0ef3d85ab333d01f0048bb90c6d348661b03b7fee36e",
+    "stimulus.inc": "1161ddc8850fec5e24b2d93a27b9d7634bc13c28cf5bd4fba82c4e7a07a8295e",
+    "PROBE_MAP.csv": "cab7ffaca9466eaf2798caa596f69d3489aca4d4ac38b78fecf1ad779de970ba",
+    "PLOT_GROUPS.json": "756f0d5c7224c65560e324767af440896665cc000e6982036223059e58b2295c",
+    "EVENT_INDEX.csv": "a3810a316b56f095af522876fb8386db656ce8b56d7ad9c8efe58aa58b362055",
+    "WRITE_INDEX.csv": "9d84efbc390ab0ad1fdca332d0a5a301efb8c79f4a5603aec11464e2e58f6fe9",
+    "SOURCE_MANIFEST.json": "90297e244a44808a0db3f307c3a5b009594884bbf76e6184baafedb090ca63ab",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "receiver_boundaries": "All cuts unchanged from CT07. Keep Shift CB and B0 D2, B1/B2\nREAD circuitry, B1 SUM jtl2 and D2, B1 to B2 six sJTL and CB.\nThe two active CBs are absent. DC q via L6 and shunt RB3 unchanged internally.\nA: dual last sJTL tied at T1.I. B: dual DC q tied there, no active JTL.\nC: Data chain only. No Carry source, RCT_C, DC, jtl2 or final Carry sJTL.\nExact removals and net changes in CASE_MANIFEST edits. No new loads.",
+  "theory": {
+    "s": 0,
+    "Nd": 2,
+    "Nc": 0,
+    "data_ps": [
+      180,
+      188
+    ],
+    "carry_ps": [],
+    "preset_ps": [],
+    "delta_source_ps": 8,
+    "count_B1": 0,
+    "count_B2": 1,
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "calibration": {
+    "CT11_NOCB_SINGLE_JTL_D1_S0": {
+      "run_id": "20261224_212638_boP8n6",
+      "seal": "4f6fbc158f9aed5c3f2b0e74aa71750b02853a17b9453a17806f6fad14bd59f6",
+      "raw_sha256": "e6fb866016c5ae6af92d3fc2213ed592ed7a4113a8dbee5d8c70fd1a2bbd8f6a",
+      "gate": "PASS"
+    },
+    "CT11_NOCB_SINGLE_JTL_D1_S1": {
+      "run_id": "20261224_212714_noHEjd",
+      "seal": "e23579aa2eb66b0b4655ec14a23cf6e060ca50ec67167f4ed70f96bdc2ff7e99",
+      "raw_sha256": "090b5f1aa808a6b98fc5eba17c1daab91bc2c6ac4d320e667c87dfb01a272fd5",
+      "gate": "PASS"
+    }
+  },
+  "JJ": 124,
+  "counts": {
+    "sJTL": 9,
+    "CB": 4,
+    "jtl2": 18,
+    "D2FF_FIG11_PROTO": 2,
+    "THmitll_DFF": 2,
+    "dcsfq2": 5,
+    "T1": 2
+  },
+  "jj_per_instance": {
+    "sJTL": 1,
+    "CB": 2,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "T1": 11,
+    "THmitll_DFF": 7,
+    "D2FF_FIG11_PROTO": 10
+  },
+  "edits": {
+    "XLB_CB_3_C1": [
+      "XLB_CB_3_C1 LB_LINK_3_C1 LB_T1_I_B1 CB",
+      null
+    ],
+    "XLB_CB_CARRY_B1": [
+      "XLB_CB_CARRY_B1 LB_TS_CARRY_B1 LB_T1_I_B1 CB",
+      null
+    ],
+    "XLB_SJTL_3_C1": [
+      "XLB_SJTL_3_C1 CT_D_LINK LB_LINK_3_C1 sJTL",
+      "XLB_SJTL_3_C1 CT_D_LINK LB_T1_I_B1 sJTL"
+    ],
+    "RCT_C": [
+      "RCT_C CT_C CT_C_IN 2",
+      null
+    ],
+    "XCT_DC_C": [
+      "XCT_DC_C CT_C_IN CT_C_DRV dcsfq2",
+      null
+    ],
+    "XCT_JTL_C": [
+      "XCT_JTL_C CT_C_DRV CT_C_LINK jtl2",
+      null
+    ],
+    "XLB_TS_CARRY_B1_S1": [
+      "XLB_TS_CARRY_B1_S1 CT_C_LINK LB_TS_CARRY_B1 sJTL",
+      null
+    ]
+  }
+}

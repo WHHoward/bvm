@@ -1,0 +1,31 @@
+{
+  "JJ": 128,
+  "signals": 214,
+  "counts": {
+    "CB": 6,
+    "sJTL": 10,
+    "jtl2": 19,
+    "D2FF_FIG11_PROTO": 2,
+    "THmitll_DFF": 2,
+    "dcsfq2": 4,
+    "T1": 2
+  },
+  "jj_per_instance": {
+    "sJTL": 1,
+    "CB": 2,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "T1": 11,
+    "THmitll_DFF": 7,
+    "D2FF_FIG11_PROTO": 10
+  },
+  "receiver_boundaries": "CT08 receiver cuts unchanged. Remove RCT_D/C and XCT_DC_D/C only. Separate ideal drives into jtl2.",
+  "removed": [
+    "RCT_D CT_D CT_D_IN 2",
+    "RCT_C CT_C CT_C_IN 2",
+    "XCT_DC_D CT_D_IN CT_D_DRV dcsfq2",
+    "XCT_DC_C CT_C_IN CT_C_DRV dcsfq2"
+  ],
+  "removed_sources": "N/A",
+  "added_terminals": "N/A"
+}

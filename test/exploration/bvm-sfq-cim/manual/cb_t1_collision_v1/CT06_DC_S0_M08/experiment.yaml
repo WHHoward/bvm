@@ -1,0 +1,80 @@
+{
+  "experiment_id": "CT06_DC_S0_M08",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "question": "How do loaded CB arrival intervals and preset affect T1 reception?",
+  "source_class": "exploratory",
+  "authority_boundary": "Driver and initialization screen only",
+  "parent": "TS07_LONG10_CARRY_DELAY1",
+  "run_set": [
+    "CT06_DC_S0_M08"
+  ],
+  "changed": [
+    "D/C trigger times",
+    "normal Data preset"
+  ],
+  "frozen": [
+    "topology",
+    "all device parameters",
+    "biases",
+    "receiver cuts",
+    "READ time",
+    "step"
+  ],
+  "topology": {
+    "counts": {
+      "CB": 6,
+      "sJTL": 10,
+      "jtl2": 19,
+      "D2FF_FIG11_PROTO": 2,
+      "THmitll_DFF": 2,
+      "dcsfq2": 6,
+      "T1": 2
+    },
+    "jj_per_instance": {
+      "sJTL": 1,
+      "CB": 2,
+      "dcsfq2": 3,
+      "jtl2": 2,
+      "T1": 11,
+      "THmitll_DFF": 7,
+      "D2FF_FIG11_PROTO": 10
+    },
+    "JJ": 134
+  },
+  "probe_map": "PROBE_MAP.csv",
+  "windows": "EVENT_INDEX.csv",
+  "theory": {
+    "s": 0,
+    "data_ps": [
+      500
+    ],
+    "carry_ps": [
+      492.0
+    ],
+    "preset_ps": [],
+    "read_ps": 800,
+    "Nd": 1,
+    "Nc": 1,
+    "target_interval_ps": -8,
+    "correction_fs": 0,
+    "interval_kind": "C-D",
+    "count_state": 0,
+    "carry_count": 1,
+    "sum_count": 0,
+    "after_read": 0,
+    "count_end_B2_expected": 1
+  },
+  "calibration": {
+    "state": 0,
+    "correction_fs": 0,
+    "data_delay_fs": 24730,
+    "data_reference": "20261224_171042_zWxnxy",
+    "carry_delay_fs": 24730,
+    "carry_reference": "20261224_171221_0r7mKk"
+  },
+  "raw": "results/<ID>/raw.csv",
+  "physical_review": "PENDING",
+  "diagnostic_authorization": "SCIENTIFIC_REVIEW_AUTHORIZED",
+  "next_step_authorized": false
+}

@@ -1,0 +1,115 @@
+{
+  "experiment_id": "CT11_NOCB_SINGLE_JTL_D2_S1_T04",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "source_class": "exploratory",
+  "question": "How do the specified loaded paths behave without active input CBs?",
+  "run_set": [
+    "CT11_NOCB_SINGLE_JTL_D2_S1_T04"
+  ],
+  "reference_commit": "4deb87b16938820b8dc8df5683b794878fe44212",
+  "topology": "CT11",
+  "expanded": {
+    "JJ": 124,
+    "counts": {
+      "sJTL": 9,
+      "CB": 4,
+      "jtl2": 18,
+      "D2FF_FIG11_PROTO": 2,
+      "THmitll_DFF": 2,
+      "dcsfq2": 5,
+      "T1": 2
+    },
+    "jj_per_instance": {
+      "sJTL": 1,
+      "CB": 2,
+      "dcsfq2": 3,
+      "jtl2": 2,
+      "T1": 11,
+      "THmitll_DFF": 7,
+      "D2FF_FIG11_PROTO": 10
+    },
+    "edits": {
+      "XLB_CB_3_C1": [
+        "XLB_CB_3_C1 LB_LINK_3_C1 LB_T1_I_B1 CB",
+        null
+      ],
+      "XLB_CB_CARRY_B1": [
+        "XLB_CB_CARRY_B1 LB_TS_CARRY_B1 LB_T1_I_B1 CB",
+        null
+      ],
+      "XLB_SJTL_3_C1": [
+        "XLB_SJTL_3_C1 CT_D_LINK LB_LINK_3_C1 sJTL",
+        "XLB_SJTL_3_C1 CT_D_LINK LB_T1_I_B1 sJTL"
+      ],
+      "RCT_C": [
+        "RCT_C CT_C CT_C_IN 2",
+        null
+      ],
+      "XCT_DC_C": [
+        "XCT_DC_C CT_C_IN CT_C_DRV dcsfq2",
+        null
+      ],
+      "XCT_JTL_C": [
+        "XCT_JTL_C CT_C_DRV CT_C_LINK jtl2",
+        null
+      ],
+      "XLB_TS_CARRY_B1_S1": [
+        "XLB_TS_CARRY_B1_S1 CT_C_LINK LB_TS_CARRY_B1 sJTL",
+        null
+      ]
+    }
+  },
+  "changed": [
+    "active input paths",
+    "stimuli"
+  ],
+  "frozen": [
+    "all cell sources",
+    "silent controls",
+    "loads",
+    "bias",
+    "time grid"
+  ],
+  "theory": {
+    "s": 1,
+    "Nd": 2,
+    "Nc": 0,
+    "data_ps": [
+      180,
+      184
+    ],
+    "carry_ps": [],
+    "preset_ps": [
+      80
+    ],
+    "delta_source_ps": 4,
+    "count_B1": 1,
+    "count_B2": 1,
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "gate": {
+    "CT11_NOCB_SINGLE_JTL_D1_S0": {
+      "run_id": "20261224_212638_boP8n6",
+      "seal": "4f6fbc158f9aed5c3f2b0e74aa71750b02853a17b9453a17806f6fad14bd59f6",
+      "raw_sha256": "e6fb866016c5ae6af92d3fc2213ed592ed7a4113a8dbee5d8c70fd1a2bbd8f6a",
+      "gate": "PASS"
+    },
+    "CT11_NOCB_SINGLE_JTL_D1_S1": {
+      "run_id": "20261224_212714_noHEjd",
+      "seal": "e23579aa2eb66b0b4655ec14a23cf6e060ca50ec67167f4ed70f96bdc2ff7e99",
+      "raw_sha256": "090b5f1aa808a6b98fc5eba17c1daab91bc2c6ac4d320e667c87dfb01a272fd5",
+      "gate": "PASS"
+    }
+  },
+  "windows": "EVENT_INDEX.csv",
+  "probes": "PROBE_MAP.csv",
+  "raw": "results/<ID>/raw.csv",
+  "authority_boundary": "engineering screen only",
+  "physical_review": "PENDING",
+  "next_step_authorized": false,
+  "diagnostic_authorization": "SCIENTIFIC_REVIEW_AUTHORIZED"
+}

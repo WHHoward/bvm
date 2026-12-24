@@ -99,20 +99,28 @@ def scales(data,groups):
 
 
 def apply_limits(html,group):
-    # Preserve the plotter trace payload exactly. Only the layout is replaced.
+    # Keep the original samples. CT15 also copies two traces to a common axis.
     text=html.read_text()
     at=text.rindex("Plotly.newPlot(")+len("Plotly.newPlot(")
     dec=json.JSONDecoder()
-    for _ in range(3):
+    for part in range(3):
         while text[at] in " ,\r\n\t":
             at+=1
         begin=at
         layout,at=dec.raw_decode(text,at)
+        if part==1:
+            trace_start,traces=begin,layout
     for j,s in enumerate(group["signals"],1):
         axis=layout["yaxis"+(str(j) if j!=1 else "")]
         axis.update(range=group["axis_ranges"][s[0]],autorange=False)
         if "initial_ps" in group:
             layout["xaxis"+(str(j) if j!=1 else "")].update(range=group["initial_ps"],autorange=False)
+    if "overlay" in group:
+        from ct_v8 import overlay
+        overlay(group,traces,layout)
+        prefix=text[:trace_start]+json.dumps(traces,separators=(",",":")).replace("<","\\u003c")+","
+        text=prefix+text[at:]
+        begin=at=len(prefix)
     html.write_text(text[:begin]+json.dumps(layout,separators=(",",":")).replace("<","\\u003c")+text[at:])
 
 

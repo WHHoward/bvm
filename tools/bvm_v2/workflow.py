@@ -251,6 +251,10 @@ def visual_qa(root,run,group,qa,meta,reference=None):
             obj,at=decoder.raw_decode(s,at)
             payload.append(obj)
         _,traces,layout=payload
+        if "overlay" in g:
+            from ct_v8 import check_overlay
+            check_overlay(g,traces,layout)
+            traces=traces[:-2]
         need([a['name'] for a in traces]==cols[1:],'PLOT_LABELS')
         selector=g.get('a3_markers','all') if meta['case'] in A3+A4+A5+TS else 'all'
         markers=[float(e['source_start_ps']) for e in events if e['source_start_ps'] and start<=float(e['source_start_ps'])<end

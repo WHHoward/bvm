@@ -237,6 +237,9 @@ def probes(cells,models,stim):
 
 
 def build(case,head,calibration):
+    if case.startswith("CT15_"):
+        from ct_v8 import build as dual_pwl
+        return dual_pwl(case,head,calibration)
     if case.startswith(("CT13_","CT14_")):
         from ct_v7 import build as train
         return train(case,head,calibration)

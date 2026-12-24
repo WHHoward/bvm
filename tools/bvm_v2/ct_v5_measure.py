@@ -144,9 +144,16 @@ def measure(case,rid):
             times[tag]["coil"]=coil
             times[tag]["coil_uA"]=w["current_uA"][coil]
         if sources:last.extend(marks(main,stages[-1]))
-    for w in (prep,main):
-        for k in SHIFT:
-            check(inputs,qualify(w,k,0),"shift_activity_"+k)
+    # Owner clarification: the output-side Shift BJ2 is evidence only.
+    shift={}
+    for slot,w in (("preset",prep),("test",main)):
+        v=w["voltage_mV"]
+        node=v["LB_SHIFT_MID_B1"]
+        shift[slot]=dict(source_quiet=max(abs(v["LB_CTRL_SHIFT_RAW"][k]) for k in ("min","max"))<.30,
+                         input_quiet=not (node["positive"] or node["negative"]) and abs(node["area_phi0"])<=.20,
+                         BJ1_quiet=qualify(w,SHIFT[0],0),BJ2_observed_turns=w["junctions"][SHIFT[1]]["turns"])
+        for key in ("source_quiet","input_quiet","BJ1_quiet"):
+            check(inputs,shift[slot][key],slot+"_shift_"+key)
     if a["s"]:
         check(inputs,qualify(prep,B1,1),"preset_B1")
     n=a["Nd"]+a["Nc"]
@@ -187,7 +194,7 @@ def measure(case,rid):
         mechanical=rec["mechanical"],plot_group=rec["group"],physical_review="PENDING",
         platform="REVIEW" if inputs else "CONSISTENT",platform_flags=inputs,
         single_gate=gate,comparison_flags=results,late_voltage_activity=late,
-        state=states,source_peaks=src,branch_activity=times,last_stage_markers_ps=last,
+        shift_screen=shift,state=states,source_peaks=src,branch_activity=times,last_stage_markers_ps=last,
         delta_last_stage_ps=final_interval,T1_B_J1_markers_ps=r,delta_T1_ps=receiver_interval,
         preset=prep,formal=main,sum_readout="N/A",after_read="N/A")
 

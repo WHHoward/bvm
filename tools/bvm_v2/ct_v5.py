@@ -35,9 +35,11 @@ Net turns and area tolerance 0.20, residual <=0.03. Require ordered
 stage evidence; ambiguous/reversing or incomplete timing is UNKNOWN.
 Do not count peaks, area or crossings as received SFQ events.
 Singles require source, stable initial and final states, driven chain,
-no extra winding in the inactive driver or Shift, B1 input evidence,
+no extra winding in the inactive driver or Shift BJ1, B1 input evidence,
 B1 Carry and B2 reception consistent with expected. Transient analog
 responses alone are not extra winding. Retain non-quiet tails for review.
+Shift clarification: use source, actual input and BJ1 only. Retain BJ2
+as an observation; it is not a veto. Inactive launch chain still gates.
 All singles per topology must qualify before its doubles. Require one
 forward half-turn crossing per intended single on B03, JTL stages if
 present, and B1 B_J1 in order. Check Carry with B_J11, first sJTL,
@@ -233,7 +235,10 @@ def build(case,head,proof):
         need(sha(v)==ref["files"][k]["sha256"])
     if a["delta_source_ps"] is not None:
         need(set(proof)==set(SINGLES[top]),"SINGLES_REQUIRED")
+        gate=json.loads((TREE/INDEX/"SINGLE_GATES.json").read_bytes())["topologies"][top]
+        need(gate["allow_doubles"] is True,"TOPOLOGY_HOLD")
         for c,p in proof.items():
+            need(all(gate["cases"][c][k]==p[k] for k in ("run_id","seal","raw_sha256","gate")))
             rec,seal=record(BASE,c,p["run_id"])
             need(p["gate"]=="PASS" and rec["mechanical"]=="PASS" and seal==p["seal"]
                  and p["raw_sha256"]==rec["raw_sha256"],"V5_GATE")

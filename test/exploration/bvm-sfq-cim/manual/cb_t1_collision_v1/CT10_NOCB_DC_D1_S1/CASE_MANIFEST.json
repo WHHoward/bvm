@@ -1,0 +1,117 @@
+{
+  "case": "CT10_NOCB_DC_D1_S1",
+  "base": "c4db104d1241b9a0e140424e4edb78c21ab63236",
+  "revision": "CT",
+  "series": "cb_t1_collision_v1",
+  "delivery": "server-local",
+  "experiment_risk_level": "NORMAL",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 350,
+  "columns": 250,
+  "signals": 249,
+  "topology": "CT10",
+  "sources_V": [
+    "V(LB_BIAS1_B1)",
+    "V(LB_BIAS2_B1)",
+    "V(LB_BIAS3_B1)",
+    "V(LB_BIAS1_B2)",
+    "V(LB_BIAS2_B2)",
+    "V(LB_BIAS3_B2)",
+    "V(CT_D)",
+    "V(CT_C)",
+    "V(LB_CTRL_READ_RAW)",
+    "V(LB_CTRL_SHIFT_RAW)",
+    "V(LB_CTRL_DONE_RAW)",
+    "V(LB_CTRL_SAMPLE_RAW)"
+  ],
+  "input_sha256": {
+    "deck.cir": "66853dbe9fa1e972ee4cbc23dba6ac79e9bbf357e8d478d901e70ce1cab43aca",
+    "stimulus.inc": "66671595a1b50f9d1f3475c6c5bebb18404c7bbd1b6056c37ce27eae5dbf180c",
+    "PROBE_MAP.csv": "d03f3637b5fce97b1879c2d9d7581f1517ed6b63ee6f01df15931adfdc685ef0",
+    "PLOT_GROUPS.json": "4e2c2d6c34699581b1abcd8a0cd7cab5d15b2b5962d2306a2ebaf33a6f31f7df",
+    "EVENT_INDEX.csv": "dbb1de569020d487716cff1e1b281b0b4590c98558b31505dc01e839d4e744f1",
+    "WRITE_INDEX.csv": "43cc3286c89fb417075f8a00c21ef7cea4e4eefff2c4a1e5d1ce856d9fd26c93",
+    "SOURCE_MANIFEST.json": "8f88dd2ed2a8856018cbbd5dc01a1cce5d8a065d78874f0d87385dda83ca3b48",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "receiver_boundaries": "All cuts unchanged from CT07. Keep Shift CB and B0 D2, B1/B2\nREAD circuitry, B1 SUM jtl2 and D2, B1 to B2 six sJTL and CB.\nThe two active CBs are absent. DC q via L6 and shunt RB3 unchanged internally.\nA: dual last sJTL tied at T1.I. B: dual DC q tied there, no active JTL.\nC: Data chain only. No Carry source, RCT_C, DC, jtl2 or final Carry sJTL.\nExact removals and net changes in CASE_MANIFEST edits. No new loads.",
+  "theory": {
+    "s": 1,
+    "Nd": 1,
+    "Nc": 0,
+    "data_ps": [
+      180
+    ],
+    "carry_ps": [],
+    "preset_ps": [
+      80
+    ],
+    "delta_source_ps": null,
+    "count_B1": 0,
+    "count_B2": 1,
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "calibration": {},
+  "JJ": 124,
+  "counts": {
+    "sJTL": 8,
+    "CB": 4,
+    "jtl2": 17,
+    "D2FF_FIG11_PROTO": 2,
+    "THmitll_DFF": 2,
+    "dcsfq2": 6,
+    "T1": 2
+  },
+  "jj_per_instance": {
+    "sJTL": 1,
+    "CB": 2,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "T1": 11,
+    "THmitll_DFF": 7,
+    "D2FF_FIG11_PROTO": 10
+  },
+  "edits": {
+    "XLB_CB_3_C1": [
+      "XLB_CB_3_C1 LB_LINK_3_C1 LB_T1_I_B1 CB",
+      null
+    ],
+    "XLB_CB_CARRY_B1": [
+      "XLB_CB_CARRY_B1 LB_TS_CARRY_B1 LB_T1_I_B1 CB",
+      null
+    ],
+    "XCT_DC_D": [
+      "XCT_DC_D CT_D_IN CT_D_DRV dcsfq2",
+      "XCT_DC_D CT_D_IN LB_T1_I_B1 dcsfq2"
+    ],
+    "XCT_JTL_D": [
+      "XCT_JTL_D CT_D_DRV CT_D_LINK jtl2",
+      null
+    ],
+    "XLB_SJTL_3_C1": [
+      "XLB_SJTL_3_C1 CT_D_LINK LB_LINK_3_C1 sJTL",
+      null
+    ],
+    "XCT_DC_C": [
+      "XCT_DC_C CT_C_IN CT_C_DRV dcsfq2",
+      "XCT_DC_C CT_C_IN LB_T1_I_B1 dcsfq2"
+    ],
+    "XCT_JTL_C": [
+      "XCT_JTL_C CT_C_DRV CT_C_LINK jtl2",
+      null
+    ],
+    "XLB_TS_CARRY_B1_S1": [
+      "XLB_TS_CARRY_B1_S1 CT_C_LINK LB_TS_CARRY_B1 sJTL",
+      null
+    ]
+  }
+}

@@ -1,0 +1,1171 @@
+{
+  "case": "A4_S3_SEQ1107_990_1107",
+  "base": "7aebc5c884947f472618c40cd53c64870e5510cd",
+  "series": "a2_dot8_v1",
+  "revision": "A4",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "physical_review": "PENDING",
+  "parents": [
+    {
+      "case": "A3_S2_SEQ1107_990_1107",
+      "run_id": "20261223_213535_3mKCwS",
+      "actual_inputs_commit": "2a270c65b14434ece41d20b19d36b8b03f438d05"
+    }
+  ],
+  "dt_ps": 0.01,
+  "stop_ps": 6100,
+  "allowed_gaps_ps": [
+    [
+      0.17,
+      0.19
+    ]
+  ],
+  "signals": 324,
+  "columns": 325,
+  "event_count": 93,
+  "weight_check_ps": [
+    350,
+    390
+  ],
+  "weights": [
+    [
+      15,
+      15,
+      15,
+      15
+    ],
+    [
+      3,
+      6,
+      9,
+      12
+    ]
+  ],
+  "weight_loads_per_local": 1,
+  "expected_result_sequence": [
+    1107,
+    990,
+    1107
+  ],
+  "timing_ps": {
+    "period": 1530,
+    "first_count": 400,
+    "B_skew": 0,
+    "plane": 360,
+    "count_to_read": 180,
+    "ctrl": 90,
+    "sample_a_to_b": 400,
+    "sample_b_to_reduce_read": 400,
+    "reduce_read_guard": 400
+  },
+  "source_ps": {
+    "LocalA": [
+      400,
+      580,
+      670,
+      760,
+      940,
+      1030,
+      1120,
+      1300,
+      1390,
+      1480,
+      1660,
+      1750,
+      1930,
+      2110,
+      2200,
+      2290,
+      2470,
+      2560,
+      2650,
+      2830,
+      2920,
+      3010,
+      3190,
+      3280,
+      3460,
+      3640,
+      3730,
+      3820,
+      4000,
+      4090,
+      4180,
+      4360,
+      4450,
+      4540,
+      4720,
+      4810
+    ],
+    "LocalB": [
+      400,
+      580,
+      670,
+      760,
+      940,
+      1030,
+      1120,
+      1300,
+      1390,
+      1480,
+      1660,
+      1750,
+      1930,
+      2110,
+      2200,
+      2290,
+      2470,
+      2560,
+      2650,
+      2830,
+      2920,
+      3010,
+      3190,
+      3280,
+      3460,
+      3640,
+      3730,
+      3820,
+      4000,
+      4090,
+      4180,
+      4360,
+      4450,
+      4540,
+      4720,
+      4810
+    ],
+    "ResultA": [
+      1750,
+      1840,
+      3280,
+      3370,
+      4810,
+      4900
+    ],
+    "ResultB": [
+      1750,
+      2240,
+      3280,
+      3770,
+      4810,
+      5300
+    ],
+    "Reducer": [
+      1840,
+      2240,
+      2640,
+      3370,
+      3770,
+      4170,
+      4900,
+      5300,
+      5700
+    ]
+  },
+  "checkpoints": {
+    "reference": "separate resource reservation",
+    "offsets_ps": [
+      -40,
+      -10
+    ],
+    "interval": "[start,end)"
+  },
+  "JJ": 1780,
+  "counts": {
+    "BVM": 32,
+    "BQ": 32,
+    "sJTL": 118,
+    "CB": 98,
+    "T1": 31,
+    "jtl2": 188,
+    "D2FF_FIG11_PROTO": 20,
+    "THmitll_DFF": 20,
+    "dcsfq2": 51
+  },
+  "jj_per_instance": {
+    "D2FF_FIG11_PROTO": 10,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "THmitll_DFF": 7,
+    "BVM": 5,
+    "sJTL": 1,
+    "T1": 11,
+    "CB": 2,
+    "BQ": 3
+  },
+  "JJ_by_cell": {
+    "BVM": 160,
+    "BQ": 96,
+    "sJTL": 118,
+    "CB": 196,
+    "T1": 341,
+    "jtl2": 376,
+    "D2FF_FIG11_PROTO": 200,
+    "THmitll_DFF": 140,
+    "dcsfq2": 153
+  },
+  "partition_JJ": {
+    "local_A": 747,
+    "local_B": 747,
+    "reducer": 286
+  },
+  "D2FF_caller_parameters": [
+    ".param L_OUT_ASSUMED=1.97p",
+    ".param L_INNER_ASSUMED=0.1p",
+    ".param R250_ASSUMED=2.7439617672",
+    ".param R259_ASSUMED=2.6486117444",
+    ".param IB_SIDE=161u",
+    ".param IB_CENTER=296u"
+  ],
+  "carry_local_sjtl": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "carry_reducer_sjtl": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "controller_fanout": {
+    "A_READ": 10,
+    "A_SHIFT": 10,
+    "A_DONE": 10,
+    "A_SAMPLE": 10,
+    "B_READ": 10,
+    "B_SHIFT": 10,
+    "B_DONE": 10,
+    "B_SAMPLE": 10,
+    "REDUCE_READ": 11
+  },
+  "expected_control_receptions": {
+    "local_each": {
+      "READ": 120,
+      "SHIFT": 90,
+      "DONE": 30,
+      "SAMPLE": 30
+    },
+    "REDUCE_READ": 33
+  },
+  "source_tolerance_A": 1e-12,
+  "focus": "All storage, array and reducer boundaries, carry, control pins and 24 drive currents. No phase-based claims.",
+  "default_pages": [
+    "res_dff_a_state.html",
+    "res_dff_b_state.html",
+    "res_t1_state.html",
+    "res_first.html",
+    "res_second.html",
+    "res_third.html"
+  ],
+  "input_sha256": {
+    "deck.cir": "293099b89d9f337fbc1c5222f069f5f6e599fcfa6b3398e5d2e8f1910cc15fd0",
+    "stimulus.inc": "ae8882d327d954709c196d2a128975526bdb899e927c1cec6b53c4aa405ae23f",
+    "WRITE_INDEX.csv": "02f62f15100cb1020205effebc51f001999631986b4411bdaf4cd0e772fa8146",
+    "EVENT_INDEX.csv": "2013d0b664592480a8c04e2d20a609265219b4e7a285706ea22f4b8b8cac2ef7",
+    "PLOT_GROUPS.json": "3840c23dcc457738c0252c34658c803700895fd77211491707e146151cbcc643",
+    "PROBE_MAP.csv": "419b8d31f4f0a931277e67736948972c4b6a8fc2698201802975ca17c681b41f",
+    "SOURCE_MANIFEST.json": "f9efd492a3b88a61e1627039356198cb3318d67a0a4f555c0af94d0413f95b30",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "circuit_revision": "A2",
+  "pwl_rising_ps": {
+    "I_WL_A_R0": [
+      15,
+      65
+    ],
+    "I_WL_A_R1": [
+      15,
+      115
+    ],
+    "I_WL_A_R2": [
+      15,
+      165
+    ],
+    "I_WL_A_R3": [
+      15,
+      215
+    ],
+    "I_BL_A_C0": [
+      15,
+      65,
+      115,
+      165,
+      215
+    ],
+    "I_BL_A_C1": [
+      15,
+      65,
+      115,
+      165,
+      215
+    ],
+    "I_BL_A_C2": [
+      15,
+      65,
+      115,
+      165,
+      215
+    ],
+    "I_BL_A_C3": [
+      15,
+      65,
+      115,
+      165,
+      215
+    ],
+    "I_SE_A_R0": [
+      400,
+      760,
+      1120,
+      1480,
+      1930,
+      3010,
+      3460,
+      3820,
+      4180,
+      4540
+    ],
+    "I_SE_A_R1": [
+      400,
+      760,
+      1120,
+      1480,
+      1930,
+      3010,
+      3460,
+      3820,
+      4180,
+      4540
+    ],
+    "I_SE_A_R2": [
+      400,
+      760,
+      1120,
+      1480,
+      1930,
+      3010,
+      3460,
+      3820,
+      4180,
+      4540
+    ],
+    "I_SE_A_R3": [
+      400,
+      760,
+      1120,
+      1480,
+      1930,
+      3010,
+      3460,
+      3820,
+      4180,
+      4540
+    ],
+    "V_READ_A": [
+      580,
+      940,
+      1300,
+      1660,
+      2110,
+      2470,
+      2830,
+      3190,
+      3640,
+      4000,
+      4360,
+      4720
+    ],
+    "V_SHIFT_A": [
+      670,
+      1030,
+      1390,
+      2200,
+      2560,
+      2920,
+      3730,
+      4090,
+      4450
+    ],
+    "V_DONE_A": [
+      1750,
+      3280,
+      4810
+    ],
+    "V_SAMPLE_A": [
+      1840,
+      3370,
+      4900
+    ],
+    "I_WL_B_R0": [
+      15,
+      65
+    ],
+    "I_WL_B_R1": [
+      15,
+      115
+    ],
+    "I_WL_B_R2": [
+      15,
+      165
+    ],
+    "I_WL_B_R3": [
+      15,
+      215
+    ],
+    "I_BL_B_C0": [
+      15,
+      65,
+      165
+    ],
+    "I_BL_B_C1": [
+      15,
+      65,
+      115
+    ],
+    "I_BL_B_C2": [
+      15,
+      115,
+      215
+    ],
+    "I_BL_B_C3": [
+      15,
+      165,
+      215
+    ],
+    "I_SE_B_R0": [
+      400,
+      1120,
+      1930,
+      2290,
+      2650,
+      3010,
+      3460,
+      4180
+    ],
+    "I_SE_B_R1": [
+      760,
+      1120,
+      1930,
+      2290,
+      2650,
+      3010,
+      3820,
+      4180
+    ],
+    "I_SE_B_R2": [
+      400,
+      1480,
+      1930,
+      2290,
+      2650,
+      3010,
+      3460,
+      4540
+    ],
+    "I_SE_B_R3": [
+      760,
+      1480,
+      1930,
+      2290,
+      2650,
+      3010,
+      3820,
+      4540
+    ],
+    "V_READ_B": [
+      580,
+      940,
+      1300,
+      1660,
+      2110,
+      2470,
+      2830,
+      3190,
+      3640,
+      4000,
+      4360,
+      4720
+    ],
+    "V_SHIFT_B": [
+      670,
+      1030,
+      1390,
+      2200,
+      2560,
+      2920,
+      3730,
+      4090,
+      4450
+    ],
+    "V_DONE_B": [
+      1750,
+      3280,
+      4810
+    ],
+    "V_SAMPLE_B": [
+      2240,
+      3770,
+      5300
+    ],
+    "V_REDUCE_READ": [
+      2640,
+      4170,
+      5700
+    ]
+  },
+  "nominal_peak_ps": [
+    2667.54,
+    4197.54,
+    5727.54
+  ],
+  "prediction": {
+    "case": "A4_S3_SEQ1107_990_1107",
+    "strategy": "S3",
+    "stop_ps": 6100,
+    "weights": [
+      [
+        15,
+        15,
+        15,
+        15
+      ],
+      [
+        3,
+        6,
+        9,
+        12
+      ]
+    ],
+    "inputs": [
+      [
+        [
+          15,
+          15,
+          15,
+          15
+        ],
+        [
+          10,
+          6,
+          9,
+          5
+        ]
+      ],
+      [
+        [
+          9,
+          9,
+          9,
+          9
+        ],
+        [
+          15,
+          15,
+          15,
+          15
+        ]
+      ],
+      [
+        [
+          15,
+          15,
+          15,
+          15
+        ],
+        [
+          10,
+          6,
+          9,
+          5
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        900,
+        207,
+        1107
+      ],
+      [
+        540,
+        450,
+        990
+      ],
+      [
+        900,
+        207,
+        1107
+      ]
+    ],
+    "interval_ps": 1530,
+    "skew_ps": 0,
+    "transactions": [
+      {
+        "tx": 1,
+        "start_A_ps": 400,
+        "start_B_ps": 400,
+        "sample_A_ps": 1840,
+        "sample_B_ps": 2240,
+        "read_ps": 2640,
+        "release_ps": 3040,
+        "expected_A": 900,
+        "expected_B": 207,
+        "expected_OUT": 1107,
+        "nominal_peak_fs": 2667540,
+        "local": {
+          "A": {
+            "inputs": [
+              15,
+              15,
+              15,
+              15
+            ],
+            "planes": [
+              {
+                "plane": 3,
+                "mask": "1111",
+                "columns": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "plane_sum": 60,
+                "count": 60,
+                "shift": 120
+              },
+              {
+                "plane": 2,
+                "mask": "1111",
+                "columns": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "plane_sum": 60,
+                "count": 180,
+                "shift": 360
+              },
+              {
+                "plane": 1,
+                "mask": "1111",
+                "columns": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "plane_sum": 60,
+                "count": 420,
+                "shift": 840
+              },
+              {
+                "plane": 0,
+                "mask": "1111",
+                "columns": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "plane_sum": 60,
+                "count": 900,
+                "shift": null
+              }
+            ],
+            "expected_result": 900,
+            "chain_ps": [
+              400,
+              1840
+            ],
+            "result_reservation_ps": [
+              1750,
+              1930
+            ]
+          },
+          "B": {
+            "inputs": [
+              10,
+              6,
+              9,
+              5
+            ],
+            "planes": [
+              {
+                "plane": 3,
+                "mask": "1010",
+                "columns": [
+                  2,
+                  1,
+                  0,
+                  1
+                ],
+                "plane_sum": 12,
+                "count": 12,
+                "shift": 24
+              },
+              {
+                "plane": 2,
+                "mask": "0101",
+                "columns": [
+                  0,
+                  1,
+                  2,
+                  1
+                ],
+                "plane_sum": 18,
+                "count": 42,
+                "shift": 84
+              },
+              {
+                "plane": 1,
+                "mask": "1100",
+                "columns": [
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "plane_sum": 9,
+                "count": 93,
+                "shift": 186
+              },
+              {
+                "plane": 0,
+                "mask": "0011",
+                "columns": [
+                  1,
+                  0,
+                  1,
+                  2
+                ],
+                "plane_sum": 21,
+                "count": 207,
+                "shift": null
+              }
+            ],
+            "expected_result": 207,
+            "chain_ps": [
+              400,
+              1840
+            ],
+            "result_reservation_ps": [
+              1750,
+              2330
+            ]
+          }
+        },
+        "reducer_states": [
+          0,
+          900,
+          1107,
+          0
+        ],
+        "longest_carry_dependency": 3
+      },
+      {
+        "tx": 2,
+        "start_A_ps": 1930,
+        "start_B_ps": 1930,
+        "sample_A_ps": 3370,
+        "sample_B_ps": 3770,
+        "read_ps": 4170,
+        "release_ps": 4570,
+        "expected_A": 540,
+        "expected_B": 450,
+        "expected_OUT": 990,
+        "nominal_peak_fs": 4197540,
+        "local": {
+          "A": {
+            "inputs": [
+              9,
+              9,
+              9,
+              9
+            ],
+            "planes": [
+              {
+                "plane": 3,
+                "mask": "1111",
+                "columns": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "plane_sum": 60,
+                "count": 60,
+                "shift": 120
+              },
+              {
+                "plane": 2,
+                "mask": "0000",
+                "columns": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "plane_sum": 0,
+                "count": 120,
+                "shift": 240
+              },
+              {
+                "plane": 1,
+                "mask": "0000",
+                "columns": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "plane_sum": 0,
+                "count": 240,
+                "shift": 480
+              },
+              {
+                "plane": 0,
+                "mask": "1111",
+                "columns": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "plane_sum": 60,
+                "count": 540,
+                "shift": null
+              }
+            ],
+            "expected_result": 540,
+            "chain_ps": [
+              1930,
+              3370
+            ],
+            "result_reservation_ps": [
+              3280,
+              3460
+            ]
+          },
+          "B": {
+            "inputs": [
+              15,
+              15,
+              15,
+              15
+            ],
+            "planes": [
+              {
+                "plane": 3,
+                "mask": "1111",
+                "columns": [
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "plane_sum": 30,
+                "count": 30,
+                "shift": 60
+              },
+              {
+                "plane": 2,
+                "mask": "1111",
+                "columns": [
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "plane_sum": 30,
+                "count": 90,
+                "shift": 180
+              },
+              {
+                "plane": 1,
+                "mask": "1111",
+                "columns": [
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "plane_sum": 30,
+                "count": 210,
+                "shift": 420
+              },
+              {
+                "plane": 0,
+                "mask": "1111",
+                "columns": [
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "plane_sum": 30,
+                "count": 450,
+                "shift": null
+              }
+            ],
+            "expected_result": 450,
+            "chain_ps": [
+              1930,
+              3370
+            ],
+            "result_reservation_ps": [
+              3280,
+              3860
+            ]
+          }
+        },
+        "reducer_states": [
+          0,
+          540,
+          990,
+          0
+        ],
+        "longest_carry_dependency": 0
+      },
+      {
+        "tx": 3,
+        "start_A_ps": 3460,
+        "start_B_ps": 3460,
+        "sample_A_ps": 4900,
+        "sample_B_ps": 5300,
+        "read_ps": 5700,
+        "release_ps": 6100,
+        "expected_A": 900,
+        "expected_B": 207,
+        "expected_OUT": 1107,
+        "nominal_peak_fs": 5727540,
+        "local": {
+          "A": {
+            "inputs": [
+              15,
+              15,
+              15,
+              15
+            ],
+            "planes": [
+              {
+                "plane": 3,
+                "mask": "1111",
+                "columns": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "plane_sum": 60,
+                "count": 60,
+                "shift": 120
+              },
+              {
+                "plane": 2,
+                "mask": "1111",
+                "columns": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "plane_sum": 60,
+                "count": 180,
+                "shift": 360
+              },
+              {
+                "plane": 1,
+                "mask": "1111",
+                "columns": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "plane_sum": 60,
+                "count": 420,
+                "shift": 840
+              },
+              {
+                "plane": 0,
+                "mask": "1111",
+                "columns": [
+                  4,
+                  4,
+                  4,
+                  4
+                ],
+                "plane_sum": 60,
+                "count": 900,
+                "shift": null
+              }
+            ],
+            "expected_result": 900,
+            "chain_ps": [
+              3460,
+              4900
+            ],
+            "result_reservation_ps": [
+              4810,
+              4990
+            ]
+          },
+          "B": {
+            "inputs": [
+              10,
+              6,
+              9,
+              5
+            ],
+            "planes": [
+              {
+                "plane": 3,
+                "mask": "1010",
+                "columns": [
+                  2,
+                  1,
+                  0,
+                  1
+                ],
+                "plane_sum": 12,
+                "count": 12,
+                "shift": 24
+              },
+              {
+                "plane": 2,
+                "mask": "0101",
+                "columns": [
+                  0,
+                  1,
+                  2,
+                  1
+                ],
+                "plane_sum": 18,
+                "count": 42,
+                "shift": 84
+              },
+              {
+                "plane": 1,
+                "mask": "1100",
+                "columns": [
+                  1,
+                  2,
+                  1,
+                  0
+                ],
+                "plane_sum": 9,
+                "count": 93,
+                "shift": 186
+              },
+              {
+                "plane": 0,
+                "mask": "0011",
+                "columns": [
+                  1,
+                  0,
+                  1,
+                  2
+                ],
+                "plane_sum": 21,
+                "count": 207,
+                "shift": null
+              }
+            ],
+            "expected_result": 207,
+            "chain_ps": [
+              3460,
+              4900
+            ],
+            "result_reservation_ps": [
+              4810,
+              5390
+            ]
+          }
+        },
+        "reducer_states": [
+          0,
+          900,
+          1107,
+          0
+        ],
+        "longest_carry_dependency": 3
+      }
+    ],
+    "evidence": "theory only, S3 uses independent chain and result ownership",
+    "policy_reference": "eb974b40059423d82cf608d8cfaa92e4bbca4b21",
+    "producer": "A4 case arithmetic and fixed source offsets",
+    "source_peak_offset_fs": 27540
+  },
+  "initialization": "one CLEAR; only set requested one bits",
+  "diagnostics": {
+    "schema": 1,
+    "scope": "SCIENTIFIC_REVIEW_AUTHORIZED: read-only extraction and comparison only for six pinned A4 cases; no mechanism or physical acceptance.",
+    "uses_native_seconds": true,
+    "raw_mutation": false,
+    "solver_from_diagnosis": false,
+    "allow_retiming": false,
+    "transformations": [],
+    "physical_review": "PENDING",
+    "condition": "1780 JJ A3 dual-Local topology, 0.01 ps stored grid, node voltages to 0 and current directions from PROBE_MAP.csv",
+    "phi0_Wb": 2.067833848e-15,
+    "thresholds_mV": {
+      "column": 0.4,
+      "L_input": 0.44,
+      "L_carry": 0.24,
+      "R_input": 0.44,
+      "R_carry": 0.27,
+      "READ": 0.6,
+      "REDUCE_READ": 0.6,
+      "SHIFT": 0.23,
+      "DONE": 0.23,
+      "SAMPLE": 0.3,
+      "operand": 0.39,
+      "output": 0.5,
+      "spill": 0.5,
+      "overflow": 0.5
+    },
+    "voltage_rule": "Independent A3_S2 reference, see a4_reference.json. Inputs, column, carry, operand and receiving controls use approximately half the lowest one-contribution positive peak for their class (rounded down, above known quiet positive excursions where available). OUT uses the prior 0.50 mV diagnostic. 12 ohm spill/overflow use that terminal screen plus independent area and negative checks. No active calibration for those overflow paths. Consecutive samples >= threshold form one positive activity segment, NOT an SFQ count. All timing in ps; rows are 1-based after header.",
+    "area_rule": "Signed native trapezoids using actual stored time, first through last included sample. Compare to theoretical count times Phi0. |residual| > 0.10 Phi0 is a screening flag (independent A3 single-port reference deviations <0.02, well below 0.5 nearest-integer spacing). Positive and negative integrals reported separately. Segment mismatch alone is ambiguous. No angle, direction, interpolation or baseline correction.",
+    "area_tolerance_phi0": 0.1,
+    "voltage_windows": "Half-open. OUT [REDUCE_READ-60,+60), complement separately. Other ports use owner reservation [trigger,end). For operands use corresponding reducer ACCEPT; for column use COUNT; no-trigger gaps screened separately. [0,350) initialization separate. Source and terminal times are not interchangeable.",
+    "current_rule": "Current bands fixed from independent A3_S2 bank-specific empty and loaded centers in uA. Every native sample in each terminal [end-40,end-10) window and longer hold [end-10,next_related-10) is compared. Center +/- one third of separation, unassigned values ambiguous. Report median word and min/median/max by bit. Incoming transaction cannot clear prior Result. No physical margin inference.",
+    "state_centers_uA": {
+      "BVM": [
+        -43.6297,
+        43.6297
+      ],
+      "T1": [
+        20.274,
+        191.4931
+      ],
+      "D2": [
+        119.7835,
+        423.5666
+      ],
+      "Result": [
+        25.5903,
+        201.6009
+      ]
+    },
+    "weights": "R0..R3, C0 LSB. Full [350,390) initial, [350,stop) disturbance tracking, every COUNT slot incl selected zeros and silent controls. Keep full settled windows and continuous inter-read retention; excursions under SE reported separately from persistent change.",
+    "ordering": "Earliest marker is earliest decision support: actual threshold excursion or first anomalous stable-window sample, or last included sample for missing/area-only disagreement. Slot start and sample locations retained. Ties do not identify a cause.",
+    "absent": "Missing columns, no samples or nonfinite data invalidate the artifact, never a valid zero. QB individual outputs and same-JJ phase pairs unavailable. Event counts, transport, causal mechanism, convergence and off-grid minima UNKNOWN."
+  }
+}

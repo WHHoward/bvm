@@ -1,0 +1,117 @@
+ordinal,signal,probe_expression,unit,group,meaning,positive_from,negative_to,default_page,analysis_page,generated_by_default
+0,time,time,s,grid,Native JoSIM time,,,,,false
+1,V(LB_BIAS1_B1),V(LB_BIAS1_B1),V,source,V_LB_BIAS1_B1 ideal PWL,LB_BIAS1_B1,0,,,false
+2,V(LB_BIAS2_B1),V(LB_BIAS2_B1),V,source,V_LB_BIAS2_B1 ideal PWL,LB_BIAS2_B1,0,,,false
+3,V(LB_BIAS3_B1),V(LB_BIAS3_B1),V,source,V_LB_BIAS3_B1 ideal PWL,LB_BIAS3_B1,0,,,false
+4,V(LB_LINK_3_C1),V(LB_LINK_3_C1),V,node,LB_LINK_3_C1 to ground / last sJTL output and CB input,LB_LINK_3_C1,0,res.html|res_collision.html,res.html|res_collision.html,true
+5,V(LB_TS_CARRY_B1),V(LB_TS_CARRY_B1),V,node,LB_TS_CARRY_B1 to ground / last sJTL output and CB input,LB_TS_CARRY_B1,0,res.html|res_collision.html,res.html|res_collision.html,true
+6,V(LB_T1_I_B1),V(LB_T1_I_B1),V,node,LB_T1_I_B1 to ground,LB_T1_I_B1,0,res.html|res_collision.html,res.html|res_collision.html,true
+7,V(LB_C_B1),V(LB_C_B1),V,node,LB_C_B1 to ground,LB_C_B1,0,res.html|res_collision.html,res.html|res_collision.html,true
+8,V(LB_S_B1),V(LB_S_B1),V,node,LB_S_B1 to ground,LB_S_B1,0,res.html,res.html,true
+9,V(LB_READ_B1),V(LB_READ_B1),V,node,LB_READ_B1 to ground,LB_READ_B1,0,res.html,res.html,true
+10,V(CT_D_DRV),V(CT_D_DRV),V,source,"Independent PWL, positive terminal to ground",CT_D_DRV,0,res.html|res_collision.html,res.html|res_collision.html,true
+11,V(CT_D_LINK),V(CT_D_LINK),V,node,CT_D_LINK to ground,CT_D_LINK,0,,,false
+12,V(CT_C_DRV),V(CT_C_DRV),V,source,"Independent PWL, positive terminal to ground",CT_C_DRV,0,res.html|res_collision.html,res.html|res_collision.html,true
+13,V(CT_C_LINK),V(CT_C_LINK),V,node,CT_C_LINK to ground,CT_C_LINK,0,,,false
+14,I(L1|XLB_CB_3_C1),I(L1|XLB_CB_3_C1),A,merge,XLB_CB_3_C1 L1 branch current,LB_LINK_3_C1,1|XLB_CB_3_C1,res_junction.html,res_junction.html,true
+15,I(L2|XLB_CB_3_C1),I(L2|XLB_CB_3_C1),A,merge,XLB_CB_3_C1 L2 branch current,1|XLB_CB_3_C1,2|XLB_CB_3_C1,res_junction.html,res_junction.html,true
+16,I(L3|XLB_CB_3_C1),I(L3|XLB_CB_3_C1),A,merge,XLB_CB_3_C1 L3 branch current,3|XLB_CB_3_C1,4|XLB_CB_3_C1,res_junction.html,res_junction.html,true
+17,I(L4|XLB_CB_3_C1),I(L4|XLB_CB_3_C1),A,merge,XLB_CB_3_C1 L4 branch current,4|XLB_CB_3_C1,LB_T1_I_B1,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+18,V(BJ1|XLB_CB_3_C1),V(BJ1|XLB_CB_3_C1),V,merge,XLB_CB_3_C1 BJ1 junction voltage,1|XLB_CB_3_C1,0,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+19,P(BJ1|XLB_CB_3_C1),P(BJ1|XLB_CB_3_C1),rad,merge,"XLB_CB_3_C1 BJ1 raw phase rad, not event count",1|XLB_CB_3_C1,0,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+20,V(BJ2|XLB_CB_3_C1),V(BJ2|XLB_CB_3_C1),V,merge,XLB_CB_3_C1 BJ2 junction voltage,2|XLB_CB_3_C1,3|XLB_CB_3_C1,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+21,P(BJ2|XLB_CB_3_C1),P(BJ2|XLB_CB_3_C1),rad,merge,"XLB_CB_3_C1 BJ2 raw phase rad, not event count",2|XLB_CB_3_C1,3|XLB_CB_3_C1,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+22,I(L1|XLB_CB_CARRY_B1),I(L1|XLB_CB_CARRY_B1),A,merge,XLB_CB_CARRY_B1 L1 branch current,LB_TS_CARRY_B1,1|XLB_CB_CARRY_B1,res_junction.html,res_junction.html,true
+23,I(L2|XLB_CB_CARRY_B1),I(L2|XLB_CB_CARRY_B1),A,merge,XLB_CB_CARRY_B1 L2 branch current,1|XLB_CB_CARRY_B1,2|XLB_CB_CARRY_B1,res_junction.html,res_junction.html,true
+24,I(L3|XLB_CB_CARRY_B1),I(L3|XLB_CB_CARRY_B1),A,merge,XLB_CB_CARRY_B1 L3 branch current,3|XLB_CB_CARRY_B1,4|XLB_CB_CARRY_B1,res_junction.html,res_junction.html,true
+25,I(L4|XLB_CB_CARRY_B1),I(L4|XLB_CB_CARRY_B1),A,merge,XLB_CB_CARRY_B1 L4 branch current,4|XLB_CB_CARRY_B1,LB_T1_I_B1,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+26,V(BJ1|XLB_CB_CARRY_B1),V(BJ1|XLB_CB_CARRY_B1),V,merge,XLB_CB_CARRY_B1 BJ1 junction voltage,1|XLB_CB_CARRY_B1,0,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+27,P(BJ1|XLB_CB_CARRY_B1),P(BJ1|XLB_CB_CARRY_B1),rad,merge,"XLB_CB_CARRY_B1 BJ1 raw phase rad, not event count",1|XLB_CB_CARRY_B1,0,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+28,V(BJ2|XLB_CB_CARRY_B1),V(BJ2|XLB_CB_CARRY_B1),V,merge,XLB_CB_CARRY_B1 BJ2 junction voltage,2|XLB_CB_CARRY_B1,3|XLB_CB_CARRY_B1,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+29,P(BJ2|XLB_CB_CARRY_B1),P(BJ2|XLB_CB_CARRY_B1),rad,merge,"XLB_CB_CARRY_B1 BJ2 raw phase rad, not event count",2|XLB_CB_CARRY_B1,3|XLB_CB_CARRY_B1,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+30,I(L1|XLB_T1_B1),I(L1|XLB_T1_B1),A,merge,XLB_T1_B1 L1 branch current,LB_T1_I_B1,N1|XLB_T1_B1,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+31,I(L2|XLB_T1_B1),I(L2|XLB_T1_B1),A,merge,XLB_T1_B1 L2 branch current,N1|XLB_T1_B1,N2|XLB_T1_B1,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+32,V(B_J1|XLB_T1_B1),V(B_J1|XLB_T1_B1),V,merge,XLB_T1_B1 B_J1 junction voltage,N2|XLB_T1_B1,0,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+33,P(B_J1|XLB_T1_B1),P(B_J1|XLB_T1_B1),rad,merge,"XLB_T1_B1 B_J1 raw phase rad, not event count",N2|XLB_T1_B1,0,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+34,I(L3|XLB_T1_B1),I(L3|XLB_T1_B1),A,merge,XLB_T1_B1 L3 branch current,N2|XLB_T1_B1,N3|XLB_T1_B1,res_junction.html,res_junction.html,true
+35,I(L10|XLB_T1_B1),I(L10|XLB_T1_B1),A,merge,XLB_T1_B1 L10 branch current,N3|XLB_T1_B1,N4|XLB_T1_B1,res_junction.html,res_junction.html,true
+36,V(B_J6|XLB_T1_B1),V(B_J6|XLB_T1_B1),V,merge,XLB_T1_B1 B_J6 junction voltage,N4|XLB_T1_B1,N5|XLB_T1_B1,res_junction.html,res_junction.html,true
+37,P(B_J6|XLB_T1_B1),P(B_J6|XLB_T1_B1),rad,merge,"XLB_T1_B1 B_J6 raw phase rad, not event count",N4|XLB_T1_B1,N5|XLB_T1_B1,res_junction.html,res_junction.html,true
+38,I(L15|XLB_T1_B1),I(L15|XLB_T1_B1),A,merge,XLB_T1_B1 L15 branch current,N5|XLB_T1_B1,N6|XLB_T1_B1,res_junction.html,res_junction.html,true
+39,I(L16|XLB_T1_B1),I(L16|XLB_T1_B1),A,merge,XLB_T1_B1 L16 branch current,N6|XLB_T1_B1,N7|XLB_T1_B1,res_junction.html,res_junction.html,true
+40,I(L17|XLB_T1_B1),I(L17|XLB_T1_B1),A,merge,XLB_T1_B1 L17 branch current,N7|XLB_T1_B1,LB_C_B1,res_junction.html,res_junction.html,true
+41,V(B_J10|XLB_T1_B1),V(B_J10|XLB_T1_B1),V,merge,XLB_T1_B1 B_J10 junction voltage,N6|XLB_T1_B1,0,res_junction.html,res_junction.html,true
+42,P(B_J10|XLB_T1_B1),P(B_J10|XLB_T1_B1),rad,merge,"XLB_T1_B1 B_J10 raw phase rad, not event count",N6|XLB_T1_B1,0,res_junction.html,res_junction.html,true
+43,V(B_J11|XLB_T1_B1),V(B_J11|XLB_T1_B1),V,merge,XLB_T1_B1 B_J11 junction voltage,N7|XLB_T1_B1,0,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+44,P(B_J11|XLB_T1_B1),P(B_J11|XLB_T1_B1),rad,merge,"XLB_T1_B1 B_J11 raw phase rad, not event count",N7|XLB_T1_B1,0,res_collision.html|res_junction.html,res_collision.html|res_junction.html,true
+45,I(L7|XLB_T1_B1),I(L7|XLB_T1_B1),A,merge,XLB_T1_B1 L7 branch current,N3|XLB_T1_B1,N8|XLB_T1_B1,res_junction.html,res_junction.html,true
+46,V(B_J4|XLB_T1_B1),V(B_J4|XLB_T1_B1),V,merge,XLB_T1_B1 B_J4 junction voltage,N8|XLB_T1_B1,N10|XLB_T1_B1,res_junction.html,res_junction.html,true
+47,P(B_J4|XLB_T1_B1),P(B_J4|XLB_T1_B1),rad,merge,"XLB_T1_B1 B_J4 raw phase rad, not event count",N8|XLB_T1_B1,N10|XLB_T1_B1,res_junction.html,res_junction.html,true
+48,I(L8|XLB_T1_B1),I(L8|XLB_T1_B1),A,merge,XLB_T1_B1 L8 branch current,N10|XLB_T1_B1,N11|XLB_T1_B1,res_junction.html,res_junction.html,true
+49,V(B_J5|XLB_T1_B1),V(B_J5|XLB_T1_B1),V,merge,XLB_T1_B1 B_J5 junction voltage,N11|XLB_T1_B1,0,res_junction.html,res_junction.html,true
+50,P(B_J5|XLB_T1_B1),P(B_J5|XLB_T1_B1),rad,merge,"XLB_T1_B1 B_J5 raw phase rad, not event count",N11|XLB_T1_B1,0,res_junction.html,res_junction.html,true
+51,I(L9|XLB_T1_B1),I(L9|XLB_T1_B1),A,merge,XLB_T1_B1 L9 branch current,N11|XLB_T1_B1,N12|XLB_T1_B1,res.html|res_collision.html|res_junction.html,res.html|res_collision.html|res_junction.html,true
+52,V(B_J8|XLB_T1_B1),V(B_J8|XLB_T1_B1),V,merge,XLB_T1_B1 B_J8 junction voltage,N5|XLB_T1_B1,N9|XLB_T1_B1,res_junction.html,res_junction.html,true
+53,P(B_J8|XLB_T1_B1),P(B_J8|XLB_T1_B1),rad,merge,"XLB_T1_B1 B_J8 raw phase rad, not event count",N5|XLB_T1_B1,N9|XLB_T1_B1,res_junction.html,res_junction.html,true
+54,I(L12|XLB_T1_B1),I(L12|XLB_T1_B1),A,merge,XLB_T1_B1 L12 branch current,N9|XLB_T1_B1,N12|XLB_T1_B1,res_junction.html,res_junction.html,true
+55,I(L11|XLB_T1_B1),I(L11|XLB_T1_B1),A,merge,XLB_T1_B1 L11 branch current,N12|XLB_T1_B1,N13|XLB_T1_B1,res_junction.html,res_junction.html,true
+56,V(B_J7|XLB_T1_B1),V(B_J7|XLB_T1_B1),V,merge,XLB_T1_B1 B_J7 junction voltage,N13|XLB_T1_B1,N17|XLB_T1_B1,res_junction.html,res_junction.html,true
+57,P(B_J7|XLB_T1_B1),P(B_J7|XLB_T1_B1),rad,merge,"XLB_T1_B1 B_J7 raw phase rad, not event count",N13|XLB_T1_B1,N17|XLB_T1_B1,res_junction.html,res_junction.html,true
+58,I(L4|XLB_T1_B1),I(L4|XLB_T1_B1),A,merge,XLB_T1_B1 L4 branch current,LB_READ_B1,N14|XLB_T1_B1,res_junction.html,res_junction.html,true
+59,I(L5|XLB_T1_B1),I(L5|XLB_T1_B1),A,merge,XLB_T1_B1 L5 branch current,N14|XLB_T1_B1,N15|XLB_T1_B1,res_junction.html,res_junction.html,true
+60,V(B_J2|XLB_T1_B1),V(B_J2|XLB_T1_B1),V,merge,XLB_T1_B1 B_J2 junction voltage,N15|XLB_T1_B1,0,res_junction.html,res_junction.html,true
+61,P(B_J2|XLB_T1_B1),P(B_J2|XLB_T1_B1),rad,merge,"XLB_T1_B1 B_J2 raw phase rad, not event count",N15|XLB_T1_B1,0,res_junction.html,res_junction.html,true
+62,I(L6|XLB_T1_B1),I(L6|XLB_T1_B1),A,merge,XLB_T1_B1 L6 branch current,N15|XLB_T1_B1,N16|XLB_T1_B1,res_junction.html,res_junction.html,true
+63,V(B_J3|XLB_T1_B1),V(B_J3|XLB_T1_B1),V,merge,XLB_T1_B1 B_J3 junction voltage,N16|XLB_T1_B1,N17|XLB_T1_B1,res_junction.html,res_junction.html,true
+64,P(B_J3|XLB_T1_B1),P(B_J3|XLB_T1_B1),rad,merge,"XLB_T1_B1 B_J3 raw phase rad, not event count",N16|XLB_T1_B1,N17|XLB_T1_B1,res_junction.html,res_junction.html,true
+65,I(L13|XLB_T1_B1),I(L13|XLB_T1_B1),A,merge,XLB_T1_B1 L13 branch current,N17|XLB_T1_B1,N18|XLB_T1_B1,res_junction.html,res_junction.html,true
+66,V(B_J9|XLB_T1_B1),V(B_J9|XLB_T1_B1),V,merge,XLB_T1_B1 B_J9 junction voltage,N18|XLB_T1_B1,0,res_junction.html,res_junction.html,true
+67,P(B_J9|XLB_T1_B1),P(B_J9|XLB_T1_B1),rad,merge,"XLB_T1_B1 B_J9 raw phase rad, not event count",N18|XLB_T1_B1,0,res_junction.html,res_junction.html,true
+68,I(L14|XLB_T1_B1),I(L14|XLB_T1_B1),A,merge,XLB_T1_B1 L14 branch current,N18|XLB_T1_B1,LB_S_B1,res_junction.html,res_junction.html,true
+69,V(B01|XCT_JTL_D),V(B01|XCT_JTL_D),V,interface,XCT_JTL_D B01 junction voltage,3|XCT_JTL_D,7|XCT_JTL_D,,,false
+70,P(B01|XCT_JTL_D),P(B01|XCT_JTL_D),rad,interface,"XCT_JTL_D B01 raw phase rad, not event count",3|XCT_JTL_D,7|XCT_JTL_D,,,false
+71,V(B02|XCT_JTL_D),V(B02|XCT_JTL_D),V,interface,XCT_JTL_D B02 junction voltage,6|XCT_JTL_D,8|XCT_JTL_D,,,false
+72,P(B02|XCT_JTL_D),P(B02|XCT_JTL_D),rad,interface,"XCT_JTL_D B02 raw phase rad, not event count",6|XCT_JTL_D,8|XCT_JTL_D,,,false
+73,I(L04|XCT_JTL_D),I(L04|XCT_JTL_D),A,interface,XCT_JTL_D L04 branch current,6|XCT_JTL_D,CT_D_LINK,,,false
+74,V(B01|XCT_JTL_C),V(B01|XCT_JTL_C),V,interface,XCT_JTL_C B01 junction voltage,3|XCT_JTL_C,7|XCT_JTL_C,,,false
+75,P(B01|XCT_JTL_C),P(B01|XCT_JTL_C),rad,interface,"XCT_JTL_C B01 raw phase rad, not event count",3|XCT_JTL_C,7|XCT_JTL_C,,,false
+76,V(B02|XCT_JTL_C),V(B02|XCT_JTL_C),V,interface,XCT_JTL_C B02 junction voltage,6|XCT_JTL_C,8|XCT_JTL_C,,,false
+77,P(B02|XCT_JTL_C),P(B02|XCT_JTL_C),rad,interface,"XCT_JTL_C B02 raw phase rad, not event count",6|XCT_JTL_C,8|XCT_JTL_C,,,false
+78,I(L04|XCT_JTL_C),I(L04|XCT_JTL_C),A,interface,XCT_JTL_C L04 branch current,6|XCT_JTL_C,CT_C_LINK,,,false
+79,I(L2|XLB_SJTL_3_C1),I(L2|XLB_SJTL_3_C1),A,interface,XLB_SJTL_3_C1 L2 branch current,1|XLB_SJTL_3_C1,LB_LINK_3_C1,,,false
+80,V(BJ1|XLB_SJTL_3_C1),V(BJ1|XLB_SJTL_3_C1),V,interface,XLB_SJTL_3_C1 BJ1 junction voltage,1|XLB_SJTL_3_C1,0,,,false
+81,P(BJ1|XLB_SJTL_3_C1),P(BJ1|XLB_SJTL_3_C1),rad,interface,"XLB_SJTL_3_C1 BJ1 raw phase rad, not event count",1|XLB_SJTL_3_C1,0,,,false
+82,I(L2|XLB_TS_CARRY_B1_S1),I(L2|XLB_TS_CARRY_B1_S1),A,interface,XLB_TS_CARRY_B1_S1 L2 branch current,1|XLB_TS_CARRY_B1_S1,LB_TS_CARRY_B1,,,false
+83,V(BJ1|XLB_TS_CARRY_B1_S1),V(BJ1|XLB_TS_CARRY_B1_S1),V,interface,XLB_TS_CARRY_B1_S1 BJ1 junction voltage,1|XLB_TS_CARRY_B1_S1,0,,,false
+84,P(BJ1|XLB_TS_CARRY_B1_S1),P(BJ1|XLB_TS_CARRY_B1_S1),rad,interface,"XLB_TS_CARRY_B1_S1 BJ1 raw phase rad, not event count",1|XLB_TS_CARRY_B1_S1,0,,,false
+85,I(V_D),I(V_D),A,source,Direct voltage source current,CT_D_DRV,0,,,false
+86,I(IB01|XCT_JTL_D),I(IB01|XCT_JTL_D),A,ct15,IB01 on XCT_JTL_D in device direction,0,1|XCT_JTL_D,,,false
+87,I(L01|XCT_JTL_D),I(L01|XCT_JTL_D),A,ct15,L01 on XCT_JTL_D in device direction,CT_D_DRV,3|XCT_JTL_D,,,false
+88,I(L02|XCT_JTL_D),I(L02|XCT_JTL_D),A,ct15,L02 on XCT_JTL_D in device direction,3|XCT_JTL_D,2|XCT_JTL_D,,,false
+89,I(L03|XCT_JTL_D),I(L03|XCT_JTL_D),A,ct15,L03 on XCT_JTL_D in device direction,2|XCT_JTL_D,6|XCT_JTL_D,,,false
+90,I(LP01|XCT_JTL_D),I(LP01|XCT_JTL_D),A,ct15,LP01 on XCT_JTL_D in device direction,0,7|XCT_JTL_D,,,false
+91,I(LP02|XCT_JTL_D),I(LP02|XCT_JTL_D),A,ct15,LP02 on XCT_JTL_D in device direction,0,8|XCT_JTL_D,,,false
+92,I(LPR01|XCT_JTL_D),I(LPR01|XCT_JTL_D),A,ct15,LPR01 on XCT_JTL_D in device direction,2|XCT_JTL_D,1|XCT_JTL_D,,,false
+93,I(LRB01|XCT_JTL_D),I(LRB01|XCT_JTL_D),A,ct15,LRB01 on XCT_JTL_D in device direction,7|XCT_JTL_D,9|XCT_JTL_D,,,false
+94,I(LRB02|XCT_JTL_D),I(LRB02|XCT_JTL_D),A,ct15,LRB02 on XCT_JTL_D in device direction,8|XCT_JTL_D,10|XCT_JTL_D,,,false
+95,I(RB01|XCT_JTL_D),I(RB01|XCT_JTL_D),A,ct15,RB01 on XCT_JTL_D in device direction,9|XCT_JTL_D,3|XCT_JTL_D,,,false
+96,I(RB02|XCT_JTL_D),I(RB02|XCT_JTL_D),A,ct15,RB02 on XCT_JTL_D in device direction,10|XCT_JTL_D,6|XCT_JTL_D,,,false
+97,I(L1|XLB_SJTL_3_C1),I(L1|XLB_SJTL_3_C1),A,ct15,L1 on XLB_SJTL_3_C1 in device direction,CT_D_LINK,1|XLB_SJTL_3_C1,,,false
+98,I(IB1|XLB_SJTL_3_C1),I(IB1|XLB_SJTL_3_C1),A,ct15,IB1 on XLB_SJTL_3_C1 in device direction,0,1|XLB_SJTL_3_C1,,,false
+99,I(V_C),I(V_C),A,source,Direct voltage source current,CT_C_DRV,0,,,false
+100,I(IB01|XCT_JTL_C),I(IB01|XCT_JTL_C),A,ct15,IB01 on XCT_JTL_C in device direction,0,1|XCT_JTL_C,,,false
+101,I(L01|XCT_JTL_C),I(L01|XCT_JTL_C),A,ct15,L01 on XCT_JTL_C in device direction,CT_C_DRV,3|XCT_JTL_C,,,false
+102,I(L02|XCT_JTL_C),I(L02|XCT_JTL_C),A,ct15,L02 on XCT_JTL_C in device direction,3|XCT_JTL_C,2|XCT_JTL_C,,,false
+103,I(L03|XCT_JTL_C),I(L03|XCT_JTL_C),A,ct15,L03 on XCT_JTL_C in device direction,2|XCT_JTL_C,6|XCT_JTL_C,,,false
+104,I(LP01|XCT_JTL_C),I(LP01|XCT_JTL_C),A,ct15,LP01 on XCT_JTL_C in device direction,0,7|XCT_JTL_C,,,false
+105,I(LP02|XCT_JTL_C),I(LP02|XCT_JTL_C),A,ct15,LP02 on XCT_JTL_C in device direction,0,8|XCT_JTL_C,,,false
+106,I(LPR01|XCT_JTL_C),I(LPR01|XCT_JTL_C),A,ct15,LPR01 on XCT_JTL_C in device direction,2|XCT_JTL_C,1|XCT_JTL_C,,,false
+107,I(LRB01|XCT_JTL_C),I(LRB01|XCT_JTL_C),A,ct15,LRB01 on XCT_JTL_C in device direction,7|XCT_JTL_C,9|XCT_JTL_C,,,false
+108,I(LRB02|XCT_JTL_C),I(LRB02|XCT_JTL_C),A,ct15,LRB02 on XCT_JTL_C in device direction,8|XCT_JTL_C,10|XCT_JTL_C,,,false
+109,I(RB01|XCT_JTL_C),I(RB01|XCT_JTL_C),A,ct15,RB01 on XCT_JTL_C in device direction,9|XCT_JTL_C,3|XCT_JTL_C,,,false
+110,I(RB02|XCT_JTL_C),I(RB02|XCT_JTL_C),A,ct15,RB02 on XCT_JTL_C in device direction,10|XCT_JTL_C,6|XCT_JTL_C,,,false
+111,I(L1|XLB_TS_CARRY_B1_S1),I(L1|XLB_TS_CARRY_B1_S1),A,ct15,L1 on XLB_TS_CARRY_B1_S1 in device direction,CT_C_LINK,1|XLB_TS_CARRY_B1_S1,,,false
+112,I(IB1|XLB_TS_CARRY_B1_S1),I(IB1|XLB_TS_CARRY_B1_S1),A,ct15,IB1 on XLB_TS_CARRY_B1_S1 in device direction,0,1|XLB_TS_CARRY_B1_S1,,,false
+113,I(RTERM_CLK),I(RTERM_CLK),A,termination,12 ohm current to ground at CLK,LB_READ_B1,0,res.html|res_collision.html,res.html|res_collision.html,true
+114,I(RTERM_SUM),I(RTERM_SUM),A,termination,12 ohm current to ground at SUM,LB_S_B1,0,res.html|res_collision.html,res.html|res_collision.html,true
+115,I(RTERM_CARRY),I(RTERM_CARRY),A,termination,12 ohm current to ground at CARRY,LB_C_B1,0,res.html|res_collision.html,res.html|res_collision.html,true

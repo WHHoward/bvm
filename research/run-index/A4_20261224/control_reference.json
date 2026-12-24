@@ -1,0 +1,43 @@
+{
+  "scope": {
+    "status": "SCIENTIFIC_REVIEW_AUTHORIZED",
+    "purpose": "Descriptive comparator only: A3 positive segment counts under already frozen A4 thresholds. No change to any rule.",
+    "case": "A3_S2_SEQ1107_990_1107",
+    "run": "20261223_213535_3mKCwS",
+    "raw_sha256": "a4faf210187dc66b6def5ec172ee70bfd2a22c81bd83b39af2d69ed2ed9bcdf3",
+    "input": "2a270c65b14434ece41d20b19d36b8b03f438d05",
+    "raw_mode": "read-only",
+    "authorized": {
+      "solver": false,
+      "raw_mutation": false,
+      "circuit_change": false,
+      "parameter_change": false,
+      "timing_change": false
+    },
+    "rules": [
+      "JoSIM native SI time grid only, trapezoidal signed V area, no phase inference or fit to A4.",
+      "Voltage reference: positive maxima and signed areas by expected count in A3 module slots. Group by port function.",
+      "State: median across bits within frozen full per-operation checkpoint windows, group by bank type and theoretical bit. BVM use known mixed R0..R3/C0..C3 in [350,390) ps.",
+      "A4 signal-specific rules fixed before first A4 run. Report ambiguous and uncalibrated separately."
+    ],
+    "transformations": [],
+    "rule_sha256": "81f2a513d6c4ec53986e77a2a8ebde52a972ca8eeba7b332a6d0238bfeefac4a"
+  },
+  "segment_histogram": {
+    "READ": {
+      "1": 240
+    },
+    "SHIFT": {
+      "2": 180
+    },
+    "DONE": {
+      "2": 60
+    },
+    "SAMPLE": {
+      "2": 60
+    },
+    "REDUCE_READ": {
+      "1": 33
+    }
+  }
+}

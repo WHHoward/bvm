@@ -1,0 +1,53 @@
+{
+  "mode": "SCIENTIFIC_REVIEW_AUTHORIZED. A4 selected transition localization on original raw only. No new solve, no calibration or conclusion.",
+  "authorized": {
+    "solver": false,
+    "raw_write": false,
+    "circuit_change": false,
+    "parameter_change": false,
+    "timing_change": false,
+    "recalibration": false
+  },
+  "policy": "Reuse pre-solve a4_rules.json unmodified on native rows. No interpolation, filtering, peak shifting, integration model changes or SFQ detection.",
+  "windows": [
+    {
+      "cases": [
+        0,
+        1,
+        4
+      ],
+      "slot": "Reducer ACCEPT_B op t to t+400 ps exclusive",
+      "signals": [
+        "I(L9|XT1_B10)",
+        "V(T1_I_B10)",
+        "V(C_B9)",
+        "V(T1_I_B0)"
+      ],
+      "description": "First threshold activity, last positive region peak (all times from native grid), first and last entry without subsequent exit from the original target T1 band in this slot. Compare 511+513 to reported A1 diagnostic markers only."
+    },
+    {
+      "cases": [
+        2
+      ],
+      "slot": "TX1 / TX2 SAMPLE_B t-40 .. t+50 ps, exactly the next TX SHIFT_P3 reservation",
+      "signals": [
+        "V(LB_T1_I_B0..B9)",
+        "V(LB_C_B0..B9)",
+        "I(L9|XLB_T1_B0..B9)",
+        "I(L7|XLB_D2_B0..B9)",
+        "I(L3|XLB_RESULT_B0..B9)"
+      ],
+      "description": "Signed extrema and actual times over pre-SAMPLE and post-SAMPLE subsets of the SHIFT reservation. Keep normal state windows and same diagnostic bands, no assumed cause or reverse path."
+    }
+  ],
+  "rules_sha256": "81f2a513d6c4ec53986e77a2a8ebde52a972ca8eeba7b332a6d0238bfeefac4a",
+  "case_order": [
+    "A4_LONG9_S0_SEQ1026_990_1026",
+    "A4_LONG9_S2_SEQ1026_990_1026",
+    "A4_S3_SEQ1107_990_1107",
+    "A4_MASK16_S2_SEQ218_268_526_455",
+    "A4_LONG10_S2_SEQ1024_1200_0",
+    "A4_ZERO_WEIGHT_S2_SEQ0_0"
+  ],
+  "case_index_origin": 0
+}

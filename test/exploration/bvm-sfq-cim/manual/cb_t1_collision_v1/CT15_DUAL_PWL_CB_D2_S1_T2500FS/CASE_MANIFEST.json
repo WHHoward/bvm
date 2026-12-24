@@ -1,0 +1,537 @@
+{
+  "case": "CT15_DUAL_PWL_CB_D2_S1_T2500FS",
+  "base": "8ee9a8b3d21889cf103cba0a61901cf29b76ab47",
+  "revision": "CT",
+  "series": "cb_t1_collision_v1",
+  "delivery": "server-local",
+  "experiment_risk_level": "NORMAL",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 350,
+  "columns": 215,
+  "signals": 214,
+  "topology": "CT15",
+  "sources_V": [
+    "V(LB_BIAS1_B1)",
+    "V(LB_BIAS2_B1)",
+    "V(LB_BIAS3_B1)",
+    "V(LB_BIAS1_B2)",
+    "V(LB_BIAS2_B2)",
+    "V(LB_BIAS3_B2)",
+    "V(CT_D_DRV)",
+    "V(CT_C_DRV)",
+    "V(LB_CTRL_READ_RAW)",
+    "V(LB_CTRL_SHIFT_RAW)",
+    "V(LB_CTRL_DONE_RAW)",
+    "V(LB_CTRL_SAMPLE_RAW)"
+  ],
+  "input_sha256": {
+    "stimulus.inc": "877c12a83641dcf8f06d16e8ab786f61fd8903d06d010dca008fb9279971394a",
+    "deck.cir": "9229c2fe6a3f1e88f7778b5b38fc3dcfb08df24a7a8417497b3e1e89ff90684a",
+    "PROBE_MAP.csv": "09c8421514e9a681a03ed328619d4307e393746d29384bc1a88632976526e6a0",
+    "PLOT_GROUPS.json": "ee1ebe006a7e954aa9079249b973880a3ebfdd761bacb4b9f7e4b59afef7d92c",
+    "EVENT_INDEX.csv": "324ceae6de6fa49b47e3e82649dc197884dcf9360505b26b16eeefa0db27d2ab",
+    "WRITE_INDEX.csv": "43cc3286c89fb417075f8a00c21ef7cea4e4eefff2c4a1e5d1ce856d9fd26c93",
+    "SOURCE_MANIFEST.json": "936283808c895e82d3b848c1a6ddce6f01197d9c27f783623b9e25c0283d292c",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "receiver_boundaries": "CT08 receiver cuts unchanged. Remove RCT_D/C and XCT_DC_D/C only. Separate ideal drives into jtl2.",
+  "theory": {
+    "s": 1,
+    "preset_ps": [
+      80
+    ],
+    "data_ps": [
+      180
+    ],
+    "carry_ps": [
+      182.5
+    ],
+    "delta_source_fs": 2500,
+    "delta_source_ps": 2.5,
+    "Nd": 1,
+    "Nc": 1,
+    "count_B1": 1,
+    "count_B2": 1,
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "calibration": {
+    "CT15_DUAL_PWL_CB_D1_S0": {
+      "run_id": "20261224_235910_IuDTq8",
+      "seal": "f2aff9fece9b50887910043f4797577260783c589db694ff6b6dbde46587e16d",
+      "raw_sha256": "5153d4605384e6b55ebe16cf8a36c303e48109a393a9fffa7ab98bb14599641c",
+      "input_commit": "c1feccf96e5fb9843c157ce6f36dda8a24305426",
+      "gate": "PASS",
+      "initial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "branches": {
+        "preset_D": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [],
+            "B02|XCT_JTL_D": [],
+            "BJ1|XLB_SJTL_3_C1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": []
+        },
+        "preset_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": []
+        },
+        "formal_D": {
+          "source_ps": [
+            180
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [
+              182.39
+            ],
+            "B02|XCT_JTL_D": [
+              183.95
+            ],
+            "BJ1|XLB_SJTL_3_C1": [
+              185.72
+            ]
+          },
+          "CB_BJ1": [
+            187.02
+          ],
+          "CB_BJ2": []
+        },
+        "formal_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            191.64
+          ]
+        }
+      },
+      "main_peaks": {
+        "D": {
+          "ps": 187.34,
+          "mV": 0.8054362,
+          "half": {
+            "start_ps": 185.4700672491091,
+            "end_ps": 187.87061235063632,
+            "width_ps": 2.4005451015272286,
+            "half_mV": 0.4027181,
+            "bounds_ps": [
+              185.47,
+              185.48,
+              187.87,
+              187.88
+            ]
+          }
+        },
+        "C": null
+      },
+      "cb_JJ_turns": {
+        "BJ1|XLB_CB_3_C1": 0.9990597751155237,
+        "BJ2|XLB_CB_3_C1": 0.0022017494827332646,
+        "BJ1|XLB_CB_CARRY_B1": -0.0009402874037869039,
+        "BJ2|XLB_CB_CARRY_B1": -0.9977982016281172,
+        "BJ1|XLB_CB_SHIFT_B1": -0.0009239899376143199,
+        "BJ2|XLB_CB_SHIFT_B1": -0.9977829227535803
+      },
+      "flags": []
+    },
+    "CT15_DUAL_PWL_CB_D1_S1": {
+      "run_id": "20261224_235948_nT2KUs",
+      "seal": "9a88b7d78dd4707cdd72cf43c4a4487cd025dcb216f1635abb0064ab4c24217f",
+      "raw_sha256": "846da792feef4d797244f893526fccb1012a1514ff072684ecd9e9537ad5ec85",
+      "input_commit": "b817a6ab493ef6d3673c1977a5a68219208a0b53",
+      "gate": "PASS",
+      "initial": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "branches": {
+        "preset_D": {
+          "source_ps": [
+            80
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [
+              82.39
+            ],
+            "B02|XCT_JTL_D": [
+              83.95
+            ],
+            "BJ1|XLB_SJTL_3_C1": [
+              85.72
+            ]
+          },
+          "CB_BJ1": [
+            87.02
+          ],
+          "CB_BJ2": []
+        },
+        "preset_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            91.64
+          ]
+        },
+        "formal_D": {
+          "source_ps": [
+            180
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [
+              182.39
+            ],
+            "B02|XCT_JTL_D": [
+              183.95
+            ],
+            "BJ1|XLB_SJTL_3_C1": [
+              185.72
+            ]
+          },
+          "CB_BJ1": [
+            187.03
+          ],
+          "CB_BJ2": []
+        },
+        "formal_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            192.18
+          ]
+        }
+      },
+      "main_peaks": {
+        "D": {
+          "ps": 187.36,
+          "mV": 0.8018035,
+          "half": {
+            "start_ps": 185.4716699538823,
+            "end_ps": 187.8847598979119,
+            "width_ps": 2.4130899440295934,
+            "half_mV": 0.40090175,
+            "bounds_ps": [
+              185.47,
+              185.48,
+              187.88,
+              187.89
+            ]
+          }
+        },
+        "C": null
+      },
+      "cb_JJ_turns": {
+        "BJ1|XLB_CB_3_C1": 1.000939920204751,
+        "BJ2|XLB_CB_3_C1": -0.0022017494827332646,
+        "BJ1|XLB_CB_CARRY_B1": 0.0009402874037869039,
+        "BJ2|XLB_CB_CARRY_B1": -1.0022012231287543,
+        "BJ1|XLB_CB_SHIFT_B1": 0.0009239899376143199,
+        "BJ2|XLB_CB_SHIFT_B1": -1.0022163428483482
+      },
+      "flags": []
+    },
+    "CT15_DUAL_PWL_CB_C1_S0": {
+      "run_id": "20261225_000025_5mEnqF",
+      "seal": "73d71fdfea7b32fa55a6e1ea38865b78fc3e736c0c93db92e0d4975da2995f02",
+      "raw_sha256": "e69189000518a3e7d0e0d685b6ae05407a4f10483c9032884f060688004e5748",
+      "input_commit": "bbdcfe2f779fd9d960798165ab0a86b2caa586bc",
+      "gate": "PASS",
+      "initial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "branches": {
+        "preset_D": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [],
+            "B02|XCT_JTL_D": [],
+            "BJ1|XLB_SJTL_3_C1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": []
+        },
+        "preset_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": []
+        },
+        "formal_D": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [],
+            "B02|XCT_JTL_D": [],
+            "BJ1|XLB_SJTL_3_C1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            191.64
+          ]
+        },
+        "formal_C": {
+          "source_ps": [
+            180.0
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [
+              182.39
+            ],
+            "B02|XCT_JTL_C": [
+              183.95
+            ],
+            "BJ1|XLB_TS_CARRY_B1_S1": [
+              185.72
+            ]
+          },
+          "CB_BJ1": [
+            187.02
+          ],
+          "CB_BJ2": []
+        }
+      },
+      "main_peaks": {
+        "D": null,
+        "C": {
+          "ps": 187.34,
+          "mV": 0.8054362,
+          "half": {
+            "start_ps": 185.4700672491091,
+            "end_ps": 187.87061235063632,
+            "width_ps": 2.4005451015272286,
+            "half_mV": 0.4027181,
+            "bounds_ps": [
+              185.47,
+              185.48,
+              187.87,
+              187.88
+            ]
+          }
+        }
+      },
+      "cb_JJ_turns": {
+        "BJ1|XLB_CB_3_C1": -0.0009402874037869039,
+        "BJ2|XLB_CB_3_C1": -0.9977982016281172,
+        "BJ1|XLB_CB_CARRY_B1": 0.9990597751155237,
+        "BJ2|XLB_CB_CARRY_B1": 0.0022017494827332646,
+        "BJ1|XLB_CB_SHIFT_B1": -0.0009239899376143199,
+        "BJ2|XLB_CB_SHIFT_B1": -0.9977829227535803
+      },
+      "flags": []
+    },
+    "CT15_DUAL_PWL_CB_C1_S1": {
+      "run_id": "20261225_000102_1hmmuW",
+      "seal": "d042415a1c204e1e5dd313125e6ccab6fb960dbf033ec198ccb67c6c8e234500",
+      "raw_sha256": "2df85346ff611f31b4d9d51b7475a0dff68501345fb26ca225ee5365b4977966",
+      "input_commit": "3c7e3ad80d1d7cb3c514db5317802fd4ddd4741a",
+      "gate": "PASS",
+      "initial": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "branches": {
+        "preset_D": {
+          "source_ps": [
+            80
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [
+              82.39
+            ],
+            "B02|XCT_JTL_D": [
+              83.95
+            ],
+            "BJ1|XLB_SJTL_3_C1": [
+              85.72
+            ]
+          },
+          "CB_BJ1": [
+            87.02
+          ],
+          "CB_BJ2": []
+        },
+        "preset_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            91.64
+          ]
+        },
+        "formal_D": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [],
+            "B02|XCT_JTL_D": [],
+            "BJ1|XLB_SJTL_3_C1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            192.18
+          ]
+        },
+        "formal_C": {
+          "source_ps": [
+            180.0
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [
+              182.39
+            ],
+            "B02|XCT_JTL_C": [
+              183.95
+            ],
+            "BJ1|XLB_TS_CARRY_B1_S1": [
+              185.72
+            ]
+          },
+          "CB_BJ1": [
+            187.03
+          ],
+          "CB_BJ2": []
+        }
+      },
+      "main_peaks": {
+        "D": null,
+        "C": {
+          "ps": 187.36,
+          "mV": 0.8018035,
+          "half": {
+            "start_ps": 185.4716699538823,
+            "end_ps": 187.88475993660083,
+            "width_ps": 2.4130899827185317,
+            "half_mV": 0.40090175,
+            "bounds_ps": [
+              185.47,
+              185.48,
+              187.88,
+              187.89
+            ]
+          }
+        }
+      },
+      "cb_JJ_turns": {
+        "BJ1|XLB_CB_3_C1": 0.0009402874037868862,
+        "BJ2|XLB_CB_3_C1": -1.0022018597485267,
+        "BJ1|XLB_CB_CARRY_B1": 1.0009403499230975,
+        "BJ2|XLB_CB_CARRY_B1": -0.0022019086376762727,
+        "BJ1|XLB_CB_SHIFT_B1": 0.0009239899376143199,
+        "BJ2|XLB_CB_SHIFT_B1": -1.0022163428483482
+      },
+      "flags": []
+    }
+  },
+  "JJ": 128,
+  "counts": {
+    "CB": 6,
+    "sJTL": 10,
+    "jtl2": 19,
+    "D2FF_FIG11_PROTO": 2,
+    "THmitll_DFF": 2,
+    "dcsfq2": 4,
+    "T1": 2
+  },
+  "jj_per_instance": {
+    "sJTL": 1,
+    "CB": 2,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "T1": 11,
+    "THmitll_DFF": 7,
+    "D2FF_FIG11_PROTO": 10
+  },
+  "removed": [
+    "RCT_D CT_D CT_D_IN 2",
+    "RCT_C CT_C CT_C_IN 2",
+    "XCT_DC_D CT_D_IN CT_D_DRV dcsfq2",
+    "XCT_DC_C CT_C_IN CT_C_DRV dcsfq2"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "plot_groups": [
+    {
+      "filename": "res.html",
+      "title": "Overview | trigger markers / actual pins",
+      "signals": [
+        "V(LB_LINK_3_C1)",
+        "V(LB_TS_CARRY_B1)",
+        "V(LB_SHIFT_MID_B1)",
+        "V(LB_T1_I_B1)",
+        "I(L9|XLB_T1_B1)",
+        "V(LB_C_B1)",
+        "V(LB_CTRL_READ_RAW)",
+        "V(LB_READ_B1)",
+        "V(LB_S_B1)"
+      ],
+      "window_ps": [
+        0,
+        1000
+      ],
+      "merge_exact_plateaus": false,
+      "a5_scale": "res",
+      "ct_triggers": true,
+      "display_bounds": {
+        "V": [
+          -1,
+          1.6
+        ],
+        "I": [
+          -60,
+          250
+        ]
+      }
+    },
+    {
+      "filename": "res_collision.html",
+      "title": "COUNT | CB arms and T1 | phase rad",
+      "signals": [
+        "V(LB_LINK_3_C1)",
+        "V(LB_TS_CARRY_B1)",
+        "I(L4|XLB_CB_3_C1)",
+        "I(L4|XLB_CB_CARRY_B1)",
+        "I(L4|XLB_CB_SHIFT_B1)",
+        "V(LB_T1_I_B1)",
+        "I(L1|XLB_T1_B1)",
+        "V(B_J1|XLB_T1_B1)",
+        "P(B_J1|XLB_T1_B1)",
+        "I(L9|XLB_T1_B1)",
+        "V(LB_C_B1)"
+      ],
+      "window_ps": [
+        450,
+        650
+      ],
+      "merge_exact_plateaus": false,
+      "a5_scale": "res_collision",
+      "ct_triggers": true,
+      "display_bounds": {
+        "V": [
+          -1.5,
+          2.2
+        ],
+        "I": [
+          -200,
+          450
+        ],
+        "P": [
+          -3,
+          25
+        ]
+      },
+      "initial_ps": [
+        500,
+        580
+      ]
+    },
+    {
+      "filename": "res_junction.html",
+      "title": "COUNT | CB x3 and T1 junction pairs | mV and rad",
+      "signals": [
+        "V(BJ1|XLB_CB_3_C1)",
+        "P(BJ1|XLB_CB_3_C1)",
+        "V(BJ2|XLB_CB_3_C1)",
+        "P(BJ2|XLB_CB_3_C1)",
+        "V(BJ1|XLB_CB_CARRY_B1)",
+        "P(BJ1|XLB_CB_CARRY_B1)",
+        "V(BJ2|XLB_CB_CARRY_B1)",
+        "P(BJ2|XLB_CB_CARRY_B1)",
+        "V(BJ1|XLB_CB_SHIFT_B1)",
+        "P(BJ1|XLB_CB_SHIFT_B1)",
+        "V(BJ2|XLB_CB_SHIFT_B1)",
+        "P(BJ2|XLB_CB_SHIFT_B1)",
+        "V(B_J1|XLB_T1_B1)",
+        "P(B_J1|XLB_T1_B1)",
+        "V(B_J6|XLB_T1_B1)",
+        "P(B_J6|XLB_T1_B1)",
+        "V(B_J10|XLB_T1_B1)",
+        "P(B_J10|XLB_T1_B1)",
+        "V(B_J11|XLB_T1_B1)",
+        "P(B_J11|XLB_T1_B1)",
+        "V(B_J4|XLB_T1_B1)",
+        "P(B_J4|XLB_T1_B1)",
+        "V(B_J5|XLB_T1_B1)",
+        "P(B_J5|XLB_T1_B1)",
+        "V(B_J8|XLB_T1_B1)",
+        "P(B_J8|XLB_T1_B1)",
+        "V(B_J7|XLB_T1_B1)",
+        "P(B_J7|XLB_T1_B1)",
+        "V(B_J2|XLB_T1_B1)",
+        "P(B_J2|XLB_T1_B1)",
+        "V(B_J3|XLB_T1_B1)",
+        "P(B_J3|XLB_T1_B1)",
+        "V(B_J9|XLB_T1_B1)",
+        "P(B_J9|XLB_T1_B1)"
+      ],
+      "window_ps": [
+        450,
+        650
+      ],
+      "merge_exact_plateaus": false,
+      "a5_scale": "res_junction",
+      "ct_triggers": true,
+      "display_bounds": {
+        "V": [
+          -2.5,
+          2.5
+        ],
+        "P": [
+          -30,
+          30
+        ]
+      },
+      "initial_ps": [
+        500,
+        580
+      ]
+    }
+  ]
+}

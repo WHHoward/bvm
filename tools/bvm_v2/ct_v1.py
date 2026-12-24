@@ -237,6 +237,9 @@ def probes(cells,models,stim):
 
 
 def build(case,head,calibration):
+    if case.startswith(("CT09_","CT10_","CT11_")):
+        from ct_v5 import build as nocb
+        return nocb(case,head,calibration)
     if case.startswith(("CT07_","CT08_")):
         from ct_short import build as short_build
         return short_build(case,head,calibration)

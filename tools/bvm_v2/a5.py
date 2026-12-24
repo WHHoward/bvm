@@ -93,7 +93,9 @@ def scales(data,groups):
         for s in g["signals"]:
             a,b=limits[g["a5_scale"],s[0]]
             pad=.05*(b-a or 1)
-            g["axis_ranges"][s[0]]=[a-pad,b+pad]
+            # CT06 uses a common minimum display range, never clip an excursion.
+            lower,upper=g.get("display_bounds",{}).get(s[0],(a-pad,b+pad))
+            g["axis_ranges"][s[0]]=[min(lower,a-pad),max(upper,b+pad)]
 
 
 def apply_limits(html,group):

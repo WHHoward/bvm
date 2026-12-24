@@ -263,7 +263,7 @@ def visual_qa(root,run,group,qa,meta,reference=None):
                 axis=layout['yaxis'+(str(j) if j>1 else '')]
                 limits=g['axis_ranges'][sig[0]]
                 need(limits==ranges.setdefault(key,limits) and axis['range']==limits,'A5_SCALE')
-        if meta['case'] in TS and 'initial_ps' in g:
+        if meta['case'] in TS+CT and 'initial_ps' in g:
             for j in range(1,len(traces)+1):
                 axis=layout['xaxis'+(str(j) if j>1 else '')]
                 need(axis['range']==g['initial_ps'] and not axis['autorange'],'TS_ZOOM')

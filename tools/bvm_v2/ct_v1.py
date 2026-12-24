@@ -1,4 +1,4 @@
-"""CT-V1. Generate the fourteen independent, fixed-topology TS07 B1 fixtures."""
+"""Independent CT-V1 fixtures and the fixed CT06 dual-input matrix."""
 from collections import Counter
 import csv
 import json
@@ -8,7 +8,7 @@ import subprocess
 
 from a4 import csv_bytes
 from a5 import HERE, TREE, dump
-from vault import BASE, CT, CT_SERIES, TS, A2_SERIES, SERIES, need, record, sha
+from vault import BASE, CT, CT06, CT_SERIES, TS, A2_SERIES, SERIES, need, record, sha
 
 PARENT=TS[6]
 PIN="4e93c81f699a8b48e7bd71ed934ef32e9df88a45"
@@ -111,7 +111,11 @@ def schedule(case,correction_fs):
     k=CT.index(case)
     s=int("_S1" in case)
     target=20 if k>=4 else None
-    if k>=8:
+    if case in CT06:
+        need(correction_fs==0,"CT06_NO_RETIMING")
+        target=int(case[-2:])*(-1 if "_M" in case else 1)
+        need(target in (-8,-4,-2,-1,1,2,4,8))
+    elif k>=8:
         target=(-20,0,20)[(k-8)%3]
     need(type(correction_fs)==int and abs(correction_fs)<=5000 and correction_fs%10==0)
     need(k>=8 or correction_fs==0)
@@ -241,8 +245,20 @@ def build(case,head,calibration):
              calibration["correction_fs"]==calibration["data_delay_fs"]-calibration["carry_delay_fs"])
     else:
         need(not calibration)
+    if case in CT06:
+        need(calibration["data_delay_fs"]==calibration["carry_delay_fs"]==(24750 if a["s"] else 24730))
+        a["count_end_B2_expected"]=1
     stim=stimulus(biases,a)
     header,mapping,plots=probes(cells,models,stim)
+    if case in CT06:
+        bounds={"res.html":dict(V=[-1,1.6],I=[-60,250]),
+                "res_collision.html":dict(V=[-1.5,2.2],I=[-200,450],P=[-3,25]),
+                "res_junction.html":dict(V=[-2.5,2.5],P=[-30,30])}
+        for g in plots["plot_groups"]:
+            g["display_bounds"]=bounds[g["filename"]]
+            if g["filename"]!="res.html":
+                need(g["window_ps"]==[450,650])
+                g["initial_ps"]=[500,580]
     lines+=[".tran 0.01p 1000p 0 0.01p 0"]+[".print "+n for n in header[1:]]+[".end"]
     src=dict(case=case,base=head,baseline_commit=PIN,baseline_run=RUN,parent=PARENT,
              sources={k.split("/")[1]:dict(sha256=sha(v),origin=str(SOURCE/k)) for k,v in files.items()},
@@ -300,11 +316,35 @@ metric to SFQ count. No formal physical acceptance, margin, convergence,
 or mechanism judgment. Stop on platform faults. No automatic retries,
 parameter tuning, additional solves or scans. AWAITING_SCIENTIFIC_REVIEW.
 """
+    if case in CT06:
+        text+="""
+CT06 dual-input matrix. Independent cold start. Reference S0/S1 CT05 Z00.
+Keep full [450,650) ps stacked traces with initial viewport [500,580).
+Same minimum axes per view and unit, expanding only if needed.
+Interval from signed Carry minus Data positive activity peak times.
+Keep all candidate peaks. Missing or ambiguous pairs are UNKNOWN.
+Only a platform configuration or initialization fault pauses other cases.
+Count/output anomalies and load interaction are retained, never retried.
+"""
     files.update({"PREFLIGHT.md":text.encode(),"experiment.yaml":dump(theory),
                   "deck.cir":("\n".join(lines)+"\n").encode(),"stimulus.inc":("\n".join(stim)+"\n").encode(),
                   "PROBE_MAP.csv":mapping,"PLOT_GROUPS.json":dump(plots),"EVENT_INDEX.csv":events(case,a),
                   "WRITE_INDEX.csv":csv_bytes([dict(preset="Data" if a["s"] else "none",
                       source_ps=PRESET if a["s"] else "",expected_initial=a["s"],forced_ic=False)])})
+    if case in CT06:
+        ref_case,ref_run,ref_pin=(
+            ("CT05_DC_S0_Z00","20261224_180920_Z7XhOx","cdb2616b9cd50cabc8d195b2bf7343ae8f836c89"),
+            ("CT05_DC_S1_Z00","20261224_181124_cxTgG6","65bf7a66c3950ff29ae25ddec08f61afbd519c80"))[a["s"]]
+        ref,_=record(BASE,ref_case,ref_run)
+        need(ref["execution_head"]==ref_pin and ref["mechanical"]=="PASS","CT06_REFERENCE")
+        for f in ("deck.cir","PROBE_MAP.csv","WRITE_INDEX.csv",*(k for k in files if k.startswith("sources_work/"))):
+            need(sha(files[f])==ref["files"][f]["sha256"],"CT06_CHANGED_"+f)
+        path=ref["files"]["stimulus.inc"]
+        from vault import fetch
+        original=fetch(BASE,path["path"],pin=path).decode().splitlines()
+        need([s for s in original if not s.startswith("V_C ")]==
+             [s for s in stim if not s.startswith("V_C ")],"CT06_OTHER_SOURCES")
+        src["timing_reference"]=dict(case=ref_case,run_id=ref_run,input_commit=ref_pin)
     src["preregistration_sha256"]={k:sha(files[k]) for k in ("PREFLIGHT.md","experiment.yaml")}
     files["SOURCE_MANIFEST.json"]=dump(src)
     pins={k:sha(v) for k,v in files.items() if "/" not in k and k not in src["preregistration_sha256"]}

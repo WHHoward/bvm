@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from vault import BASE, CT, CT_SERIES, STORE, fetch, need
+from vault import BASE, CT_V1 as CT, CT_SERIES, STORE, fetch, need
 from ct_measure import measure
 from ct_v1 import schedule
 

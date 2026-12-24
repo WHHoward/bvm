@@ -1,8 +1,32 @@
-# CT-V1 · B1 汇接平台与首批记录
+# CT-V1 · B1 汇接平台与双路激励
 
-[统一索引](INDEX.csv) 列出全部 14 个计划工况。5 组已运行，9 组因驱动检查暂停。
-NOT_RUN 行只有计划值，空白测量不代表零。已运行行的独立 JSON 保存波形摘要、
-初态和逐级诊断。工程 QA 与平台输入条件分别登记，全部 physical_review=PENDING。
+[统一索引](INDEX.csv) 共 14 行，11 组已运行。CT03_D2_S0_T20 保留原 REVIEW 标记，
+CT03_D2_S1_T20 和 CT04 两组维持 NOT_RUN。本次仅执行六组 CT05，每组独立冷启动一次。
+[首批索引](https://github.com/WHHoward/bvm/blob/b0d7bc85f44fc3e2c64d3f60146ce1ff30bc7a9f/research/run-index/CT_V1_20261224/INDEX.csv) 与当前索引的前八条数据完全相同。
+
+## CT05 · 双路峰时刻（ps）
+
+| 工况 | Run ID | 目标 Δ | Data 峰 | Carry 峰 | 实测 Δ | 诊断 | 图组 |
+|---|---|---:|---:|---:|---:|---|---|
+| [CT05_DC_S0_M20](CT05_DC_S0_M20.json) | `20261224_180837_0zeNcY` | -20 | 524.74 | 504.73 | -20.01 | CONSISTENT | `plots_kx811r2w` |
+| [CT05_DC_S0_Z00](CT05_DC_S0_Z00.json) | `20261224_180920_Z7XhOx` | 0 | 524.68 | 524.68 | +0.00 | CONSISTENT | `plots_j1iwt1o4` |
+| [CT05_DC_S0_P20](CT05_DC_S0_P20.json) | `20261224_181003_NKm4ML` | 20 | 524.73 | 544.74 | +20.01 | CONSISTENT | `plots_ws5745a8` |
+| [CT05_DC_S1_M20](CT05_DC_S1_M20.json) | `20261224_181044_yznoeJ` | -20 | 524.73 | 504.75 | -19.98 | CONSISTENT | `plots_c2meayod` |
+| [CT05_DC_S1_Z00](CT05_DC_S1_Z00.json) | `20261224_181124_cxTgG6` | 0 | 524.7 | 524.7 | +0.00 | CONSISTENT | `plots_qe74dibm` |
+| [CT05_DC_S1_P20](CT05_DC_S1_P20.json) | `20261224_181206_eYDyYC` | 20 | 524.75 | 544.73 | +19.98 | CONSISTENT | `plots__rwxy32v` |
+
+Data 在 500 ps 触发，Carry 在 480、500 或 520 ps 触发。S1 另有 200 ps Data 预置，READ 在 800 ps 触发。
+同初态单脉冲锚点的相对延迟差均为零。理论 COUNT 后 B1 等于初态，B2 为 1，Carry 数为 1，
+SUM 数等于初态，READ 后 B1 为 0。这些是理论标签，physical_review=PENDING。
+
+仅在 [460,650) ps 选取两个实际 CB 端口各自的原始正峰，逐级诊断一致且每端只有一个候选峰时，
+以 Carry 时间减 Data 时间。空白表示未可靠配对。时间分辨率为 0.01 ps，0.00 表示同一个采样时刻。
+JSON 中的 launch.D_test、launch.C_test 保留源峰、逐级区段、带符号面积、驱动链同结相位与积分。
+三个 CB 和 T1 的支路电流、结活动及输出接收过程留在服务器 raw.csv，未作计数或机制判读。
+
+生成新目录的只读复算命令为
+`../python/bin/python3 -I -B tools/bvm_v2/ct_index.py <新目录> --ct05`。
+此模式保留统一索引前八行，仅重新读取六组 CT05，生成完整 CSV 和六份诊断 JSON。
 
 ## 范围与连接
 
@@ -44,7 +68,7 @@ Bridge 根为 lab.bvm.runs，路径见索引。所有时间使用 ps，Bridge �
   相应约 0.999740 圈和 0.999740 Φ₀。未建立 20 ps 双输入，不能用于评价 CB-T1
   的双脉冲接收能力。未分析计数末态、Carry 数、SUM 数、机理或安全工作窗口。
 
-## 只读复算
+## 首批五组只读复算
 
 在服务器 active 使用 V2 Python 调用
 `../python/bin/python3 -I -B tools/bvm_v2/ct_index.py <新建的输出目录> 5`。

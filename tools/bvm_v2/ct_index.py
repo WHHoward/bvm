@@ -10,10 +10,17 @@ from vault import BASE, CT, CT_SERIES, STORE, fetch, need
 from ct_measure import measure
 from ct_v1 import schedule
 
-def generate(out,cases):
-    need(tuple(cases)==CT[:len(cases)] and cases)
+def generate(out,cases,prior=None):
+    # CT05 continues after the same-path hold. Preserve the original eight
+    # rows without revisiting their raw data or inferring missing executions.
+    if prior is None:
+        need(tuple(cases)==CT[:len(cases)] and cases)
+    else:
+        need(tuple(cases)==CT[8:] and tuple(r["case"] for r in prior)==CT[:8])
+        need(prior[4]["platform_screen"]=="REVIEW" and
+             all(r["mechanical"]=="NOT_RUN" and not r["run_id"] for r in prior[5:]))
     out.mkdir(mode=0o700,parents=True,exist_ok=False)
-    rows=[]
+    rows=list(prior or [])
     join=lambda xs:"|".join(str(x) for x in xs)
     for c in cases:
         index,=(BASE/"active/research/run-index"/c).glob("*.json")
@@ -21,6 +28,12 @@ def generate(out,cases):
         rid=ix["run_id"]
         data=measure(c,rid)
         a=data["theory"]
+        if c in CT[8:]:
+            need(a==schedule(c,0) and data["JJ"]==134 and ix["raw"]["columns"]==185)
+            data["count_end_B2_expected"]=1
+            # Only report a paired timing for unambiguous, ordered traces.
+            if data["flags"] or any(len(p)!=1 for p in (data["data_peaks_ps"],data["carry_peaks_ps"])):
+                data["measured_interval_ps"]=None
         g=data["plot_group"]
         entry=json.loads(fetch(BASE,f"{STORE}/publications/{c}/{rid}/{g}.json"))
         need(entry["registry_sha256"]==data["registration_sha256"] and
@@ -41,7 +54,7 @@ def generate(out,cases):
                  html_files=join(data["pages"]),bridge_path=f"{c}/{rid}/raw.csv")
         rows.append(row)
         print(c,data["screen"],row["measured_CB_ps"],flush=True)
-    for c in CT[len(cases):]:
+    for c in CT[len(rows):]:
         a=schedule(c,0)
         rows.append(dict(case=c,initial_expected=a["s"],data_expected=a["Nd"],
             carry_in_expected=a["Nc"],preset_data_ps=join(a["preset_ps"]),data_source_ps=join(a["data_ps"]),
@@ -56,4 +69,11 @@ def generate(out,cases):
         w.writerows(rows)
 
 if __name__=="__main__":
-    generate(Path(sys.argv[1]),CT[:int(sys.argv[2])] if len(sys.argv)>2 else CT)
+    if sys.argv[2:]==["--ct05"]:
+        root=BASE/"active/research/run-index/CT_V1_20261224"
+        with (root/"INDEX.csv").open(newline="") as f:
+            previous=list(csv.DictReader(f))
+        need(tuple(r["case"] for r in previous)==CT)
+        generate(Path(sys.argv[1]),CT[8:],previous[:8])
+    else:
+        generate(Path(sys.argv[1]),CT[:int(sys.argv[2])] if len(sys.argv)>2 else CT)

@@ -26,8 +26,8 @@ def workers():
     return min(8, len(os.sched_getaffinity(0)))
 
 
-def plan(run_path):
-    groups = json.loads((run_path/'PLOT_GROUPS.json').read_bytes())
+def plan(run_path,override=None):
+    groups = override or json.loads((run_path/'PLOT_GROUPS.json').read_bytes())
     pages = groups['default_pages']
     all_groups = {g['filename']:g for g in groups['plot_groups']}
     selected = [all_groups[n] for n in pages]
@@ -153,7 +153,7 @@ def render_page(data, run_path, dest, env, group):
             from a3_pipeline import markers
             event_file=markers(event_file,d/'markers.csv',group['a3_markers'])
         res=sp.run([sys.executable,env['PLOTTER'],str(source),'-x',str(d/name),
-                    '-t','stacked','-c','dark','-j','2pi','--source-events',str(event_file),
+                    '-t','stacked','-c','dark','-j','rad' if 'a5_scale' in group else '2pi','--source-events',str(event_file),
                     '--time-start-ps',str(lo),'--time-end-ps',str(hi),'--share-plotly',
                     *limits,'-w',title,'-s',*group['signals']],env=env,
                    stdout=sp.PIPE,stderr=sp.STDOUT)
@@ -167,6 +167,9 @@ def render_page(data, run_path, dest, env, group):
                 f.write(js)
         except FileExistsError:
             pass
+        if 'a5_scale' in group:
+            from a5 import apply_limits
+            apply_limits(d/name,group)
         (d/name).rename(dest/name)
         return name.encode()+b'\n'+res.stdout, (f"{source.name}: {len(frame)} -> {n}" if plateau else None)
 
@@ -181,8 +184,11 @@ def _render(group):
     return render_page(*_context,group)
 
 
-def draw(run_path,env,data,read_reference):
-    spec,selected,members,cols=plan(run_path)
+def draw(run_path,env,data,read_reference,override=None):
+    spec,selected,members,cols=plan(run_path,override)
+    if selected and 'a5_scale' in selected[0]:
+        from a5 import scales
+        scales(data,selected)
     need(list(data)==cols and len(data)>0,'PLOT_COLUMNS')
     set_ranges(data,members)
     spec['plot_groups']=selected

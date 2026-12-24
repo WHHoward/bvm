@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from vault import (BASE, A1, A3, A4, DUAL, A1_STATES, series_for, STORE, M207, PAGE, JS, Denied, need, valid, pieces,
+from vault import (BASE, A1, A3, A4, A5, DUAL, A1_STATES, series_for, STORE, M207, PAGE, JS, Denied, need, valid, pieces,
                    sha, fetch, encode, identify, opened, store_new, record, record_path)
 
 INPUTS = ('CASE_MANIFEST.json','SOURCE_MANIFEST.json','EVENT_INDEX.csv','PROBE_MAP.csv',
@@ -35,6 +35,9 @@ def plot_files(root, run, group):
     groups = json.loads(fetch(root,prefix+'PLOT_GROUPS.json'))['plot_groups']
     spec = json.loads(fetch(root,run+'/PLOT_GROUPS.json'))['plot_groups']
     allowed = {s['filename']:s['signals'] for s in spec}
+    if any(g['filename'] not in allowed for g in groups):
+        from a5 import allow_extra
+        allowed=allow_extra(run,groups)
     pages = {}
     need(0 < len(groups) <= 32)
     for g in groups:
@@ -80,7 +83,7 @@ def register(root, c, rid, group, legacy=False):
                     'PREFLIGHT.md':'acceptance/PREFLIGHT.md' if legacy else audit+'/PREFLIGHT.md',
                     'RESULT_BRIEF.md':'RESULT_BRIEF.md' if legacy else audit+'/RESULT_BRIEF.md',
                     'run.log':'run.log' if legacy else audit+'/run.log'})
-    if c in A3+A4:
+    if c in A3+A4+A5:
         entries['PREDICTION.json']=audit+'/PREDICTION.json'
     if c in A4[:3]:
         from a4_diagnostics import TABLES
@@ -99,7 +102,7 @@ def register(root, c, rid, group, legacy=False):
         entries[group+'/'+n] = run+'/'+group+'/'+n
     with _pool() as pool:
         files = dict(zip(entries, pool.map(lambda path: identify(root,path), entries.values())))
-    if c in A3+A4:
+    if c in A3+A4+A5:
         need(files['PREDICTION.json']['sha256']==meta['prediction_sha256'],'A3_SNAPSHOT')
     if c in A4[:3]:
         for n in TABLES[:-1]:

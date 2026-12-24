@@ -109,6 +109,8 @@ def apply_limits(html,group):
     for j,s in enumerate(group["signals"],1):
         axis=layout["yaxis"+(str(j) if j!=1 else "")]
         axis.update(range=group["axis_ranges"][s[0]],autorange=False)
+        if "initial_ps" in group:
+            layout["xaxis"+(str(j) if j!=1 else "")].update(range=group["initial_ps"],autorange=False)
     html.write_text(text[:begin]+json.dumps(layout,separators=(",",":")).replace("<","\\u003c")+text[at:])
 
 

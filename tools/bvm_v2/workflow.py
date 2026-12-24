@@ -11,7 +11,7 @@ import re
 import subprocess as sp
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from vault import (BASE, STORE, SERIES, A1, A2, A3, A4, A5, DUAL, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
+from vault import (BASE, STORE, SERIES, A1, A2, A3, A4, A5, TS, DUAL, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
                    fetch, identify, opened, store_new, pieces, Denied)
 from registry import INPUTS, register, publish, verify, filemap, plot_files
 from index_run import emit
@@ -43,7 +43,7 @@ def preflight(root,c,head):
     need((case/'run.sh').is_symlink() and os.readlink(case/'run.sh')==link,'RUNNER')
     manifest=json.loads((case/'CASE_MANIFEST.json').read_bytes())
     src=json.loads((case/'SOURCE_MANIFEST.json').read_bytes())
-    need(manifest['case']==c and manifest['revision']==('A5' if c in A5 else 'A4' if c in A4 else 'A3' if c in A3 else 'A2' if c in A2 else 'A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
+    need(manifest['case']==c and manifest['revision']==('TS' if c in TS else 'A5' if c in A5 else 'A4' if c in A4 else 'A3' if c in A3 else 'A2' if c in A2 else 'A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
     need(manifest['columns']==manifest['signals']+1)
     sources={'sources_work/'+f:v['sha256'] for f,v in src['sources'].items()}
     need(set(sources)=={'sources_work/'+x.name for x in (case/'sources_work').iterdir()})
@@ -75,7 +75,7 @@ def preflight(root,c,head):
         states=[n+'.html' for n in A1_STATES]
     if c in A5:
         states=[]
-    need(4<=len(pages)<=16 and len(set(pages))==len(pages) and set(states)<=set(pages))
+    need(4<=len(pages)<=(24 if c in TS else 16) and len(set(pages))==len(pages) and set(states)<=set(pages))
     signals=list(csv.DictReader((case/'PROBE_MAP.csv').read_text().splitlines()))
     header=[s['signal'] for s in signals]
     need(header[0]=='time' and len(header)==manifest['columns']==len(set(header)))
@@ -87,8 +87,10 @@ def preflight(root,c,head):
         from a2_dot8 import check_case
         check_case(case,manifest,header,pages,spec)
     extra={}
-    if c in A3+A4+A5:
-        if c in A5:
+    if c in A3+A4+A5+TS:
+        if c in TS:
+            from time_separation import check_case
+        elif c in A5:
             from a5 import check_case
             need(re.findall('^diagnostic_authorization: (.+)$',text,re.M)==['SCIENTIFIC_REVIEW_AUTHORIZED'],'A5_SCOPE')
         elif c in A4:
@@ -107,7 +109,7 @@ def preflight(root,c,head):
         need(re.fullmatch(PAGE,page) and page in spec and set(spec[page]['signals'])<=set(header))
         if page in states:
             need(spec[page].get('merge_exact_plateaus') and spec[page]['window_ps']==[0,manifest['stop_ps']])
-        elif c!=A1 and c not in A5:
+        elif c!=A1 and c not in A5+TS:
             need(all(f'V(OUT_B{i})' in spec[page]['signals'] for i in range(10)),'NON_OUTPUT_DEFAULT')
     return dict(case=c,execution_head=head,input_sha256=hashes,delivery='server-local',
         experiment_risk_level='NORMAL',execution_host='remote_lab',physical_review='PENDING',
@@ -238,10 +240,10 @@ def visual_qa(root,run,group,qa,meta,reference=None):
             payload.append(obj)
         _,traces,layout=payload
         need([a['name'] for a in traces]==cols[1:],'PLOT_LABELS')
-        selector=g.get('a3_markers','all') if meta['case'] in A3+A4+A5 else 'all'
+        selector=g.get('a3_markers','all') if meta['case'] in A3+A4+A5+TS else 'all'
         markers=[float(e['source_start_ps']) for e in events if start<=float(e['source_start_ps'])<end
                  and (selector=='all' or selector==e['module'])]
-        if meta['case'] in A3+A4+A5:
+        if meta['case'] in A3+A4+A5+TS:
             markers=list(dict.fromkeys(markers))
         need([float(a['x0']) for a in layout.get('shapes',[])]==markers,'SOURCE_MARKERS')
         for trace in traces:
@@ -255,6 +257,10 @@ def visual_qa(root,run,group,qa,meta,reference=None):
                 axis=layout['yaxis'+(str(j) if j>1 else '')]
                 limits=g['axis_ranges'][sig[0]]
                 need(limits==ranges.setdefault(key,limits) and axis['range']==limits,'A5_SCALE')
+        if meta['case'] in TS and 'initial_ps' in g:
+            for j in range(1,len(traces)+1):
+                axis=layout['xaxis'+(str(j) if j>1 else '')]
+                need(axis['range']==g['initial_ps'] and not axis['autorange'],'TS_ZOOM')
         if g.get('y_group'):
             limits=g['y_range']
             need(limits==ranges.setdefault(g['y_group'],limits) and
@@ -291,7 +297,7 @@ def execute(root,c,head):
     pre=fetch(root,'active/'+series_for(c)+'/'+c+'/PREFLIGHT.md')
     need(sha(pre)==plan['preflight_sha256'] and git(tree,'rev-parse','HEAD')==head)
     store_new(root,audit+'/PREFLIGHT.md',pre)
-    if c in A3+A4+A5:
+    if c in A3+A4+A5+TS:
         prediction=fetch(root,'active/'+series_for(c)+'/'+c+'/PREDICTION.json')
         need(sha(prediction)==plan['prediction_sha256'],'A3_PREDICTION_CHANGED')
         store_new(root,audit+'/PREDICTION.json',prediction)

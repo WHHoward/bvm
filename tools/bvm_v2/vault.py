@@ -23,7 +23,8 @@ A4 = ('A4_LONG9_S0_SEQ1026_990_1026',
       'A4_LONG10_S2_SEQ1024_1200_0',
       'A4_ZERO_WEIGHT_S2_SEQ0_0')
 A5 = ('A5_LONG9_COLLISION_PROBE','A5_LONG10_COLLISION_PROBE')
-DUAL = A2 + A3 + A4 + A5
+TS = ('TS01_LONG10_CARRY_DELAY4','TS02_LONG10_LOCAL_HIGH_FIRST')
+DUAL = A2 + A3 + A4 + A5 + TS
 A2_SERIES = 'test/exploration/bvm-sfq-cim/manual/a2_dot8_v1'
 
 def series_for(case):

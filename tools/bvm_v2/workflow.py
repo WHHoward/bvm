@@ -216,6 +216,12 @@ def visual_qa(root,run,group,qa,meta,reference=None):
         return np.frombuffer(base64.b64decode(v['bdata'],validate=True),dtype='<f8')
     frame=read_reference(root,run,meta) if reference is None else reference
     need(len(frame)==qa['rows'],'REFERENCE_ROWS')
+    if groups[0].get("unwrap_rad"):
+        frame=frame.copy()
+        for k in frame:
+            if k.startswith("P("):
+                frame[k]=np.unwrap(frame[k].to_numpy())
+        qa["phase"]="raw radians; native full-record per-JJ unwrap for plots"
     t=(frame.time*1e12).round(9)
     for g in groups:
         name=g['filename']

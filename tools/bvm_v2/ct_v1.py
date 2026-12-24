@@ -237,6 +237,9 @@ def probes(cells,models,stim):
 
 
 def build(case,head,calibration):
+    if case.startswith(("CT13_","CT14_")):
+        from ct_v7 import build as train
+        return train(case,head,calibration)
     if case.startswith("CT12_"):
         from ct_v6 import build as pwl_jtl
         return pwl_jtl(case,head,calibration)

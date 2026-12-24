@@ -193,6 +193,12 @@ def _render(group):
 
 def draw(run_path,env,data,read_reference,override=None):
     spec,selected,members,cols=plan(run_path,override)
+    if selected and selected[0].get("unwrap_rad"):
+        import numpy as np
+        data=data.copy()
+        for k in data:
+            if k.startswith("P("):
+                data[k]=np.unwrap(data[k].to_numpy())
     if selected and 'a5_scale' in selected[0]:
         from a5 import scales
         scales(data,selected)

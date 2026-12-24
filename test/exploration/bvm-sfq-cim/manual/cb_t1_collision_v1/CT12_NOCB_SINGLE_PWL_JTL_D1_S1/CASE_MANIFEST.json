@@ -1,0 +1,84 @@
+{
+  "case": "CT12_NOCB_SINGLE_PWL_JTL_D1_S1",
+  "base": "4c80214ba03e6726f27f2fac703c71d2437f1b6a",
+  "revision": "CT",
+  "series": "cb_t1_collision_v1",
+  "delivery": "server-local",
+  "experiment_risk_level": "NORMAL",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 350,
+  "columns": 224,
+  "signals": 223,
+  "topology": "CT12",
+  "sources_V": [
+    "V(LB_BIAS1_B1)",
+    "V(LB_BIAS2_B1)",
+    "V(LB_BIAS3_B1)",
+    "V(LB_BIAS1_B2)",
+    "V(LB_BIAS2_B2)",
+    "V(LB_BIAS3_B2)",
+    "V(CT_D_DRV)",
+    "V(LB_CTRL_READ_RAW)",
+    "V(LB_CTRL_SHIFT_RAW)",
+    "V(LB_CTRL_DONE_RAW)",
+    "V(LB_CTRL_SAMPLE_RAW)"
+  ],
+  "input_sha256": {
+    "deck.cir": "5088efa6196332b04616e0cc920a73cb92d599d086957eef1bbb32863a3c24af",
+    "stimulus.inc": "bd6fd8fa7f13661dcdabf94638e3688c621d6c127883c9f8ddf3427d6cb83c30",
+    "PROBE_MAP.csv": "139a70513dcd617fd1d760a34d7d73f6909b496037cac9ff5d22c48ef2757448",
+    "PLOT_GROUPS.json": "2722a269f4b0a665e299b2530c681e98ad10661e7bf12ef5b6e82dc2b5364ef7",
+    "EVENT_INDEX.csv": "365a471e34e2e65794fe2138295ed6cf111494c7bd852c38553dc8d662983231",
+    "WRITE_INDEX.csv": "43cc3286c89fb417075f8a00c21ef7cea4e4eefff2c4a1e5d1ce856d9fd26c93",
+    "SOURCE_MANIFEST.json": "2c3d355d4f7f143f2b4bd89ad95c81cb6c67a3920585816d4de03f0d66af4be0",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "receiver_boundaries": "CT11 cuts, remote shunts, quiet SHIFT CB and B0 receiver, B1 SUM,\nsix-stage Carry and loaded B2 retained. Four READ/SAMPLE DC/SFQ\nconverters still present, all controls silent. Remove RCT_D and\nXCT_DC_D only. V_D drives CT_D_DRV, not the common T1.I node.",
+  "theory": {
+    "s": 1,
+    "preset_ps": [
+      80
+    ],
+    "data_ps": [
+      180
+    ],
+    "N": 1,
+    "delta_source_ps": null,
+    "count_B1": 0,
+    "count_B2": 1,
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "calibration": {},
+  "JJ": 121,
+  "counts": {
+    "sJTL": 9,
+    "CB": 4,
+    "jtl2": 18,
+    "D2FF_FIG11_PROTO": 2,
+    "THmitll_DFF": 2,
+    "dcsfq2": 4,
+    "T1": 2
+  },
+  "jj_per_instance": {
+    "sJTL": 1,
+    "CB": 2,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "T1": 11,
+    "THmitll_DFF": 7,
+    "D2FF_FIG11_PROTO": 10
+  },
+  "removed": [
+    "RCT_D CT_D CT_D_IN 2",
+    "XCT_DC_D CT_D_IN CT_D_DRV dcsfq2"
+  ]
+}

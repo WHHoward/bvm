@@ -1,0 +1,72 @@
+{
+  "experiment_id": "CT12_NOCB_SINGLE_PWL_JTL_D1_S1",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "source_class": "exploratory",
+  "question": "Stage-resolved response to a single ideal voltage drive",
+  "run_set": [
+    "CT12_NOCB_SINGLE_PWL_JTL_D1_S1"
+  ],
+  "topology": "CT12",
+  "expanded": {
+    "JJ": 121,
+    "counts": {
+      "sJTL": 9,
+      "CB": 4,
+      "jtl2": 18,
+      "D2FF_FIG11_PROTO": 2,
+      "THmitll_DFF": 2,
+      "dcsfq2": 4,
+      "T1": 2
+    },
+    "jj_per_instance": {
+      "sJTL": 1,
+      "CB": 2,
+      "dcsfq2": 3,
+      "jtl2": 2,
+      "T1": 11,
+      "THmitll_DFF": 7,
+      "D2FF_FIG11_PROTO": 10
+    },
+    "removed": [
+      "RCT_D CT_D CT_D_IN 2",
+      "XCT_DC_D CT_D_IN CT_D_DRV dcsfq2"
+    ]
+  },
+  "changed": [
+    "active DC/SFQ and 2 ohm feed removed",
+    "V_D"
+  ],
+  "frozen": [
+    "all cell sources",
+    "loads",
+    "biases",
+    "controls",
+    "step"
+  ],
+  "theory": {
+    "s": 1,
+    "preset_ps": [
+      80
+    ],
+    "data_ps": [
+      180
+    ],
+    "N": 1,
+    "delta_source_ps": null,
+    "count_B1": 0,
+    "count_B2": 1,
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "gate": {},
+  "windows": "EVENT_INDEX.csv",
+  "probes": "PROBE_MAP.csv",
+  "raw": "results/<ID>/raw.csv",
+  "physical_review": "PENDING",
+  "authority_boundary": "Engineering screen only",
+  "diagnostic_authorization": "SCIENTIFIC_REVIEW_AUTHORIZED",
+  "next_step_authorized": false
+}

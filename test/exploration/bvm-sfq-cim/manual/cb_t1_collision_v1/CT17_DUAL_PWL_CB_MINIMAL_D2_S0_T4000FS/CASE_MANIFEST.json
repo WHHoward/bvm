@@ -1,0 +1,580 @@
+{
+  "case": "CT17_DUAL_PWL_CB_MINIMAL_D2_S0_T4000FS",
+  "base": "a14c3f8b827790894690809081a77383e1c09270",
+  "revision": "CT",
+  "series": "cb_t1_collision_v1",
+  "delivery": "server-local",
+  "experiment_risk_level": "NORMAL",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 350,
+  "columns": 116,
+  "signals": 115,
+  "topology": "CT17",
+  "sources_V": [
+    "V(LB_BIAS1_B1)",
+    "V(LB_BIAS2_B1)",
+    "V(LB_BIAS3_B1)",
+    "V(CT_D_DRV)",
+    "V(CT_C_DRV)"
+  ],
+  "input_sha256": {
+    "stimulus.inc": "ed226f9d1a69c6a9272495a13d955f8ac614188549de5417862aef197462ca66",
+    "deck.cir": "2c7232024657f9acfe9fb5532aa27f917b93a0ffc9e51264b290fccbb463731b",
+    "PROBE_MAP.csv": "fdc98ed3609e619f7d1587eef943a22fad4c72e1a2ca5105f9ba1ddf30912f6d",
+    "PLOT_GROUPS.json": "0700ce6eb086d307b917b0d5069c9be300ecd3f7e74fbfe09f27ae06c2a4a7b9",
+    "EVENT_INDEX.csv": "c2742d67d41cb6b82796ba8654e6ad891a19561e8fa23a764caffe46358fbaaf",
+    "WRITE_INDEX.csv": "9d84efbc390ab0ad1fdca332d0a5a301efb8c79f4a5603aec11464e2e58f6fe9",
+    "SOURCE_MANIFEST.json": "1430351f23ace3cae275e15a06c5d22506359cc8445421646ed43c76fc08c23e",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "receiver_boundaries": "Only seven retained instances. CLK, SUM and Carry each terminate into 12 ohms to ground; no equivalence to active loads assumed. No B2, external controls or readout.",
+  "theory": {
+    "s": 0,
+    "Nd": 1,
+    "Nc": 1,
+    "preset_ps": [],
+    "data_ps": [
+      180
+    ],
+    "carry_ps": [
+      184.0
+    ],
+    "delta_source_fs": 4000,
+    "delta_source_ps": 4.0,
+    "count_B1": 0,
+    "count_B2": "N/A",
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "calibration": {
+    "CT17_DUAL_PWL_CB_MINIMAL_D1_S0": {
+      "run_id": "20261225_005312_Y8ibye",
+      "seal": "236616ffc9723c8125364ab2f5de8547964f41beea66e13fd487dfaa949faccd",
+      "raw_sha256": "196a38bfe76e596e88e50f8edf47e9da72f46a9b400a49e22613ba54f59f4924",
+      "input_commit": "68f9586e02048c93e60fc99e719944fd55cf2fed",
+      "gate": "PASS",
+      "initial": [
+        0,
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A"
+      ],
+      "final": [
+        1,
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A"
+      ],
+      "branches": {
+        "preset_D": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [],
+            "B02|XCT_JTL_D": [],
+            "BJ1|XLB_SJTL_3_C1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": []
+        },
+        "preset_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": []
+        },
+        "formal_D": {
+          "source_ps": [
+            180
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [
+              182.39
+            ],
+            "B02|XCT_JTL_D": [
+              183.95
+            ],
+            "BJ1|XLB_SJTL_3_C1": [
+              185.72
+            ]
+          },
+          "CB_BJ1": [
+            187.02
+          ],
+          "CB_BJ2": []
+        },
+        "formal_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            190.82
+          ]
+        }
+      },
+      "main_peaks": {
+        "D": {
+          "ps": 187.35,
+          "mV": 0.8133940000000001,
+          "half": {
+            "start_ps": 185.48391396252285,
+            "end_ps": 187.87362292246007,
+            "width_ps": 2.3897089599372237,
+            "half_mV": 0.40669700000000003,
+            "bounds_ps": [
+              185.48,
+              185.49,
+              187.87,
+              187.88
+            ]
+          }
+        },
+        "C": null
+      },
+      "cb_JJ_turns": {
+        "BJ1|XLB_CB_3_C1": 0.9989422710210389,
+        "BJ2|XLB_CB_3_C1": 0.0024384128831109507,
+        "BJ1|XLB_CB_CARRY_B1": -0.001057791498271663,
+        "BJ2|XLB_CB_CARRY_B1": -0.9975616973826826
+      },
+      "carry_termination": 0.015604809202976331,
+      "carry_area": 0.015604813197786085,
+      "flags": []
+    },
+    "CT17_DUAL_PWL_CB_MINIMAL_D1_S1": {
+      "run_id": "20261225_005344_nZGFFj",
+      "seal": "d078bc7e46779311f81ce2b7ec0c9ab5d2db421bcbcbb8162b2710883ffad3b0",
+      "raw_sha256": "5f0695757443b2b470c8a154d42cbf4ed74de10dc078d97293cde563b666c584",
+      "input_commit": "c8d6fb873170b13e600e8b26c7294c7c0e45bdca",
+      "gate": "PASS",
+      "initial": [
+        1,
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A"
+      ],
+      "final": [
+        0,
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A"
+      ],
+      "branches": {
+        "preset_D": {
+          "source_ps": [
+            80
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [
+              82.39
+            ],
+            "B02|XCT_JTL_D": [
+              83.95
+            ],
+            "BJ1|XLB_SJTL_3_C1": [
+              85.72
+            ]
+          },
+          "CB_BJ1": [
+            87.02
+          ],
+          "CB_BJ2": []
+        },
+        "preset_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            90.82
+          ]
+        },
+        "formal_D": {
+          "source_ps": [
+            180
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [
+              182.39
+            ],
+            "B02|XCT_JTL_D": [
+              183.95
+            ],
+            "BJ1|XLB_SJTL_3_C1": [
+              185.73
+            ]
+          },
+          "CB_BJ1": [
+            187.03
+          ],
+          "CB_BJ2": []
+        },
+        "formal_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            191.12
+          ]
+        }
+      },
+      "main_peaks": {
+        "D": {
+          "ps": 187.36,
+          "mV": 0.8092824,
+          "half": {
+            "start_ps": 185.4857902332025,
+            "end_ps": 187.88944807988958,
+            "width_ps": 2.403657846687082,
+            "half_mV": 0.4046412,
+            "bounds_ps": [
+              185.48,
+              185.49,
+              187.88,
+              187.89
+            ]
+          }
+        },
+        "C": null
+      },
+      "cb_JJ_turns": {
+        "BJ1|XLB_CB_3_C1": 1.0010578540175823,
+        "BJ2|XLB_CB_3_C1": -0.0024384128831109507,
+        "BJ1|XLB_CB_CARRY_B1": 0.001057791498271663,
+        "BJ2|XLB_CB_CARRY_B1": -1.0024388414587906
+      },
+      "carry_termination": 0.984395183349387,
+      "carry_area": 0.9843951741855328,
+      "flags": []
+    },
+    "CT17_DUAL_PWL_CB_MINIMAL_C1_S0": {
+      "run_id": "20261225_005416_WCQCFK",
+      "seal": "dbf8ca99eb6563091c080c75f0c42374b043674246259bff3eae33a86e1da5c2",
+      "raw_sha256": "b6c90d47983ff24100718a017f2d5eecb3b663cc0f57fad5a27a512ec300ea2d",
+      "input_commit": "fa840e064e0a92935b62352d1ccba4da14040d21",
+      "gate": "PASS",
+      "initial": [
+        0,
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A"
+      ],
+      "final": [
+        1,
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A"
+      ],
+      "branches": {
+        "preset_D": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [],
+            "B02|XCT_JTL_D": [],
+            "BJ1|XLB_SJTL_3_C1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": []
+        },
+        "preset_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": []
+        },
+        "formal_D": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [],
+            "B02|XCT_JTL_D": [],
+            "BJ1|XLB_SJTL_3_C1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            190.82
+          ]
+        },
+        "formal_C": {
+          "source_ps": [
+            180.0
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [
+              182.39
+            ],
+            "B02|XCT_JTL_C": [
+              183.95
+            ],
+            "BJ1|XLB_TS_CARRY_B1_S1": [
+              185.72
+            ]
+          },
+          "CB_BJ1": [
+            187.02
+          ],
+          "CB_BJ2": []
+        }
+      },
+      "main_peaks": {
+        "D": null,
+        "C": {
+          "ps": 187.35,
+          "mV": 0.8133940000000001,
+          "half": {
+            "start_ps": 185.48391396252285,
+            "end_ps": 187.87362292246007,
+            "width_ps": 2.3897089599372237,
+            "half_mV": 0.40669700000000003,
+            "bounds_ps": [
+              185.48,
+              185.49,
+              187.87,
+              187.88
+            ]
+          }
+        }
+      },
+      "cb_JJ_turns": {
+        "BJ1|XLB_CB_3_C1": -0.001057791498271663,
+        "BJ2|XLB_CB_3_C1": -0.9975616973826826,
+        "BJ1|XLB_CB_CARRY_B1": 0.9989422710210389,
+        "BJ2|XLB_CB_CARRY_B1": 0.0024384128831109507
+      },
+      "carry_termination": 0.015604809202946199,
+      "carry_area": 0.015604813197588715,
+      "flags": []
+    },
+    "CT17_DUAL_PWL_CB_MINIMAL_C1_S1": {
+      "run_id": "20261225_005449_ktZr0F",
+      "seal": "7ccfb7bc532463b14fd0d3eee929f8c877e8b57ca6c17b07d296997a3fc0517b",
+      "raw_sha256": "1e707fd0b1a42b2dc117bbfe45cc2350f6be194a3113bad8588e2e9e44fc9322",
+      "input_commit": "411e7e0d00f4f02f92e4e69fd272057201bad456",
+      "gate": "PASS",
+      "initial": [
+        1,
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A"
+      ],
+      "final": [
+        0,
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A",
+        "N/A"
+      ],
+      "branches": {
+        "preset_D": {
+          "source_ps": [
+            80
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [
+              82.39
+            ],
+            "B02|XCT_JTL_D": [
+              83.95
+            ],
+            "BJ1|XLB_SJTL_3_C1": [
+              85.72
+            ]
+          },
+          "CB_BJ1": [
+            87.02
+          ],
+          "CB_BJ2": []
+        },
+        "preset_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            90.82
+          ]
+        },
+        "formal_D": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [],
+            "B02|XCT_JTL_D": [],
+            "BJ1|XLB_SJTL_3_C1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            191.12
+          ]
+        },
+        "formal_C": {
+          "source_ps": [
+            180.0
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [
+              182.39
+            ],
+            "B02|XCT_JTL_C": [
+              183.95
+            ],
+            "BJ1|XLB_TS_CARRY_B1_S1": [
+              185.73
+            ]
+          },
+          "CB_BJ1": [
+            187.03
+          ],
+          "CB_BJ2": []
+        }
+      },
+      "main_peaks": {
+        "D": null,
+        "C": {
+          "ps": 187.36,
+          "mV": 0.8092824,
+          "half": {
+            "start_ps": 185.4857902332025,
+            "end_ps": 187.88944807988958,
+            "width_ps": 2.403657846687082,
+            "half_mV": 0.4046412,
+            "bounds_ps": [
+              185.48,
+              185.49,
+              187.88,
+              187.89
+            ]
+          }
+        }
+      },
+      "cb_JJ_turns": {
+        "BJ1|XLB_CB_3_C1": 0.0010577437517887253,
+        "BJ2|XLB_CB_3_C1": -1.0024385231489046,
+        "BJ1|XLB_CB_CARRY_B1": 1.0010578062710993,
+        "BJ2|XLB_CB_CARRY_B1": -0.0024384128831109507
+      },
+      "carry_termination": 0.9843951865862709,
+      "carry_area": 0.9843951727928524,
+      "flags": []
+    }
+  },
+  "JJ": 21,
+  "counts": {
+    "CB": 2,
+    "T1": 1,
+    "jtl2": 2,
+    "sJTL": 2
+  },
+  "jj_per_instance": {
+    "sJTL": 1,
+    "CB": 2,
+    "jtl2": 2,
+    "T1": 11
+  },
+  "removed": {
+    "XLB_SJTL_3_C2": "XLB_SJTL_3_C2 LB_MERGE_3_C2 LB_LINK_3_C2 sJTL",
+    "XLB_CB_3_C2": "XLB_CB_3_C2 LB_LINK_3_C2 LB_T1_I_B2 CB",
+    "XLB_JTL_SUM_B0": "XLB_JTL_SUM_B0 LB_S_B0 LB_A_D2_B0 jtl2",
+    "XLB_D2_B0": "XLB_D2_B0 LB_A_D2_B0 LB_SHIFT_D2_B0 LB_DONE_D2_B0 LB_Q_SHIFT_B0 LB_Q_OUT_B0 D2FF_FIG11_PROTO",
+    "XLB_JTL_RESULT_B0": "XLB_JTL_RESULT_B0 LB_Q_OUT_B0 LB_A_RESULT_B0 jtl2",
+    "XLB_RESULT_B0": "XLB_RESULT_B0 LB_A_RESULT_B0 LB_SAMPLE_RESULT_B0 LB_Q_RESULT_B0 THmitll_DFF",
+    "XLB_JTL_OUT_B0": "XLB_JTL_OUT_B0 LB_Q_RESULT_B0 B_B0 jtl2",
+    "RLB__SAMPLE_B0": "RLB__SAMPLE_B0 LB_CTRL_SAMPLE_RAW LB_SAMPLE_IN_B0 2",
+    "XLB_DC_SAMPLE_B0": "XLB_DC_SAMPLE_B0 LB_SAMPLE_IN_B0 LB_SAMPLE_LINK_B0 dcsfq2",
+    "XLB_JTL_SAMPLE_B0": "XLB_JTL_SAMPLE_B0 LB_SAMPLE_LINK_B0 LB_SAMPLE_RESULT_B0 jtl2",
+    "XLB_JTL_SHIFT_B0": "XLB_JTL_SHIFT_B0 LB_CTRL_SHIFT_RAW LB_SHIFT_D2_B0 jtl2",
+    "XLB_JTL_DONE_B0": "XLB_JTL_DONE_B0 LB_CTRL_DONE_RAW LB_DONE_D2_B0 jtl2",
+    "XLB_JTL_SHIFT_PATH_B1": "XLB_JTL_SHIFT_PATH_B1 LB_Q_SHIFT_B0 LB_SHIFT_MID_B1 jtl2",
+    "XLB_CB_SHIFT_B1": "XLB_CB_SHIFT_B1 LB_SHIFT_MID_B1 LB_T1_I_B1 CB",
+    "XLB_JTL_SUM_B1": "XLB_JTL_SUM_B1 LB_S_B1 LB_A_D2_B1 jtl2",
+    "XLB_D2_B1": "XLB_D2_B1 LB_A_D2_B1 LB_SHIFT_D2_B1 LB_DONE_D2_B1 LB_Q_SHIFT_B1 LB_Q_OUT_B1 D2FF_FIG11_PROTO",
+    "XLB_JTL_RESULT_B1": "XLB_JTL_RESULT_B1 LB_Q_OUT_B1 LB_A_RESULT_B1 jtl2",
+    "XLB_RESULT_B1": "XLB_RESULT_B1 LB_A_RESULT_B1 LB_SAMPLE_RESULT_B1 LB_Q_RESULT_B1 THmitll_DFF",
+    "XLB_JTL_OUT_B1": "XLB_JTL_OUT_B1 LB_Q_RESULT_B1 B_B1 jtl2",
+    "RLB__READ_B1": "RLB__READ_B1 LB_CTRL_READ_RAW LB_READ_IN_B1 2",
+    "XLB_DC_READ_B1": "XLB_DC_READ_B1 LB_READ_IN_B1 LB_READ_LINK_B1 dcsfq2",
+    "XLB_JTL_READ_B1": "XLB_JTL_READ_B1 LB_READ_LINK_B1 LB_READ_B1 jtl2",
+    "RLB__SAMPLE_B1": "RLB__SAMPLE_B1 LB_CTRL_SAMPLE_RAW LB_SAMPLE_IN_B1 2",
+    "XLB_DC_SAMPLE_B1": "XLB_DC_SAMPLE_B1 LB_SAMPLE_IN_B1 LB_SAMPLE_LINK_B1 dcsfq2",
+    "XLB_JTL_SAMPLE_B1": "XLB_JTL_SAMPLE_B1 LB_SAMPLE_LINK_B1 LB_SAMPLE_RESULT_B1 jtl2",
+    "XLB_JTL_SHIFT_B1": "XLB_JTL_SHIFT_B1 LB_CTRL_SHIFT_RAW LB_SHIFT_D2_B1 jtl2",
+    "XLB_JTL_DONE_B1": "XLB_JTL_DONE_B1 LB_CTRL_DONE_RAW LB_DONE_D2_B1 jtl2",
+    "XLB_SJTL_CARRY_B2": "XLB_SJTL_CARRY_B2 LB_C_B1 LB_CARRY_B2_LINK_1 sJTL",
+    "XLB_SJTL_CARRY_B2_S2": "XLB_SJTL_CARRY_B2_S2 LB_CARRY_B2_LINK_1 LB_CARRY_B2_LINK_2 sJTL",
+    "XLB_SJTL_CARRY_B2_S3": "XLB_SJTL_CARRY_B2_S3 LB_CARRY_B2_LINK_2 LB_CARRY_B2_LINK_3 sJTL",
+    "XLB_SJTL_CARRY_B2_S4": "XLB_SJTL_CARRY_B2_S4 LB_CARRY_B2_LINK_3 LB_CARRY_B2_LINK_4 sJTL",
+    "XLB_SJTL_CARRY_B2_S5": "XLB_SJTL_CARRY_B2_S5 LB_CARRY_B2_LINK_4 LB_CARRY_MID_B2 sJTL",
+    "XLB_TS_CARRY_B2_S1": "XLB_TS_CARRY_B2_S1 LB_CARRY_MID_B2 LB_TS_CARRY_B2 sJTL",
+    "XLB_CB_CARRY_B2": "XLB_CB_CARRY_B2 LB_TS_CARRY_B2 LB_T1_I_B2 CB",
+    "XLB_JTL_SHIFT_PATH_B2": "XLB_JTL_SHIFT_PATH_B2 LB_Q_SHIFT_B1 LB_SHIFT_MID_B2 jtl2",
+    "XLB_CB_SHIFT_B2": "XLB_CB_SHIFT_B2 LB_SHIFT_MID_B2 LB_T1_I_B2 CB",
+    "XLB_T1_B2": "XLB_T1_B2 LB_T1_I_B2 LB_READ_B2 LB_S_B2 LB_C_B2 LB_BIAS1_B2 LB_BIAS2_B2 LB_BIAS3_B2 T1",
+    "XLB_JTL_SUM_B2": "XLB_JTL_SUM_B2 LB_S_B2 LB_A_D2_B2 jtl2",
+    "RLB__READ_B2": "RLB__READ_B2 LB_CTRL_READ_RAW LB_READ_IN_B2 2",
+    "XLB_DC_READ_B2": "XLB_DC_READ_B2 LB_READ_IN_B2 LB_READ_LINK_B2 dcsfq2",
+    "XLB_JTL_READ_B2": "XLB_JTL_READ_B2 LB_READ_LINK_B2 LB_READ_B2 jtl2",
+    "XLB_SJTL_CARRY_B3": "XLB_SJTL_CARRY_B3 LB_C_B2 LB_CARRY_B3_LINK_1 sJTL",
+    "RCT_END_LB_S_B0": "RCT_END_LB_S_B0 LB_S_B0 0 12",
+    "RCT_END_LB_MERGE_3_C2": "RCT_END_LB_MERGE_3_C2 LB_MERGE_3_C2 0 12",
+    "RCT_END_B_B0": "RCT_END_B_B0 B_B0 0 12",
+    "RCT_END_B_B1": "RCT_END_B_B1 B_B1 0 12",
+    "RCT_END_LB_A_D2_B2": "RCT_END_LB_A_D2_B2 LB_A_D2_B2 0 12",
+    "RCT_END_LB_CARRY_B3_LINK_1": "RCT_END_LB_CARRY_B3_LINK_1 LB_CARRY_B3_LINK_1 0 12"
+  },
+  "removed_sources": [
+    "V_LB_BIAS1_B2 LB_BIAS1_B2 0 PWL(0 0 10p 1.8m 350p 1.8m)",
+    "V_LB_BIAS2_B2 LB_BIAS2_B2 0 PWL(0 0 10p 1.8m 350p 1.8m)",
+    "V_LB_BIAS3_B2 LB_BIAS3_B2 0 PWL(0 0 10p 1.8m 350p 1.8m)",
+    "V_READ_B LB_CTRL_READ_RAW 0 PWL(0 0 350p 0)",
+    "V_SHIFT_B LB_CTRL_SHIFT_RAW 0 PWL(0 0 350p 0)",
+    "V_DONE_B LB_CTRL_DONE_RAW 0 PWL(0 0 350p 0)",
+    "V_SAMPLE_B LB_CTRL_SAMPLE_RAW 0 PWL(0 0 350p 0)"
+  ],
+  "added_terminals": [
+    "RTERM_CLK LB_READ_B1 0 12",
+    "RTERM_SUM LB_S_B1 0 12",
+    "RTERM_CARRY LB_C_B1 0 12"
+  ]
+}

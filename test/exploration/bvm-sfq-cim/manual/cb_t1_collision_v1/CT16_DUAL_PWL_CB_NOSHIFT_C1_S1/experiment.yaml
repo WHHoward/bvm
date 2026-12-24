@@ -1,0 +1,87 @@
+{
+  "experiment_id": "CT16_DUAL_PWL_CB_NOSHIFT_C1_S1",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "source_class": "exploratory",
+  "question": "Effect of removing peripheral circuitry on two loaded input CBs",
+  "run_set": [
+    "CT16_DUAL_PWL_CB_NOSHIFT_C1_S1"
+  ],
+  "reference": "f41ceb18f40ec56d1c4d9331b5b3a0899c10bd99",
+  "topology": "CT16",
+  "expanded": {
+    "JJ": 92,
+    "counts": {
+      "CB": 5,
+      "sJTL": 10,
+      "T1": 2,
+      "jtl2": 12,
+      "D2FF_FIG11_PROTO": 1,
+      "THmitll_DFF": 1,
+      "dcsfq2": 3
+    },
+    "jj_per_instance": {
+      "sJTL": 1,
+      "CB": 2,
+      "dcsfq2": 3,
+      "jtl2": 2,
+      "T1": 11,
+      "THmitll_DFF": 7,
+      "D2FF_FIG11_PROTO": 10
+    },
+    "removed": {
+      "XLB_JTL_SUM_B0": "XLB_JTL_SUM_B0 LB_S_B0 LB_A_D2_B0 jtl2",
+      "XLB_D2_B0": "XLB_D2_B0 LB_A_D2_B0 LB_SHIFT_D2_B0 LB_DONE_D2_B0 LB_Q_SHIFT_B0 LB_Q_OUT_B0 D2FF_FIG11_PROTO",
+      "XLB_JTL_RESULT_B0": "XLB_JTL_RESULT_B0 LB_Q_OUT_B0 LB_A_RESULT_B0 jtl2",
+      "XLB_RESULT_B0": "XLB_RESULT_B0 LB_A_RESULT_B0 LB_SAMPLE_RESULT_B0 LB_Q_RESULT_B0 THmitll_DFF",
+      "XLB_JTL_OUT_B0": "XLB_JTL_OUT_B0 LB_Q_RESULT_B0 B_B0 jtl2",
+      "RLB__SAMPLE_B0": "RLB__SAMPLE_B0 LB_CTRL_SAMPLE_RAW LB_SAMPLE_IN_B0 2",
+      "XLB_DC_SAMPLE_B0": "XLB_DC_SAMPLE_B0 LB_SAMPLE_IN_B0 LB_SAMPLE_LINK_B0 dcsfq2",
+      "XLB_JTL_SAMPLE_B0": "XLB_JTL_SAMPLE_B0 LB_SAMPLE_LINK_B0 LB_SAMPLE_RESULT_B0 jtl2",
+      "XLB_JTL_SHIFT_B0": "XLB_JTL_SHIFT_B0 LB_CTRL_SHIFT_RAW LB_SHIFT_D2_B0 jtl2",
+      "XLB_JTL_DONE_B0": "XLB_JTL_DONE_B0 LB_CTRL_DONE_RAW LB_DONE_D2_B0 jtl2",
+      "XLB_JTL_SHIFT_PATH_B1": "XLB_JTL_SHIFT_PATH_B1 LB_Q_SHIFT_B0 LB_SHIFT_MID_B1 jtl2",
+      "XLB_CB_SHIFT_B1": "XLB_CB_SHIFT_B1 LB_SHIFT_MID_B1 LB_T1_I_B1 CB",
+      "RCT_END_LB_S_B0": "RCT_END_LB_S_B0 LB_S_B0 0 12",
+      "RCT_END_B_B0": "RCT_END_B_B0 B_B0 0 12"
+    },
+    "removed_sources": [],
+    "added_terminals": []
+  },
+  "changed": "Remove B0 and the Shift path to B1. Keep all B1-to-B2 paths, original B1/B2 receiver loads and quiet controls.",
+  "frozen": [
+    "retained instances",
+    "component values",
+    "B1 bias",
+    "input PWL",
+    "grid"
+  ],
+  "theory": {
+    "s": 1,
+    "Nd": 0,
+    "Nc": 1,
+    "preset_ps": [
+      80
+    ],
+    "data_ps": [],
+    "carry_ps": [
+      180.0
+    ],
+    "delta_source_fs": null,
+    "delta_source_ps": "N/A",
+    "count_B1": 0,
+    "count_B2": 1,
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "gate": {},
+  "windows": "EVENT_INDEX.csv",
+  "probes": "PROBE_MAP.csv",
+  "raw": "results/<ID>/raw.csv",
+  "authority_boundary": "Single-launch engineering gate, no mechanism claim",
+  "physical_review": "PENDING",
+  "diagnostic_authorization": "SCIENTIFIC_REVIEW_AUTHORIZED",
+  "next_step_authorized": false
+}

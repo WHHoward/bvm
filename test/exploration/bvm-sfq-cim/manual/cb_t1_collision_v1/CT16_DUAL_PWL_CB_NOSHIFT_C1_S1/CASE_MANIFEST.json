@@ -1,0 +1,102 @@
+{
+  "case": "CT16_DUAL_PWL_CB_NOSHIFT_C1_S1",
+  "base": "d080dd2dfcef57a46fe150db4b95c109ba7c4420",
+  "revision": "CT",
+  "series": "cb_t1_collision_v1",
+  "delivery": "server-local",
+  "experiment_risk_level": "NORMAL",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 350,
+  "columns": 191,
+  "signals": 190,
+  "topology": "CT16",
+  "sources_V": [
+    "V(LB_BIAS1_B1)",
+    "V(LB_BIAS2_B1)",
+    "V(LB_BIAS3_B1)",
+    "V(LB_BIAS1_B2)",
+    "V(LB_BIAS2_B2)",
+    "V(LB_BIAS3_B2)",
+    "V(CT_D_DRV)",
+    "V(CT_C_DRV)",
+    "V(LB_CTRL_READ_RAW)",
+    "V(LB_CTRL_SHIFT_RAW)",
+    "V(LB_CTRL_DONE_RAW)",
+    "V(LB_CTRL_SAMPLE_RAW)"
+  ],
+  "input_sha256": {
+    "stimulus.inc": "29ec764c7d0a0cd7d8230d990b24c42695ca5f6d1b6b17090000461d30c39305",
+    "deck.cir": "db87f2d1b634200a524decb769a5f610ace9c361cbb4e7d9b3ee48472b961a85",
+    "PROBE_MAP.csv": "21809d88488a9eecd5b99ebc847a153f55a352bd48ab15d5e91af945f77198b0",
+    "PLOT_GROUPS.json": "8e30ed8ac35bc7e893765413c5833c9bbce306cc5a0325ac8349fa70384d42c5",
+    "EVENT_INDEX.csv": "0cb327773442fe1a70774cf81d3132b2af486096871777dd16af9b5b376208e4",
+    "WRITE_INDEX.csv": "43cc3286c89fb417075f8a00c21ef7cea4e4eefff2c4a1e5d1ce856d9fd26c93",
+    "SOURCE_MANIFEST.json": "44593eedab5da8cae922edf505f6bb36adb70bffa33c3054d2c491866c746883",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "receiver_boundaries": "Remove B0 and the Shift path to B1. Keep all B1-to-B2 paths, original B1/B2 receiver loads and quiet controls.",
+  "theory": {
+    "s": 1,
+    "Nd": 0,
+    "Nc": 1,
+    "preset_ps": [
+      80
+    ],
+    "data_ps": [],
+    "carry_ps": [
+      180.0
+    ],
+    "delta_source_fs": null,
+    "delta_source_ps": "N/A",
+    "count_B1": 0,
+    "count_B2": 1,
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "calibration": {},
+  "JJ": 92,
+  "counts": {
+    "CB": 5,
+    "sJTL": 10,
+    "T1": 2,
+    "jtl2": 12,
+    "D2FF_FIG11_PROTO": 1,
+    "THmitll_DFF": 1,
+    "dcsfq2": 3
+  },
+  "jj_per_instance": {
+    "sJTL": 1,
+    "CB": 2,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "T1": 11,
+    "THmitll_DFF": 7,
+    "D2FF_FIG11_PROTO": 10
+  },
+  "removed": {
+    "XLB_JTL_SUM_B0": "XLB_JTL_SUM_B0 LB_S_B0 LB_A_D2_B0 jtl2",
+    "XLB_D2_B0": "XLB_D2_B0 LB_A_D2_B0 LB_SHIFT_D2_B0 LB_DONE_D2_B0 LB_Q_SHIFT_B0 LB_Q_OUT_B0 D2FF_FIG11_PROTO",
+    "XLB_JTL_RESULT_B0": "XLB_JTL_RESULT_B0 LB_Q_OUT_B0 LB_A_RESULT_B0 jtl2",
+    "XLB_RESULT_B0": "XLB_RESULT_B0 LB_A_RESULT_B0 LB_SAMPLE_RESULT_B0 LB_Q_RESULT_B0 THmitll_DFF",
+    "XLB_JTL_OUT_B0": "XLB_JTL_OUT_B0 LB_Q_RESULT_B0 B_B0 jtl2",
+    "RLB__SAMPLE_B0": "RLB__SAMPLE_B0 LB_CTRL_SAMPLE_RAW LB_SAMPLE_IN_B0 2",
+    "XLB_DC_SAMPLE_B0": "XLB_DC_SAMPLE_B0 LB_SAMPLE_IN_B0 LB_SAMPLE_LINK_B0 dcsfq2",
+    "XLB_JTL_SAMPLE_B0": "XLB_JTL_SAMPLE_B0 LB_SAMPLE_LINK_B0 LB_SAMPLE_RESULT_B0 jtl2",
+    "XLB_JTL_SHIFT_B0": "XLB_JTL_SHIFT_B0 LB_CTRL_SHIFT_RAW LB_SHIFT_D2_B0 jtl2",
+    "XLB_JTL_DONE_B0": "XLB_JTL_DONE_B0 LB_CTRL_DONE_RAW LB_DONE_D2_B0 jtl2",
+    "XLB_JTL_SHIFT_PATH_B1": "XLB_JTL_SHIFT_PATH_B1 LB_Q_SHIFT_B0 LB_SHIFT_MID_B1 jtl2",
+    "XLB_CB_SHIFT_B1": "XLB_CB_SHIFT_B1 LB_SHIFT_MID_B1 LB_T1_I_B1 CB",
+    "RCT_END_LB_S_B0": "RCT_END_LB_S_B0 LB_S_B0 0 12",
+    "RCT_END_B_B0": "RCT_END_B_B0 B_B0 0 12"
+  },
+  "removed_sources": [],
+  "added_terminals": []
+}

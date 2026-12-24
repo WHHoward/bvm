@@ -237,6 +237,9 @@ def probes(cells,models,stim):
 
 
 def build(case,head,calibration):
+    if case.startswith("CT12_"):
+        from ct_v6 import build as pwl_jtl
+        return pwl_jtl(case,head,calibration)
     if case.startswith(("CT09_","CT10_","CT11_")):
         from ct_v5 import build as nocb
         return nocb(case,head,calibration)

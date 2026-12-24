@@ -1,0 +1,86 @@
+{
+  "case": "CT14_NOCB_SINGLE_PWL_JTL_D3_S1_T04",
+  "base": "84b843e05cd2690b56cb85472f3929a8f8eba1e1",
+  "revision": "CT",
+  "series": "cb_t1_collision_v1",
+  "delivery": "server-local",
+  "experiment_risk_level": "NORMAL",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 350,
+  "columns": 251,
+  "signals": 250,
+  "topology": "CT12",
+  "sources_V": [
+    "V(LB_BIAS1_B1)",
+    "V(LB_BIAS2_B1)",
+    "V(LB_BIAS3_B1)",
+    "V(LB_BIAS1_B2)",
+    "V(LB_BIAS2_B2)",
+    "V(LB_BIAS3_B2)",
+    "V(CT_D_DRV)",
+    "V(LB_CTRL_READ_RAW)",
+    "V(LB_CTRL_SHIFT_RAW)",
+    "V(LB_CTRL_DONE_RAW)",
+    "V(LB_CTRL_SAMPLE_RAW)"
+  ],
+  "input_sha256": {
+    "deck.cir": "0c25bd65fd1d69be14f4d7d1b9167a751c45a3ea0b78c2f189a6e20e9230ec1f",
+    "stimulus.inc": "87d1df0bd74cb7023b124f3e1a951432952f92d77126d437e2283a7484b3248b",
+    "PROBE_MAP.csv": "78556d96a95f0ce8e97596a9c3d311d9155901e13bf3a0f8421912d54a5a02ca",
+    "PLOT_GROUPS.json": "b2f19b84401af5578210ce099ccf3ba32efefdbd539b1c57bb7d4b7850761104",
+    "EVENT_INDEX.csv": "e272324dfc95f4cdea4e302b0c6f03f5436c45693b10610409edb3f6a885eb5d",
+    "WRITE_INDEX.csv": "43cc3286c89fb417075f8a00c21ef7cea4e4eefff2c4a1e5d1ce856d9fd26c93",
+    "SOURCE_MANIFEST.json": "8f73754ad384365fdb949a4c5e7bedebc5463d76133a228453b39a92d641310c",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "receiver_boundaries": "CT12: loaded B1 and B2. B2 Carry -> XLB_SJTL_CARRY_B3 -> original 12 ohm cut. No B3 register.",
+  "theory": {
+    "s": 1,
+    "N": 3,
+    "data_ps": [
+      180.0,
+      184.0,
+      188.0
+    ],
+    "preset_ps": [
+      80
+    ],
+    "source_type": "SEPARATED_SOURCE",
+    "delta_source_fs": 4000,
+    "delta_source_ps": 4.0,
+    "component_area_phi0": 1,
+    "count_B1": 0,
+    "carry_B1": 2,
+    "count_B2": 0,
+    "carry_B2": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "calibration": {},
+  "JJ": 121,
+  "counts": {
+    "sJTL": 9,
+    "CB": 4,
+    "jtl2": 18,
+    "D2FF_FIG11_PROTO": 2,
+    "THmitll_DFF": 2,
+    "dcsfq2": 4,
+    "T1": 2
+  },
+  "jj_per_instance": {
+    "sJTL": 1,
+    "CB": 2,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "T1": 11,
+    "THmitll_DFF": 7,
+    "D2FF_FIG11_PROTO": 10
+  }
+}

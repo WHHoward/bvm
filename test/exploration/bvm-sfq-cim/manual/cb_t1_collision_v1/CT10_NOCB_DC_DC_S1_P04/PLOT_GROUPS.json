@@ -1,0 +1,165 @@
+{
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "plot_groups": [
+    {
+      "filename": "res.html",
+      "title": "Overview",
+      "signals": [
+        "V(CT_D)",
+        "V(B03|XCT_DC_D)",
+        "I(L6|XCT_DC_D)",
+        "V(CT_C)",
+        "V(B03|XCT_DC_C)",
+        "I(L6|XCT_DC_C)",
+        "V(LB_SHIFT_MID_B1)",
+        "V(LB_T1_I_B1)",
+        "I(L9|XLB_T1_B1)",
+        "V(LB_C_B1)",
+        "V(LB_T1_I_B2)",
+        "I(L9|XLB_T1_B2)",
+        "V(LB_CTRL_READ_RAW)",
+        "V(LB_READ_B1)",
+        "V(LB_CTRL_SHIFT_RAW)",
+        "V(LB_CTRL_DONE_RAW)",
+        "V(LB_CTRL_SAMPLE_RAW)",
+        "V(LB_S_B1)"
+      ],
+      "merge_exact_plateaus": false,
+      "a5_scale": "res",
+      "ct_triggers": true,
+      "window_ps": [
+        0,
+        350
+      ],
+      "display_bounds": {
+        "V": [
+          -2.5,
+          2.5
+        ],
+        "I": [
+          -350,
+          500
+        ],
+        "P": [
+          -30,
+          30
+        ]
+      }
+    },
+    {
+      "filename": "res_collision.html",
+      "title": "COUNT",
+      "signals": [
+        "V(B03|XCT_DC_D)",
+        "I(L6|XCT_DC_D)",
+        "V(B03|XCT_DC_C)",
+        "I(L6|XCT_DC_C)",
+        "I(L4|XLB_CB_SHIFT_B1)",
+        "V(LB_T1_I_B1)",
+        "I(L1|XLB_T1_B1)",
+        "V(B_J1|XLB_T1_B1)",
+        "P(B_J1|XLB_T1_B1)",
+        "V(B_J11|XLB_T1_B1)",
+        "P(B_J11|XLB_T1_B1)",
+        "I(L9|XLB_T1_B1)",
+        "V(LB_C_B1)",
+        "V(LB_T1_I_B2)",
+        "I(L9|XLB_T1_B2)"
+      ],
+      "merge_exact_plateaus": false,
+      "a5_scale": "res_collision",
+      "ct_triggers": true,
+      "window_ps": [
+        165,
+        300
+      ],
+      "display_bounds": {
+        "V": [
+          -2.5,
+          2.5
+        ],
+        "I": [
+          -350,
+          500
+        ],
+        "P": [
+          -30,
+          30
+        ]
+      },
+      "initial_ps": [
+        170,
+        280
+      ]
+    },
+    {
+      "filename": "res_junction.html",
+      "title": "Junction pairs, raw rad",
+      "signals": [
+        "V(B01|XCT_DC_D)",
+        "P(B01|XCT_DC_D)",
+        "V(B02|XCT_DC_D)",
+        "P(B02|XCT_DC_D)",
+        "V(B03|XCT_DC_D)",
+        "P(B03|XCT_DC_D)",
+        "V(B01|XCT_DC_C)",
+        "P(B01|XCT_DC_C)",
+        "V(B02|XCT_DC_C)",
+        "P(B02|XCT_DC_C)",
+        "V(B03|XCT_DC_C)",
+        "P(B03|XCT_DC_C)",
+        "V(BJ1|XLB_CB_SHIFT_B1)",
+        "P(BJ1|XLB_CB_SHIFT_B1)",
+        "V(BJ2|XLB_CB_SHIFT_B1)",
+        "P(BJ2|XLB_CB_SHIFT_B1)",
+        "V(B_J1|XLB_T1_B1)",
+        "P(B_J1|XLB_T1_B1)",
+        "V(B_J6|XLB_T1_B1)",
+        "P(B_J6|XLB_T1_B1)",
+        "V(B_J10|XLB_T1_B1)",
+        "P(B_J10|XLB_T1_B1)",
+        "V(B_J11|XLB_T1_B1)",
+        "P(B_J11|XLB_T1_B1)",
+        "V(B_J4|XLB_T1_B1)",
+        "P(B_J4|XLB_T1_B1)",
+        "V(B_J5|XLB_T1_B1)",
+        "P(B_J5|XLB_T1_B1)",
+        "V(B_J8|XLB_T1_B1)",
+        "P(B_J8|XLB_T1_B1)",
+        "V(B_J7|XLB_T1_B1)",
+        "P(B_J7|XLB_T1_B1)",
+        "V(B_J2|XLB_T1_B1)",
+        "P(B_J2|XLB_T1_B1)",
+        "V(B_J3|XLB_T1_B1)",
+        "P(B_J3|XLB_T1_B1)",
+        "V(B_J9|XLB_T1_B1)",
+        "P(B_J9|XLB_T1_B1)"
+      ],
+      "merge_exact_plateaus": false,
+      "a5_scale": "res_junction",
+      "ct_triggers": true,
+      "window_ps": [
+        165,
+        300
+      ],
+      "display_bounds": {
+        "V": [
+          -2.5,
+          2.5
+        ],
+        "I": [
+          -350,
+          500
+        ],
+        "P": [
+          -30,
+          30
+        ]
+      }
+    }
+  ]
+}

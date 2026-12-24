@@ -1,0 +1,103 @@
+{
+  "experiment_id": "CT10_NOCB_DC_C1_S0",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "source_class": "exploratory",
+  "question": "How do the specified loaded paths behave without active input CBs?",
+  "run_set": [
+    "CT10_NOCB_DC_C1_S0"
+  ],
+  "reference_commit": "4deb87b16938820b8dc8df5683b794878fe44212",
+  "topology": "CT10",
+  "expanded": {
+    "JJ": 124,
+    "counts": {
+      "sJTL": 8,
+      "CB": 4,
+      "jtl2": 17,
+      "D2FF_FIG11_PROTO": 2,
+      "THmitll_DFF": 2,
+      "dcsfq2": 6,
+      "T1": 2
+    },
+    "jj_per_instance": {
+      "sJTL": 1,
+      "CB": 2,
+      "dcsfq2": 3,
+      "jtl2": 2,
+      "T1": 11,
+      "THmitll_DFF": 7,
+      "D2FF_FIG11_PROTO": 10
+    },
+    "edits": {
+      "XLB_CB_3_C1": [
+        "XLB_CB_3_C1 LB_LINK_3_C1 LB_T1_I_B1 CB",
+        null
+      ],
+      "XLB_CB_CARRY_B1": [
+        "XLB_CB_CARRY_B1 LB_TS_CARRY_B1 LB_T1_I_B1 CB",
+        null
+      ],
+      "XCT_DC_D": [
+        "XCT_DC_D CT_D_IN CT_D_DRV dcsfq2",
+        "XCT_DC_D CT_D_IN LB_T1_I_B1 dcsfq2"
+      ],
+      "XCT_JTL_D": [
+        "XCT_JTL_D CT_D_DRV CT_D_LINK jtl2",
+        null
+      ],
+      "XLB_SJTL_3_C1": [
+        "XLB_SJTL_3_C1 CT_D_LINK LB_LINK_3_C1 sJTL",
+        null
+      ],
+      "XCT_DC_C": [
+        "XCT_DC_C CT_C_IN CT_C_DRV dcsfq2",
+        "XCT_DC_C CT_C_IN LB_T1_I_B1 dcsfq2"
+      ],
+      "XCT_JTL_C": [
+        "XCT_JTL_C CT_C_DRV CT_C_LINK jtl2",
+        null
+      ],
+      "XLB_TS_CARRY_B1_S1": [
+        "XLB_TS_CARRY_B1_S1 CT_C_LINK LB_TS_CARRY_B1 sJTL",
+        null
+      ]
+    }
+  },
+  "changed": [
+    "active input paths",
+    "stimuli"
+  ],
+  "frozen": [
+    "all cell sources",
+    "silent controls",
+    "loads",
+    "bias",
+    "time grid"
+  ],
+  "theory": {
+    "s": 0,
+    "Nd": 0,
+    "Nc": 1,
+    "data_ps": [],
+    "carry_ps": [
+      180
+    ],
+    "preset_ps": [],
+    "delta_source_ps": null,
+    "count_B1": 1,
+    "count_B2": 0,
+    "carry_count": 0,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "gate": {},
+  "windows": "EVENT_INDEX.csv",
+  "probes": "PROBE_MAP.csv",
+  "raw": "results/<ID>/raw.csv",
+  "authority_boundary": "engineering screen only",
+  "physical_review": "PENDING",
+  "next_step_authorized": false,
+  "diagnostic_authorization": "SCIENTIFIC_REVIEW_AUTHORIZED"
+}

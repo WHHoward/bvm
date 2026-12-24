@@ -1,0 +1,153 @@
+{
+  "experiment_id": "TS07_LONG10_CARRY_DELAY1",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "source_class": "exploratory",
+  "authority_boundary": "mechanical QA only",
+  "question": "Can data and carry be separated by the specified sJTL paths with the existing COUNT budget?",
+  "parent": {
+    "case": "A5_LONG10_COLLISION_PROBE",
+    "run_id": "20261224_120138_cRtEQd",
+    "actual_inputs_commit": "236dde89eccbf8ecc6f27a764e43f520ed3e6c78"
+  },
+  "run_set": [
+    "TS07_LONG10_CARRY_DELAY1"
+  ],
+  "changed": [
+    {
+      "cb": "XLA_CB_CARRY_B1",
+      "before": "LA_CARRY_MID_B1",
+      "after": "LA_TS_CARRY_B1",
+      "stages": 1
+    },
+    {
+      "cb": "XLA_CB_CARRY_B2",
+      "before": "LA_CARRY_MID_B2",
+      "after": "LA_TS_CARRY_B2",
+      "stages": 1
+    },
+    {
+      "cb": "XLA_CB_CARRY_B3",
+      "before": "LA_CARRY_MID_B3",
+      "after": "LA_TS_CARRY_B3",
+      "stages": 1
+    },
+    {
+      "cb": "XLB_CB_CARRY_B1",
+      "before": "LB_CARRY_MID_B1",
+      "after": "LB_TS_CARRY_B1",
+      "stages": 1
+    },
+    {
+      "cb": "XLB_CB_CARRY_B2",
+      "before": "LB_CARRY_MID_B2",
+      "after": "LB_TS_CARRY_B2",
+      "stages": 1
+    },
+    {
+      "cb": "XLB_CB_CARRY_B3",
+      "before": "LB_CARRY_MID_B3",
+      "after": "LB_TS_CARRY_B3",
+      "stages": 1
+    }
+  ],
+  "frozen": [
+    "10 includes",
+    "stimulus.inc",
+    "bias and loads",
+    "J1221",
+    "Reducer",
+    "S2",
+    "solver",
+    "grid"
+  ],
+  "topology": {
+    "counts": {
+      "BVM": 32,
+      "BQ": 32,
+      "sJTL": 124,
+      "CB": 98,
+      "T1": 31,
+      "jtl2": 188,
+      "D2FF_FIG11_PROTO": 20,
+      "THmitll_DFF": 20,
+      "dcsfq2": 51
+    },
+    "JJ_by_cell": {
+      "BVM": 160,
+      "BQ": 96,
+      "sJTL": 124,
+      "CB": 196,
+      "T1": 341,
+      "jtl2": 376,
+      "D2FF_FIG11_PROTO": 200,
+      "THmitll_DFF": 140,
+      "dcsfq2": 153
+    },
+    "partition_JJ": {
+      "local_A": 750,
+      "local_B": 750,
+      "reducer": 286
+    },
+    "JJ": 1786,
+    "jj_per_instance": {
+      "BVM": 5,
+      "BQ": 3,
+      "sJTL": 1,
+      "CB": 2,
+      "dcsfq2": 3,
+      "jtl2": 2,
+      "T1": 11,
+      "THmitll_DFF": 7,
+      "D2FF_FIG11_PROTO": 10
+    },
+    "carry_local_sjtl": [
+      6,
+      6,
+      8,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "data_delay_sjtl": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "added_sjtl": 6
+  },
+  "probes": "PROBE_MAP.csv",
+  "windows": "PLOT_GROUPS.json",
+  "inputs": "SOURCE_MANIFEST.json",
+  "events": "EVENT_INDEX.csv",
+  "raw": "results/<ID>/raw.csv",
+  "physical_review": "PENDING",
+  "next_step_authorized": false,
+  "carry_reference": {
+    "case": "TS05_LONG10_CARRY_DELAY2",
+    "run_id": "20261224_154834_yA6wO3",
+    "input_commit": "cf07459414e6f27e104c066b265d5acde9ca3e22",
+    "deck_sha256": "931076726cfed3ac86806010b4295372106d5b5d04d83389b07ee2c1839e1e22"
+  },
+  "long_carry_ps": [
+    [
+      1880,
+      "B",
+      513
+    ],
+    [
+      2290,
+      "A",
+      129
+    ],
+    [
+      3050,
+      "B",
+      259
+    ]
+  ]
+}

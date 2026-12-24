@@ -7,7 +7,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from vault import BASE, STORE, CT_SERIES, CT_V5, record, need, fetch
-from ct_v5 import SINGLES, JJ, INDEX, branch, theory
+from ct_v5 import continuation, SINGLES, JJ, INDEX, branch, theory
 from ct_v5_measure import measure, B1, B2, OUT, marks
 
 
@@ -65,7 +65,9 @@ def generate(out,read=measure):
             shift_BJ2_turns="",platform_flags="",comparison_flags="",late_activity="")
         rows.append(r)
         path=BASE/"active/research/run-index"/c
-        if not single and not gate["allow_doubles"]:
+        if continuation(c):
+            r["reason"]="Owner-authorized dual-input continuation. Original single gate HOLD retained."
+        elif not single and not gate["allow_doubles"]:
             need(not list(path.glob("*.json")) and not (BASE/STORE/"attempts"/c).exists())
             r["reason"]="Single gate HOLD: "+seq([k for k,v in gate["cases"].items() if v["gate"]!="PASS"])
             continue

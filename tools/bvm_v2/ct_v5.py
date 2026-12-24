@@ -226,6 +226,17 @@ def instrument(top,files,cells,models,stim):
     return list(rows),csv_bytes(list(rows.values())),dict(default_pages=[g["filename"] for g in groups],plot_groups=groups)
 
 
+def continuation(case):
+    if case not in CT_V5[4:12]+CT_V5[16:24]:
+        return None
+    entry=json.loads((TREE/INDEX/"CONTINUATION.json").read_bytes())
+    pinned="d121e0304b6a4fadaf35ed68c4d9e6b9666b8b8221663e068230517ba5b063e4"
+    need(tuple(entry["scope"])==CT_V5[4:12]+CT_V5[16:24] and
+         entry["gate_sha256"]==pinned==sha((TREE/INDEX/"SINGLE_GATES.json").read_bytes()),
+         "CONTINUATION_SCOPE")
+    return entry
+
+
 def build(case,head,proof):
     top=case[:4]
     a=theory(case)
@@ -233,14 +244,16 @@ def build(case,head,proof):
     ref,_=record(BASE,CT07[0],"20261224_194416_lgujbo")
     for k,v in files.items():
         need(sha(v)==ref["files"][k]["sha256"])
+    resume=continuation(case)
     if a["delta_source_ps"] is not None:
         need(set(proof)==set(SINGLES[top]),"SINGLES_REQUIRED")
         gate=json.loads((TREE/INDEX/"SINGLE_GATES.json").read_bytes())["topologies"][top]
-        need(gate["allow_doubles"] is True,"TOPOLOGY_HOLD")
+        need(gate["allow_doubles"] is (resume is None),"TOPOLOGY_HOLD")
+        status="HOLD" if resume else "PASS"
         for c,p in proof.items():
             need(all(gate["cases"][c][k]==p[k] for k in ("run_id","seal","raw_sha256","gate")))
             rec,seal=record(BASE,c,p["run_id"])
-            need(p["gate"]=="PASS" and rec["mechanical"]=="PASS" and seal==p["seal"]
+            need(p["gate"]==status and rec["mechanical"]=="PASS" and seal==p["seal"]
                  and p["raw_sha256"]==rec["raw_sha256"],"V5_GATE")
     else:
         need(not proof)
@@ -283,6 +296,16 @@ Exact removals and net changes in CASE_MANIFEST edits. No new loads."""
          windows="EVENT_INDEX.csv",probes="PROBE_MAP.csv",raw="results/<ID>/raw.csv",
          authority_boundary="engineering screen only",physical_review="PENDING",next_step_authorized=False,
          diagnostic_authorization="SCIENTIFIC_REVIEW_AUTHORIZED")
+    limits=LIMITS
+    if resume:
+        cfg["continuation"]=resume
+        limits=limits.replace("All singles per topology must qualify before its doubles.",
+                              "Explicit continuation: "+resume["basis"])
+        for c,p in proof.items():
+            rec,_=record(BASE,c,p["run_id"])
+            for name,body in (("deck.cir",("\n".join(deck)+"\n").encode()),
+                              ("PROBE_MAP.csv",mapping),("PLOT_GROUPS.json",dump(plots))):
+                need(rec["files"][name]["sha256"]==sha(body),"CONTINUATION_CHANGED_"+name)
     text=f"""This experiment is governed by docs/EXPERIMENT_CONTRACT.md.
 
 experiment_risk_level: NORMAL
@@ -307,7 +330,7 @@ units in SOURCE_MANIFEST.json, EVENT_INDEX.csv, PROBE_MAP.csv.
 Require clean solver exit/log, {len(header)} finite ordered columns, native
 monotone coverage, step residual <=1e-5, only gap [0.17,0.19] ps,
 PWL tolerance 1e-9 V, plot roundtrip and raw hash verification.
-{LIMITS}
+{limits}
 """
     src=json.loads(frozen("SOURCE_MANIFEST.json"))
     src.update(case=case,base=head,parent=CT07[0],baseline_run="20261224_194416_lgujbo",

@@ -16,7 +16,13 @@ A1_STATES = ('res_dff_a_state', 'res_dff_b_state', 'res_t1_state')
 
 A2 = ('A2_DOT8_MAX1800','A2_DOT8_SEQ1107_990')
 A3 = ('A3_S1_SEQ1107_990_1107','A3_S2_SEQ1107_990_1107','A3_S2_SEQ1800_0_1440_0')
-DUAL = A2 + A3
+A4 = ('A4_LONG9_S0_SEQ1026_990_1026',
+      'A4_LONG9_S2_SEQ1026_990_1026',
+      'A4_S3_SEQ1107_990_1107',
+      'A4_MASK16_S2_SEQ218_268_526_455',
+      'A4_LONG10_S2_SEQ1024_1200_0',
+      'A4_ZERO_WEIGHT_S2_SEQ0_0')
+DUAL = A2 + A3 + A4
 A2_SERIES = 'test/exploration/bvm-sfq-cim/manual/a2_dot8_v1'
 
 def series_for(case):

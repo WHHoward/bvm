@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "scope": "SCIENTIFIC_REVIEW_AUTHORIZED: read-only extraction and comparison only for six pinned A4 cases; no mechanism or physical acceptance.",
+  "uses_native_seconds": true,
+  "raw_mutation": false,
+  "solver_from_diagnosis": false,
+  "allow_retiming": false,
+  "transformations": [],
+  "physical_review": "PENDING",
+  "condition": "1780 JJ A3 dual-Local topology, 0.01 ps stored grid, node voltages to 0 and current directions from PROBE_MAP.csv",
+  "phi0_Wb": 2.067833848e-15,
+  "thresholds_mV": {
+    "column": 0.4,
+    "L_input": 0.44,
+    "L_carry": 0.24,
+    "R_input": 0.44,
+    "R_carry": 0.27,
+    "READ": 0.6,
+    "REDUCE_READ": 0.6,
+    "SHIFT": 0.23,
+    "DONE": 0.23,
+    "SAMPLE": 0.3,
+    "operand": 0.39,
+    "output": 0.5,
+    "spill": 0.5,
+    "overflow": 0.5
+  },
+  "voltage_rule": "Independent A3_S2 reference, see a4_reference.json. Inputs, column, carry, operand and receiving controls use approximately half the lowest one-contribution positive peak for their class (rounded down, above known quiet positive excursions where available). OUT uses the prior 0.50 mV diagnostic. 12 ohm spill/overflow use that terminal screen plus independent area and negative checks. No active calibration for those overflow paths. Consecutive samples >= threshold form one positive activity segment, NOT an SFQ count. All timing in ps; rows are 1-based after header.",
+  "area_rule": "Signed native trapezoids using actual stored time, first through last included sample. Compare to theoretical count times Phi0. |residual| > 0.10 Phi0 is a screening flag (independent A3 single-port reference deviations <0.02, well below 0.5 nearest-integer spacing). Positive and negative integrals reported separately. Segment mismatch alone is ambiguous. No angle, direction, interpolation or baseline correction.",
+  "area_tolerance_phi0": 0.1,
+  "voltage_windows": "Half-open. OUT [REDUCE_READ-60,+60), complement separately. Other ports use owner reservation [trigger,end). For operands use corresponding reducer ACCEPT; for column use COUNT; no-trigger gaps screened separately. [0,350) initialization separate. Source and terminal times are not interchangeable.",
+  "current_rule": "Current bands fixed from independent A3_S2 bank-specific empty and loaded centers in uA. Every native sample in each terminal [end-40,end-10) window and longer hold [end-10,next_related-10) is compared. Center +/- one third of separation, unassigned values ambiguous. Report median word and min/median/max by bit. Incoming transaction cannot clear prior Result. No physical margin inference.",
+  "state_centers_uA": {
+    "BVM": [
+      -43.6297,
+      43.6297
+    ],
+    "T1": [
+      20.274,
+      191.4931
+    ],
+    "D2": [
+      119.7835,
+      423.5666
+    ],
+    "Result": [
+      25.5903,
+      201.6009
+    ]
+  },
+  "weights": "R0..R3, C0 LSB. Full [350,390) initial, [350,stop) disturbance tracking, every COUNT slot incl selected zeros and silent controls. Keep full settled windows and continuous inter-read retention; excursions under SE reported separately from persistent change.",
+  "ordering": "Earliest marker is earliest decision support: actual threshold excursion or first anomalous stable-window sample, or last included sample for missing/area-only disagreement. Slot start and sample locations retained. Ties do not identify a cause.",
+  "absent": "Missing columns, no samples or nonfinite data invalidate the artifact, never a valid zero. QB individual outputs and same-JJ phase pairs unavailable. Event counts, transport, causal mechanism, convergence and off-grid minima UNKNOWN."
+}

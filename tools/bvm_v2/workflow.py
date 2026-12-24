@@ -1,5 +1,5 @@
 """Local operator only. The Bridge never imports or invokes this module.
-R3, A1, A2 and A3 use the same immutable run_full_state.sh.
+R3, A1, A2, A3 and A4 use the same immutable run_full_state.sh.
 """
 import argparse
 import csv
@@ -11,7 +11,7 @@ import re
 import subprocess as sp
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from vault import (BASE, STORE, SERIES, A1, A2, A3, DUAL, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
+from vault import (BASE, STORE, SERIES, A1, A2, A3, A4, DUAL, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
                    fetch, identify, opened, store_new, pieces, Denied)
 from registry import INPUTS, register, publish, verify, filemap, plot_files
 from index_run import emit
@@ -43,7 +43,7 @@ def preflight(root,c,head):
     need((case/'run.sh').is_symlink() and os.readlink(case/'run.sh')==link,'RUNNER')
     manifest=json.loads((case/'CASE_MANIFEST.json').read_bytes())
     src=json.loads((case/'SOURCE_MANIFEST.json').read_bytes())
-    need(manifest['case']==c and manifest['revision']==('A3' if c in A3 else 'A2' if c in A2 else 'A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
+    need(manifest['case']==c and manifest['revision']==('A4' if c in A4 else 'A3' if c in A3 else 'A2' if c in A2 else 'A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
     need(manifest['columns']==manifest['signals']+1)
     sources={'sources_work/'+f:v['sha256'] for f,v in src['sources'].items()}
     need(set(sources)=={'sources_work/'+x.name for x in (case/'sources_work').iterdir()})
@@ -85,8 +85,12 @@ def preflight(root,c,head):
         from a2_dot8 import check_case
         check_case(case,manifest,header,pages,spec)
     extra={}
-    if c in A3:
-        from a3_pipeline import check_case
+    if c in A3+A4:
+        if c in A4:
+            from a4 import check_case
+            need('SCIENTIFIC_REVIEW_AUTHORIZED' in text, 'A4_SCOPE')
+        else:
+            from a3_pipeline import check_case
         for file in ('PREDICTION.json','experiment.yaml'):
             git(tree,'ls-files','--error-unmatch','--',rel+'/'+file)
             identify(root,'active/'+rel+'/'+file)
@@ -103,7 +107,7 @@ def preflight(root,c,head):
         tool_sha256={'build/josim-cli':src['solver_sha256'],'scripts/josim-plot2.py':src['plotter_sha256']},
         default_pages=pages,**extra)
 
-def raw_qa(root,run,meta,*,plot_data=None):
+def raw_qa(root,run,meta,*,plot_data=None,diagnostic_frame=None):
     import numpy as np
     def body(f):return fetch(root,run+'/'+f).decode()
     need(filemap(root,run)==meta['input_sha256'],'SNAPSHOT_MISMATCH')
@@ -137,7 +141,7 @@ def raw_qa(root,run,meta,*,plot_data=None):
         need(len(pwl)==(56 if reducer else 12),'UNSUPPORTED_DRIVES')
     pin=identify(root,run+'/raw.csv')
     plot_cols=postprocess.plan(root/run)[-1] if plot_data is not None else ['time']
-    cols=list(dict.fromkeys([*plot_cols,*pwl]))
+    cols=names if diagnostic_frame is not None else list(dict.fromkeys([*plot_cols,*pwl]))
     # Finite-value validation still covers every probe before selecting columns.
     data=postprocess.read_checked(root,run,pin,names,cols)
     t=(data.time.to_numpy()*1e12).round(9)
@@ -166,6 +170,8 @@ def raw_qa(root,run,meta,*,plot_data=None):
         qa['source_tolerance_V']=tolerance
     if plot_data is not None:
         plot_data.append(data[plot_cols])
+    if diagnostic_frame is not None:
+        diagnostic_frame.append(data)
     return qa
 
 def read_reference(root,run,meta):
@@ -224,10 +230,10 @@ def visual_qa(root,run,group,qa,meta,reference=None):
             payload.append(obj)
         _,traces,layout=payload
         need([a['name'] for a in traces]==cols[1:],'PLOT_LABELS')
-        selector=g.get('a3_markers','all') if meta['case'] in A3 else 'all'
+        selector=g.get('a3_markers','all') if meta['case'] in A3+A4 else 'all'
         markers=[float(e['source_start_ps']) for e in events if start<=float(e['source_start_ps'])<end
                  and (selector=='all' or selector==e['module'])]
-        if meta['case'] in A3:
+        if meta['case'] in A3+A4:
             markers=list(dict.fromkeys(markers))
         need([float(a['x0']) for a in layout.get('shapes',[])]==markers,'SOURCE_MARKERS')
         for trace in traces:
@@ -271,7 +277,7 @@ def execute(root,c,head):
     pre=fetch(root,'active/'+series_for(c)+'/'+c+'/PREFLIGHT.md')
     need(sha(pre)==plan['preflight_sha256'] and git(tree,'rev-parse','HEAD')==head)
     store_new(root,audit+'/PREFLIGHT.md',pre)
-    if c in A3:
+    if c in A3+A4:
         prediction=fetch(root,'active/'+series_for(c)+'/'+c+'/PREDICTION.json')
         need(sha(prediction)==plan['prediction_sha256'],'A3_PREDICTION_CHANGED')
         store_new(root,audit+'/PREDICTION.json',prediction)
@@ -286,7 +292,8 @@ def execute(root,c,head):
                 checker_sha256=sha(Path(__file__).read_bytes()),command='josim -m -o raw.csv deck.cir')
     store_new(root,audit+'/metadata.json',encode(plan))
     plot_data=[]
-    qa=raw_qa(root,run,plan,plot_data=plot_data)
+    diagnostic_frame=[] if c in A4 else None
+    qa=raw_qa(root,run,plan,plot_data=plot_data,diagnostic_frame=diagnostic_frame)
     # Linux glibc 2.31 lacks the no-follow chmod flag. Use the already
     # verified descriptor, never reopen a path for permission changes.
     with opened(root,run+'/raw.csv') as (src,_):
@@ -295,6 +302,14 @@ def execute(root,c,head):
         os.fchmod(raw_fd,0o400)
     finally:
         os.close(raw_fd)
+    if c in A4:
+        # Only the six owner-authorized A4 cases. Evidence and mechanical QA are separate.
+        from a4_diagnostics import extract
+        rows=list(csv.DictReader(fetch(root,run+'/EVENT_INDEX.csv').decode().splitlines()))
+        evidence=extract(diagnostic_frame.pop(),json.loads(fetch(root,run+'/CASE_MANIFEST.json')),rows,qa,plan)
+        for name,body in evidence.items():
+            store_new(root,audit+'/a4/'+name,body)
+        print('A4 read-only diagnostics retained; physical review pending.',flush=True)
     print('Raw checks passed; drawing default pages',flush=True)
     try:
         gpath,reference,log=postprocess.draw(run_path,env,plot_data.pop(),

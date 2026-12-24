@@ -1,4 +1,4 @@
-"""Two fixed Local time-separation circuits. No solver or waveform analysis."""
+"""Fixed Local time-separation circuits. No solver or waveform analysis."""
 from collections import Counter
 import csv
 from functools import lru_cache
@@ -16,6 +16,14 @@ PARENTS=(
     (A5[0],"20261224_115440_45kl7O","2f2f707fc044a0c934755a685fa6b69e07d5c7b2"),
 )
 CARRY=[5,5,7,1,1,1,1,1,1]
+# (parent index, data-delay variant, added carry stages per selected path)
+VARIANTS=((0,0,4),(0,1,0),(1,0,4),(1,1,0),(0,0,2),(1,0,2))
+CARRY_REFERENCES=(
+    (TS[0],"20261224_130338_NFKH9x","e7b75148524cac40e00c74648d13221d9a6ae48e"),
+    (TS[2],"20261224_142609_hmsHCd","0f5ef66cfe8d86fee183a0d2e84e0754bb9a82e1"),
+)
+LONG_PATHS=(((1880,"B",513),(2290,"A",129),(3050,"B",259)),((3010,"A",540),))
+
 
 
 @lru_cache(None)
@@ -24,20 +32,20 @@ def frozen(pin,source,name):
                                     "show",f"{pin}:{source}/{name}"])
 
 
-def plans(i):
+def plans(i,extra):
     for side in "AB":
         l=f"L{side}_"
         if i==0:
             for b in range(1,4):
-                yield (f"X{l}CB_CARRY_B{b}",l+f"CARRY_MID_B{b}",l+f"TS_CARRY_B{b}",4)
+                yield (f"X{l}CB_CARRY_B{b}",l+f"CARRY_MID_B{b}",l+f"TS_CARRY_B{b}",extra)
         else:
             for b,n in enumerate((12,8,4)):
                 yield (f"X{l}CB_3_C{b}",l+f"LINK_3_C{b}",l+f"TS_DATA_C{b}",n)
 
 
-def change(i,original):
+def change(i,original,extra):
     deck=original("deck.cir").decode().splitlines()
-    for target,old,end,n in plans(i):
+    for target,old,end,n in plans(i,extra):
         j,=[j for j,s in enumerate(deck) if s.startswith(target+" ")]
         inst,src,out,cell=deck[j].split()
         need(src==old and cell=="CB" and not any(end in r for r in deck),"TS_TARGET")
@@ -47,11 +55,11 @@ def change(i,original):
     return deck
 
 
-def verify(i,deck,files,original):
+def verify(i,deck,files,original,extra):
     # Reverse only the designated sJTL insertions at the six CB inputs.
     # Every existing device, load, source, include and analysis line must match.
     stripped=[s for s in deck if not s.startswith(".print ")]
-    for target,old,end,n in plans(i):
+    for target,old,end,n in plans(i,extra):
         j,=[j for j,s in enumerate(stripped) if s.startswith(target+" ")]
         x,node,out,cb=stripped[j].split()
         need(node==end and cb=="CB")
@@ -80,15 +88,18 @@ def verify(i,deck,files,original):
     parts=Counter()
     for r in instances:
         parts["local_"+r[0][2] if r[0].startswith(("XLA_","XLB_")) else "reducer"]+=units[r[-1]]
-    local=759+12*i
+    added=48 if i else 6*extra
+    local=747+added//2
     need(parts==dict(local_A=local,local_B=local,reducer=286) and units["sJTL"]==1
-         and counts["sJTL"]==142+24*i and sum(totals.values())==1804+24*i,"TS_EXPANSION")
+         and counts["sJTL"]==118+added and sum(totals.values())==1780+added,"TS_EXPANSION")
     return dict(counts=dict(counts),JJ_by_cell=totals,partition_JJ=dict(parts),JJ=sum(totals.values()),
-                jj_per_instance=units,carry_local_sjtl=([9,9,11]+CARRY[3:] if i==0 else CARRY),
-                data_delay_sjtl=[0]*4 if i==0 else [12,8,4,0],added_sjtl=24*(i+1))
+                jj_per_instance=units,carry_local_sjtl=[v+extra if k<3 else v for k,v in enumerate(CARRY)],
+                data_delay_sjtl=[0]*4 if i==0 else [12,8,4,0],added_sjtl=added)
 
 
-def instruments(i,deck,original,long9):
+def instruments(i,deck,original,long9,short):
+    extended=long9 or short
+    target="A" if long9 else "B"
     rows=list(csv.DictReader(original("PROBE_MAP.csv").decode().splitlines()))
     mapped={r["signal"]:r for r in rows}
     need(len(rows)==len(mapped)==345)
@@ -115,12 +126,14 @@ def instruments(i,deck,original,long9):
         pages.append(dict(filename="res_"+key+".html",title=title,signals=list(dict.fromkeys(signals)),
                           window_ps=[start,stop],merge_exact_plateaus=flat,a3_markers=selector,
                           a5_scale=family or key,**extra))
-    if long9:
-        # Preserve the complementary A5 LONG10 probes from TS01/02 as well.
+    if extended:
+        # Keep both A5 diagnostic sets regardless of the stimulus parent.
+        other,bit=("B",1) if long9 else ("A",2)
         for n in range(1,5):
-            node(f"LB_CARRY_B1_LINK_{n}","Original B0 to B1 sJTL output")
-        node("LB_SHIFT_MID_B1","SHIFT CB input")
-        arm("L4","XLB_CB_SHIFT_B1","4|XLB_CB_SHIFT_B1","LB_T1_I_B1","SHIFT CB output")
+            node(f"L{other}_CARRY_B{bit}_LINK_{n}",f"Original B{bit-1} to B{bit} sJTL output")
+        node(f"L{other}_SHIFT_MID_B{bit}","SHIFT CB input")
+        branch=f"XL{other}_CB_SHIFT_B{bit}"
+        arm("L4",branch,"4|"+branch,f"L{other}_T1_I_B{bit}","SHIFT CB output")
         sources={r[0]:r[1:3] for r in map(str.split,original("stimulus.inc").decode().splitlines()) if r}
         controls={"V_REDUCE_READ":"SRC_REDUCE_READ"}
         for side in "AB":
@@ -163,20 +176,20 @@ def instruments(i,deck,original,long9):
                 arms.append(arm("L4",branch,"4|"+branch,common,branch+" output arm"))
             voltage,phase=jj("B_J1",cell,"N2","0")
             arm("L1",cell,common,"N1|"+cell,cell+" input arm")
-            if not long9 or side=="A":
+            if not extended or side==target:
                 offset=len(collision)
                 collision.extend([tail,di,f"V({l}C_B{b-1})",pre,ci])
-                if long9:
+                if extended:
                     collision.extend(f"{op}(BJ{k}|{branch})" for branch in (data,carry)
                                      for k in (1,2) for op in "PV")
                 collision.extend([*arms,f"V({common})",voltage,phase])
-                if long9:
+                if extended:
                     collision.extend([f"I(L1|{cell})",f"V({l}READ_B{b})"])
                 collision.extend([f"I(L9|{cell})",f"V({l}C_B{b})"])
-                if long9 and b==2:
+                if extended and b==(2 if long9 else 1):
                     focus=collision[offset:]
                     del collision[offset:]
-        if long9:
+        if extended:
             for b in range(10):
                 inp,clk,_,carry,*_=devices[x+f"T1_B{b}"]
                 need((inp,clk,carry)==(l+f"T1_I_B{b}",l+f"READ_B{b}",l+f"C_B{b}"))
@@ -204,12 +217,27 @@ def instruments(i,deck,original,long9):
     for a,z in ((0,6),(6,11)):
         page(f"overview_out_b{a}",f"Overview | OUT B{a}..B{z-1}",
              [f"V(OUT_B{b})" for b in range(a,z)],selector="Reducer",family="out")
-    if long9:
+    if extended:
         need("V(OVF_OUT)" in mapped)
         need(all(f"I(L9|XT1_B{b})" in mapped and f"V(OUT_B{b})" in mapped for b in range(11)))
-        for t in (1480,4540):
-            page(f"collision_{t}",f"Collision | A B2 first | COUNT {t} ps | autoscale x for READ | phase rad",
-                 [*focus,"V(LA_CTRL_READ_RAW)",*collision],t-10,t+360,"all","collision",initial_ps=[t-10,t+120])
+        bit=2 if long9 else 1
+        for t in ((1480,4540) if long9 else (800,1520,2330)):
+            page(f"collision_{t}",f"Collision | {target} B{bit} first | COUNT {t} ps | autoscale x for READ | phase rad",
+                 [*focus,f"V(L{target}_CTRL_READ_RAW)",*collision],t-10,t+360,"all","collision",
+                 initial_ps=[t-10,t+(120 if long9 else 100)])
+        if short:
+            events=list(csv.DictReader(original("EVENT_INDEX.csv").decode().splitlines()))
+            for t,side,word in LONG_PATHS[long9]:
+                e,=[r for r in events if r["module"]=="Local"+side and int(r["source_start_ps"])==t]
+                need(e["operation"]=="PLANE_COUNT" and int(e["expected_T1"])==word and
+                     int(e["end_ps_exclusive"])==t+180,"TS_LONG_PATH")
+                l=f"L{side}_"
+                path=[f"V({l}C_B8)",f"V({l}T1_I_B9)",f"I(L9|X{l}T1_B9)",
+                      f"V({l}CTRL_READ_RAW)",f"V({l}READ_B9)",f"V({l}C_B9)"]
+                for j in range(8,-1,-1):
+                    path.extend([f"V({l}T1_I_B{j})",f"I(L9|X{l}T1_B{j})",f"V({l}C_B{j})",f"V({l}READ_B{j})"])
+                page(f"timing_carry_{t}",f"Timing | {side} COUNT {t} ps | B8 to B9 and loaded READ",
+                     path,t-10,t+360,"all","long_carry")
         read=[]
         for side in "AB":
             read.append(f"V(L{side}_CTRL_READ_RAW)")
@@ -230,7 +258,7 @@ def instruments(i,deck,original,long9):
     for r in rows:
         labels="|".join(g["filename"] for g in pages if r["signal"] in g["signals"])
         r.update(default_page=labels,analysis_page=labels,generated_by_default=str(bool(labels)).lower())
-    if long9:
+    if extended:
         need(len(controls)==9 and len(mapped)==500)
     for row in rows[345:]:
         deck.insert(-1,".print "+row["signal"])
@@ -239,7 +267,8 @@ def instruments(i,deck,original,long9):
 
 def build(index,head):
     name=TS[index]
-    long9,i=divmod(index,2)
+    long9,i,extra=VARIANTS[index]
+    short=extra==2
     PARENT,RUN,PIN=PARENTS[long9]
     SOURCE=Path(A2_SERIES)/PARENT
     def original(name):
@@ -261,11 +290,27 @@ def build(index,head):
         item["origin"]=str(SOURCE/key)
         files[key]=original(key)
         need(sha(files[key])==item["sha256"]==baseline["files"][key]["sha256"],"TS_SOURCE")
-    deck=change(i,original)
-    probes,plots,header=instruments(i,deck,original,long9)
-    stats=verify(i,deck,files,original)
+    deck=change(i,original,extra)
+    probes,plots,header=instruments(i,deck,original,long9,short)
+    stats=verify(i,deck,files,original,extra)
+    if short:
+        c,rid,pin=CARRY_REFERENCES[long9]
+        prior,_=record(BASE,c,rid)
+        need(prior["execution_head"]==pin and prior["mechanical"]=="PASS","TS_REFERENCE")
+        reference=Path(A2_SERIES)/c
+        for f in ("stimulus.inc","WRITE_INDEX.csv",*files):
+            need(sha(original(f))==prior["files"][f]["sha256"]==sha(frozen(pin,reference,f)),"TS_FROZEN")
+        old_deck=frozen(pin,reference,"deck.cir")
+        need(sha(old_deck)==prior["files"]["deck.cir"]["sha256"])
+        electrical=lambda rows:[r for r in rows if not r.startswith(".print ")]
+        need(electrical(change(i,original,4))==electrical(old_deck.decode().splitlines()),"TS_COMPARE4")
+        need(stats["JJ"]==1792 and stats["carry_local_sjtl"]==[7,7,9,1,1,1,1,1,1],"TS_SHORT")
+        _,_,probe_pin=CARRY_REFERENCES[1]
+        ts03=frozen(probe_pin,Path(A2_SERIES)/TS[2],"PROBE_MAP.csv")
+        need(set(header)=={r["signal"] for r in csv.DictReader(ts03.decode().splitlines())},"TS_PROBES")
+        source["carry_reference"]=dict(case=c,run_id=rid,input_commit=pin,deck_sha256=sha(old_deck))
     need(header[1:]==[s.split()[1] for s in deck if s.startswith(".print ")] and
-         len(header)==len(set(header))==(500 if long9 else 485) and deck[-1]==".end")
+         len(header)==len(set(header))==(500 if long9 or short else 485) and deck[-1]==".end")
     files.update({"deck.cir":("\n".join(deck)+"\n").encode(),"PROBE_MAP.csv":probes,
                   "PLOT_GROUPS.json":dump(plots),"WRITE_INDEX.csv":original("WRITE_INDEX.csv"),
                   "stimulus.inc":original("stimulus.inc"),
@@ -273,7 +318,7 @@ def build(index,head):
     pred=json.loads(original("PREDICTION.json"))
     pred.update(case=name,evidence="Inherited S2 theoretical arithmetic and schedule only. Peak offsets are unverified for TS.")
     files["PREDICTION.json"]=dump(pred)
-    changes=[dict(cb=x,before=u,after=v,stages=n) for x,u,v,n in plans(i)]
+    changes=[dict(cb=x,before=u,after=v,stages=n) for x,u,v,n in plans(i,extra)]
     question="Can data and carry be separated by the specified sJTL paths with the existing COUNT budget?"
     config=dict(experiment_id=name,experiment_risk_level="NORMAL",delivery="server-local",
                 source_class="exploratory",authority_boundary="mechanical QA only",
@@ -282,9 +327,13 @@ def build(index,head):
                 topology=stats,probes="PROBE_MAP.csv",windows="PLOT_GROUPS.json",
                 inputs="SOURCE_MANIFEST.json",events="EVENT_INDEX.csv",raw="results/<ID>/raw.csv",
                 physical_review="PENDING",next_step_authorized=False)
+    if short:
+        config.update(carry_reference=source["carry_reference"],long_carry_ps=LONG_PATHS[long9])
     files["experiment.yaml"]=dump(config)
     condition="active and quiet branches, TX1/TX3 P0 comparison" if long9 else "dense and silent branches, final zero"
     extent="[T-10,T+360) including the READ stage. T=1480 or 4540 ps" if long9 else "paired A/B full COUNT intervals"
+    if short:
+        extent="[T-10,T+360) for each collision and long carry window, including READ"
     text=f"""This experiment is governed by docs/EXPERIMENT_CONTRACT.md.
 
 experiment_risk_level: NORMAL
@@ -299,7 +348,7 @@ Restore exact A5 connectivity by collapsing only the inserted stages before
 the six designated CB inputs. Identical existing devices, initial conditions,
 loads, J1221, terminal resistors, ten includes, 5571111111 reducer and PWL.
 Each new sJTL is the unchanged single-JJ cell including its 190 uA bias.
-Insertions (CB, old node, new node, count) {list(plans(i))}
+Insertions (CB, old node, new node, count) {list(plans(i,extra))}
 Expanded partition {stats['partition_JJ']}, total {stats['JJ']} JJ.
 Both Local carry depths {stats['carry_local_sjtl']}. Column additions C0..C3
 {stats['data_delay_sjtl']}. Unchanged outputs and S2 control loads.
@@ -344,6 +393,16 @@ READ source markers are not receiver arrival times. Timing READ pages
 compare both raw sources to all twenty loaded clock pins by transaction.
 No functional classification or pulse diagnostics.
 """
+    if short:
+        text+=f"""
+Reference {c} / {rid} at {pin}. Same six Carry CB inputs as the
+four-stage reference. Two new sJTL per path after the original Carry tail.
+No data delay. Confirm the unchanged stimulus and 499 TS03 signal names.
+Long carry windows (COUNT ps, Local, theoretical word) {LONG_PATHS[long9]}.
+Record voltage sources separately from all ten loaded READ pins per Local.
+Timing pages include propagation beyond the source boundary. All labels
+are theoretical, no physical inference or additional solves authorized.
+"""
     files["PREFLIGHT.md"]=text.encode()
     prereg={k:sha(files[k]) for k in ("PREFLIGHT.md","experiment.yaml","PREDICTION.json")}
     code=("v2","time_separation.py","workflow.py","registry.py","vault.py","postprocess.py",
@@ -385,5 +444,6 @@ def check_case(case,m,header,pages,spec):
     for k,data in files.items():
         need((case/k).read_bytes()==data,"TS_CONTENT_"+k)
     need(m["dt_ps"]==0.01 and m["stop_ps"]==6100 and m["physical_review"]=="PENDING")
-    need((len(header),len(pages))==((500,26) if i>=2 else (485,24)) and set(pages)==set(spec))
+    expected=((485,24),(485,24),(500,26),(500,26),(500,30),(500,27))
+    need((len(header),len(pages))==expected[i] and set(pages)==set(spec))
     return sha(files["PREDICTION.json"])

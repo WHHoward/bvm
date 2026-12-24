@@ -75,7 +75,7 @@ def preflight(root,c,head):
         states=[n+'.html' for n in A1_STATES]
     if c in A5:
         states=[]
-    need(4<=len(pages)<=(26 if c in TS[2:] else 24 if c in TS else 16) and len(set(pages))==len(pages) and set(states)<=set(pages))
+    need(4<=len(pages)<=(30 if c in TS[4:] else 26 if c in TS[2:] else 24 if c in TS else 16) and len(set(pages))==len(pages) and set(states)<=set(pages))
     signals=list(csv.DictReader((case/'PROBE_MAP.csv').read_text().splitlines()))
     header=[s['signal'] for s in signals]
     need(header[0]=='time' and len(header)==manifest['columns']==len(set(header)))

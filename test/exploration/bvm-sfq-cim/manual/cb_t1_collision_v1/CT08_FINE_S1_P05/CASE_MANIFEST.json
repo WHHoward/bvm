@@ -1,0 +1,93 @@
+{
+  "case": "CT08_FINE_S1_P05",
+  "base": "9bde7b3aed2e0871ec45a575a60866ef404fa211",
+  "revision": "CT",
+  "series": "cb_t1_collision_v1",
+  "delivery": "server-local",
+  "experiment_risk_level": "NORMAL",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 350,
+  "columns": 185,
+  "signals": 184,
+  "sources_V": [
+    "V(LB_BIAS1_B1)",
+    "V(LB_BIAS2_B1)",
+    "V(LB_BIAS3_B1)",
+    "V(LB_BIAS1_B2)",
+    "V(LB_BIAS2_B2)",
+    "V(LB_BIAS3_B2)",
+    "V(CT_D)",
+    "V(CT_C)",
+    "V(LB_CTRL_READ_RAW)",
+    "V(LB_CTRL_SHIFT_RAW)",
+    "V(LB_CTRL_DONE_RAW)",
+    "V(LB_CTRL_SAMPLE_RAW)"
+  ],
+  "input_sha256": {
+    "deck.cir": "56689934e24cf8921be5f849e23fbd0144b3c35484a3b716c3eeaf5ab2d39859",
+    "stimulus.inc": "aeb9c1b860be0de1971a4bfa4548e4ed9fcbbd7b14b3a72f2ea1f13dff0dd5fa",
+    "PROBE_MAP.csv": "da06c867a6cd1979bd870b9cc802d01ee94706fccd661f05a161726ec8789881",
+    "PLOT_GROUPS.json": "1da65b696b86f47e00a1659515d150c1b25a5cf761f57a9c9bdf7e75a654eb7d",
+    "EVENT_INDEX.csv": "377c1e12ec8fdd28c6d51ae893875f25a9c08aa40d029789d608b2571e82c59f",
+    "WRITE_INDEX.csv": "43cc3286c89fb417075f8a00c21ef7cea4e4eefff2c4a1e5d1ce856d9fd26c93",
+    "SOURCE_MANIFEST.json": "5f295aaea0cc04ba87e0861e6d9342ac015149075031d670d32e84d2195e0fac",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "receiver_boundaries": "B1 SUM retains jtl2 -> D2FF. B0 D2FF Q_SHIFT -> jtl2 -> SHIFT CB\nremains connected and inactive. B1 Q_SHIFT still feeds the B2 shift arm.\nB1 Carry retains the complete TS07 six sJTL -> CB -> B2 T1 chain.\nB1 and B2 retain the original READ branches behind an ideal common source.\nSHIFT, DONE and SAMPLE are held low. Preserve the B0/B1 Result paths.\nFixture 12 ohm shunts only at the remote cuts: quiet B0 SUM JTL input,\nquiet B2 last column sJTL input, B0/B1 output JTL ends, B2 SUM JTL exit\nand first B2-to-B3 sJTL exit. No equivalence claim for cut boundaries.\nNo BVM array, reducer, other bits or other ideal-source fanout branches.\nData and Carry each reuse a 2 ohm feed, dcsfq2 and jtl2 followed by\nthe respective original single-JJ final stage. The last sJTL output\nis the actual CB input. There is no direct voltage drive at the merge.",
+  "theory": {
+    "s": 1,
+    "data_ps": [
+      180
+    ],
+    "carry_ps": [
+      185
+    ],
+    "preset_ps": [
+      80
+    ],
+    "read_ps": "N/A",
+    "Nd": 1,
+    "Nc": 1,
+    "target_interval_ps": 5,
+    "correction_fs": 0,
+    "interval_kind": "C-D",
+    "count_state": 1,
+    "count_end_B2_expected": 1,
+    "carry_count": 1,
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "calibration": {
+    "state": 1,
+    "correction_fs": 0,
+    "data_delay_fs": 24750,
+    "data_reference": "20261224_171137_jsUYa8",
+    "carry_delay_fs": 24750,
+    "carry_reference": "20261224_171329_NEzlLz"
+  },
+  "counts": {
+    "CB": 6,
+    "sJTL": 10,
+    "jtl2": 19,
+    "D2FF_FIG11_PROTO": 2,
+    "THmitll_DFF": 2,
+    "dcsfq2": 6,
+    "T1": 2
+  },
+  "jj_per_instance": {
+    "sJTL": 1,
+    "CB": 2,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "T1": 11,
+    "THmitll_DFF": 7,
+    "D2FF_FIG11_PROTO": 10
+  },
+  "JJ": 134
+}

@@ -1,0 +1,397 @@
+{
+  "case": "A4_ZERO_WEIGHT_S2_SEQ0_0",
+  "strategy": "S2",
+  "stop_ps": 4570,
+  "weights": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "inputs": [
+    [
+      [
+        15,
+        15,
+        15,
+        15
+      ],
+      [
+        15,
+        15,
+        15,
+        15
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  ],
+  "expected": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "interval_ps": 1530,
+  "skew_ps": 400,
+  "transactions": [
+    {
+      "tx": 1,
+      "start_A_ps": 400,
+      "start_B_ps": 800,
+      "sample_A_ps": 1840,
+      "sample_B_ps": 2240,
+      "read_ps": 2640,
+      "release_ps": 3040,
+      "expected_A": 0,
+      "expected_B": 0,
+      "expected_OUT": 0,
+      "nominal_peak_fs": null,
+      "local": {
+        "A": {
+          "inputs": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "planes": [
+            {
+              "plane": 3,
+              "mask": "1111",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": 0
+            },
+            {
+              "plane": 2,
+              "mask": "1111",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": 0
+            },
+            {
+              "plane": 1,
+              "mask": "1111",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": 0
+            },
+            {
+              "plane": 0,
+              "mask": "1111",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": null
+            }
+          ],
+          "expected_result": 0,
+          "chain_ps": [
+            400,
+            1840
+          ],
+          "result_reservation_ps": [
+            1750,
+            1930
+          ]
+        },
+        "B": {
+          "inputs": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "planes": [
+            {
+              "plane": 3,
+              "mask": "1111",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": 0
+            },
+            {
+              "plane": 2,
+              "mask": "1111",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": 0
+            },
+            {
+              "plane": 1,
+              "mask": "1111",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": 0
+            },
+            {
+              "plane": 0,
+              "mask": "1111",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": null
+            }
+          ],
+          "expected_result": 0,
+          "chain_ps": [
+            800,
+            2240
+          ],
+          "result_reservation_ps": [
+            2150,
+            2330
+          ]
+        }
+      },
+      "reducer_states": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "longest_carry_dependency": 0
+    },
+    {
+      "tx": 2,
+      "start_A_ps": 1930,
+      "start_B_ps": 2330,
+      "sample_A_ps": 3370,
+      "sample_B_ps": 3770,
+      "read_ps": 4170,
+      "release_ps": 4570,
+      "expected_A": 0,
+      "expected_B": 0,
+      "expected_OUT": 0,
+      "nominal_peak_fs": null,
+      "local": {
+        "A": {
+          "inputs": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "planes": [
+            {
+              "plane": 3,
+              "mask": "0000",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": 0
+            },
+            {
+              "plane": 2,
+              "mask": "0000",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": 0
+            },
+            {
+              "plane": 1,
+              "mask": "0000",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": 0
+            },
+            {
+              "plane": 0,
+              "mask": "0000",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": null
+            }
+          ],
+          "expected_result": 0,
+          "chain_ps": [
+            1930,
+            3370
+          ],
+          "result_reservation_ps": [
+            3280,
+            3460
+          ]
+        },
+        "B": {
+          "inputs": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "planes": [
+            {
+              "plane": 3,
+              "mask": "0000",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": 0
+            },
+            {
+              "plane": 2,
+              "mask": "0000",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": 0
+            },
+            {
+              "plane": 1,
+              "mask": "0000",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": 0
+            },
+            {
+              "plane": 0,
+              "mask": "0000",
+              "columns": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "plane_sum": 0,
+              "count": 0,
+              "shift": null
+            }
+          ],
+          "expected_result": 0,
+          "chain_ps": [
+            2330,
+            3770
+          ],
+          "result_reservation_ps": [
+            3680,
+            3860
+          ]
+        }
+      },
+      "reducer_states": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "longest_carry_dependency": 0
+    }
+  ],
+  "evidence": "theory only, S3 uses independent chain and result ownership",
+  "policy_reference": "eb974b40059423d82cf608d8cfaa92e4bbca4b21",
+  "producer": "A4 case arithmetic and fixed source offsets",
+  "source_peak_offset_fs": 27540
+}

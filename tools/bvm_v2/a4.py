@@ -303,7 +303,10 @@ def check_case(case,m,header,pages,spec):
         need(sha((case/f).read_bytes())==source["preregistration_sha256"][f],"A4_PREREG")
     for f in ("a4.py","a4_cases.json","a4_rules.json","a4_reference.json","a4_diagnostics.py","workflow.py"):
         need(sha((HERE/f).read_bytes())==source["workflow_sha256"][f],"A4_TOOLS")
-    need(m["diagnostics"]==json.loads((HERE/"a4_rules.json").read_bytes()), "A4_RULES")
+    if case.name in A4[:3]:
+        need(m["diagnostics"]==json.loads((HERE/"a4_rules.json").read_bytes()), "A4_RULES")
+    else:
+        need(m["diagnostics"] is None, "A4_RECORD_ONLY")
     return sha(files["PREDICTION.json"])
 
 
@@ -316,7 +319,9 @@ def prepare(name):
     pred,rows,times,files = definitions(name)
     count, stop = len(pred["inputs"]),pred["stop_ps"]
     group = json.loads(files["PLOT_GROUPS.json"])
-    rules = json.loads((HERE/"a4_rules.json").read_bytes())
+    diagnostics = name in A4[:3]
+    rules = json.loads((HERE/"a4_rules.json").read_bytes()) if diagnostics else None
+    authorization = "SCIENTIFIC_REVIEW_AUTHORIZED" if diagnostics else "NOT_GRANTED"
     parts = closure()
     ref = json.loads(original("CASE_MANIFEST.json"))
     ref.pop("samples")
@@ -332,7 +337,7 @@ delivery: server-local
 authorized_case: {name}
 base_head: {base}
 physical_review: PENDING
-diagnostic_authorization: SCIENTIFIC_REVIEW_AUTHORIZED
+diagnostic_authorization: {authorization}
 
 A4 targeted exploration, one continuous JoSIM transient. No rerun, search,
 topology or device change. Prior A3 input {PARENT}.
@@ -384,6 +389,11 @@ phase, QB individual output, transmission, margin, or physical verdict.
 A diagnostic disagreement is not a solver failure. Retain all evidence.
 No new action implied by this run. STOP / AWAITING_SCIENTIFIC_REVIEW.
 """
+    if not diagnostics:
+        spec = spec.split("Read-only evidence only per")[0] + (
+            "Record only per owner update. No waveform audit, decoding, integration or interpretation.\n"
+            "Keep the theoretical resource windows, native data and default plots as declared.\n"
+            "Physical review remains with the owner and ChatGPT. AWAITING_SCIENTIFIC_REVIEW.\n")
     files["PREFLIGHT.md"] = spec.encode()
     files["experiment.yaml"] = pretty(dict(experiment_id=name,experiment_risk_level="NORMAL",
         delivery="server-local",source_class="exploratory",strategy=pred["strategy"],
@@ -394,8 +404,8 @@ No new action implied by this run. STOP / AWAITING_SCIENTIFIC_REVIEW.
         source="SOURCE_MANIFEST.json",timing_ps=dict(step=0.01,stop=stop),
         windows=["EVENT_INDEX.csv","PLOT_GROUPS.json"],probes=["PROBE_MAP.csv"],
         expected_qa=["identity","JJ","labels","finite","grid","PWL","roundtrip","publication"],
-        scientific_review_authorization="SCIENTIFIC_REVIEW_AUTHORIZED",
-        interpretation_ceiling="Read-only diagnostics and localization only. No acceptance.",
+        scientific_review_authorization=authorization,
+        interpretation_ceiling="Documented diagnostics only" if diagnostics else "mechanical QA only",
         human_gate=dict(state="AWAITING_SCIENTIFIC_REVIEW",next_step_authorized=False)))
     parent=dict(case=PARENT_CASE,run_id=PARENT_RUN,actual_inputs_commit=PARENT)
     tools=["v2","workflow.py","registry.py","vault.py","postprocess.py","index_run.py","a3_pipeline.py",

@@ -82,7 +82,7 @@ def register(root, c, rid, group, legacy=False):
                     'run.log':'run.log' if legacy else audit+'/run.log'})
     if c in A3+A4:
         entries['PREDICTION.json']=audit+'/PREDICTION.json'
-    if c in A4:
+    if c in A4[:3]:
         from a4_diagnostics import TABLES
         for filename in TABLES:
             entries['a4/'+filename]=audit+'/a4/'+filename
@@ -101,7 +101,7 @@ def register(root, c, rid, group, legacy=False):
         files = dict(zip(entries, pool.map(lambda path: identify(root,path), entries.values())))
     if c in A3+A4:
         need(files['PREDICTION.json']['sha256']==meta['prediction_sha256'],'A3_SNAPSHOT')
-    if c in A4:
+    if c in A4[:3]:
         for n in TABLES[:-1]:
             need(summary['data_sha256'][n]==files['a4/'+n]['sha256'],'A4_DIAGNOSTIC_HASH')
     for n,h in hashes.items():

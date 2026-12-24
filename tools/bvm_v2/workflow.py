@@ -88,7 +88,10 @@ def preflight(root,c,head):
     if c in A3+A4:
         if c in A4:
             from a4 import check_case
-            need('SCIENTIFIC_REVIEW_AUTHORIZED' in text, 'A4_SCOPE')
+            enabled=c in A4[:3]
+            token='SCIENTIFIC_REVIEW_AUTHORIZED' if enabled else 'NOT_GRANTED'
+            need(re.findall('^diagnostic_authorization: (.+)$',text,re.M)==[token], 'A4_SCOPE')
+            extra['a4_diagnostics']=enabled
         else:
             from a3_pipeline import check_case
         for file in ('PREDICTION.json','experiment.yaml'):
@@ -292,7 +295,7 @@ def execute(root,c,head):
                 checker_sha256=sha(Path(__file__).read_bytes()),command='josim -m -o raw.csv deck.cir')
     store_new(root,audit+'/metadata.json',encode(plan))
     plot_data=[]
-    diagnostic_frame=[] if c in A4 else None
+    diagnostic_frame=[] if plan.get('a4_diagnostics') else None
     qa=raw_qa(root,run,plan,plot_data=plot_data,diagnostic_frame=diagnostic_frame)
     # Linux glibc 2.31 lacks the no-follow chmod flag. Use the already
     # verified descriptor, never reopen a path for permission changes.
@@ -302,8 +305,7 @@ def execute(root,c,head):
         os.fchmod(raw_fd,0o400)
     finally:
         os.close(raw_fd)
-    if c in A4:
-        # Only the six owner-authorized A4 cases. Evidence and mechanical QA are separate.
+    if diagnostic_frame is not None:
         from a4_diagnostics import extract
         rows=list(csv.DictReader(fetch(root,run+'/EVENT_INDEX.csv').decode().splitlines()))
         evidence=extract(diagnostic_frame.pop(),json.loads(fetch(root,run+'/CASE_MANIFEST.json')),rows,qa,plan)

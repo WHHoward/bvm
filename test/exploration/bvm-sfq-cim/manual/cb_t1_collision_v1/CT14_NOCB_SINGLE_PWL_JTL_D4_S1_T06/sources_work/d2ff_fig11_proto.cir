@@ -1,0 +1,50 @@
+* D2FF_FIG11_PROTO -- independent circuit prototype, NOT an exact paper reproduction.
+* Bunyk/Likharev/Zinoviev (2001), Fig.11, PDF p18 / printed p274.
+* Ports: A CLK_SHIFT CLK_OUT Q_SHIFT Q_OUT.
+* Paper T0/Q0 map to SHIFT; paper T1/Q1 map to OUT.
+* A stores ONE bit. Either selected clock reads and clears that bit.
+* ASSUMPTIONS: J0=250uA; conflicting second I2 caption interpreted as I1=296uA;
+* L3=L12=L_OUT_ASSUMED, L4=L8=L_INNER_ASSUMED (not specified by paper).
+* Technology/shunts use the repository jjmit model plus explicit resistive shunts.
+* No shunt parasitic inductance or extracted-layout parasitics included.
+* Caller defines L_OUT_ASSUMED, L_INNER_ASSUMED, R250_ASSUMED,
+* R259_ASSUMED, IB_SIDE, IB_CENTER.
+.subckt D2FF_FIG11_PROTO A CLK_SHIFT CLK_OUT Q_SHIFT Q_OUT
+L0 CLK_SHIFT N_T0_BUF 1.97p
+L1 N_T0_BUF N_BIAS0 1.31p
+L2 N_BIAS0 N_T0_SER 1.47p
+L3 N_Q0 Q_SHIFT L_OUT_ASSUMED
+L4 N_Q0 N_J4 L_INNER_ASSUMED
+L5 A N_A_SER 1.97p
+L6 N_A_SHUNT N_BIAS1 1.71p
+L7 N_BIAS1 N_STORE 2.52p
+L8 N_J6 N_Q1 L_INNER_ASSUMED
+L9 CLK_OUT N_T1_BUF 1.97p
+L10 N_T1_BUF N_BIAS2 1.31p
+L11 N_BIAS2 N_T1_SER 1.47p
+L12 N_Q1 Q_OUT L_OUT_ASSUMED
+B0 N_T0_BUF 0 jjmit area=2.5
+B1 N_Q0 0 jjmit area=2.5
+B2 N_T0_SER N_Q0 jjmit area=2.5
+B3 N_A_SER N_A_SHUNT jjmit area=2.5
+* B4 and B6 have their positive reference from the storage node outwards.
+B4 N_STORE N_J4 jjmit area=2.59
+B5 N_A_SHUNT 0 jjmit area=2.5
+B6 N_STORE N_J6 jjmit area=2.59
+B7 N_T1_SER N_Q1 jjmit area=2.5
+B8 N_T1_BUF 0 jjmit area=2.5
+B9 N_Q1 0 jjmit area=2.5
+R0 N_T0_BUF 0 R250_ASSUMED
+R1 N_Q0 0 R250_ASSUMED
+R2 N_T0_SER N_Q0 R250_ASSUMED
+R3 N_A_SER N_A_SHUNT R250_ASSUMED
+R4 N_STORE N_J4 R259_ASSUMED
+R5 N_A_SHUNT 0 R250_ASSUMED
+R6 N_STORE N_J6 R259_ASSUMED
+R7 N_T1_SER N_Q1 R250_ASSUMED
+R8 N_T1_BUF 0 R250_ASSUMED
+R9 N_Q1 0 R250_ASSUMED
+IB0 0 N_BIAS0 pwl(0 0 20p IB_SIDE)
+IB1 0 N_BIAS1 pwl(0 0 20p IB_CENTER)
+IB2 0 N_BIAS2 pwl(0 0 20p IB_SIDE)
+.ends D2FF_FIG11_PROTO

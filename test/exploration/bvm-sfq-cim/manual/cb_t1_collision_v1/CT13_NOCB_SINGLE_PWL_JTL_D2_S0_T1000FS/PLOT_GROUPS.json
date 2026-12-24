@@ -1,0 +1,189 @@
+{
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "plot_groups": [
+    {
+      "filename": "res.html",
+      "title": "CT13 | res | native samples, phase rad",
+      "signals": [
+        "V(CT_D_DRV)",
+        "I(V_D)",
+        "V(CT_D_LINK)",
+        "V(B01|XCT_JTL_D)",
+        "V(B02|XCT_JTL_D)",
+        "V(BJ1|XLB_SJTL_3_C1)",
+        "V(LB_T1_I_B1)",
+        "I(L9|XLB_T1_B1)",
+        "V(LB_C_B1)",
+        "V(LB_T1_I_B2)",
+        "I(L9|XLB_T1_B2)",
+        "V(LB_C_B2)",
+        "V(LB_CARRY_B3_LINK_1)",
+        "V(LB_SHIFT_MID_B1)",
+        "V(LB_READ_B1)",
+        "V(LB_S_B1)"
+      ],
+      "window_ps": [
+        0,
+        350
+      ],
+      "ct_triggers": true,
+      "a5_scale": "res",
+      "unwrap_rad": true,
+      "merge_exact_plateaus": false,
+      "display_bounds": {
+        "I": [
+          -350,
+          500
+        ],
+        "V": [
+          -2.5,
+          2.5
+        ],
+        "P": [
+          -30,
+          30
+        ]
+      }
+    },
+    {
+      "filename": "res_collision.html",
+      "title": "CT13 | res_collision | native samples, phase rad",
+      "signals": [
+        "V(CT_D_DRV)",
+        "V(B01|XCT_JTL_D)",
+        "P(B01|XCT_JTL_D)",
+        "V(B02|XCT_JTL_D)",
+        "P(B02|XCT_JTL_D)",
+        "V(BJ1|XLB_SJTL_3_C1)",
+        "P(BJ1|XLB_SJTL_3_C1)",
+        "I(L2|XLB_SJTL_3_C1)",
+        "V(LB_T1_I_B1)",
+        "V(B_J1|XLB_T1_B1)",
+        "P(B_J1|XLB_T1_B1)",
+        "I(L9|XLB_T1_B1)",
+        "V(B_J11|XLB_T1_B1)",
+        "P(B_J11|XLB_T1_B1)",
+        "V(LB_C_B1)",
+        "V(B_J1|XLB_T1_B2)",
+        "P(B_J1|XLB_T1_B2)",
+        "I(L9|XLB_T1_B2)",
+        "V(B_J11|XLB_T1_B2)",
+        "P(B_J11|XLB_T1_B2)",
+        "V(LB_C_B2)",
+        "V(LB_CARRY_B3_LINK_1)"
+      ],
+      "window_ps": [
+        165,
+        300
+      ],
+      "ct_triggers": true,
+      "a5_scale": "res_collision",
+      "unwrap_rad": true,
+      "merge_exact_plateaus": false,
+      "display_bounds": {
+        "I": [
+          -350,
+          500
+        ],
+        "V": [
+          -2.5,
+          2.5
+        ],
+        "P": [
+          -30,
+          30
+        ]
+      },
+      "initial_ps": [
+        175,
+        230
+      ]
+    },
+    {
+      "filename": "res_junction.html",
+      "title": "CT13 | res_junction | native samples, phase rad",
+      "signals": [
+        "V(B01|XCT_JTL_D)",
+        "P(B01|XCT_JTL_D)",
+        "V(B02|XCT_JTL_D)",
+        "P(B02|XCT_JTL_D)",
+        "V(BJ1|XLB_SJTL_3_C1)",
+        "P(BJ1|XLB_SJTL_3_C1)",
+        "V(BJ1|XLB_CB_SHIFT_B1)",
+        "P(BJ1|XLB_CB_SHIFT_B1)",
+        "V(BJ2|XLB_CB_SHIFT_B1)",
+        "P(BJ2|XLB_CB_SHIFT_B1)",
+        "V(B_J1|XLB_T1_B1)",
+        "P(B_J1|XLB_T1_B1)",
+        "V(B_J2|XLB_T1_B1)",
+        "P(B_J2|XLB_T1_B1)",
+        "V(B_J3|XLB_T1_B1)",
+        "P(B_J3|XLB_T1_B1)",
+        "V(B_J4|XLB_T1_B1)",
+        "P(B_J4|XLB_T1_B1)",
+        "V(B_J5|XLB_T1_B1)",
+        "P(B_J5|XLB_T1_B1)",
+        "V(B_J6|XLB_T1_B1)",
+        "P(B_J6|XLB_T1_B1)",
+        "V(B_J7|XLB_T1_B1)",
+        "P(B_J7|XLB_T1_B1)",
+        "V(B_J8|XLB_T1_B1)",
+        "P(B_J8|XLB_T1_B1)",
+        "V(B_J9|XLB_T1_B1)",
+        "P(B_J9|XLB_T1_B1)",
+        "V(B_J10|XLB_T1_B1)",
+        "P(B_J10|XLB_T1_B1)",
+        "V(B_J11|XLB_T1_B1)",
+        "P(B_J11|XLB_T1_B1)",
+        "V(BJ1|XLB_SJTL_CARRY_B2)",
+        "P(BJ1|XLB_SJTL_CARRY_B2)",
+        "V(BJ1|XLB_SJTL_CARRY_B2_S2)",
+        "P(BJ1|XLB_SJTL_CARRY_B2_S2)",
+        "V(BJ1|XLB_SJTL_CARRY_B2_S3)",
+        "P(BJ1|XLB_SJTL_CARRY_B2_S3)",
+        "V(BJ1|XLB_SJTL_CARRY_B2_S4)",
+        "P(BJ1|XLB_SJTL_CARRY_B2_S4)",
+        "V(BJ1|XLB_SJTL_CARRY_B2_S5)",
+        "P(BJ1|XLB_SJTL_CARRY_B2_S5)",
+        "V(BJ1|XLB_TS_CARRY_B2_S1)",
+        "P(BJ1|XLB_TS_CARRY_B2_S1)",
+        "V(BJ1|XLB_CB_CARRY_B2)",
+        "P(BJ1|XLB_CB_CARRY_B2)",
+        "V(BJ2|XLB_CB_CARRY_B2)",
+        "P(BJ2|XLB_CB_CARRY_B2)",
+        "V(B_J1|XLB_T1_B2)",
+        "P(B_J1|XLB_T1_B2)",
+        "V(B_J11|XLB_T1_B2)",
+        "P(B_J11|XLB_T1_B2)",
+        "V(BJ1|XLB_SJTL_CARRY_B3)",
+        "P(BJ1|XLB_SJTL_CARRY_B3)"
+      ],
+      "window_ps": [
+        165,
+        300
+      ],
+      "ct_triggers": true,
+      "a5_scale": "res_junction",
+      "unwrap_rad": true,
+      "merge_exact_plateaus": false,
+      "display_bounds": {
+        "I": [
+          -350,
+          500
+        ],
+        "V": [
+          -2.5,
+          2.5
+        ],
+        "P": [
+          -30,
+          30
+        ]
+      }
+    }
+  ]
+}

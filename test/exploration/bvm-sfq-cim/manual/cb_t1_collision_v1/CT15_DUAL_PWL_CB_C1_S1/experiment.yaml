@@ -1,0 +1,78 @@
+{
+  "experiment_id": "CT15_DUAL_PWL_CB_C1_S1",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "source_class": "exploratory",
+  "question": "Dual CB loaded input timing and waveform overlap with independent voltage drives",
+  "run_set": [
+    "CT15_DUAL_PWL_CB_C1_S1"
+  ],
+  "reference": "9259f98515bb01405841d4644decdca65029b075",
+  "topology": {
+    "JJ": 128,
+    "counts": {
+      "CB": 6,
+      "sJTL": 10,
+      "jtl2": 19,
+      "D2FF_FIG11_PROTO": 2,
+      "THmitll_DFF": 2,
+      "dcsfq2": 4,
+      "T1": 2
+    },
+    "jj_per_instance": {
+      "sJTL": 1,
+      "CB": 2,
+      "dcsfq2": 3,
+      "jtl2": 2,
+      "T1": 11,
+      "THmitll_DFF": 7,
+      "D2FF_FIG11_PROTO": 10
+    },
+    "removed": [
+      "RCT_D CT_D CT_D_IN 2",
+      "RCT_C CT_C CT_C_IN 2",
+      "XCT_DC_D CT_D_IN CT_D_DRV dcsfq2",
+      "XCT_DC_C CT_C_IN CT_C_DRV dcsfq2"
+    ]
+  },
+  "changed": [
+    "active DC/SFQ and feeds removed",
+    "two independent PWL"
+  ],
+  "frozen": [
+    "cell sources",
+    "CB polarities",
+    "controls",
+    "loads",
+    "bias",
+    "grid"
+  ],
+  "theory": {
+    "s": 1,
+    "preset_ps": [
+      80
+    ],
+    "data_ps": [],
+    "carry_ps": [
+      180.0
+    ],
+    "delta_source_fs": null,
+    "delta_source_ps": "N/A",
+    "Nd": 0,
+    "Nc": 1,
+    "count_B1": 0,
+    "count_B2": 1,
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "gate": {},
+  "windows": "EVENT_INDEX.csv",
+  "probes": "PROBE_MAP.csv",
+  "raw": "results/<ID>/raw.csv",
+  "physical_review": "PENDING",
+  "authority_boundary": "Engineering observations only",
+  "diagnostic_authorization": "SCIENTIFIC_REVIEW_AUTHORIZED",
+  "next_step_authorized": false
+}

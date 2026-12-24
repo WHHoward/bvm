@@ -1,0 +1,547 @@
+{
+  "case": "CT16_DUAL_PWL_CB_NOSHIFT_D2_S0_T2000FS",
+  "base": "66bf61b3e62bcd1995eb7c9d393c6697e2565abd",
+  "revision": "CT",
+  "series": "cb_t1_collision_v1",
+  "delivery": "server-local",
+  "experiment_risk_level": "NORMAL",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 350,
+  "columns": 191,
+  "signals": 190,
+  "topology": "CT16",
+  "sources_V": [
+    "V(LB_BIAS1_B1)",
+    "V(LB_BIAS2_B1)",
+    "V(LB_BIAS3_B1)",
+    "V(LB_BIAS1_B2)",
+    "V(LB_BIAS2_B2)",
+    "V(LB_BIAS3_B2)",
+    "V(CT_D_DRV)",
+    "V(CT_C_DRV)",
+    "V(LB_CTRL_READ_RAW)",
+    "V(LB_CTRL_SHIFT_RAW)",
+    "V(LB_CTRL_DONE_RAW)",
+    "V(LB_CTRL_SAMPLE_RAW)"
+  ],
+  "input_sha256": {
+    "stimulus.inc": "1a484cdd03ebe07dac5bb3923e83da9012aa5ebf50b7b7ecf3e04d53e4fac87c",
+    "deck.cir": "db87f2d1b634200a524decb769a5f610ace9c361cbb4e7d9b3ee48472b961a85",
+    "PROBE_MAP.csv": "21809d88488a9eecd5b99ebc847a153f55a352bd48ab15d5e91af945f77198b0",
+    "PLOT_GROUPS.json": "8e30ed8ac35bc7e893765413c5833c9bbce306cc5a0325ac8349fa70384d42c5",
+    "EVENT_INDEX.csv": "61e3f4228dec75fb5c92cdd1ca9b84b229c0428e2d7574eeeee6f707e53a22f3",
+    "WRITE_INDEX.csv": "9d84efbc390ab0ad1fdca332d0a5a301efb8c79f4a5603aec11464e2e58f6fe9",
+    "SOURCE_MANIFEST.json": "072e701ea08ea7653133ec63b1afb2a5719199d6318088d97f4926211701062b",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "receiver_boundaries": "Remove B0 and the Shift path to B1. Keep all B1-to-B2 paths, original B1/B2 receiver loads and quiet controls.",
+  "theory": {
+    "s": 0,
+    "Nd": 1,
+    "Nc": 1,
+    "preset_ps": [],
+    "data_ps": [
+      180
+    ],
+    "carry_ps": [
+      182.0
+    ],
+    "delta_source_fs": 2000,
+    "delta_source_ps": 2.0,
+    "count_B1": 0,
+    "count_B2": 1,
+    "carry_count": 1,
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A"
+  },
+  "calibration": {
+    "CT16_DUAL_PWL_CB_NOSHIFT_D1_S0": {
+      "run_id": "20261225_005043_pyXHZm",
+      "seal": "6d8b98f204124a1852f86ad518824f8aac8b4a7d5e474a2d5665c2712edac539",
+      "raw_sha256": "dea435f3597e2630eb3a7b7adc39fbf8090fd135b849931114754bbf3255491c",
+      "input_commit": "6b7a7753b31e8af9129e804ae3d0da7d8f3d0bf7",
+      "gate": "PASS",
+      "initial": [
+        0,
+        0,
+        "N/A",
+        0,
+        "N/A",
+        0
+      ],
+      "final": [
+        1,
+        0,
+        "N/A",
+        0,
+        "N/A",
+        0
+      ],
+      "branches": {
+        "preset_D": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [],
+            "B02|XCT_JTL_D": [],
+            "BJ1|XLB_SJTL_3_C1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": []
+        },
+        "preset_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": []
+        },
+        "formal_D": {
+          "source_ps": [
+            180
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [
+              182.39
+            ],
+            "B02|XCT_JTL_D": [
+              183.95
+            ],
+            "BJ1|XLB_SJTL_3_C1": [
+              185.72
+            ]
+          },
+          "CB_BJ1": [
+            187.02
+          ],
+          "CB_BJ2": []
+        },
+        "formal_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            190.79
+          ]
+        }
+      },
+      "main_peaks": {
+        "D": {
+          "ps": 187.34,
+          "mV": 0.8139631,
+          "half": {
+            "start_ps": 185.48361985852017,
+            "end_ps": 187.87138753796938,
+            "width_ps": 2.3877676794492118,
+            "half_mV": 0.40698155,
+            "bounds_ps": [
+              185.48,
+              185.49,
+              187.87,
+              187.88
+            ]
+          }
+        },
+        "C": null
+      },
+      "cb_JJ_turns": {
+        "BJ1|XLB_CB_3_C1": 0.998886885100843,
+        "BJ2|XLB_CB_3_C1": 0.002572262190251214,
+        "BJ1|XLB_CB_CARRY_B1": -0.001113177418467645,
+        "BJ2|XLB_CB_CARRY_B1": -0.9974276889205992
+      },
+      "carry_termination": "N/A",
+      "carry_area": 0.008162157167721626,
+      "flags": []
+    },
+    "CT16_DUAL_PWL_CB_NOSHIFT_D1_S1": {
+      "run_id": "20261225_005124_VwmAfQ",
+      "seal": "af554f0dfd86fa22ea0ce8ee3605eb6d683d7449ec849272e72a21c1a5d3fd39",
+      "raw_sha256": "4b157d0661e355d2c47d52e0fc59840d31919f91f6db2626e9bbe0db0c0e45d9",
+      "input_commit": "aed88853c32f7dcffb949692372ef2b0f17a70bf",
+      "gate": "PASS",
+      "initial": [
+        1,
+        0,
+        "N/A",
+        0,
+        "N/A",
+        0
+      ],
+      "final": [
+        0,
+        1,
+        "N/A",
+        0,
+        "N/A",
+        0
+      ],
+      "branches": {
+        "preset_D": {
+          "source_ps": [
+            80
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [
+              82.39
+            ],
+            "B02|XCT_JTL_D": [
+              83.95
+            ],
+            "BJ1|XLB_SJTL_3_C1": [
+              85.72
+            ]
+          },
+          "CB_BJ1": [
+            87.02
+          ],
+          "CB_BJ2": []
+        },
+        "preset_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            90.79
+          ]
+        },
+        "formal_D": {
+          "source_ps": [
+            180
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [
+              182.39
+            ],
+            "B02|XCT_JTL_D": [
+              183.95
+            ],
+            "BJ1|XLB_SJTL_3_C1": [
+              185.73
+            ]
+          },
+          "CB_BJ1": [
+            187.03
+          ],
+          "CB_BJ2": []
+        },
+        "formal_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            191.09
+          ]
+        }
+      },
+      "main_peaks": {
+        "D": {
+          "ps": 187.36,
+          "mV": 0.8096605,
+          "half": {
+            "start_ps": 185.4856360831579,
+            "end_ps": 187.88801750371252,
+            "width_ps": 2.4023814205546046,
+            "half_mV": 0.40483025,
+            "bounds_ps": [
+              185.48,
+              185.49,
+              187.88,
+              187.89
+            ]
+          }
+        },
+        "C": null
+      },
+      "cb_JJ_turns": {
+        "BJ1|XLB_CB_3_C1": 1.0011124441630628,
+        "BJ2|XLB_CB_3_C1": -0.002572262190251214,
+        "BJ1|XLB_CB_CARRY_B1": 0.001113177418467645,
+        "BJ2|XLB_CB_CARRY_B1": -1.0025720541461587
+      },
+      "carry_termination": "N/A",
+      "carry_area": 0.9918377320481284,
+      "flags": []
+    },
+    "CT16_DUAL_PWL_CB_NOSHIFT_C1_S0": {
+      "run_id": "20261225_005200_yd6hFU",
+      "seal": "48aa0c96cb40c6476fdc3022666d15fe13333f9dea69594a945d0c88e307ba80",
+      "raw_sha256": "7f6b5427045aa06588e6944feead3b86145affa5af409f634c879ab29271979d",
+      "input_commit": "f44cec7beea025bf512fd2aabe36ec59098d6046",
+      "gate": "PASS",
+      "initial": [
+        0,
+        0,
+        "N/A",
+        0,
+        "N/A",
+        0
+      ],
+      "final": [
+        1,
+        0,
+        "N/A",
+        0,
+        "N/A",
+        0
+      ],
+      "branches": {
+        "preset_D": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [],
+            "B02|XCT_JTL_D": [],
+            "BJ1|XLB_SJTL_3_C1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": []
+        },
+        "preset_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": []
+        },
+        "formal_D": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [],
+            "B02|XCT_JTL_D": [],
+            "BJ1|XLB_SJTL_3_C1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            190.79
+          ]
+        },
+        "formal_C": {
+          "source_ps": [
+            180.0
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [
+              182.39
+            ],
+            "B02|XCT_JTL_C": [
+              183.95
+            ],
+            "BJ1|XLB_TS_CARRY_B1_S1": [
+              185.72
+            ]
+          },
+          "CB_BJ1": [
+            187.02
+          ],
+          "CB_BJ2": []
+        }
+      },
+      "main_peaks": {
+        "D": null,
+        "C": {
+          "ps": 187.34,
+          "mV": 0.8139631,
+          "half": {
+            "start_ps": 185.48361985852017,
+            "end_ps": 187.87138753796938,
+            "width_ps": 2.3877676794492118,
+            "half_mV": 0.40698155,
+            "bounds_ps": [
+              185.48,
+              185.49,
+              187.87,
+              187.88
+            ]
+          }
+        }
+      },
+      "cb_JJ_turns": {
+        "BJ1|XLB_CB_3_C1": -0.001113177418467645,
+        "BJ2|XLB_CB_3_C1": -0.9974276889205992,
+        "BJ1|XLB_CB_CARRY_B1": 0.998886885100843,
+        "BJ2|XLB_CB_CARRY_B1": 0.002572262190251214
+      },
+      "carry_termination": "N/A",
+      "carry_area": 0.008162157167592936,
+      "flags": []
+    },
+    "CT16_DUAL_PWL_CB_NOSHIFT_C1_S1": {
+      "run_id": "20261225_005236_6nyuy0",
+      "seal": "e171017d879f4b5dcb56130a200f0a46b5a82b79371b5b871afe9469b18eccd9",
+      "raw_sha256": "8aa94d311c152cd26bc08e387fe1642c198df43fb337b2ef10f5fcdd7ff6b617",
+      "input_commit": "b32c20fd247767dda392c4eb57b91268552ba296",
+      "gate": "PASS",
+      "initial": [
+        1,
+        0,
+        "N/A",
+        0,
+        "N/A",
+        0
+      ],
+      "final": [
+        0,
+        1,
+        "N/A",
+        0,
+        "N/A",
+        0
+      ],
+      "branches": {
+        "preset_D": {
+          "source_ps": [
+            80
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [
+              82.39
+            ],
+            "B02|XCT_JTL_D": [
+              83.95
+            ],
+            "BJ1|XLB_SJTL_3_C1": [
+              85.72
+            ]
+          },
+          "CB_BJ1": [
+            87.02
+          ],
+          "CB_BJ2": []
+        },
+        "preset_C": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [],
+            "B02|XCT_JTL_C": [],
+            "BJ1|XLB_TS_CARRY_B1_S1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            90.79
+          ]
+        },
+        "formal_D": {
+          "source_ps": [],
+          "stage_ps": {
+            "B01|XCT_JTL_D": [],
+            "B02|XCT_JTL_D": [],
+            "BJ1|XLB_SJTL_3_C1": []
+          },
+          "CB_BJ1": [],
+          "CB_BJ2": [
+            191.09
+          ]
+        },
+        "formal_C": {
+          "source_ps": [
+            180.0
+          ],
+          "stage_ps": {
+            "B01|XCT_JTL_C": [
+              182.39
+            ],
+            "B02|XCT_JTL_C": [
+              183.95
+            ],
+            "BJ1|XLB_TS_CARRY_B1_S1": [
+              185.73
+            ]
+          },
+          "CB_BJ1": [
+            187.03
+          ],
+          "CB_BJ2": []
+        }
+      },
+      "main_peaks": {
+        "D": null,
+        "C": {
+          "ps": 187.36,
+          "mV": 0.8096605,
+          "half": {
+            "start_ps": 185.4856360831579,
+            "end_ps": 187.88801750371252,
+            "width_ps": 2.4023814205546046,
+            "half_mV": 0.40483025,
+            "bounds_ps": [
+              185.48,
+              185.49,
+              187.88,
+              187.89
+            ]
+          }
+        }
+      },
+      "cb_JJ_turns": {
+        "BJ1|XLB_CB_3_C1": 0.0011131296719848133,
+        "BJ2|XLB_CB_3_C1": -1.0025722133011017,
+        "BJ1|XLB_CB_CARRY_B1": 1.0011131921912955,
+        "BJ2|XLB_CB_CARRY_B1": -0.002572262190251285
+      },
+      "carry_termination": "N/A",
+      "carry_area": 0.991837735297079,
+      "flags": []
+    }
+  },
+  "JJ": 92,
+  "counts": {
+    "CB": 5,
+    "sJTL": 10,
+    "T1": 2,
+    "jtl2": 12,
+    "D2FF_FIG11_PROTO": 1,
+    "THmitll_DFF": 1,
+    "dcsfq2": 3
+  },
+  "jj_per_instance": {
+    "sJTL": 1,
+    "CB": 2,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "T1": 11,
+    "THmitll_DFF": 7,
+    "D2FF_FIG11_PROTO": 10
+  },
+  "removed": {
+    "XLB_JTL_SUM_B0": "XLB_JTL_SUM_B0 LB_S_B0 LB_A_D2_B0 jtl2",
+    "XLB_D2_B0": "XLB_D2_B0 LB_A_D2_B0 LB_SHIFT_D2_B0 LB_DONE_D2_B0 LB_Q_SHIFT_B0 LB_Q_OUT_B0 D2FF_FIG11_PROTO",
+    "XLB_JTL_RESULT_B0": "XLB_JTL_RESULT_B0 LB_Q_OUT_B0 LB_A_RESULT_B0 jtl2",
+    "XLB_RESULT_B0": "XLB_RESULT_B0 LB_A_RESULT_B0 LB_SAMPLE_RESULT_B0 LB_Q_RESULT_B0 THmitll_DFF",
+    "XLB_JTL_OUT_B0": "XLB_JTL_OUT_B0 LB_Q_RESULT_B0 B_B0 jtl2",
+    "RLB__SAMPLE_B0": "RLB__SAMPLE_B0 LB_CTRL_SAMPLE_RAW LB_SAMPLE_IN_B0 2",
+    "XLB_DC_SAMPLE_B0": "XLB_DC_SAMPLE_B0 LB_SAMPLE_IN_B0 LB_SAMPLE_LINK_B0 dcsfq2",
+    "XLB_JTL_SAMPLE_B0": "XLB_JTL_SAMPLE_B0 LB_SAMPLE_LINK_B0 LB_SAMPLE_RESULT_B0 jtl2",
+    "XLB_JTL_SHIFT_B0": "XLB_JTL_SHIFT_B0 LB_CTRL_SHIFT_RAW LB_SHIFT_D2_B0 jtl2",
+    "XLB_JTL_DONE_B0": "XLB_JTL_DONE_B0 LB_CTRL_DONE_RAW LB_DONE_D2_B0 jtl2",
+    "XLB_JTL_SHIFT_PATH_B1": "XLB_JTL_SHIFT_PATH_B1 LB_Q_SHIFT_B0 LB_SHIFT_MID_B1 jtl2",
+    "XLB_CB_SHIFT_B1": "XLB_CB_SHIFT_B1 LB_SHIFT_MID_B1 LB_T1_I_B1 CB",
+    "RCT_END_LB_S_B0": "RCT_END_LB_S_B0 LB_S_B0 0 12",
+    "RCT_END_B_B0": "RCT_END_B_B0 B_B0 0 12"
+  },
+  "removed_sources": [],
+  "added_terminals": []
+}

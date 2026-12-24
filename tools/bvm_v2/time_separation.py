@@ -11,17 +11,17 @@ from a4 import csv_bytes
 from a5 import HERE, TREE, dump
 from vault import BASE, A2_SERIES, SERIES, A5, TS, need, record, sha
 
-PARENT=A5[1]
-RUN="20261224_120138_cRtEQd"
-PIN="236dde89eccbf8ecc6f27a764e43f520ed3e6c78"
-SOURCE=Path(A2_SERIES)/PARENT
+PARENTS=(
+    (A5[1],"20261224_120138_cRtEQd","236dde89eccbf8ecc6f27a764e43f520ed3e6c78"),
+    (A5[0],"20261224_115440_45kl7O","2f2f707fc044a0c934755a685fa6b69e07d5c7b2"),
+)
 CARRY=[5,5,7,1,1,1,1,1,1]
 
 
 @lru_cache(None)
-def original(name):
+def frozen(pin,source,name):
     return subprocess.check_output(["git","-C",TREE,"-c","protocol.allow=never",
-                                    "show",f"{PIN}:{SOURCE}/{name}"])
+                                    "show",f"{pin}:{source}/{name}"])
 
 
 def plans(i):
@@ -35,7 +35,7 @@ def plans(i):
                 yield (f"X{l}CB_3_C{b}",l+f"LINK_3_C{b}",l+f"TS_DATA_C{b}",n)
 
 
-def change(i):
+def change(i,original):
     deck=original("deck.cir").decode().splitlines()
     for target,old,end,n in plans(i):
         j,=[j for j,s in enumerate(deck) if s.startswith(target+" ")]
@@ -47,7 +47,7 @@ def change(i):
     return deck
 
 
-def verify(i,deck,files):
+def verify(i,deck,files,original):
     # Reverse only the designated sJTL insertions at the six CB inputs.
     # Every existing device, load, source, include and analysis line must match.
     stripped=[s for s in deck if not s.startswith(".print ")]
@@ -88,7 +88,7 @@ def verify(i,deck,files):
                 data_delay_sjtl=[0]*4 if i==0 else [12,8,4,0],added_sjtl=24*(i+1))
 
 
-def instruments(i,deck):
+def instruments(i,deck,original,long9):
     rows=list(csv.DictReader(original("PROBE_MAP.csv").decode().splitlines()))
     mapped={r["signal"]:r for r in rows}
     need(len(rows)==len(mapped)==345)
@@ -115,7 +115,22 @@ def instruments(i,deck):
         pages.append(dict(filename="res_"+key+".html",title=title,signals=list(dict.fromkeys(signals)),
                           window_ps=[start,stop],merge_exact_plateaus=flat,a3_markers=selector,
                           a5_scale=family or key,**extra))
+    if long9:
+        # Preserve the complementary A5 LONG10 probes from TS01/02 as well.
+        for n in range(1,5):
+            node(f"LB_CARRY_B1_LINK_{n}","Original B0 to B1 sJTL output")
+        node("LB_SHIFT_MID_B1","SHIFT CB input")
+        arm("L4","XLB_CB_SHIFT_B1","4|XLB_CB_SHIFT_B1","LB_T1_I_B1","SHIFT CB output")
+        sources={r[0]:r[1:3] for r in map(str.split,original("stimulus.inc").decode().splitlines()) if r}
+        controls={"V_REDUCE_READ":"SRC_REDUCE_READ"}
+        for side in "AB":
+            for op in ("READ","SHIFT","DONE","SAMPLE"):
+                controls[f"V_{op}_{side}"]=f"L{side}_CTRL_{op}_RAW"
+        for src,net in controls.items():
+            need(sources[src]==[net,"0"],"TS_SOURCE_ENDPOINT")
+            node(net,src+" PWL source, not the loaded receiver")
     collision=[]
+    focus=[]
     for side in "AB":
         l=f"L{side}_"
         x="X"+l
@@ -148,8 +163,27 @@ def instruments(i,deck):
                 arms.append(arm("L4",branch,"4|"+branch,common,branch+" output arm"))
             voltage,phase=jj("B_J1",cell,"N2","0")
             arm("L1",cell,common,"N1|"+cell,cell+" input arm")
-            collision.extend([tail,di,f"V({l}C_B{b-1})",pre,ci,*arms,f"V({common})",
-                              voltage,phase,f"I(L9|{cell})",f"V({l}C_B{b})"])
+            if not long9 or side=="A":
+                offset=len(collision)
+                collision.extend([tail,di,f"V({l}C_B{b-1})",pre,ci])
+                if long9:
+                    collision.extend(f"{op}(BJ{k}|{branch})" for branch in (data,carry)
+                                     for k in (1,2) for op in "PV")
+                collision.extend([*arms,f"V({common})",voltage,phase])
+                if long9:
+                    collision.extend([f"I(L1|{cell})",f"V({l}READ_B{b})"])
+                collision.extend([f"I(L9|{cell})",f"V({l}C_B{b})"])
+                if long9 and b==2:
+                    focus=collision[offset:]
+                    del collision[offset:]
+        if long9:
+            for b in range(10):
+                inp,clk,_,carry,*_=devices[x+f"T1_B{b}"]
+                need((inp,clk,carry)==(l+f"T1_I_B{b}",l+f"READ_B{b}",l+f"C_B{b}"))
+                required=[f"V({n})" for n in (inp,clk,carry)]
+                required.extend([f"I(L9|{x}T1_B{b})",f"I(L7|{x}D2_B{b})",f"I(L3|{x}RESULT_B{b})"])
+                need(set(required)<=mapped.keys(),"TS_BIT_PROBES")
+            need({f"V({l}OVF_OUT)",f"V({l}SHIFT_SPILL)"}<=mapped.keys(),"TS_LIMITS")
         local.extend(f"I(I_SE_{side}_R{r})" for r in range(4))
         t1=[f"I(L9|{x}T1_B{b})" for b in range(10)]
         for j in (0,5):
@@ -170,10 +204,25 @@ def instruments(i,deck):
     for a,z in ((0,6),(6,11)):
         page(f"overview_out_b{a}",f"Overview | OUT B{a}..B{z-1}",
              [f"V(OUT_B{b})" for b in range(a,z)],selector="Reducer",family="out")
-    collision=collision[len(collision)//2:]+collision[:len(collision)//2]
-    for t in (800,1520,2330):
-        page(f"collision_{t}",f"Collision | B COUNT {t} ps | autoscale x for paired A/B slots | phase rad",
-             collision,t-410,t+180,"all","collision",initial_ps=[t-10,t+100])
+    if long9:
+        need("V(OVF_OUT)" in mapped)
+        need(all(f"I(L9|XT1_B{b})" in mapped and f"V(OUT_B{b})" in mapped for b in range(11)))
+        for t in (1480,4540):
+            page(f"collision_{t}",f"Collision | A B2 first | COUNT {t} ps | autoscale x for READ | phase rad",
+                 [*focus,"V(LA_CTRL_READ_RAW)",*collision],t-10,t+360,"all","collision",initial_ps=[t-10,t+120])
+        read=[]
+        for side in "AB":
+            read.append(f"V(L{side}_CTRL_READ_RAW)")
+            read.extend(f"V(L{side}_READ_B{b})" for b in range(10))
+        for tx in range(3):
+            t=400+1530*tx
+            page(f"timing_read_tx{tx+1}",f"Timing | TX{tx+1} | READ source and loaded pins A/B",
+                 read,t+130,t+1750,"all","read")
+    else:
+        collision=collision[len(collision)//2:]+collision[:len(collision)//2]
+        for t in (800,1520,2330):
+            page(f"collision_{t}",f"Collision | B COUNT {t} ps | autoscale x for paired A/B slots | phase rad",
+                 collision,t-410,t+180,"all","collision",initial_ps=[t-10,t+100])
     pages.sort(key=lambda g: next(j for j,s in enumerate(("Collision","Overview","Local","Timing"))
                                   if g["title"].startswith(s)))
     for p in pages:
@@ -181,13 +230,20 @@ def instruments(i,deck):
     for r in rows:
         labels="|".join(g["filename"] for g in pages if r["signal"] in g["signals"])
         r.update(default_page=labels,analysis_page=labels,generated_by_default=str(bool(labels)).lower())
+    if long9:
+        need(len(controls)==9 and len(mapped)==500)
     for row in rows[345:]:
         deck.insert(-1,".print "+row["signal"])
     return csv_bytes(rows),dict(default_pages=[g["filename"] for g in pages],plot_groups=pages),list(mapped)
 
 
-def build(i,head):
-    name=TS[i]
+def build(index,head):
+    name=TS[index]
+    long9,i=divmod(index,2)
+    PARENT,RUN,PIN=PARENTS[long9]
+    SOURCE=Path(A2_SERIES)/PARENT
+    def original(name):
+        return frozen(PIN,SOURCE,name)
     ref=json.loads(original("CASE_MANIFEST.json"))
     source=json.loads(original("SOURCE_MANIFEST.json"))
     ancestor=dict(case=PARENT,run_id=RUN,actual_inputs_commit=PIN)
@@ -205,11 +261,11 @@ def build(i,head):
         item["origin"]=str(SOURCE/key)
         files[key]=original(key)
         need(sha(files[key])==item["sha256"]==baseline["files"][key]["sha256"],"TS_SOURCE")
-    deck=change(i)
-    probes,plots,header=instruments(i,deck)
-    stats=verify(i,deck,files)
+    deck=change(i,original)
+    probes,plots,header=instruments(i,deck,original,long9)
+    stats=verify(i,deck,files,original)
     need(header[1:]==[s.split()[1] for s in deck if s.startswith(".print ")] and
-         len(header)==485 and len(set(header))==485 and deck[-1]==".end")
+         len(header)==len(set(header))==(500 if long9 else 485) and deck[-1]==".end")
     files.update({"deck.cir":("\n".join(deck)+"\n").encode(),"PROBE_MAP.csv":probes,
                   "PLOT_GROUPS.json":dump(plots),"WRITE_INDEX.csv":original("WRITE_INDEX.csv"),
                   "stimulus.inc":original("stimulus.inc"),
@@ -227,6 +283,8 @@ def build(i,head):
                 inputs="SOURCE_MANIFEST.json",events="EVENT_INDEX.csv",raw="results/<ID>/raw.csv",
                 physical_review="PENDING",next_step_authorized=False)
     files["experiment.yaml"]=dump(config)
+    condition="active and quiet branches, TX1/TX3 P0 comparison" if long9 else "dense and silent branches, final zero"
+    extent="[T-10,T+360) including the READ stage. T=1480 or 4540 ps" if long9 else "paired A/B full COUNT intervals"
     text=f"""This experiment is governed by docs/EXPERIMENT_CONTRACT.md.
 
 experiment_risk_level: NORMAL
@@ -246,13 +304,13 @@ Expanded partition {stats['partition_JJ']}, total {stats['JJ']} JJ.
 Both Local carry depths {stats['carry_local_sjtl']}. Column additions C0..C3
 {stats['data_delay_sjtl']}. Unchanged outputs and S2 control loads.
 Weights {ref['weights']}, programmed once. Inputs {pred['inputs']}.
-No reset or repowering. Theoretical outputs only [1024,1200,0].
-Use the original dense and silent branches, final zero and registered
+No reset or repowering. Theoretical outputs only {json.dumps(ref["expected_result_sequence"],separators=(",",":"))}.
+Use the original {condition} and registered
 controls. See WRITE_INDEX.csv, stimulus.inc, EVENT_INDEX.csv for polarity,
 timing and per-module checkpoints. {ref['timing_ps']}
 .tran 0.01p 6100p 0 0.01p 0
 
-All 344 A5 probes plus 140 non-loading traces. Required focus B1..B3
+All 344 A5 probes plus {len(header)-345} non-loading traces. Required focus B1..B3
 on both sides, BQ L3 (individual) and MERGE voltage (shared), original
 LINK_3 and CARRY_MID kept at the original locations. Actual CB inputs
 in experiment.yaml; unchanged endpoints have one trace for both roles.
@@ -264,10 +322,10 @@ including OUT, split by bit bank for page size. Only DFF and reducer state
 pages merge exact constant interiors. All other pages retain every native
 sample. Timing per Local service interval uses B0 control receivers;
 all ten receivers in raw. Collision opens at the A5 zoom, autoscale x
-for paired A/B full COUNT intervals. Shared signals displayed once.
+for {extent}. Shared signals displayed once.
 See PLOT_GROUPS.json. No smoothing, interpolation or decimation.
 
-QA requires exact input hashes, clean solver exit and log, 485 ordered
+QA requires exact input hashes, clean solver exit and log, {len(header)} ordered
 finite columns, native monotone time, 1e-5 grid residual, only registered
 gap 0.17 to 0.19 ps, PWL tolerance 1e-12 A, source markers, plot values,
 hashes and registration. Keep results/<ID>/raw.csv, logs, snapshots and
@@ -275,6 +333,16 @@ plots. Preserve failed output; no solver retry, sweep, diagnosis or parameter
 change. Missing evidence means UNKNOWN. No integration, event counts,
 phase processing, convergence test, physical review or acceptance here.
 STOP / AWAITING_SCIENTIFIC_REVIEW.
+"""
+    if long9:
+        need(ref["expected_result_sequence"]==[1026,990,1026])
+        text+="""
+A5 LONG9 evidence reference 5df66a6b02efa06e705f7dce3758928a85cfa43b.
+First and third Local A P0 theoretical words 615 and 675. No measured
+results copied. Nine voltage source nodes other than bias are recorded.
+READ source markers are not receiver arrival times. Timing READ pages
+compare both raw sources to all twenty loaded clock pins by transaction.
+No functional classification or pulse diagnostics.
 """
     files["PREFLIGHT.md"]=text.encode()
     prereg={k:sha(files[k]) for k in ("PREFLIGHT.md","experiment.yaml","PREDICTION.json")}
@@ -317,5 +385,5 @@ def check_case(case,m,header,pages,spec):
     for k,data in files.items():
         need((case/k).read_bytes()==data,"TS_CONTENT_"+k)
     need(m["dt_ps"]==0.01 and m["stop_ps"]==6100 and m["physical_review"]=="PENDING")
-    need(len(header)==485 and len(pages)==24 and set(pages)==set(spec))
+    need((len(header),len(pages))==((500,26) if i>=2 else (485,24)) and set(pages)==set(spec))
     return sha(files["PREDICTION.json"])

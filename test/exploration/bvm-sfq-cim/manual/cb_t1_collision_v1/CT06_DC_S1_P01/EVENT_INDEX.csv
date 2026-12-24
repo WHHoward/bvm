@@ -1,0 +1,9 @@
+case,phase,start_ps,end_ps_exclusive,checkpoint_start_ps,checkpoint_end_ps_exclusive,operation,role,source_start_ps,expected_T1,expected_carry,expected_sum,observed,physical_review
+CT06_DC_S1_P01,BIAS,0,180,140,180,,,,0,,,,PENDING
+CT06_DC_S1_P01,PREP,180,400,350,400,COUNT,preset D,200,1,0,,,PENDING
+CT06_DC_S1_P01,INITIAL,400,460,400,460,,,,1,,,,PENDING
+CT06_DC_S1_P01,COUNT,460,650,500,560,COUNT,D,500,,,,,PENDING
+CT06_DC_S1_P01,COUNT,460,650,501.0,561.0,COUNT,C,501.0,,,,,PENDING
+CT06_DC_S1_P01,SETTLE,650,800,720,780,,,,1,1,,,PENDING
+CT06_DC_S1_P01,READ,800,930,860,925,READ,CLK,800,0,,1,,PENDING
+CT06_DC_S1_P01,FINAL,930,1000,940,990,,,,0,,,,PENDING

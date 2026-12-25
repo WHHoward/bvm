@@ -1,0 +1,1280 @@
+{
+  "status": "CANDIDATE_ONLY",
+  "base": "b40add4a7b248bbad169af921cbd6ce6f895cc0b",
+  "defaults": {
+    "version": "timing-v0.1",
+    "dataset_commit": "01cb55a6a4ed0115e54c0706908f6f51c74333e9",
+    "unit": "ps",
+    "array": {
+      "local_sjtl": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "source": "Owner freeze §5.1 / TS07 + TS08, R0..R3, COUNT to data CB peak",
+      "status": "CALIBRATED",
+      "lut": {
+        "1000": [
+          32.55
+        ],
+        "1001": [
+          12.45,
+          31.235
+        ],
+        "1010": [
+          18.69,
+          32.55
+        ],
+        "1011": [
+          11.93,
+          17.95,
+          30
+        ],
+        "1100": [
+          24.27,
+          31.26
+        ],
+        "1101": [
+          11.95,
+          24.13,
+          30.99
+        ],
+        "1110": [
+          18.24,
+          24.66,
+          30.56
+        ],
+        "1111": [
+          11.92,
+          17.93,
+          24.03,
+          31.07
+        ],
+        "0000": [],
+        "0001": [
+          12.62
+        ],
+        "0010": [
+          18.31
+        ],
+        "0011": [
+          12.255,
+          18.565
+        ],
+        "0100": [
+          24.79
+        ],
+        "0101": [
+          12.6,
+          24.775
+        ],
+        "0110": [
+          18.02,
+          25.03
+        ],
+        "0111": [
+          11.92,
+          17.93,
+          24.12
+        ]
+      }
+    },
+    "local_depths": [
+      6,
+      6,
+      8,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "allowed_sjtl_depths": [
+      1,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+    ],
+    "propagation": "additive",
+    "params": {
+      "dc": {
+        "value": 17.8,
+        "markers": "source/B03",
+        "scope": "CT DC/SFQ",
+        "observed_ps": [
+          17.49,
+          17.88
+        ],
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §8"
+      },
+      "pwl": {
+        "value": 2.4,
+        "markers": "PWL/B01",
+        "scope": "CT12-17",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §8"
+      },
+      "jtl": {
+        "value": 1.7,
+        "markers": "B01/B02",
+        "scope": "jtl2",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §8"
+      },
+      "link": {
+        "value": 1.5,
+        "markers": "B02/BJ1",
+        "scope": "jtl2 to sJTL",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §8"
+      },
+      "stage": {
+        "value": 1.8,
+        "markers": "BJ1/BJ1",
+        "scope": "sJTL chain",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §8"
+      },
+      "first": {
+        "value": 2.3,
+        "markers": "J11/BJ1",
+        "scope": "first sJTL",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §8"
+      },
+      "tail": {
+        "value": 1.6,
+        "markers": "BJ1/CB_peak",
+        "scope": "terminal sJTL",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §8"
+      },
+      "direct": {
+        "value": 2.3,
+        "markers": "BJ1/J1",
+        "scope": "CT12-14 direct",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §8"
+      },
+      "generation": {
+        "value": 6,
+        "markers": "J1/J11",
+        "scope": "T1",
+        "observed_ps": [
+          4.2,
+          7.73
+        ],
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §8"
+      },
+      "CT15": {
+        "value": [
+          4.5,
+          5.7
+        ],
+        "markers": "CB_peak/J1 S0,S1",
+        "scope": "3 CB full local",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §8"
+      },
+      "CT16": {
+        "value": [
+          3.1,
+          3.7
+        ],
+        "markers": "CB_peak/J1 S0,S1",
+        "scope": "2 CB original output",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §8"
+      },
+      "CT17": {
+        "value": [
+          3.1,
+          3.8
+        ],
+        "markers": "CB_peak/J1 S0,S1",
+        "scope": "2 CB passive 12 ohm",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §8"
+      },
+      "six_span": {
+        "value": null,
+        "markers": "J11/next_J1",
+        "scope": "six sJTL only",
+        "observed_ps": [
+          16.69,
+          18.61
+        ],
+        "status": "UNKNOWN",
+        "source": "Owner V0 §8"
+      },
+      "six_full": {
+        "value": null,
+        "markers": "J1/next_J1",
+        "scope": "six sJTL only",
+        "observed_ps": [
+          21.04,
+          26.04
+        ],
+        "status": "UNKNOWN",
+        "source": "Owner V0 §8"
+      },
+      "read": {
+        "value": 20.6,
+        "markers": "READ/pin_030",
+        "scope": "TS07/08",
+        "observed_ps": [
+          20.35,
+          20.79
+        ],
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §12"
+      },
+      "read060": {
+        "value": null,
+        "markers": "READ/pin_060",
+        "scope": "TS07/08",
+        "observed_ps": [
+          21.37,
+          22.05
+        ],
+        "status": "UNKNOWN",
+        "source": "Owner V0 §12"
+      },
+      "readPeak": {
+        "value": null,
+        "markers": "READ/pin_peak",
+        "scope": "TS07/08",
+        "observed_ps": [
+          22.3,
+          22.85
+        ],
+        "status": "UNKNOWN",
+        "source": "Owner V0 §12"
+      },
+      "clear": {
+        "value": 24.85,
+        "markers": "READ/clear_band",
+        "scope": "TS07/08",
+        "observed_ps": [
+          24.84,
+          24.85
+        ],
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §12"
+      },
+      "shift": {
+        "value": 20,
+        "markers": "SHIFT/T1_band",
+        "scope": "Local",
+        "observed_ps": [
+          18.95,
+          20.15
+        ],
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §12"
+      },
+      "done": {
+        "value": 16,
+        "markers": "DONE/Result_band",
+        "scope": "Local",
+        "observed_ps": [
+          15.86,
+          15.86
+        ],
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §12"
+      },
+      "sample": {
+        "value": 38,
+        "markers": "SAMPLE/Reducer_band",
+        "scope": "A2",
+        "observed_ps": [
+          36.32,
+          37.63
+        ],
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §12"
+      },
+      "no_cb": {
+        "value": 5,
+        "markers": "single JTL inputs",
+        "scope": "CT12-14",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §§5,10,11"
+      },
+      "same": {
+        "value": 5,
+        "markers": "same active branch arrivals",
+        "scope": "uncalibrated",
+        "observed_ps": null,
+        "status": "UNKNOWN",
+        "source": "Owner V0 §§5,10,11"
+      },
+      "cross": {
+        "value": 8,
+        "markers": "distinct CB peaks",
+        "scope": "risk only",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §§5,10,11"
+      },
+      "conservative": {
+        "value": 10,
+        "markers": "distinct CB peaks",
+        "scope": "risk only",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §§5,10,11"
+      },
+      "guard": {
+        "value": 5,
+        "markers": "J1/readiness estimate",
+        "scope": "T1",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §§5,10,11"
+      },
+      "guard_high": {
+        "value": 10,
+        "markers": "J1/readiness estimate",
+        "scope": "T1",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §§5,10,11"
+      },
+      "array_error": {
+        "value": 3,
+        "markers": "peak uncertainty",
+        "scope": "J1221",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §§5,10,11"
+      },
+      "hop_error": {
+        "value": 4,
+        "markers": "one hop uncertainty",
+        "scope": "CB_peak/next_CB_peak",
+        "observed_ps": null,
+        "status": "PROVISIONAL",
+        "source": "Owner V0 §§5,10,11"
+      }
+    }
+  },
+  "models": {
+    "replay_V0": {
+      "fold": "replay",
+      "training": [
+        "A5_LONG10_COLLISION_PROBE",
+        "A5_LONG9_COLLISION_PROBE",
+        "TS01_LONG10_CARRY_DELAY4",
+        "TS02_LONG10_LOCAL_HIGH_FIRST",
+        "TS03_LONG9_CARRY_DELAY4",
+        "TS04_LONG9_LOCAL_HIGH_FIRST",
+        "TS05_LONG10_CARRY_DELAY2",
+        "TS06_LONG9_CARRY_DELAY2",
+        "TS07_LONG10_CARRY_DELAY1",
+        "TS08_LONG9_CARRY_DELAY1"
+      ],
+      "coefficients": {},
+      "lut": null,
+      "topology_support": [
+        "[5, 5, 7, 1, 1, 1, 1, 1, 1]",
+        "[6, 6, 8, 1, 1, 1, 1, 1, 1]",
+        "[7, 7, 9, 1, 1, 1, 1, 1, 1]",
+        "[9, 9, 11, 1, 1, 1, 1, 1, 1]"
+      ]
+    },
+    "replay_V1": {
+      "fold": "replay",
+      "training": [
+        "A5_LONG10_COLLISION_PROBE",
+        "A5_LONG9_COLLISION_PROBE",
+        "TS01_LONG10_CARRY_DELAY4",
+        "TS02_LONG10_LOCAL_HIGH_FIRST",
+        "TS03_LONG9_CARRY_DELAY4",
+        "TS04_LONG9_LOCAL_HIGH_FIRST",
+        "TS05_LONG10_CARRY_DELAY2",
+        "TS06_LONG9_CARRY_DELAY2",
+        "TS07_LONG10_CARRY_DELAY1",
+        "TS08_LONG9_CARRY_DELAY1"
+      ],
+      "coefficients": {
+        "B0_combo": 8.81,
+        "low_combo": 5.71,
+        "low_combo/Carry": 5.78,
+        "low_combo/Data": 5.64,
+        "rx/0": 4.3,
+        "rx/0/Carry": 4.3,
+        "rx/0/Data": 4.26,
+        "rx/1": 5.54,
+        "rx/1/Carry": 5.77,
+        "rx/1/Data": 2.95
+      },
+      "lut": null,
+      "topology_support": [
+        "[5, 5, 7, 1, 1, 1, 1, 1, 1]",
+        "[6, 6, 8, 1, 1, 1, 1, 1, 1]",
+        "[7, 7, 9, 1, 1, 1, 1, 1, 1]",
+        "[9, 9, 11, 1, 1, 1, 1, 1, 1]"
+      ]
+    },
+    "conditional_LONG9_to_LONG10_V0": {
+      "fold": "conditional_LONG9_to_LONG10",
+      "training": [
+        "A5_LONG9_COLLISION_PROBE",
+        "TS03_LONG9_CARRY_DELAY4",
+        "TS04_LONG9_LOCAL_HIGH_FIRST",
+        "TS06_LONG9_CARRY_DELAY2",
+        "TS08_LONG9_CARRY_DELAY1"
+      ],
+      "coefficients": {},
+      "lut": null,
+      "topology_support": [
+        "[5, 5, 7, 1, 1, 1, 1, 1, 1]",
+        "[6, 6, 8, 1, 1, 1, 1, 1, 1]",
+        "[7, 7, 9, 1, 1, 1, 1, 1, 1]",
+        "[9, 9, 11, 1, 1, 1, 1, 1, 1]"
+      ]
+    },
+    "conditional_LONG9_to_LONG10_V1": {
+      "fold": "conditional_LONG9_to_LONG10",
+      "training": [
+        "A5_LONG9_COLLISION_PROBE",
+        "TS03_LONG9_CARRY_DELAY4",
+        "TS04_LONG9_LOCAL_HIGH_FIRST",
+        "TS06_LONG9_CARRY_DELAY2",
+        "TS08_LONG9_CARRY_DELAY1"
+      ],
+      "coefficients": {
+        "B0_combo": 8.625,
+        "low_combo": 5.71,
+        "low_combo/Carry": 5.78,
+        "low_combo/Data": 5.655,
+        "rx/0": 4.3,
+        "rx/0/Carry": 4.3,
+        "rx/0/Data": 4.25,
+        "rx/1": 5.54,
+        "rx/1/Carry": 5.77,
+        "rx/1/Data": 2.73
+      },
+      "lut": null,
+      "topology_support": [
+        "[5, 5, 7, 1, 1, 1, 1, 1, 1]",
+        "[6, 6, 8, 1, 1, 1, 1, 1, 1]",
+        "[7, 7, 9, 1, 1, 1, 1, 1, 1]",
+        "[9, 9, 11, 1, 1, 1, 1, 1, 1]"
+      ]
+    },
+    "strict_LONG9_to_LONG10_V0": {
+      "fold": "strict_LONG9_to_LONG10",
+      "training": [
+        "A5_LONG9_COLLISION_PROBE",
+        "TS03_LONG9_CARRY_DELAY4",
+        "TS04_LONG9_LOCAL_HIGH_FIRST",
+        "TS06_LONG9_CARRY_DELAY2",
+        "TS08_LONG9_CARRY_DELAY1"
+      ],
+      "coefficients": {},
+      "lut": {
+        "J1221+0": {
+          "0000": [],
+          "0001": [
+            12.62
+          ],
+          "0010": [
+            18.71
+          ],
+          "0011": [
+            12.58,
+            18.57
+          ],
+          "0100": [
+            24.79
+          ],
+          "0101": [
+            12.6,
+            24.74
+          ],
+          "0110": [
+            18.02,
+            25.03
+          ],
+          "0111": [
+            11.92,
+            17.93,
+            24.12
+          ],
+          "1000": [
+            32.55
+          ],
+          "1010": [
+            18.69,
+            32.55
+          ],
+          "1011": [
+            11.925,
+            17.95,
+            29.985
+          ],
+          "1100": [
+            24.71,
+            32.15
+          ],
+          "1101": [
+            11.96,
+            24.13,
+            30.9
+          ],
+          "1110": [
+            18.01,
+            24.45,
+            30.59
+          ],
+          "1111": [
+            11.92,
+            17.93,
+            24.03,
+            31.07
+          ]
+        },
+        "J1221+12": {
+          "0000": [],
+          "0010": [
+            39.23
+          ],
+          "0110": [
+            38.53,
+            45.3
+          ],
+          "0111": [
+            32.35,
+            39.03,
+            45.74
+          ],
+          "1000": [
+            53.09
+          ],
+          "1010": [
+            39.23,
+            53.12
+          ],
+          "1011": [
+            32.35,
+            39.05,
+            50.57
+          ],
+          "1101": [
+            32.39,
+            44.55,
+            51.43
+          ],
+          "1110": [
+            38.53,
+            45.27,
+            52.02
+          ],
+          "1111": [
+            32.34,
+            39.03,
+            45.71,
+            52.15
+          ]
+        },
+        "J1221+4": {
+          "0000": [],
+          "0001": [
+            19.29
+          ],
+          "0101": [
+            19.28,
+            31.57
+          ],
+          "0110": [
+            24.81,
+            31.55
+          ],
+          "0111": [
+            18.62,
+            25.17,
+            31.4
+          ],
+          "1011": [
+            18.62,
+            25.19,
+            36.82
+          ],
+          "1101": [
+            18.66,
+            30.87,
+            38.01
+          ],
+          "1110": [
+            24.82,
+            32.05,
+            38.79
+          ],
+          "1111": [
+            18.62,
+            25.17,
+            31.34,
+            38.63
+          ]
+        },
+        "J1221+8": {
+          "0000": [],
+          "0100": [
+            38.47
+          ],
+          "0110": [
+            31.68,
+            39.03
+          ],
+          "0111": [
+            25.48,
+            32.2,
+            38.56
+          ],
+          "1000": [
+            46.225
+          ],
+          "1011": [
+            25.49,
+            32.495,
+            43.67
+          ],
+          "1100": [
+            38.39,
+            45.66
+          ],
+          "1101": [
+            25.53,
+            37.78,
+            44.85
+          ],
+          "1110": [
+            31.68,
+            39.0,
+            46.02
+          ],
+          "1111": [
+            25.48,
+            32.2,
+            38.52,
+            45.88
+          ]
+        }
+      },
+      "topology_support": [
+        "[5, 5, 7, 1, 1, 1, 1, 1, 1]",
+        "[6, 6, 8, 1, 1, 1, 1, 1, 1]",
+        "[7, 7, 9, 1, 1, 1, 1, 1, 1]",
+        "[9, 9, 11, 1, 1, 1, 1, 1, 1]"
+      ]
+    },
+    "strict_LONG9_to_LONG10_V1": {
+      "fold": "strict_LONG9_to_LONG10",
+      "training": [
+        "A5_LONG9_COLLISION_PROBE",
+        "TS03_LONG9_CARRY_DELAY4",
+        "TS04_LONG9_LOCAL_HIGH_FIRST",
+        "TS06_LONG9_CARRY_DELAY2",
+        "TS08_LONG9_CARRY_DELAY1"
+      ],
+      "coefficients": {
+        "B0_combo": 8.625,
+        "low_combo": 5.71,
+        "low_combo/Carry": 5.78,
+        "low_combo/Data": 5.655,
+        "rx/0": 4.3,
+        "rx/0/Carry": 4.3,
+        "rx/0/Data": 4.25,
+        "rx/1": 5.54,
+        "rx/1/Carry": 5.77,
+        "rx/1/Data": 2.73
+      },
+      "lut": {
+        "J1221+0": {
+          "0000": [],
+          "0001": [
+            12.62
+          ],
+          "0010": [
+            18.71
+          ],
+          "0011": [
+            12.58,
+            18.57
+          ],
+          "0100": [
+            24.79
+          ],
+          "0101": [
+            12.6,
+            24.74
+          ],
+          "0110": [
+            18.02,
+            25.03
+          ],
+          "0111": [
+            11.92,
+            17.93,
+            24.12
+          ],
+          "1000": [
+            32.55
+          ],
+          "1010": [
+            18.69,
+            32.55
+          ],
+          "1011": [
+            11.925,
+            17.95,
+            29.985
+          ],
+          "1100": [
+            24.71,
+            32.15
+          ],
+          "1101": [
+            11.96,
+            24.13,
+            30.9
+          ],
+          "1110": [
+            18.01,
+            24.45,
+            30.59
+          ],
+          "1111": [
+            11.92,
+            17.93,
+            24.03,
+            31.07
+          ]
+        },
+        "J1221+12": {
+          "0000": [],
+          "0010": [
+            39.23
+          ],
+          "0110": [
+            38.53,
+            45.3
+          ],
+          "0111": [
+            32.35,
+            39.03,
+            45.74
+          ],
+          "1000": [
+            53.09
+          ],
+          "1010": [
+            39.23,
+            53.12
+          ],
+          "1011": [
+            32.35,
+            39.05,
+            50.57
+          ],
+          "1101": [
+            32.39,
+            44.55,
+            51.43
+          ],
+          "1110": [
+            38.53,
+            45.27,
+            52.02
+          ],
+          "1111": [
+            32.34,
+            39.03,
+            45.71,
+            52.15
+          ]
+        },
+        "J1221+4": {
+          "0000": [],
+          "0001": [
+            19.29
+          ],
+          "0101": [
+            19.28,
+            31.57
+          ],
+          "0110": [
+            24.81,
+            31.55
+          ],
+          "0111": [
+            18.62,
+            25.17,
+            31.4
+          ],
+          "1011": [
+            18.62,
+            25.19,
+            36.82
+          ],
+          "1101": [
+            18.66,
+            30.87,
+            38.01
+          ],
+          "1110": [
+            24.82,
+            32.05,
+            38.79
+          ],
+          "1111": [
+            18.62,
+            25.17,
+            31.34,
+            38.63
+          ]
+        },
+        "J1221+8": {
+          "0000": [],
+          "0100": [
+            38.47
+          ],
+          "0110": [
+            31.68,
+            39.03
+          ],
+          "0111": [
+            25.48,
+            32.2,
+            38.56
+          ],
+          "1000": [
+            46.225
+          ],
+          "1011": [
+            25.49,
+            32.495,
+            43.67
+          ],
+          "1100": [
+            38.39,
+            45.66
+          ],
+          "1101": [
+            25.53,
+            37.78,
+            44.85
+          ],
+          "1110": [
+            31.68,
+            39.0,
+            46.02
+          ],
+          "1111": [
+            25.48,
+            32.2,
+            38.52,
+            45.88
+          ]
+        }
+      },
+      "topology_support": [
+        "[5, 5, 7, 1, 1, 1, 1, 1, 1]",
+        "[6, 6, 8, 1, 1, 1, 1, 1, 1]",
+        "[7, 7, 9, 1, 1, 1, 1, 1, 1]",
+        "[9, 9, 11, 1, 1, 1, 1, 1, 1]"
+      ]
+    },
+    "conditional_LONG10_to_LONG9_V0": {
+      "fold": "conditional_LONG10_to_LONG9",
+      "training": [
+        "A5_LONG10_COLLISION_PROBE",
+        "TS01_LONG10_CARRY_DELAY4",
+        "TS02_LONG10_LOCAL_HIGH_FIRST",
+        "TS05_LONG10_CARRY_DELAY2",
+        "TS07_LONG10_CARRY_DELAY1"
+      ],
+      "coefficients": {},
+      "lut": null,
+      "topology_support": [
+        "[5, 5, 7, 1, 1, 1, 1, 1, 1]",
+        "[6, 6, 8, 1, 1, 1, 1, 1, 1]",
+        "[7, 7, 9, 1, 1, 1, 1, 1, 1]",
+        "[9, 9, 11, 1, 1, 1, 1, 1, 1]"
+      ]
+    },
+    "conditional_LONG10_to_LONG9_V1": {
+      "fold": "conditional_LONG10_to_LONG9",
+      "training": [
+        "A5_LONG10_COLLISION_PROBE",
+        "TS01_LONG10_CARRY_DELAY4",
+        "TS02_LONG10_LOCAL_HIGH_FIRST",
+        "TS05_LONG10_CARRY_DELAY2",
+        "TS07_LONG10_CARRY_DELAY1"
+      ],
+      "coefficients": {
+        "B0_combo": 9.12,
+        "low_combo": 5.71,
+        "low_combo/Carry": 5.78,
+        "low_combo/Data": 5.56,
+        "rx/0": 4.31,
+        "rx/0/Carry": 4.3,
+        "rx/0/Data": 4.31,
+        "rx/1": 5.57,
+        "rx/1/Carry": 5.77,
+        "rx/1/Data": 5.35
+      },
+      "lut": null,
+      "topology_support": [
+        "[5, 5, 7, 1, 1, 1, 1, 1, 1]",
+        "[6, 6, 8, 1, 1, 1, 1, 1, 1]",
+        "[7, 7, 9, 1, 1, 1, 1, 1, 1]",
+        "[9, 9, 11, 1, 1, 1, 1, 1, 1]"
+      ]
+    },
+    "strict_LONG10_to_LONG9_V0": {
+      "fold": "strict_LONG10_to_LONG9",
+      "training": [
+        "A5_LONG10_COLLISION_PROBE",
+        "TS01_LONG10_CARRY_DELAY4",
+        "TS02_LONG10_LOCAL_HIGH_FIRST",
+        "TS05_LONG10_CARRY_DELAY2",
+        "TS07_LONG10_CARRY_DELAY1"
+      ],
+      "coefficients": {},
+      "lut": {
+        "J1221+0": {
+          "0000": [],
+          "0010": [
+            18.29
+          ],
+          "0011": [
+            11.92,
+            18.2
+          ],
+          "0100": [
+            24.81
+          ],
+          "0101": [
+            11.95,
+            24.81
+          ],
+          "0110": [
+            18.28,
+            25.55
+          ],
+          "0111": [
+            11.92,
+            18.18,
+            24.8
+          ],
+          "1000": [
+            29.97
+          ],
+          "1001": [
+            12.45,
+            31.235
+          ],
+          "1010": [
+            18.28,
+            29.96
+          ],
+          "1011": [
+            11.93,
+            18.03,
+            32.48
+          ],
+          "1100": [
+            24.26,
+            30.75
+          ],
+          "1101": [
+            11.95,
+            24.75,
+            32.12
+          ],
+          "1110": [
+            18.24,
+            24.66,
+            30.56
+          ]
+        },
+        "J1221+12": {
+          "0000": [],
+          "0010": [
+            38.835
+          ],
+          "0011": [
+            32.35,
+            39.12
+          ],
+          "1001": [
+            33.35,
+            50.52
+          ],
+          "1010": [
+            38.82,
+            50.57
+          ],
+          "1011": [
+            32.36,
+            39.12,
+            53.03
+          ]
+        },
+        "J1221+4": {
+          "0000": [],
+          "0010": [
+            25.12
+          ],
+          "0011": [
+            18.63,
+            25.35
+          ],
+          "0110": [
+            25.08,
+            32.5
+          ],
+          "0111": [
+            18.63,
+            25.335,
+            31.845
+          ],
+          "1010": [
+            25.09,
+            36.81
+          ],
+          "1100": [
+            31.08,
+            38.34
+          ],
+          "1110": [
+            25.04,
+            31.72,
+            37.9
+          ]
+        },
+        "J1221+8": {
+          "0000": [],
+          "0100": [
+            38.49
+          ],
+          "0101": [
+            25.53,
+            38.49
+          ],
+          "1000": [
+            43.65
+          ],
+          "1001": [
+            25.52,
+            46.17
+          ],
+          "1100": [
+            37.93,
+            45.01
+          ],
+          "1101": [
+            25.53,
+            38.42,
+            45.69
+          ]
+        }
+      },
+      "topology_support": [
+        "[5, 5, 7, 1, 1, 1, 1, 1, 1]",
+        "[6, 6, 8, 1, 1, 1, 1, 1, 1]",
+        "[7, 7, 9, 1, 1, 1, 1, 1, 1]",
+        "[9, 9, 11, 1, 1, 1, 1, 1, 1]"
+      ]
+    },
+    "strict_LONG10_to_LONG9_V1": {
+      "fold": "strict_LONG10_to_LONG9",
+      "training": [
+        "A5_LONG10_COLLISION_PROBE",
+        "TS01_LONG10_CARRY_DELAY4",
+        "TS02_LONG10_LOCAL_HIGH_FIRST",
+        "TS05_LONG10_CARRY_DELAY2",
+        "TS07_LONG10_CARRY_DELAY1"
+      ],
+      "coefficients": {
+        "B0_combo": 9.12,
+        "low_combo": 5.71,
+        "low_combo/Carry": 5.78,
+        "low_combo/Data": 5.56,
+        "rx/0": 4.31,
+        "rx/0/Carry": 4.3,
+        "rx/0/Data": 4.31,
+        "rx/1": 5.57,
+        "rx/1/Carry": 5.77,
+        "rx/1/Data": 5.35
+      },
+      "lut": {
+        "J1221+0": {
+          "0000": [],
+          "0010": [
+            18.29
+          ],
+          "0011": [
+            11.92,
+            18.2
+          ],
+          "0100": [
+            24.81
+          ],
+          "0101": [
+            11.95,
+            24.81
+          ],
+          "0110": [
+            18.28,
+            25.55
+          ],
+          "0111": [
+            11.92,
+            18.18,
+            24.8
+          ],
+          "1000": [
+            29.97
+          ],
+          "1001": [
+            12.45,
+            31.235
+          ],
+          "1010": [
+            18.28,
+            29.96
+          ],
+          "1011": [
+            11.93,
+            18.03,
+            32.48
+          ],
+          "1100": [
+            24.26,
+            30.75
+          ],
+          "1101": [
+            11.95,
+            24.75,
+            32.12
+          ],
+          "1110": [
+            18.24,
+            24.66,
+            30.56
+          ]
+        },
+        "J1221+12": {
+          "0000": [],
+          "0010": [
+            38.835
+          ],
+          "0011": [
+            32.35,
+            39.12
+          ],
+          "1001": [
+            33.35,
+            50.52
+          ],
+          "1010": [
+            38.82,
+            50.57
+          ],
+          "1011": [
+            32.36,
+            39.12,
+            53.03
+          ]
+        },
+        "J1221+4": {
+          "0000": [],
+          "0010": [
+            25.12
+          ],
+          "0011": [
+            18.63,
+            25.35
+          ],
+          "0110": [
+            25.08,
+            32.5
+          ],
+          "0111": [
+            18.63,
+            25.335,
+            31.845
+          ],
+          "1010": [
+            25.09,
+            36.81
+          ],
+          "1100": [
+            31.08,
+            38.34
+          ],
+          "1110": [
+            25.04,
+            31.72,
+            37.9
+          ]
+        },
+        "J1221+8": {
+          "0000": [],
+          "0100": [
+            38.49
+          ],
+          "0101": [
+            25.53,
+            38.49
+          ],
+          "1000": [
+            43.65
+          ],
+          "1001": [
+            25.52,
+            46.17
+          ],
+          "1100": [
+            37.93,
+            45.01
+          ],
+          "1101": [
+            25.53,
+            38.42,
+            45.69
+          ]
+        }
+      },
+      "topology_support": [
+        "[5, 5, 7, 1, 1, 1, 1, 1, 1]",
+        "[6, 6, 8, 1, 1, 1, 1, 1, 1]",
+        "[7, 7, 9, 1, 1, 1, 1, 1, 1]",
+        "[9, 9, 11, 1, 1, 1, 1, 1, 1]"
+      ]
+    }
+  }
+}

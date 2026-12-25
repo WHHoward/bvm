@@ -1,0 +1,64 @@
+{
+  "experiment_id": "CT18_TRIPLE_PWL_CB_D3_S0_C0_X0FS",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "source_class": "exploratory",
+  "question": "Compare one, two and three inputs at the loaded T1 node",
+  "reference": "3767f2c412a90f3c5617a1392735c20251ec0ee7",
+  "topology": "CT18",
+  "run_set": [
+    "CT18_TRIPLE_PWL_CB_D3_S0_C0_X0FS"
+  ],
+  "expanded": {
+    "JJ": 26,
+    "counts": {
+      "CB": 3,
+      "T1": 1,
+      "jtl2": 3,
+      "sJTL": 3
+    },
+    "jj_per_instance": {
+      "sJTL": 1,
+      "CB": 2,
+      "jtl2": 2,
+      "T1": 11
+    },
+    "added": [
+      "XCT_CB_X CT_X_CB_IN LB_T1_I_B1 CB",
+      "XCT_JTL_X CT_X_DRV CT_X_LINK jtl2",
+      "XCT_SJTL_X CT_X_LINK CT_X_CB_IN sJTL"
+    ]
+  },
+  "changed": "CT17 plus third PWL branch. Voltage-zero X retains all biased stages. No Shift path. Three unchanged 12 ohm loads.",
+  "theory": {
+    "s": 0,
+    "preset_ps": [],
+    "offsets_fs": [
+      0,
+      0,
+      0
+    ],
+    "formal_inputs": 3,
+    "count_B1": 1,
+    "carry_count": 1,
+    "count_B2": "N/A",
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A",
+    "data_ps": [
+      180.0
+    ],
+    "carry_ps": [
+      180.0
+    ],
+    "extra_ps": [
+      180.0
+    ]
+  },
+  "windows": "EVENT_INDEX.csv",
+  "probes": "PROBE_MAP.csv",
+  "raw": "results/<ID>/raw.csv",
+  "physical_review": "PENDING",
+  "diagnostic_authorization": "SCIENTIFIC_REVIEW_AUTHORIZED",
+  "next_step_authorized": false
+}

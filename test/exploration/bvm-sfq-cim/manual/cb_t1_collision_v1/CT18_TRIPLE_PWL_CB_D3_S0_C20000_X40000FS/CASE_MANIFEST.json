@@ -1,0 +1,82 @@
+{
+  "case": "CT18_TRIPLE_PWL_CB_D3_S0_C20000_X40000FS",
+  "base": "3aefee2ec4b26449d4d8d6969c582effefa9b5aa",
+  "revision": "CT",
+  "series": "cb_t1_collision_v1",
+  "delivery": "server-local",
+  "experiment_risk_level": "NORMAL",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 350,
+  "columns": 149,
+  "signals": 148,
+  "topology": "CT18",
+  "sources_V": [
+    "V(LB_BIAS1_B1)",
+    "V(LB_BIAS2_B1)",
+    "V(LB_BIAS3_B1)",
+    "V(CT_D_DRV)",
+    "V(CT_C_DRV)",
+    "V(CT_X_DRV)"
+  ],
+  "input_sha256": {
+    "deck.cir": "dfa2febf54427eef2e566bd99a34d4dff96dbbe2efb3230866c2d193e13e3a9b",
+    "stimulus.inc": "c62726d5a139ae74aeb8d8abbce357f4d248d545204532df96c114c09f33c955",
+    "PROBE_MAP.csv": "5f0c08a5d09ab6fe74284e07b2838caf46c378536b774fa22e906e01a233af4a",
+    "PLOT_GROUPS.json": "81f813f82b5735519a3924796eaa270f292ea5effabe98fe34fec5a5ae84b6da",
+    "EVENT_INDEX.csv": "955125d3144771a0c23dc90c40598c252fe85da8c37093d5171299b32307b99f",
+    "WRITE_INDEX.csv": "9d84efbc390ab0ad1fdca332d0a5a301efb8c79f4a5603aec11464e2e58f6fe9",
+    "SOURCE_MANIFEST.json": "335c8e122b90c2159df8ef6943a36ac61473dcb2b4e8e9a86f390e731b67e920",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "receiver_boundaries": "CT17 plus third PWL branch. Voltage-zero X retains all biased stages. No Shift path. Three unchanged 12 ohm loads.",
+  "theory": {
+    "s": 0,
+    "preset_ps": [],
+    "offsets_fs": [
+      0,
+      20000,
+      40000
+    ],
+    "formal_inputs": 3,
+    "count_B1": 1,
+    "carry_count": 1,
+    "count_B2": "N/A",
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A",
+    "data_ps": [
+      180.0
+    ],
+    "carry_ps": [
+      200.0
+    ],
+    "extra_ps": [
+      220.0
+    ]
+  },
+  "calibration": {},
+  "JJ": 26,
+  "counts": {
+    "CB": 3,
+    "T1": 1,
+    "jtl2": 3,
+    "sJTL": 3
+  },
+  "jj_per_instance": {
+    "sJTL": 1,
+    "CB": 2,
+    "jtl2": 2,
+    "T1": 11
+  },
+  "added": [
+    "XCT_CB_X CT_X_CB_IN LB_T1_I_B1 CB",
+    "XCT_JTL_X CT_X_DRV CT_X_LINK jtl2",
+    "XCT_SJTL_X CT_X_LINK CT_X_CB_IN sJTL"
+  ]
+}

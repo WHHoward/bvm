@@ -1,0 +1,80 @@
+{
+  "case": "CT18_TRIPLE_PWL_CB_D2_S0_T0000FS",
+  "base": "2a7fa99a05cadac230b93e8443f9808bce395302",
+  "revision": "CT",
+  "series": "cb_t1_collision_v1",
+  "delivery": "server-local",
+  "experiment_risk_level": "NORMAL",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "stop_ps": 350,
+  "columns": 149,
+  "signals": 148,
+  "topology": "CT18",
+  "sources_V": [
+    "V(LB_BIAS1_B1)",
+    "V(LB_BIAS2_B1)",
+    "V(LB_BIAS3_B1)",
+    "V(CT_D_DRV)",
+    "V(CT_C_DRV)",
+    "V(CT_X_DRV)"
+  ],
+  "input_sha256": {
+    "deck.cir": "dfa2febf54427eef2e566bd99a34d4dff96dbbe2efb3230866c2d193e13e3a9b",
+    "stimulus.inc": "7fa2a699e7430c0ad04d2a33b1263a056b06ecb2aa003500b4c191bf4a317859",
+    "PROBE_MAP.csv": "5f0c08a5d09ab6fe74284e07b2838caf46c378536b774fa22e906e01a233af4a",
+    "PLOT_GROUPS.json": "81f813f82b5735519a3924796eaa270f292ea5effabe98fe34fec5a5ae84b6da",
+    "EVENT_INDEX.csv": "c0e1f6c272139eafeec2c55ed8afb6bec51b26d02fc4d3d16a66956fdd840e05",
+    "WRITE_INDEX.csv": "9d84efbc390ab0ad1fdca332d0a5a301efb8c79f4a5603aec11464e2e58f6fe9",
+    "SOURCE_MANIFEST.json": "3b75fcb30886da26731b6030504afa9def18ea81cef2d1a24e86d3b39c4a69fa",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "default_pages": [
+    "res.html",
+    "res_collision.html",
+    "res_junction.html"
+  ],
+  "receiver_boundaries": "CT17 plus third PWL branch. Voltage-zero X retains all biased stages. No Shift path. Three unchanged 12 ohm loads.",
+  "theory": {
+    "s": 0,
+    "preset_ps": [],
+    "offsets_fs": [
+      0,
+      0,
+      null
+    ],
+    "formal_inputs": 2,
+    "count_B1": 0,
+    "carry_count": 1,
+    "count_B2": "N/A",
+    "read_ps": "N/A",
+    "sum_count": "N/A",
+    "after_read": "N/A",
+    "data_ps": [
+      180.0
+    ],
+    "carry_ps": [
+      180.0
+    ],
+    "extra_ps": []
+  },
+  "calibration": {},
+  "JJ": 26,
+  "counts": {
+    "CB": 3,
+    "T1": 1,
+    "jtl2": 3,
+    "sJTL": 3
+  },
+  "jj_per_instance": {
+    "sJTL": 1,
+    "CB": 2,
+    "jtl2": 2,
+    "T1": 11
+  },
+  "added": [
+    "XCT_CB_X CT_X_CB_IN LB_T1_I_B1 CB",
+    "XCT_JTL_X CT_X_DRV CT_X_LINK jtl2",
+    "XCT_SJTL_X CT_X_LINK CT_X_CB_IN sJTL"
+  ]
+}

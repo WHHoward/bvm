@@ -1,0 +1,344 @@
+{
+  "revision": "R3",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "weight_check_ps": [
+    350,
+    390
+  ],
+  "local": [
+    1,
+    2,
+    2,
+    1
+  ],
+  "carry_sjtl_B1_to_B9": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "controls": {
+    "READ_T1": {
+      "source": "V_READ_SHARED",
+      "common_node": "CTRL_READ_RAW",
+      "receiver_count": 10,
+      "leaf_path": "2ohm -> dcsfq2 -> jtl2 -> READ_Bi",
+      "pulse_peak_mV": 1.2,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        2,
+        1
+      ]
+    },
+    "SHIFT": {
+      "source": "V_SHIFT_SHARED",
+      "common_node": "CTRL_SHIFT_RAW",
+      "receiver_count": 10,
+      "leaf_path": "jtl2 -> SHIFT_D2_Bi",
+      "pulse_peak_mV": 1.033916924,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        1,
+        1
+      ]
+    },
+    "DONE": {
+      "source": "V_DONE_SHARED",
+      "common_node": "CTRL_DONE_RAW",
+      "receiver_count": 10,
+      "leaf_path": "jtl2 -> DONE_D2_Bi",
+      "pulse_peak_mV": 1.033916924,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        1,
+        1
+      ]
+    },
+    "SAMPLE": {
+      "source": "V_SAMPLE_SHARED",
+      "common_node": "CTRL_SAMPLE_RAW",
+      "receiver_count": 10,
+      "leaf_path": "2ohm -> dcsfq2 -> jtl2 -> SAMPLE_RESULT_Bi",
+      "pulse_peak_mV": 1.2,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  "counts": {
+    "BVM": 16,
+    "BQ": 16,
+    "sJTL": 47,
+    "CB": 34,
+    "T1": 10,
+    "jtl2": 85,
+    "D2FF_FIG11_PROTO": 10,
+    "THmitll_DFF": 10,
+    "dcsfq2": 20,
+    "THmitll_NDRO": 1,
+    "THmitll_AND2": 1
+  },
+  "jj_per_instance": {
+    "D2FF_FIG11_PROTO": 10,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "THmitll_DFF": 7,
+    "BVM": 5,
+    "sJTL": 1,
+    "T1": 11,
+    "CB": 2,
+    "BQ": 3,
+    "THmitll_NDRO": 11,
+    "THmitll_AND2": 15
+  },
+  "JJ": 779,
+  "D2FF_caller_parameters": [
+    ".param L_OUT_ASSUMED=1.97p",
+    ".param L_INNER_ASSUMED=0.1p",
+    ".param R250_ASSUMED=2.7439617672",
+    ".param R259_ASSUMED=2.6486117444",
+    ".param IB_SIDE=161u",
+    ".param IB_CENTER=296u"
+  ],
+  "signals": 226,
+  "columns": 227,
+  "default_run_html": true,
+  "case": "R3_QB_NDRO_AND_HOLD60_CTRL90",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "base": "80d5359273c335cfbf3b606d6efc1565269b4d94",
+  "parents": [
+    {
+      "case": "SEQ207_0_450_207_T180_CTRL90",
+      "run_id": "20261223_101240_GD5HEP",
+      "actual_inputs_commit": "5f6f3e437f52c4b6e0df11201b2ba15dc6624007",
+      "role": "R3 timing and mixed-write reference"
+    }
+  ],
+  "stop_ps": 4180,
+  "allowed_gaps_ps": [
+    [
+      0.17,
+      0.19
+    ]
+  ],
+  "weights": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "weight_loads": 1,
+  "samples": [
+    {
+      "sample_id": 1,
+      "mask": "1111",
+      "start_ps": 400,
+      "NDRO_clk_ps": [
+        580,
+        640,
+        700,
+        760
+      ],
+      "AND_X_ps": [
+        590,
+        650,
+        710,
+        770
+      ],
+      "AND_CLK_ps": [
+        615,
+        675,
+        735,
+        795
+      ],
+      "nominal_NDRO": 1,
+      "expected": 6,
+      "sample_ps": 1210,
+      "expected_B9_to_B0": "0000000110",
+      "source_spacing_ps": 60,
+      "weight_read_R0": true,
+      "reference": "masked pulse sum"
+    },
+    {
+      "sample_id": 2,
+      "mask": "1010",
+      "start_ps": 1300,
+      "NDRO_clk_ps": [
+        1480,
+        1540,
+        1600,
+        1660
+      ],
+      "AND_X_ps": [
+        1490,
+        1610
+      ],
+      "AND_CLK_ps": [
+        1515,
+        1575,
+        1635,
+        1695
+      ],
+      "nominal_NDRO": 1,
+      "expected": 2,
+      "sample_ps": 2110,
+      "expected_B9_to_B0": "0000000010",
+      "source_spacing_ps": 60,
+      "weight_read_R0": false,
+      "reference": "masked pulse sum"
+    },
+    {
+      "sample_id": 3,
+      "mask": "1111",
+      "start_ps": 2200,
+      "NDRO_clk_ps": [
+        2380,
+        2440,
+        2500,
+        2560
+      ],
+      "AND_X_ps": [
+        2390,
+        2450,
+        2510,
+        2570
+      ],
+      "AND_CLK_ps": [
+        2415,
+        2475,
+        2535,
+        2595
+      ],
+      "nominal_NDRO": 0,
+      "expected": 0,
+      "sample_ps": 3010,
+      "expected_B9_to_B0": "0000000000",
+      "source_spacing_ps": 60,
+      "weight_read_R0": false,
+      "reference": "masked pulse sum"
+    },
+    {
+      "sample_id": 4,
+      "mask": "1111",
+      "start_ps": 3100,
+      "NDRO_clk_ps": [
+        3280,
+        3400,
+        3520,
+        3640
+      ],
+      "AND_X_ps": [
+        3290,
+        3410,
+        3530,
+        3650
+      ],
+      "AND_CLK_ps": [
+        3315,
+        3435,
+        3555,
+        3675
+      ],
+      "nominal_NDRO": 1,
+      "expected": 6,
+      "sample_ps": 4090,
+      "expected_B9_to_B0": "0000000110",
+      "source_spacing_ps": 120,
+      "weight_read_R0": true,
+      "reference": "masked pulse sum"
+    }
+  ],
+  "expected_result_sequence": [
+    6,
+    2,
+    0,
+    6
+  ],
+  "expected_B9_to_B0": [
+    "0000000110",
+    "0000000010",
+    "0000000000",
+    "0000000110"
+  ],
+  "expected_local_counts_C0_to_C3": [
+    10,
+    2,
+    0,
+    0
+  ],
+  "expected_OUT_counts_B0_to_B9": [
+    0,
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "expected_control_receptions": {
+    "READ_T1": 40,
+    "SHIFT": 0,
+    "DONE": 40,
+    "SAMPLE": 40
+  },
+  "expected_control_receptions_total": 120,
+  "event_count": 16,
+  "checkpoints": {
+    "reference": "next source event or stop",
+    "offsets_ps": [
+      -40,
+      -10
+    ],
+    "interval": "[start,end)"
+  },
+  "input_sha256": {
+    "stimulus.inc": "5c73b97df76ba943b2bd217edc3c808e3944912d16fc67b5e0e529535b1e43d8",
+    "deck.cir": "b11062a1f83fcf8748f556ff56694e8d4b3755b3a9cce9ef08fd4cad0e2aa7df",
+    "PLOT_GROUPS.json": "6a9283a6f65002e1e4e5d506bfb071381d85cddd78042a9eac735172d7c9a823",
+    "WRITE_INDEX.csv": "60218394b4be0ed4a80553dd86d3c81a17411fe539e754f523388fc986c68ce0",
+    "SOURCE_MANIFEST.json": "33375454ddfb3e9e03dd4129aef3ad0cadf1f08d7a692c77f955457ee7bf6b92",
+    "EVENT_INDEX.csv": "6e9cdfae33a9cace25a9ec1f46e7cc3a484d31d893f93e1f46b0aca100e65632",
+    "PROBE_MAP.csv": "1fc75b43ddef80b248e827b52b09ebcc1ab88e7667277d3e3ff2b0941d3f7abd",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "timing_ps": {
+    "first_count": 400,
+    "control": 90,
+    "read_after_last": 270,
+    "task_starts": [
+      400,
+      1300,
+      2200,
+      3100
+    ],
+    "sample_times": [
+      1210,
+      2110,
+      3010,
+      4090
+    ]
+  },
+  "topology_extension": "R3 one loaded R0C0 tap through NDRO and AND2",
+  "receiver_controls": {
+    "RST": "N_RESET",
+    "NC": "N_CLK",
+    "X": "AND_X",
+    "AC": "AND_CLK"
+  },
+  "reset_ps": [
+    310,
+    2200
+  ]
+}

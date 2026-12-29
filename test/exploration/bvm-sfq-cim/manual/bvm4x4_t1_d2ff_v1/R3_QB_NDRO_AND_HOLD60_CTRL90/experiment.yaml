@@ -1,0 +1,26 @@
+experiment_id: R3_QB_NDRO_AND_HOLD60_CTRL90
+experiment_risk_level: NORMAL
+delivery: server-local
+question: "Record one QB-loaded NDRO and real clocked AND on R3 column zero at two predetermined page-read spacings."
+source_class: exploratory
+reference_case: SEQ207_0_450_207_T180_CTRL90
+reference_inputs_commit: 5f6f3e437f52c4b6e0df11201b2ba15dc6624007
+authority_boundary:
+  evidence: [frozen_inputs, raw, logs, mechanical_qa, descriptive_figures]
+  not_proven: [receiver_acceptance, timing_margin, correctness, full_page_operation, power, convergence]
+run_set:
+  - condition: R3_QB_NDRO_AND_HOLD60_CTRL90
+    state: single_continuous_transient
+changed: [R0C0_inline_NDRO_AND2, three_added_jtl2, receiver_voltage_controls, control_schedule, stop, probes, windows]
+frozen: [R3_array, shared_controls, terminal_loads, models, weights, write, native_grid, solver, runner, plot_style]
+topology: R3 4x4 Local1221 Carry557111111 plus inline NDRO logic 779JJ
+stimulus: stimulus.inc and WRITE_INDEX.csv per PREFLIGHT.md
+timing_ps: {dt: 0.01, save_start: 0, save_step: 0.01, stop: 4180, control: 90, read_spacing: [60,60,60,120], mask_delay: 10, transfer_delay: 35}
+windows: [EVENT_INDEX.csv, PLOT_GROUPS.json]
+probes: [PROBE_MAP.csv]
+expected_qa: [hashes, snapshots, coverage, native_grid, solver, finite, PWL, checkpoints, plateau_roundtrip, plots, axes, registration]
+interpretation_ceiling: mechanical QA only
+scientific_review_authorization: NOT_GRANTED
+prohibited_followups: [rerun, sweep, scientific_review, new_grants, external_archive]
+visual_authority: {renderer: scripts/josim-plot2.py, layout: stacked, color: dark, phase: 2pi}
+human_gate: {state: AWAITING_SCIENTIFIC_REVIEW, user_review_required: true}

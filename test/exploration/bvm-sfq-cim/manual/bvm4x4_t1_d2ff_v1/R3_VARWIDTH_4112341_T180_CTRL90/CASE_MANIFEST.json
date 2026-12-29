@@ -1,0 +1,1271 @@
+{
+  "revision": "R3",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "weight_check_ps": [
+    350,
+    390
+  ],
+  "local": [
+    1,
+    2,
+    2,
+    1
+  ],
+  "carry_sjtl_B1_to_B9": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "controls": {
+    "READ_T1": {
+      "source": "V_READ_SHARED",
+      "common_node": "CTRL_READ_RAW",
+      "receiver_count": 10,
+      "leaf_path": "2ohm -> dcsfq2 -> jtl2 -> READ_Bi",
+      "pulse_peak_mV": 1.2,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        2,
+        1
+      ]
+    },
+    "SHIFT": {
+      "source": "V_SHIFT_SHARED",
+      "common_node": "CTRL_SHIFT_RAW",
+      "receiver_count": 10,
+      "leaf_path": "jtl2 -> SHIFT_D2_Bi",
+      "pulse_peak_mV": 1.033916924,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        1,
+        1
+      ]
+    },
+    "DONE": {
+      "source": "V_DONE_SHARED",
+      "common_node": "CTRL_DONE_RAW",
+      "receiver_count": 10,
+      "leaf_path": "jtl2 -> DONE_D2_Bi",
+      "pulse_peak_mV": 1.033916924,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        1,
+        1
+      ]
+    },
+    "SAMPLE": {
+      "source": "V_SAMPLE_SHARED",
+      "common_node": "CTRL_SAMPLE_RAW",
+      "receiver_count": 10,
+      "leaf_path": "2ohm -> dcsfq2 -> jtl2 -> SAMPLE_RESULT_Bi",
+      "pulse_peak_mV": 1.2,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  "counts": {
+    "BVM": 16,
+    "BQ": 16,
+    "sJTL": 47,
+    "CB": 34,
+    "T1": 10,
+    "jtl2": 82,
+    "D2FF_FIG11_PROTO": 10,
+    "THmitll_DFF": 10,
+    "dcsfq2": 20
+  },
+  "jj_per_instance": {
+    "D2FF_FIG11_PROTO": 10,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "THmitll_DFF": 7,
+    "BVM": 5,
+    "sJTL": 1,
+    "T1": 11,
+    "CB": 2,
+    "BQ": 3
+  },
+  "JJ": 747,
+  "D2FF_caller_parameters": [
+    ".param L_OUT_ASSUMED=1.97p",
+    ".param L_INNER_ASSUMED=0.1p",
+    ".param R250_ASSUMED=2.7439617672",
+    ".param R259_ASSUMED=2.6486117444",
+    ".param IB_SIDE=161u",
+    ".param IB_CENTER=296u"
+  ],
+  "signals": 180,
+  "columns": 181,
+  "default_run_html": true,
+  "case": "R3_VARWIDTH_4112341_T180_CTRL90",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "base": "00e8b4d7256b4165a69c55cd02597ee651d45c4d",
+  "parents": [
+    {
+      "case": "SEQ207_0_450_207_T180_CTRL90",
+      "run_id": "20261223_101240_GD5HEP",
+      "actual_inputs_commit": "5f6f3e437f52c4b6e0df11201b2ba15dc6624007",
+      "role": "R3 timing and mixed-write reference"
+    }
+  ],
+  "stop_ps": 6790,
+  "allowed_gaps_ps": [
+    [
+      0.17,
+      0.19
+    ]
+  ],
+  "weights": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "weight_loads": 1,
+  "samples": [
+    {
+      "sample_id": 1,
+      "inputs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "declared_planes": 4,
+      "row_masks": [
+        "0000",
+        "0000",
+        "0000",
+        "1111"
+      ],
+      "expected": {
+        "name": "R3_VARWIDTH_4112341_T180_CTRL90_S1",
+        "weights": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "inputs": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "1100",
+          "0110",
+          "1001",
+          "0011"
+        ],
+        "row_masks": [
+          "0000",
+          "0000",
+          "0000",
+          "1111"
+        ],
+        "array_counts": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          0,
+          0,
+          0,
+          30
+        ],
+        "accumulated": [
+          0,
+          0,
+          0,
+          30
+        ],
+        "after_SHIFT": [
+          0,
+          0,
+          0
+        ],
+        "result": 30,
+        "output_bits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0000011110",
+      "expected_states": [
+        {
+          "event": 1,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 2,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 3,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 4,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 5,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 6,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 7,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 8,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 9,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 10,
+          "expected_T1_decimal": "30",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 11,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "30",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 12,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "30"
+        },
+        {
+          "event": 13,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        1890,
+        1920
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 40,
+        "SHIFT": 30,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 400,
+      "sample_ps": 1840
+    },
+    {
+      "sample_id": 2,
+      "inputs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "declared_planes": 1,
+      "row_masks": [
+        "1111"
+      ],
+      "expected": {
+        "name": "R3_VARWIDTH_4112341_T180_CTRL90_S2",
+        "weights": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "inputs": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "1100",
+          "0110",
+          "1001",
+          "0011"
+        ],
+        "row_masks": [
+          "1111"
+        ],
+        "array_counts": [
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          30
+        ],
+        "accumulated": [
+          30
+        ],
+        "after_SHIFT": [],
+        "result": 30,
+        "output_bits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0000011110",
+      "expected_states": [
+        {
+          "event": 14,
+          "expected_T1_decimal": "30",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 15,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "30",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 16,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "30"
+        },
+        {
+          "event": 17,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        2340,
+        2370
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 10,
+        "SHIFT": 0,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 1930,
+      "sample_ps": 2290
+    },
+    {
+      "sample_id": 3,
+      "inputs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "declared_planes": 1,
+      "row_masks": [
+        "0000"
+      ],
+      "expected": {
+        "name": "R3_VARWIDTH_4112341_T180_CTRL90_S3",
+        "weights": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "inputs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "1100",
+          "0110",
+          "1001",
+          "0011"
+        ],
+        "row_masks": [
+          "0000"
+        ],
+        "array_counts": [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          0
+        ],
+        "accumulated": [
+          0
+        ],
+        "after_SHIFT": [],
+        "result": 0,
+        "output_bits": [],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0000000000",
+      "expected_states": [
+        {
+          "event": 18,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 19,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 20,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 21,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        2790,
+        2820
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 10,
+        "SHIFT": 0,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 2380,
+      "sample_ps": 2740
+    },
+    {
+      "sample_id": 4,
+      "inputs": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "declared_planes": 2,
+      "row_masks": [
+        "1111",
+        "1111"
+      ],
+      "expected": {
+        "name": "R3_VARWIDTH_4112341_T180_CTRL90_S4",
+        "weights": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "inputs": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "1100",
+          "0110",
+          "1001",
+          "0011"
+        ],
+        "row_masks": [
+          "1111",
+          "1111"
+        ],
+        "array_counts": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          30,
+          30
+        ],
+        "accumulated": [
+          30,
+          90
+        ],
+        "after_SHIFT": [
+          60
+        ],
+        "result": 90,
+        "output_bits": [
+          1,
+          3,
+          4,
+          6
+        ],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0001011010",
+      "expected_states": [
+        {
+          "event": 22,
+          "expected_T1_decimal": "30",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 23,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "30",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 24,
+          "expected_T1_decimal": "60",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 25,
+          "expected_T1_decimal": "90",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 26,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "90",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 27,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "90"
+        },
+        {
+          "event": 28,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        3600,
+        3630
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 20,
+        "SHIFT": 10,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 2830,
+      "sample_ps": 3550
+    },
+    {
+      "sample_id": 5,
+      "inputs": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "declared_planes": 3,
+      "row_masks": [
+        "1111",
+        "1111",
+        "1111"
+      ],
+      "expected": {
+        "name": "R3_VARWIDTH_4112341_T180_CTRL90_S5",
+        "weights": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "inputs": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "1100",
+          "0110",
+          "1001",
+          "0011"
+        ],
+        "row_masks": [
+          "1111",
+          "1111",
+          "1111"
+        ],
+        "array_counts": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          30,
+          30,
+          30
+        ],
+        "accumulated": [
+          30,
+          90,
+          210
+        ],
+        "after_SHIFT": [
+          60,
+          180
+        ],
+        "result": 210,
+        "output_bits": [
+          1,
+          4,
+          6,
+          7
+        ],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0011010010",
+      "expected_states": [
+        {
+          "event": 29,
+          "expected_T1_decimal": "30",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 30,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "30",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 31,
+          "expected_T1_decimal": "60",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 32,
+          "expected_T1_decimal": "90",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 33,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "90",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 34,
+          "expected_T1_decimal": "180",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 35,
+          "expected_T1_decimal": "210",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 36,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "210",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 37,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "210"
+        },
+        {
+          "event": 38,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        4770,
+        4800
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 30,
+        "SHIFT": 20,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 3640,
+      "sample_ps": 4720
+    },
+    {
+      "sample_id": 6,
+      "inputs": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "declared_planes": 4,
+      "row_masks": [
+        "1111",
+        "1111",
+        "1111",
+        "1111"
+      ],
+      "expected": {
+        "name": "R3_VARWIDTH_4112341_T180_CTRL90_S6",
+        "weights": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "inputs": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "1100",
+          "0110",
+          "1001",
+          "0011"
+        ],
+        "row_masks": [
+          "1111",
+          "1111",
+          "1111",
+          "1111"
+        ],
+        "array_counts": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          30,
+          30,
+          30,
+          30
+        ],
+        "accumulated": [
+          30,
+          90,
+          210,
+          450
+        ],
+        "after_SHIFT": [
+          60,
+          180,
+          420
+        ],
+        "result": 450,
+        "output_bits": [
+          1,
+          6,
+          7,
+          8
+        ],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0111000010",
+      "expected_states": [
+        {
+          "event": 39,
+          "expected_T1_decimal": "30",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 40,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "30",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 41,
+          "expected_T1_decimal": "60",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 42,
+          "expected_T1_decimal": "90",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 43,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "90",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 44,
+          "expected_T1_decimal": "180",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 45,
+          "expected_T1_decimal": "210",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 46,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "210",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 47,
+          "expected_T1_decimal": "420",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 48,
+          "expected_T1_decimal": "450",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 49,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "450",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 50,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "450"
+        },
+        {
+          "event": 51,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        6300,
+        6330
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 40,
+        "SHIFT": 30,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 4810,
+      "sample_ps": 6250
+    },
+    {
+      "sample_id": 7,
+      "inputs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "declared_planes": 1,
+      "row_masks": [
+        "1111"
+      ],
+      "expected": {
+        "name": "R3_VARWIDTH_4112341_T180_CTRL90_S7",
+        "weights": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "inputs": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "1100",
+          "0110",
+          "1001",
+          "0011"
+        ],
+        "row_masks": [
+          "1111"
+        ],
+        "array_counts": [
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          30
+        ],
+        "accumulated": [
+          30
+        ],
+        "after_SHIFT": [],
+        "result": 30,
+        "output_bits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0000011110",
+      "expected_states": [
+        {
+          "event": 52,
+          "expected_T1_decimal": "30",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 53,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "30",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 54,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "30"
+        },
+        {
+          "event": 55,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        6750,
+        6780
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 10,
+        "SHIFT": 0,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 6340,
+      "sample_ps": 6700
+    }
+  ],
+  "expected_result_sequence": [
+    30,
+    30,
+    0,
+    90,
+    210,
+    450,
+    30
+  ],
+  "expected_B9_to_B0": [
+    "0000011110",
+    "0000011110",
+    "0000000000",
+    "0001011010",
+    "0011010010",
+    "0111000010",
+    "0000011110"
+  ],
+  "expected_local_counts_C0_to_C3": [
+    24,
+    24,
+    24,
+    24
+  ],
+  "expected_OUT_counts_B0_to_B9": [
+    0,
+    6,
+    3,
+    4,
+    5,
+    0,
+    3,
+    2,
+    1,
+    0
+  ],
+  "expected_control_receptions": {
+    "READ_T1": 160,
+    "SHIFT": 90,
+    "DONE": 70,
+    "SAMPLE": 70
+  },
+  "expected_control_receptions_total": 390,
+  "event_count": 55,
+  "checkpoints": {
+    "reference": "next source event or stop",
+    "offsets_ps": [
+      -40,
+      -10
+    ],
+    "interval": "[start,end)"
+  },
+  "input_sha256": {
+    "stimulus.inc": "43afc5185ad1bc325540ee090bdaf70b2271e5ce1d064ee737d31060834f54dc",
+    "deck.cir": "f223ae8fc2b150db05b4cbcd13581a38ecbe31d0fe30133fe2f6fd148a5e8166",
+    "PLOT_GROUPS.json": "c783ec82611d71c4a1583785c46f917ce05a51a9041475b5aea6deda1ef0678c",
+    "WRITE_INDEX.csv": "60218394b4be0ed4a80553dd86d3c81a17411fe539e754f523388fc986c68ce0",
+    "SOURCE_MANIFEST.json": "95c53a5d16262d6fa095bb3b746c7d6fdc53c9d2651acb2b3f4e94b055381c68",
+    "EVENT_INDEX.csv": "bd93e36980987506f8b8fc5cbc1a2c2ec9303bc83c1dd10387864b96c6f00dcd",
+    "PROBE_MAP.csv": "1c8fa86ded6f6dbdc5edabcafc4b9b8a74b9ec8d5bcd7bee9e5cb2467507f8c8",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "timing_ps": {
+    "first_count": 400,
+    "control": 90,
+    "count_to_read": 180,
+    "plane_period": 360,
+    "task_periods": [
+      1530,
+      450,
+      450,
+      810,
+      1170,
+      1530,
+      450
+    ],
+    "event_offsets_per_sample": [
+      [
+        0,
+        180,
+        270,
+        360,
+        540,
+        630,
+        720,
+        900,
+        990,
+        1080,
+        1260,
+        1350,
+        1440
+      ],
+      [
+        0,
+        180,
+        270,
+        360
+      ],
+      [
+        0,
+        180,
+        270,
+        360
+      ],
+      [
+        0,
+        180,
+        270,
+        360,
+        540,
+        630,
+        720
+      ],
+      [
+        0,
+        180,
+        270,
+        360,
+        540,
+        630,
+        720,
+        900,
+        990,
+        1080
+      ],
+      [
+        0,
+        180,
+        270,
+        360,
+        540,
+        630,
+        720,
+        900,
+        990,
+        1080,
+        1260,
+        1350,
+        1440
+      ],
+      [
+        0,
+        180,
+        270,
+        360
+      ]
+    ],
+    "task_starts": [
+      400,
+      1930,
+      2380,
+      2830,
+      3640,
+      4810,
+      6340
+    ],
+    "sample_times": [
+      1840,
+      2290,
+      2740,
+      3550,
+      4720,
+      6250,
+      6700
+    ]
+  }
+}

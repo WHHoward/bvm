@@ -1,0 +1,26 @@
+experiment_id: R3_PORTPAIR_HOLD_WR900_D450
+experiment_risk_level: NORMAL
+delivery: server-local
+question: "Can an independent review distinguish retention from explicit 900 ps rewriting and quantify top-level port work?"
+source_class: exploratory
+reference_case: SEQ207_0_450_207_T180_CTRL90
+reference_inputs_commit: 5f6f3e437f52c4b6e0df11201b2ba15dc6624007
+authority_boundary:
+  evidence: [frozen_inputs, raw, logs, mechanical_qa, descriptive_figures]
+  not_proven: [timing, physics, sign, power, conversion, correctness, convergence]
+run_set:
+  - condition: R3_PORTPAIR_HOLD_WR900_D450
+    state: single_continuous_transient
+changed: [operands, weights, write_count, schedule, stop, windows, terminal_probes]
+frozen: [topology, cells, parameters, loads, pulse_shapes, polarity, bias, step, solver, runner, plots_style]
+topology: R3 C2 Local1221 Carry557111111 747JJ
+stimulus: stimulus.inc and WRITE_INDEX.csv per PREFLIGHT.md
+timing_ps: {dt: 0.01, save_start: 0, save_step: 0.01, stop: 8320, control: 90, count_to_read: 270, plane: 450}
+windows: [EVENT_INDEX.csv, PLOT_GROUPS.json]
+probes: [PROBE_MAP.csv]
+expected_qa: [identity, snapshot, solver, native_probes, finite, grid, PWL, checkpoints, plateau_roundtrip, plot_values, axes, raw_hash, registration]
+interpretation_ceiling: mechanical QA only
+prohibited_followups: [rerun, sweep, scientific_review, new_grants, external_archive]
+scientific_review_authorization: NOT_GRANTED
+visual_authority: {renderer: scripts/josim-plot2.py, layout: stacked, color: dark, phase: 2pi}
+human_gate: {state: AWAITING_SCIENTIFIC_REVIEW, user_review_required: true}

@@ -1,0 +1,1653 @@
+{
+  "revision": "R3",
+  "physical_review": "PENDING",
+  "dt_ps": 0.01,
+  "weight_check_ps": [
+    350,
+    390
+  ],
+  "local": [
+    1,
+    2,
+    2,
+    1
+  ],
+  "carry_sjtl_B1_to_B9": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "controls": {
+    "READ_T1": {
+      "source": "V_READ_SHARED",
+      "common_node": "CTRL_READ_RAW",
+      "receiver_count": 10,
+      "leaf_path": "2ohm -> dcsfq2 -> jtl2 -> READ_Bi",
+      "pulse_peak_mV": 1.2,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        2,
+        1
+      ]
+    },
+    "SHIFT": {
+      "source": "V_SHIFT_SHARED",
+      "common_node": "CTRL_SHIFT_RAW",
+      "receiver_count": 10,
+      "leaf_path": "jtl2 -> SHIFT_D2_Bi",
+      "pulse_peak_mV": 1.033916924,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        1,
+        1
+      ]
+    },
+    "DONE": {
+      "source": "V_DONE_SHARED",
+      "common_node": "CTRL_DONE_RAW",
+      "receiver_count": 10,
+      "leaf_path": "jtl2 -> DONE_D2_Bi",
+      "pulse_peak_mV": 1.033916924,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        1,
+        1
+      ]
+    },
+    "SAMPLE": {
+      "source": "V_SAMPLE_SHARED",
+      "common_node": "CTRL_SAMPLE_RAW",
+      "receiver_count": 10,
+      "leaf_path": "2ohm -> dcsfq2 -> jtl2 -> SAMPLE_RESULT_Bi",
+      "pulse_peak_mV": 1.2,
+      "pulse_rise_hold_fall_ps": [
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  "counts": {
+    "BVM": 16,
+    "BQ": 16,
+    "sJTL": 47,
+    "CB": 34,
+    "T1": 10,
+    "jtl2": 82,
+    "D2FF_FIG11_PROTO": 10,
+    "THmitll_DFF": 10,
+    "dcsfq2": 20
+  },
+  "jj_per_instance": {
+    "D2FF_FIG11_PROTO": 10,
+    "dcsfq2": 3,
+    "jtl2": 2,
+    "THmitll_DFF": 7,
+    "BVM": 5,
+    "sJTL": 1,
+    "T1": 11,
+    "CB": 2,
+    "BQ": 3
+  },
+  "JJ": 747,
+  "D2FF_caller_parameters": [
+    ".param L_OUT_ASSUMED=1.97p",
+    ".param L_INNER_ASSUMED=0.1p",
+    ".param R250_ASSUMED=2.7439617672",
+    ".param R259_ASSUMED=2.6486117444",
+    ".param IB_SIDE=161u",
+    ".param IB_CENTER=296u"
+  ],
+  "signals": 260,
+  "columns": 261,
+  "default_run_html": true,
+  "case": "R3_PORTPAIR_HOLD_WR900_D450",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "base": "0ad544284e7472ed200971c23ff48a0e80a2f24e",
+  "parents": [
+    {
+      "case": "SEQ207_0_450_207_T180_CTRL90",
+      "run_id": "20261223_101240_GD5HEP",
+      "actual_inputs_commit": "5f6f3e437f52c4b6e0df11201b2ba15dc6624007",
+      "role": "R3 timing and mixed-write reference"
+    }
+  ],
+  "stop_ps": 8320,
+  "allowed_gaps_ps": [
+    [
+      0.17,
+      0.19
+    ]
+  ],
+  "weights": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "weight_loads": 2,
+  "samples": [
+    {
+      "sample_id": 1,
+      "inputs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "declared_planes": 1,
+      "row_masks": [
+        "1111"
+      ],
+      "expected": {
+        "name": "R3_PORTPAIR_HOLD_WR900_D450_S1",
+        "weights": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "inputs": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "1100",
+          "0110",
+          "1001",
+          "0011"
+        ],
+        "row_masks": [
+          "1111"
+        ],
+        "array_counts": [
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          30
+        ],
+        "accumulated": [
+          30
+        ],
+        "after_SHIFT": [],
+        "result": 30,
+        "output_bits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0000011110",
+      "expected_states": [
+        {
+          "event": 1,
+          "expected_T1_decimal": "30",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 2,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "30",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 3,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "30"
+        },
+        {
+          "event": 4,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        1440,
+        1470
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 10,
+        "SHIFT": 0,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 940,
+      "sample_ps": 1390
+    },
+    {
+      "sample_id": 2,
+      "inputs": [
+        15,
+        0,
+        0,
+        0
+      ],
+      "declared_planes": 4,
+      "row_masks": [
+        "1000",
+        "1000",
+        "1000",
+        "1000"
+      ],
+      "expected": {
+        "name": "R3_PORTPAIR_HOLD_WR900_D450_S2",
+        "weights": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "inputs": [
+          15,
+          0,
+          0,
+          0
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "1100",
+          "0110",
+          "1001",
+          "0011"
+        ],
+        "row_masks": [
+          "1000",
+          "1000",
+          "1000",
+          "1000"
+        ],
+        "array_counts": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "accumulated": [
+          3,
+          9,
+          21,
+          45
+        ],
+        "after_SHIFT": [
+          6,
+          18,
+          42
+        ],
+        "result": 45,
+        "output_bits": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0000101101",
+      "expected_states": [
+        {
+          "event": 5,
+          "expected_T1_decimal": "3",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 6,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "3",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 7,
+          "expected_T1_decimal": "6",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 8,
+          "expected_T1_decimal": "9",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 9,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "9",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 10,
+          "expected_T1_decimal": "18",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 11,
+          "expected_T1_decimal": "21",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 12,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "21",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 13,
+          "expected_T1_decimal": "42",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 14,
+          "expected_T1_decimal": "45",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 15,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "45",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 16,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "45"
+        },
+        {
+          "event": 17,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        3330,
+        3360
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 40,
+        "SHIFT": 30,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 1480,
+      "sample_ps": 3280
+    },
+    {
+      "sample_id": 3,
+      "inputs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "declared_planes": 1,
+      "row_masks": [
+        "1111"
+      ],
+      "expected": {
+        "name": "R3_PORTPAIR_HOLD_WR900_D450_S3",
+        "weights": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "inputs": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "1100",
+          "0110",
+          "1001",
+          "0011"
+        ],
+        "row_masks": [
+          "1111"
+        ],
+        "array_counts": [
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          30
+        ],
+        "accumulated": [
+          30
+        ],
+        "after_SHIFT": [],
+        "result": 30,
+        "output_bits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0000011110",
+      "expected_states": [
+        {
+          "event": 18,
+          "expected_T1_decimal": "30",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 19,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "30",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 20,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "30"
+        },
+        {
+          "event": 21,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        3870,
+        3900
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 10,
+        "SHIFT": 0,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 3370,
+      "sample_ps": 3820
+    },
+    {
+      "sample_id": 4,
+      "inputs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "declared_planes": 1,
+      "row_masks": [
+        "1111"
+      ],
+      "expected": {
+        "name": "R3_PORTPAIR_HOLD_WR900_D450_S4",
+        "weights": [
+          8,
+          1,
+          4,
+          2
+        ],
+        "inputs": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "0001",
+          "1000",
+          "0010",
+          "0100"
+        ],
+        "row_masks": [
+          "1111"
+        ],
+        "array_counts": [
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          15
+        ],
+        "accumulated": [
+          15
+        ],
+        "after_SHIFT": [],
+        "result": 15,
+        "output_bits": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0000001111",
+      "expected_states": [
+        {
+          "event": 22,
+          "expected_T1_decimal": "15",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 23,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "15",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 24,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "15"
+        },
+        {
+          "event": 25,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        5310,
+        5340
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 10,
+        "SHIFT": 0,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 4810,
+      "sample_ps": 5260
+    },
+    {
+      "sample_id": 5,
+      "inputs": [
+        15,
+        0,
+        0,
+        0
+      ],
+      "declared_planes": 4,
+      "row_masks": [
+        "1000",
+        "1000",
+        "1000",
+        "1000"
+      ],
+      "expected": {
+        "name": "R3_PORTPAIR_HOLD_WR900_D450_S5",
+        "weights": [
+          8,
+          1,
+          4,
+          2
+        ],
+        "inputs": [
+          15,
+          0,
+          0,
+          0
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "0001",
+          "1000",
+          "0010",
+          "0100"
+        ],
+        "row_masks": [
+          "1000",
+          "1000",
+          "1000",
+          "1000"
+        ],
+        "array_counts": [
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "accumulated": [
+          8,
+          24,
+          56,
+          120
+        ],
+        "after_SHIFT": [
+          16,
+          48,
+          112
+        ],
+        "result": 120,
+        "output_bits": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0001111000",
+      "expected_states": [
+        {
+          "event": 26,
+          "expected_T1_decimal": "8",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 27,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "8",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 28,
+          "expected_T1_decimal": "16",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 29,
+          "expected_T1_decimal": "24",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 30,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "24",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 31,
+          "expected_T1_decimal": "48",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 32,
+          "expected_T1_decimal": "56",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 33,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "56",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 34,
+          "expected_T1_decimal": "112",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 35,
+          "expected_T1_decimal": "120",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 36,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "120",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 37,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "120"
+        },
+        {
+          "event": 38,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        7200,
+        7230
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 40,
+        "SHIFT": 30,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 5350,
+      "sample_ps": 7150
+    },
+    {
+      "sample_id": 6,
+      "inputs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "declared_planes": 1,
+      "row_masks": [
+        "1111"
+      ],
+      "expected": {
+        "name": "R3_PORTPAIR_HOLD_WR900_D450_S6",
+        "weights": [
+          8,
+          1,
+          4,
+          2
+        ],
+        "inputs": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "weight_rowcodes_C0_to_C3": [
+          "0001",
+          "1000",
+          "0010",
+          "0100"
+        ],
+        "row_masks": [
+          "1111"
+        ],
+        "array_counts": [
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "plane_sums_MSB_first": [
+          15
+        ],
+        "accumulated": [
+          15
+        ],
+        "after_SHIFT": [],
+        "result": 15,
+        "output_bits": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "OVF_OUT": 0,
+        "SHIFT_SPILL": 0
+      },
+      "expected_B9_to_B0": "0000001111",
+      "expected_states": [
+        {
+          "event": 39,
+          "expected_T1_decimal": "15",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 40,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "15",
+          "expected_RESULT_decimal": "0"
+        },
+        {
+          "event": 41,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "15"
+        },
+        {
+          "event": 42,
+          "expected_T1_decimal": "0",
+          "expected_D2_decimal": "0",
+          "expected_RESULT_decimal": "0"
+        }
+      ],
+      "empty_check_ps": [
+        7740,
+        7770
+      ],
+      "expected_OUT_valid": true,
+      "expected_control_receptions": {
+        "READ_T1": 10,
+        "SHIFT": 0,
+        "DONE": 10,
+        "SAMPLE": 10
+      },
+      "start_ps": 7240,
+      "sample_ps": 7690
+    }
+  ],
+  "expected_result_sequence": [
+    30,
+    45,
+    30,
+    15,
+    120,
+    15
+  ],
+  "expected_B9_to_B0": [
+    "0000011110",
+    "0000101101",
+    "0000011110",
+    "0000001111",
+    "0001111000",
+    "0000001111"
+  ],
+  "expected_local_counts_C0_to_C3": [
+    10,
+    10,
+    6,
+    10
+  ],
+  "expected_OUT_counts_B0_to_B9": [
+    3,
+    4,
+    5,
+    6,
+    3,
+    2,
+    1,
+    0,
+    0,
+    0
+  ],
+  "expected_control_receptions": {
+    "READ_T1": 120,
+    "SHIFT": 60,
+    "DONE": 60,
+    "SAMPLE": 60
+  },
+  "expected_control_receptions_total": 300,
+  "event_count": 42,
+  "checkpoints": {
+    "reference": "next source event or stop",
+    "offsets_ps": [
+      -40,
+      -10
+    ],
+    "interval": "[start,end)"
+  },
+  "input_sha256": {
+    "stimulus.inc": "80ef4a460ceca5095b98020663c858e69214d9e4023444d34a261ef8b23228d4",
+    "deck.cir": "5a171f88574b9cd38e97a3f3d29e8073c370effc183f51aaa53ed796c484e6f0",
+    "PLOT_GROUPS.json": "596c073b9320bb3f319dcbec3ea7d9d4d7538354203182d3941504099c5f2ca2",
+    "WRITE_INDEX.csv": "82ce2854edff092845cbaa870ea8c89588aa6faf6ca741113c5f25a393a8c610",
+    "SOURCE_MANIFEST.json": "b75f672fa45e3ed80d3aea94a475266528057f936316184f43712c8defe6a60f",
+    "EVENT_INDEX.csv": "3357bf7a3b6b962f78ccf91fdad17c34c729873f95b80ecebac13833170a95de",
+    "PROBE_MAP.csv": "e34cdf5a1acc96effffd3491e5ec2a2544e55efbffa3053b216775c9415569f7",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0"
+  },
+  "timing_ps": {
+    "first_count": 940,
+    "control": 90,
+    "count_to_read": 270,
+    "plane_period": 450,
+    "task_periods": [
+      540,
+      1890,
+      540,
+      540,
+      1890,
+      540
+    ],
+    "event_offsets_per_sample": [
+      [
+        0,
+        270,
+        360,
+        450
+      ],
+      [
+        0,
+        270,
+        360,
+        450,
+        720,
+        810,
+        900,
+        1170,
+        1260,
+        1350,
+        1620,
+        1710,
+        1800
+      ],
+      [
+        0,
+        270,
+        360,
+        450
+      ],
+      [
+        0,
+        270,
+        360,
+        450
+      ],
+      [
+        0,
+        270,
+        360,
+        450,
+        720,
+        810,
+        900,
+        1170,
+        1260,
+        1350,
+        1620,
+        1710,
+        1800
+      ],
+      [
+        0,
+        270,
+        360,
+        450
+      ]
+    ],
+    "task_starts": [
+      940,
+      1480,
+      3370,
+      4810,
+      5350,
+      7240
+    ],
+    "sample_times": [
+      1390,
+      3280,
+      3820,
+      5260,
+      7150,
+      7690
+    ]
+  },
+  "port_pairs": [
+    {
+      "source": "I_WL_R0",
+      "orientation": [
+        "0",
+        "WL_R0"
+      ],
+      "fields": [
+        "V(WL_R0)",
+        "I(I_WL_R0)"
+      ],
+      "delivered_sign": 1
+    },
+    {
+      "source": "I_WL_R1",
+      "orientation": [
+        "0",
+        "WL_R1"
+      ],
+      "fields": [
+        "V(WL_R1)",
+        "I(I_WL_R1)"
+      ],
+      "delivered_sign": 1
+    },
+    {
+      "source": "I_WL_R2",
+      "orientation": [
+        "0",
+        "WL_R2"
+      ],
+      "fields": [
+        "V(WL_R2)",
+        "I(I_WL_R2)"
+      ],
+      "delivered_sign": 1
+    },
+    {
+      "source": "I_WL_R3",
+      "orientation": [
+        "0",
+        "WL_R3"
+      ],
+      "fields": [
+        "V(WL_R3)",
+        "I(I_WL_R3)"
+      ],
+      "delivered_sign": 1
+    },
+    {
+      "source": "I_BL_C0",
+      "orientation": [
+        "0",
+        "BL_C0"
+      ],
+      "fields": [
+        "V(BL_C0)",
+        "I(I_BL_C0)"
+      ],
+      "delivered_sign": 1
+    },
+    {
+      "source": "I_BL_C1",
+      "orientation": [
+        "0",
+        "BL_C1"
+      ],
+      "fields": [
+        "V(BL_C1)",
+        "I(I_BL_C1)"
+      ],
+      "delivered_sign": 1
+    },
+    {
+      "source": "I_BL_C2",
+      "orientation": [
+        "0",
+        "BL_C2"
+      ],
+      "fields": [
+        "V(BL_C2)",
+        "I(I_BL_C2)"
+      ],
+      "delivered_sign": 1
+    },
+    {
+      "source": "I_BL_C3",
+      "orientation": [
+        "0",
+        "BL_C3"
+      ],
+      "fields": [
+        "V(BL_C3)",
+        "I(I_BL_C3)"
+      ],
+      "delivered_sign": 1
+    },
+    {
+      "source": "I_SE_R0",
+      "orientation": [
+        "0",
+        "SE_R0"
+      ],
+      "fields": [
+        "V(SE_R0)",
+        "I(I_SE_R0)"
+      ],
+      "delivered_sign": 1
+    },
+    {
+      "source": "I_SE_R1",
+      "orientation": [
+        "0",
+        "SE_R1"
+      ],
+      "fields": [
+        "V(SE_R1)",
+        "I(I_SE_R1)"
+      ],
+      "delivered_sign": 1
+    },
+    {
+      "source": "I_SE_R2",
+      "orientation": [
+        "0",
+        "SE_R2"
+      ],
+      "fields": [
+        "V(SE_R2)",
+        "I(I_SE_R2)"
+      ],
+      "delivered_sign": 1
+    },
+    {
+      "source": "I_SE_R3",
+      "orientation": [
+        "0",
+        "SE_R3"
+      ],
+      "fields": [
+        "V(SE_R3)",
+        "I(I_SE_R3)"
+      ],
+      "delivered_sign": 1
+    },
+    {
+      "source": "V_BIAS1_B0",
+      "orientation": [
+        "BIAS1_B0",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS1_B0)",
+        "I(V_BIAS1_B0)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS2_B0",
+      "orientation": [
+        "BIAS2_B0",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS2_B0)",
+        "I(V_BIAS2_B0)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS3_B0",
+      "orientation": [
+        "BIAS3_B0",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS3_B0)",
+        "I(V_BIAS3_B0)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS1_B1",
+      "orientation": [
+        "BIAS1_B1",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS1_B1)",
+        "I(V_BIAS1_B1)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS2_B1",
+      "orientation": [
+        "BIAS2_B1",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS2_B1)",
+        "I(V_BIAS2_B1)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS3_B1",
+      "orientation": [
+        "BIAS3_B1",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS3_B1)",
+        "I(V_BIAS3_B1)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS1_B2",
+      "orientation": [
+        "BIAS1_B2",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS1_B2)",
+        "I(V_BIAS1_B2)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS2_B2",
+      "orientation": [
+        "BIAS2_B2",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS2_B2)",
+        "I(V_BIAS2_B2)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS3_B2",
+      "orientation": [
+        "BIAS3_B2",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS3_B2)",
+        "I(V_BIAS3_B2)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS1_B3",
+      "orientation": [
+        "BIAS1_B3",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS1_B3)",
+        "I(V_BIAS1_B3)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS2_B3",
+      "orientation": [
+        "BIAS2_B3",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS2_B3)",
+        "I(V_BIAS2_B3)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS3_B3",
+      "orientation": [
+        "BIAS3_B3",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS3_B3)",
+        "I(V_BIAS3_B3)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS1_B4",
+      "orientation": [
+        "BIAS1_B4",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS1_B4)",
+        "I(V_BIAS1_B4)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS2_B4",
+      "orientation": [
+        "BIAS2_B4",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS2_B4)",
+        "I(V_BIAS2_B4)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS3_B4",
+      "orientation": [
+        "BIAS3_B4",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS3_B4)",
+        "I(V_BIAS3_B4)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS1_B5",
+      "orientation": [
+        "BIAS1_B5",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS1_B5)",
+        "I(V_BIAS1_B5)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS2_B5",
+      "orientation": [
+        "BIAS2_B5",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS2_B5)",
+        "I(V_BIAS2_B5)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS3_B5",
+      "orientation": [
+        "BIAS3_B5",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS3_B5)",
+        "I(V_BIAS3_B5)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS1_B6",
+      "orientation": [
+        "BIAS1_B6",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS1_B6)",
+        "I(V_BIAS1_B6)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS2_B6",
+      "orientation": [
+        "BIAS2_B6",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS2_B6)",
+        "I(V_BIAS2_B6)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS3_B6",
+      "orientation": [
+        "BIAS3_B6",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS3_B6)",
+        "I(V_BIAS3_B6)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS1_B7",
+      "orientation": [
+        "BIAS1_B7",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS1_B7)",
+        "I(V_BIAS1_B7)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS2_B7",
+      "orientation": [
+        "BIAS2_B7",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS2_B7)",
+        "I(V_BIAS2_B7)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS3_B7",
+      "orientation": [
+        "BIAS3_B7",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS3_B7)",
+        "I(V_BIAS3_B7)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS1_B8",
+      "orientation": [
+        "BIAS1_B8",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS1_B8)",
+        "I(V_BIAS1_B8)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS2_B8",
+      "orientation": [
+        "BIAS2_B8",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS2_B8)",
+        "I(V_BIAS2_B8)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS3_B8",
+      "orientation": [
+        "BIAS3_B8",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS3_B8)",
+        "I(V_BIAS3_B8)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS1_B9",
+      "orientation": [
+        "BIAS1_B9",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS1_B9)",
+        "I(V_BIAS1_B9)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS2_B9",
+      "orientation": [
+        "BIAS2_B9",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS2_B9)",
+        "I(V_BIAS2_B9)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_BIAS3_B9",
+      "orientation": [
+        "BIAS3_B9",
+        "0"
+      ],
+      "fields": [
+        "V(BIAS3_B9)",
+        "I(V_BIAS3_B9)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_READ_SHARED",
+      "orientation": [
+        "CTRL_READ_RAW",
+        "0"
+      ],
+      "fields": [
+        "V(CTRL_READ_RAW)",
+        "I(V_READ_SHARED)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_SHIFT_SHARED",
+      "orientation": [
+        "CTRL_SHIFT_RAW",
+        "0"
+      ],
+      "fields": [
+        "V(CTRL_SHIFT_RAW)",
+        "I(V_SHIFT_SHARED)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_DONE_SHARED",
+      "orientation": [
+        "CTRL_DONE_RAW",
+        "0"
+      ],
+      "fields": [
+        "V(CTRL_DONE_RAW)",
+        "I(V_DONE_SHARED)"
+      ],
+      "delivered_sign": -1
+    },
+    {
+      "source": "V_SAMPLE_SHARED",
+      "orientation": [
+        "CTRL_SAMPLE_RAW",
+        "0"
+      ],
+      "fields": [
+        "V(CTRL_SAMPLE_RAW)",
+        "I(V_SAMPLE_SHARED)"
+      ],
+      "delivered_sign": -1
+    }
+  ],
+  "weight_epochs": [
+    [
+      3,
+      6,
+      9,
+      12
+    ],
+    [
+      8,
+      1,
+      4,
+      2
+    ]
+  ],
+  "second_weight_check_ps": [
+    4760,
+    4800
+  ],
+  "idle_windows_ps": [
+    [
+      400,
+      940
+    ],
+    [
+      7780,
+      8320
+    ]
+  ],
+  "rewrite_ps": [
+    3910,
+    4810
+  ],
+  "weights_note": "weights gives initial contents. weight_epochs contains both complete images."
+}

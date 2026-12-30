@@ -1,0 +1,12 @@
+{
+  "experiment_id": "R3_DR31_NOM",
+  "run_set": [
+    "R3_DR31_NOM"
+  ],
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "question": "R1 NOM at 400 ps. Identical major topology. Ordinary COUNT to READ 180, READ to A OUT 90, A to B 100, B to R_READ 210, R_READ to next A 90 ps. Changes only on separately labeled diagnostic transactions. Real CB data on bits 0..5. Bit6 only via carry. No output bank on R7.\nContinuous stream False. Order ['MAX', 'ZERO', 'MIX1140', 'MIX604', 'C31_1', 'C31_33', 'C60_4']. When streaming, two context tags may coexist until old R terminal consumed. Bank release 90 ps after OUT (75 minimum for tight), R ownership held through physical delivery and until 90 ps after RR (80 tight). No next injection before release. Same checker DR31-V1. No extrapolation beyond loads and tested synthetic cases.",
+  "timing": ".tran 0.01p 16460p 0 0.01p 0",
+  "expected_qa": "PREFLIGHT.md",
+  "human_gate": "AWAITING_SCIENTIFIC_REVIEW"
+}

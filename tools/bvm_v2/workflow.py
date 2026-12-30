@@ -28,6 +28,57 @@ def quiet_env(root):
              OPENBLAS_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1',GIT_OPTIONAL_LOCKS='0')
     return env
 
+def dr_drives(dual):
+    sides = 'AB' if dual else 'A'
+    return {f'I(I_{k}_{s}_{axis}{i})' for s in sides for i in range(4)
+            for k, axis in [('WL','R'), ('BL','C'), ('SE','R')]}
+
+
+def dr_preflight(case, m, header, spec):
+    """Fixed six-bit readout experiment. Old R3 and A2 checks are unchanged."""
+    from collections import Counter
+    width, bank = m['reducer_bits'], m['bank']
+    need(width in (0, 7, 11) and bank in ('D2', 'DFF'), 'DR_VARIANT')
+    need(m['study']=='DR31' and m['dt_ps'] in (0.01, 0.005)
+         and m['stop_ps'] <= (50000 if m['dt_ps']==0.01 else 9900), 'DR_GRID')
+    deck = (case/'deck.cir').read_text().upper().splitlines()
+    cells = [r.split() for r in deck if r.startswith('X')]
+    counts = Counter(r[-1] for r in cells)
+    sides = 'AB' if width else 'A'
+    need(counts['BVM']==counts['BQ']==16*len(sides)
+         and counts['T1']==6*len(sides)+width, 'DR_WIDTH')
+    need(counts['THMITLL_DFF']==(6*len(sides) if bank=='DFF' else 0)
+         and counts['D2FF_FIG11_PROTO']==(6*len(sides) if bank=='D2' else 0), 'DR_BANK')
+    dt, stop = m['dt_ps'], m['stop_ps']
+    need([r for r in deck if r.startswith('.TRAN')]==
+         [f'.TRAN {dt}P {stop}P 0 {dt}P 0'], 'DR_TRAN')
+    need([r.split()[1] for r in deck if r.startswith('.PRINT ')]==header[1:], 'DR_HEADER')
+    drives = {'I('+r.split()[0]+')' for r in (case/'stimulus.inc').read_text().splitlines()
+              if r.startswith('I_')}
+    need(drives==dr_drives(width!=0) and drives<=set(header), 'DR_DRIVES')
+    for side in sides:
+        for i in range(6):
+            tag = f'{side}_B{i}'
+            need(f'I(L9|X{side}_T1_B{i})' in header and
+                 f"I({'L3' if bank=='DFF' else 'L7'}|X{side}_BANK_B{i})" in header, 'DR_STATE')
+            if width:
+                need([r for r in cells if tag in r[1:-1]]==[
+                    [f'X{side}_JTL_OUT_B{i}', f'{side}_Q_OUT_B{i}', tag, 'JTL2'],
+                    [f'XCB_{tag}', tag, f'T1_I_B{i}', 'CB']], 'DR_LINK')
+    out = {f'V(OUT_B{i})' for i in range(width or 6)}
+    need(out<=set(header) and any(out<=set(g['signals']) for g in spec.values()), 'DR_OUTPUT')
+    for i in range(width or 6):
+        need(f'R_OUT_B{i} OUT_B{i} 0 12' in deck, 'DR_LOAD')
+    for i in range(width):
+        need(f'I(L9|XT1_B{i})' in header and f'V(REDUCE_READ_B{i})' in header, 'DR_RECEIVER')
+    for g in spec.values():
+        a,b = g['window_ps']
+        need(0<=a<b<=stop and len(g['signals'])==len(set(g['signals']))>0
+             and (b-a)*len(g['signals'])/dt<=3200000, 'DR_PAGE')
+        if g.get('merge_exact_plateaus'):
+            need(len(g['signals'])==10 and all(n.startswith('I(') for n in g['signals']), 'DR_FOCUS')
+
+
 def preflight(root,c,head):
     need(re.fullmatch(CASE,c) and re.fullmatch('[0-9a-f]{40}',head),'BAD_SELECTOR')
     tree=root/'active'
@@ -82,6 +133,9 @@ def preflight(root,c,head):
     header=[s['signal'] for s in signals]
     need(header[0]=='time' and len(header)==manifest['columns']==len(set(header)))
     spec={x['filename']:x for x in groups['plot_groups']}
+    dr = c.startswith('R3_DR31_')
+    if dr:
+        dr_preflight(case,manifest,header,spec)
     if c in CT:
         from ct_v1 import check_case
         check_case(case,manifest,header)
@@ -117,11 +171,11 @@ def preflight(root,c,head):
     for page in pages:
         need(re.fullmatch(PAGE,page) and page in spec and set(spec[page]['signals'])<=set(header))
         if page in states:
-            need(spec[page].get('merge_exact_plateaus') and spec[page]['window_ps']==[0,manifest['stop_ps']])
+            need(spec[page].get('merge_exact_plateaus') and (dr or spec[page]['window_ps']==[0,manifest['stop_ps']]))
         elif c in A6 and page in ('res_join_1.html','res_join_2.html'):
             # The precise state traces and windows are also pinned by check_case.
             need(len(spec[page]['signals'])==7 and not spec[page].get('merge_exact_plateaus'),'A6_JOIN')
-        elif c!=A1 and c not in A5+TS+CT:
+        elif not dr and c!=A1 and c not in A5+TS+CT:
             need(all(f'V(OUT_B{i})' in spec[page]['signals'] for i in range(10)),'NON_OUTPUT_DEFAULT')
     return dict(case=c,execution_head=head,input_sha256=hashes,delivery='server-local',
         experiment_risk_level='NORMAL',execution_host='remote_lab',physical_review='PENDING',
@@ -158,6 +212,8 @@ def raw_qa(root,run,meta,*,plot_data=None,diagnostic_frame=None):
             pwl[key]=(times,amps)
     if ct:
         need(set(pwl)==set(manifest['sources_V']),'CT_DRIVES')
+    elif meta['case'].startswith('R3_DR31_'):
+        need(set(pwl)==dr_drives(manifest['reducer_bits']!=0),'DR_RAW_DRIVES')
     elif meta['case'] in DUAL:
         expected={f'I(I_{kind}_{x}_{axis}{i})' for x in 'AB' for i in range(4)
                   for kind,axis in [('WL','R'),('BL','C'),('SE','R')]}

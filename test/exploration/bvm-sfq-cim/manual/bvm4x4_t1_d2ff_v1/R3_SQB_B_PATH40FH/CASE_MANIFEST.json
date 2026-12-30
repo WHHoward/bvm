@@ -1,0 +1,2444 @@
+{
+  "case": "R3_SQB_B_PATH40FH",
+  "revision": "R3",
+  "base": "34af860f39e8694ce41337fcc082908cda2acca9",
+  "dt_ps": 0.01,
+  "stop_ps": 8600,
+  "allowed_gaps_ps": [
+    [
+      0.17,
+      0.19
+    ]
+  ],
+  "physical_review": "PENDING",
+  "signals": 1202,
+  "columns": 1203,
+  "JJ": 744,
+  "instances": {
+    "BVM": 16,
+    "BQ": 15,
+    "SJTL": 47,
+    "CB": 34,
+    "T1": 10,
+    "JTL2": 82,
+    "D2FF_FIG11_PROTO": 10,
+    "THMITLL_DFF": 10,
+    "DCSFQ2": 20
+  },
+  "local": [
+    1,
+    2,
+    2,
+    1
+  ],
+  "carry_sjtl_B1_to_B9": [
+    5,
+    5,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "pilot": {
+    "mode": "simultaneous",
+    "shared_number": 2,
+    "bit": 0,
+    "rows": [
+      0,
+      1
+    ],
+    "IB2_uA": 240,
+    "SE_uA": 480,
+    "added_L_B_fH": 40,
+    "qdevs": [
+      "XBQ_R0C0"
+    ],
+    "offset_ps": 0,
+    "read_epochs": [
+      {
+        "epoch": 1,
+        "start_ps": 0,
+        "end_ps": 400,
+        "W": "11"
+      },
+      {
+        "epoch": 2,
+        "start_ps": 2900,
+        "end_ps": 3800,
+        "W": "01"
+      },
+      {
+        "epoch": 3,
+        "start_ps": 4800,
+        "end_ps": 5700,
+        "W": "10"
+      },
+      {
+        "epoch": 4,
+        "start_ps": 6700,
+        "end_ps": 7600,
+        "W": "00"
+      }
+    ],
+    "slots": [
+      {
+        "slot": 1,
+        "epoch": 1,
+        "W": "11",
+        "X": "00",
+        "N": 0,
+        "start_ps": 400,
+        "A_ps": null,
+        "B_ps": null,
+        "B_minus_A_ps": null,
+        "read_ps": 600,
+        "done_ps": 700,
+        "sample_ps": 800,
+        "release_ps": 900,
+        "pre_ps": [
+          360,
+          390
+        ],
+        "count_check_ps": [
+          560,
+          590
+        ],
+        "post_ps": [
+          860,
+          890
+        ],
+        "first_in_epoch": true
+      },
+      {
+        "slot": 2,
+        "epoch": 1,
+        "W": "11",
+        "X": "01",
+        "N": 1,
+        "start_ps": 900,
+        "A_ps": null,
+        "B_ps": 900,
+        "B_minus_A_ps": null,
+        "read_ps": 1100,
+        "done_ps": 1200,
+        "sample_ps": 1300,
+        "release_ps": 1400,
+        "pre_ps": [
+          860,
+          890
+        ],
+        "count_check_ps": [
+          1060,
+          1090
+        ],
+        "post_ps": [
+          1360,
+          1390
+        ],
+        "first_in_epoch": false
+      },
+      {
+        "slot": 3,
+        "epoch": 1,
+        "W": "11",
+        "X": "10",
+        "N": 1,
+        "start_ps": 1400,
+        "A_ps": 1400,
+        "B_ps": null,
+        "B_minus_A_ps": null,
+        "read_ps": 1600,
+        "done_ps": 1700,
+        "sample_ps": 1800,
+        "release_ps": 1900,
+        "pre_ps": [
+          1360,
+          1390
+        ],
+        "count_check_ps": [
+          1560,
+          1590
+        ],
+        "post_ps": [
+          1860,
+          1890
+        ],
+        "first_in_epoch": false
+      },
+      {
+        "slot": 4,
+        "epoch": 1,
+        "W": "11",
+        "X": "11",
+        "N": 2,
+        "start_ps": 1900,
+        "A_ps": 1900,
+        "B_ps": 1900,
+        "B_minus_A_ps": 0,
+        "read_ps": 2100,
+        "done_ps": 2200,
+        "sample_ps": 2300,
+        "release_ps": 2400,
+        "pre_ps": [
+          1860,
+          1890
+        ],
+        "count_check_ps": [
+          2060,
+          2090
+        ],
+        "post_ps": [
+          2360,
+          2390
+        ],
+        "first_in_epoch": false
+      },
+      {
+        "slot": 5,
+        "epoch": 1,
+        "W": "11",
+        "X": "00",
+        "N": 0,
+        "start_ps": 2400,
+        "A_ps": null,
+        "B_ps": null,
+        "B_minus_A_ps": null,
+        "read_ps": 2600,
+        "done_ps": 2700,
+        "sample_ps": 2800,
+        "release_ps": 2900,
+        "pre_ps": [
+          2360,
+          2390
+        ],
+        "count_check_ps": [
+          2560,
+          2590
+        ],
+        "post_ps": [
+          2860,
+          2890
+        ],
+        "first_in_epoch": false
+      },
+      {
+        "slot": 6,
+        "epoch": 2,
+        "W": "01",
+        "X": "11",
+        "N": 1,
+        "start_ps": 3800,
+        "A_ps": 3800,
+        "B_ps": 3800,
+        "B_minus_A_ps": 0,
+        "read_ps": 4000,
+        "done_ps": 4100,
+        "sample_ps": 4200,
+        "release_ps": 4300,
+        "pre_ps": [
+          3760,
+          3790
+        ],
+        "count_check_ps": [
+          3960,
+          3990
+        ],
+        "post_ps": [
+          4260,
+          4290
+        ],
+        "first_in_epoch": true
+      },
+      {
+        "slot": 7,
+        "epoch": 2,
+        "W": "01",
+        "X": "10",
+        "N": 0,
+        "start_ps": 4300,
+        "A_ps": 4300,
+        "B_ps": null,
+        "B_minus_A_ps": null,
+        "read_ps": 4500,
+        "done_ps": 4600,
+        "sample_ps": 4700,
+        "release_ps": 4800,
+        "pre_ps": [
+          4260,
+          4290
+        ],
+        "count_check_ps": [
+          4460,
+          4490
+        ],
+        "post_ps": [
+          4760,
+          4790
+        ],
+        "first_in_epoch": false
+      },
+      {
+        "slot": 8,
+        "epoch": 3,
+        "W": "10",
+        "X": "11",
+        "N": 1,
+        "start_ps": 5700,
+        "A_ps": 5700,
+        "B_ps": 5700,
+        "B_minus_A_ps": 0,
+        "read_ps": 5900,
+        "done_ps": 6000,
+        "sample_ps": 6100,
+        "release_ps": 6200,
+        "pre_ps": [
+          5660,
+          5690
+        ],
+        "count_check_ps": [
+          5860,
+          5890
+        ],
+        "post_ps": [
+          6160,
+          6190
+        ],
+        "first_in_epoch": true
+      },
+      {
+        "slot": 9,
+        "epoch": 3,
+        "W": "10",
+        "X": "01",
+        "N": 0,
+        "start_ps": 6200,
+        "A_ps": null,
+        "B_ps": 6200,
+        "B_minus_A_ps": null,
+        "read_ps": 6400,
+        "done_ps": 6500,
+        "sample_ps": 6600,
+        "release_ps": 6700,
+        "pre_ps": [
+          6160,
+          6190
+        ],
+        "count_check_ps": [
+          6360,
+          6390
+        ],
+        "post_ps": [
+          6660,
+          6690
+        ],
+        "first_in_epoch": false
+      },
+      {
+        "slot": 10,
+        "epoch": 4,
+        "W": "00",
+        "X": "11",
+        "N": 0,
+        "start_ps": 7600,
+        "A_ps": 7600,
+        "B_ps": 7600,
+        "B_minus_A_ps": 0,
+        "read_ps": 7800,
+        "done_ps": 7900,
+        "sample_ps": 8000,
+        "release_ps": 8100,
+        "pre_ps": [
+          7560,
+          7590
+        ],
+        "count_check_ps": [
+          7760,
+          7790
+        ],
+        "post_ps": [
+          8060,
+          8090
+        ],
+        "first_in_epoch": true
+      }
+    ],
+    "idle_ps": [
+      8100,
+      8600
+    ],
+    "port_schema": [
+      "family",
+      "source",
+      "non_ground_node",
+      "sign_for_delivered_Vnode_times_Isource"
+    ],
+    "ports": [
+      [
+        "BQ",
+        "IB2|XBQ_R0C0",
+        "3|XBQ_R0C0",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R0C1",
+        "3|XBQ_R0C1",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R0C2",
+        "3|XBQ_R0C2",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R0C3",
+        "3|XBQ_R0C3",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R1C1",
+        "3|XBQ_R1C1",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R1C2",
+        "3|XBQ_R1C2",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R1C3",
+        "3|XBQ_R1C3",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R2C0",
+        "3|XBQ_R2C0",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R2C1",
+        "3|XBQ_R2C1",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R2C2",
+        "3|XBQ_R2C2",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R2C3",
+        "3|XBQ_R2C3",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R3C0",
+        "3|XBQ_R3C0",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R3C1",
+        "3|XBQ_R3C1",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R3C2",
+        "3|XBQ_R3C2",
+        1
+      ],
+      [
+        "BQ",
+        "IB2|XBQ_R3C3",
+        "3|XBQ_R3C3",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_0_C0",
+        "1|XSJTL_0_C0",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_0_C0",
+        "4|XCB_0_C0",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_1_C0",
+        "1|XSJTL_1_C0",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_1_S2_C0",
+        "1|XSJTL_1_S2_C0",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_1_C0",
+        "4|XCB_1_C0",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_2_C0",
+        "1|XSJTL_2_C0",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_2_S2_C0",
+        "1|XSJTL_2_S2_C0",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_2_C0",
+        "4|XCB_2_C0",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_3_C0",
+        "1|XSJTL_3_C0",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_3_C0",
+        "4|XCB_3_C0",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_0_C1",
+        "1|XSJTL_0_C1",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_0_C1",
+        "4|XCB_0_C1",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_1_C1",
+        "1|XSJTL_1_C1",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_1_S2_C1",
+        "1|XSJTL_1_S2_C1",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_1_C1",
+        "4|XCB_1_C1",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_2_C1",
+        "1|XSJTL_2_C1",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_2_S2_C1",
+        "1|XSJTL_2_S2_C1",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_2_C1",
+        "4|XCB_2_C1",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_3_C1",
+        "1|XSJTL_3_C1",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_3_C1",
+        "4|XCB_3_C1",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_0_C2",
+        "1|XSJTL_0_C2",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_0_C2",
+        "4|XCB_0_C2",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_1_C2",
+        "1|XSJTL_1_C2",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_1_S2_C2",
+        "1|XSJTL_1_S2_C2",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_1_C2",
+        "4|XCB_1_C2",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_2_C2",
+        "1|XSJTL_2_C2",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_2_S2_C2",
+        "1|XSJTL_2_S2_C2",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_2_C2",
+        "4|XCB_2_C2",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_3_C2",
+        "1|XSJTL_3_C2",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_3_C2",
+        "4|XCB_3_C2",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_0_C3",
+        "1|XSJTL_0_C3",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_0_C3",
+        "4|XCB_0_C3",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_1_C3",
+        "1|XSJTL_1_C3",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_1_S2_C3",
+        "1|XSJTL_1_S2_C3",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_1_C3",
+        "4|XCB_1_C3",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_2_C3",
+        "1|XSJTL_2_C3",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_2_S2_C3",
+        "1|XSJTL_2_S2_C3",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_2_C3",
+        "4|XCB_2_C3",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_3_C3",
+        "1|XSJTL_3_C3",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_3_C3",
+        "4|XCB_3_C3",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SUM_B0",
+        "1|XJTL_SUM_B0",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB0|XD2_B0",
+        "N_BIAS0|XD2_B0",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB1|XD2_B0",
+        "N_BIAS1|XD2_B0",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB2|XD2_B0",
+        "N_BIAS2|XD2_B0",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_RESULT_B0",
+        "1|XJTL_RESULT_B0",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB1|XRESULT_B0",
+        "3|XRESULT_B0",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB2|XRESULT_B0",
+        "7|XRESULT_B0",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB3|XRESULT_B0",
+        "12|XRESULT_B0",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB4|XRESULT_B0",
+        "16|XRESULT_B0",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_OUT_B0",
+        "1|XJTL_OUT_B0",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_READ_B0",
+        "4|XDC_READ_B0",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_READ_B0",
+        "9|XDC_READ_B0",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_READ_B0",
+        "1|XJTL_READ_B0",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_SAMPLE_B0",
+        "4|XDC_SAMPLE_B0",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_SAMPLE_B0",
+        "9|XDC_SAMPLE_B0",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SAMPLE_B0",
+        "1|XJTL_SAMPLE_B0",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_B0",
+        "1|XJTL_SHIFT_B0",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_DONE_B0",
+        "1|XJTL_DONE_B0",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B1",
+        "1|XSJTL_CARRY_B1",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B1_S2",
+        "1|XSJTL_CARRY_B1_S2",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B1_S3",
+        "1|XSJTL_CARRY_B1_S3",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B1_S4",
+        "1|XSJTL_CARRY_B1_S4",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B1_S5",
+        "1|XSJTL_CARRY_B1_S5",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_CARRY_B1",
+        "4|XCB_CARRY_B1",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_PATH_B1",
+        "1|XJTL_SHIFT_PATH_B1",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_SHIFT_B1",
+        "4|XCB_SHIFT_B1",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SUM_B1",
+        "1|XJTL_SUM_B1",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB0|XD2_B1",
+        "N_BIAS0|XD2_B1",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB1|XD2_B1",
+        "N_BIAS1|XD2_B1",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB2|XD2_B1",
+        "N_BIAS2|XD2_B1",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_RESULT_B1",
+        "1|XJTL_RESULT_B1",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB1|XRESULT_B1",
+        "3|XRESULT_B1",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB2|XRESULT_B1",
+        "7|XRESULT_B1",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB3|XRESULT_B1",
+        "12|XRESULT_B1",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB4|XRESULT_B1",
+        "16|XRESULT_B1",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_OUT_B1",
+        "1|XJTL_OUT_B1",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_READ_B1",
+        "4|XDC_READ_B1",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_READ_B1",
+        "9|XDC_READ_B1",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_READ_B1",
+        "1|XJTL_READ_B1",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_SAMPLE_B1",
+        "4|XDC_SAMPLE_B1",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_SAMPLE_B1",
+        "9|XDC_SAMPLE_B1",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SAMPLE_B1",
+        "1|XJTL_SAMPLE_B1",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_B1",
+        "1|XJTL_SHIFT_B1",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_DONE_B1",
+        "1|XJTL_DONE_B1",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B2",
+        "1|XSJTL_CARRY_B2",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B2_S2",
+        "1|XSJTL_CARRY_B2_S2",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B2_S3",
+        "1|XSJTL_CARRY_B2_S3",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B2_S4",
+        "1|XSJTL_CARRY_B2_S4",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B2_S5",
+        "1|XSJTL_CARRY_B2_S5",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_CARRY_B2",
+        "4|XCB_CARRY_B2",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_PATH_B2",
+        "1|XJTL_SHIFT_PATH_B2",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_SHIFT_B2",
+        "4|XCB_SHIFT_B2",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SUM_B2",
+        "1|XJTL_SUM_B2",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB0|XD2_B2",
+        "N_BIAS0|XD2_B2",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB1|XD2_B2",
+        "N_BIAS1|XD2_B2",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB2|XD2_B2",
+        "N_BIAS2|XD2_B2",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_RESULT_B2",
+        "1|XJTL_RESULT_B2",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB1|XRESULT_B2",
+        "3|XRESULT_B2",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB2|XRESULT_B2",
+        "7|XRESULT_B2",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB3|XRESULT_B2",
+        "12|XRESULT_B2",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB4|XRESULT_B2",
+        "16|XRESULT_B2",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_OUT_B2",
+        "1|XJTL_OUT_B2",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_READ_B2",
+        "4|XDC_READ_B2",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_READ_B2",
+        "9|XDC_READ_B2",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_READ_B2",
+        "1|XJTL_READ_B2",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_SAMPLE_B2",
+        "4|XDC_SAMPLE_B2",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_SAMPLE_B2",
+        "9|XDC_SAMPLE_B2",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SAMPLE_B2",
+        "1|XJTL_SAMPLE_B2",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_B2",
+        "1|XJTL_SHIFT_B2",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_DONE_B2",
+        "1|XJTL_DONE_B2",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B3",
+        "1|XSJTL_CARRY_B3",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B3_S2",
+        "1|XSJTL_CARRY_B3_S2",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B3_S3",
+        "1|XSJTL_CARRY_B3_S3",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B3_S4",
+        "1|XSJTL_CARRY_B3_S4",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B3_S5",
+        "1|XSJTL_CARRY_B3_S5",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B3_S6",
+        "1|XSJTL_CARRY_B3_S6",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B3_S7",
+        "1|XSJTL_CARRY_B3_S7",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_CARRY_B3",
+        "4|XCB_CARRY_B3",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_PATH_B3",
+        "1|XJTL_SHIFT_PATH_B3",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_SHIFT_B3",
+        "4|XCB_SHIFT_B3",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SUM_B3",
+        "1|XJTL_SUM_B3",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB0|XD2_B3",
+        "N_BIAS0|XD2_B3",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB1|XD2_B3",
+        "N_BIAS1|XD2_B3",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB2|XD2_B3",
+        "N_BIAS2|XD2_B3",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_RESULT_B3",
+        "1|XJTL_RESULT_B3",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB1|XRESULT_B3",
+        "3|XRESULT_B3",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB2|XRESULT_B3",
+        "7|XRESULT_B3",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB3|XRESULT_B3",
+        "12|XRESULT_B3",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB4|XRESULT_B3",
+        "16|XRESULT_B3",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_OUT_B3",
+        "1|XJTL_OUT_B3",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_READ_B3",
+        "4|XDC_READ_B3",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_READ_B3",
+        "9|XDC_READ_B3",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_READ_B3",
+        "1|XJTL_READ_B3",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_SAMPLE_B3",
+        "4|XDC_SAMPLE_B3",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_SAMPLE_B3",
+        "9|XDC_SAMPLE_B3",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SAMPLE_B3",
+        "1|XJTL_SAMPLE_B3",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_B3",
+        "1|XJTL_SHIFT_B3",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_DONE_B3",
+        "1|XJTL_DONE_B3",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B4",
+        "1|XSJTL_CARRY_B4",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_CARRY_B4",
+        "4|XCB_CARRY_B4",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_PATH_B4",
+        "1|XJTL_SHIFT_PATH_B4",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_SHIFT_B4",
+        "4|XCB_SHIFT_B4",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SUM_B4",
+        "1|XJTL_SUM_B4",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB0|XD2_B4",
+        "N_BIAS0|XD2_B4",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB1|XD2_B4",
+        "N_BIAS1|XD2_B4",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB2|XD2_B4",
+        "N_BIAS2|XD2_B4",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_RESULT_B4",
+        "1|XJTL_RESULT_B4",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB1|XRESULT_B4",
+        "3|XRESULT_B4",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB2|XRESULT_B4",
+        "7|XRESULT_B4",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB3|XRESULT_B4",
+        "12|XRESULT_B4",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB4|XRESULT_B4",
+        "16|XRESULT_B4",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_OUT_B4",
+        "1|XJTL_OUT_B4",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_READ_B4",
+        "4|XDC_READ_B4",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_READ_B4",
+        "9|XDC_READ_B4",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_READ_B4",
+        "1|XJTL_READ_B4",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_SAMPLE_B4",
+        "4|XDC_SAMPLE_B4",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_SAMPLE_B4",
+        "9|XDC_SAMPLE_B4",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SAMPLE_B4",
+        "1|XJTL_SAMPLE_B4",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_B4",
+        "1|XJTL_SHIFT_B4",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_DONE_B4",
+        "1|XJTL_DONE_B4",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B5",
+        "1|XSJTL_CARRY_B5",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_CARRY_B5",
+        "4|XCB_CARRY_B5",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_PATH_B5",
+        "1|XJTL_SHIFT_PATH_B5",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_SHIFT_B5",
+        "4|XCB_SHIFT_B5",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SUM_B5",
+        "1|XJTL_SUM_B5",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB0|XD2_B5",
+        "N_BIAS0|XD2_B5",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB1|XD2_B5",
+        "N_BIAS1|XD2_B5",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB2|XD2_B5",
+        "N_BIAS2|XD2_B5",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_RESULT_B5",
+        "1|XJTL_RESULT_B5",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB1|XRESULT_B5",
+        "3|XRESULT_B5",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB2|XRESULT_B5",
+        "7|XRESULT_B5",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB3|XRESULT_B5",
+        "12|XRESULT_B5",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB4|XRESULT_B5",
+        "16|XRESULT_B5",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_OUT_B5",
+        "1|XJTL_OUT_B5",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_READ_B5",
+        "4|XDC_READ_B5",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_READ_B5",
+        "9|XDC_READ_B5",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_READ_B5",
+        "1|XJTL_READ_B5",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_SAMPLE_B5",
+        "4|XDC_SAMPLE_B5",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_SAMPLE_B5",
+        "9|XDC_SAMPLE_B5",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SAMPLE_B5",
+        "1|XJTL_SAMPLE_B5",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_B5",
+        "1|XJTL_SHIFT_B5",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_DONE_B5",
+        "1|XJTL_DONE_B5",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B6",
+        "1|XSJTL_CARRY_B6",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_CARRY_B6",
+        "4|XCB_CARRY_B6",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_PATH_B6",
+        "1|XJTL_SHIFT_PATH_B6",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_SHIFT_B6",
+        "4|XCB_SHIFT_B6",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SUM_B6",
+        "1|XJTL_SUM_B6",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB0|XD2_B6",
+        "N_BIAS0|XD2_B6",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB1|XD2_B6",
+        "N_BIAS1|XD2_B6",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB2|XD2_B6",
+        "N_BIAS2|XD2_B6",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_RESULT_B6",
+        "1|XJTL_RESULT_B6",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB1|XRESULT_B6",
+        "3|XRESULT_B6",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB2|XRESULT_B6",
+        "7|XRESULT_B6",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB3|XRESULT_B6",
+        "12|XRESULT_B6",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB4|XRESULT_B6",
+        "16|XRESULT_B6",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_OUT_B6",
+        "1|XJTL_OUT_B6",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_READ_B6",
+        "4|XDC_READ_B6",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_READ_B6",
+        "9|XDC_READ_B6",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_READ_B6",
+        "1|XJTL_READ_B6",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_SAMPLE_B6",
+        "4|XDC_SAMPLE_B6",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_SAMPLE_B6",
+        "9|XDC_SAMPLE_B6",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SAMPLE_B6",
+        "1|XJTL_SAMPLE_B6",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_B6",
+        "1|XJTL_SHIFT_B6",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_DONE_B6",
+        "1|XJTL_DONE_B6",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B7",
+        "1|XSJTL_CARRY_B7",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_CARRY_B7",
+        "4|XCB_CARRY_B7",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_PATH_B7",
+        "1|XJTL_SHIFT_PATH_B7",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_SHIFT_B7",
+        "4|XCB_SHIFT_B7",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SUM_B7",
+        "1|XJTL_SUM_B7",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB0|XD2_B7",
+        "N_BIAS0|XD2_B7",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB1|XD2_B7",
+        "N_BIAS1|XD2_B7",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB2|XD2_B7",
+        "N_BIAS2|XD2_B7",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_RESULT_B7",
+        "1|XJTL_RESULT_B7",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB1|XRESULT_B7",
+        "3|XRESULT_B7",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB2|XRESULT_B7",
+        "7|XRESULT_B7",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB3|XRESULT_B7",
+        "12|XRESULT_B7",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB4|XRESULT_B7",
+        "16|XRESULT_B7",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_OUT_B7",
+        "1|XJTL_OUT_B7",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_READ_B7",
+        "4|XDC_READ_B7",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_READ_B7",
+        "9|XDC_READ_B7",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_READ_B7",
+        "1|XJTL_READ_B7",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_SAMPLE_B7",
+        "4|XDC_SAMPLE_B7",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_SAMPLE_B7",
+        "9|XDC_SAMPLE_B7",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SAMPLE_B7",
+        "1|XJTL_SAMPLE_B7",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_B7",
+        "1|XJTL_SHIFT_B7",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_DONE_B7",
+        "1|XJTL_DONE_B7",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B8",
+        "1|XSJTL_CARRY_B8",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_CARRY_B8",
+        "4|XCB_CARRY_B8",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_PATH_B8",
+        "1|XJTL_SHIFT_PATH_B8",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_SHIFT_B8",
+        "4|XCB_SHIFT_B8",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SUM_B8",
+        "1|XJTL_SUM_B8",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB0|XD2_B8",
+        "N_BIAS0|XD2_B8",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB1|XD2_B8",
+        "N_BIAS1|XD2_B8",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB2|XD2_B8",
+        "N_BIAS2|XD2_B8",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_RESULT_B8",
+        "1|XJTL_RESULT_B8",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB1|XRESULT_B8",
+        "3|XRESULT_B8",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB2|XRESULT_B8",
+        "7|XRESULT_B8",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB3|XRESULT_B8",
+        "12|XRESULT_B8",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB4|XRESULT_B8",
+        "16|XRESULT_B8",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_OUT_B8",
+        "1|XJTL_OUT_B8",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_READ_B8",
+        "4|XDC_READ_B8",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_READ_B8",
+        "9|XDC_READ_B8",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_READ_B8",
+        "1|XJTL_READ_B8",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_SAMPLE_B8",
+        "4|XDC_SAMPLE_B8",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_SAMPLE_B8",
+        "9|XDC_SAMPLE_B8",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SAMPLE_B8",
+        "1|XJTL_SAMPLE_B8",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_B8",
+        "1|XJTL_SHIFT_B8",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_DONE_B8",
+        "1|XJTL_DONE_B8",
+        1
+      ],
+      [
+        "SJTL",
+        "IB1|XSJTL_CARRY_B9",
+        "1|XSJTL_CARRY_B9",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_CARRY_B9",
+        "4|XCB_CARRY_B9",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_PATH_B9",
+        "1|XJTL_SHIFT_PATH_B9",
+        1
+      ],
+      [
+        "CB",
+        "IB1|XCB_SHIFT_B9",
+        "4|XCB_SHIFT_B9",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SUM_B9",
+        "1|XJTL_SUM_B9",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB0|XD2_B9",
+        "N_BIAS0|XD2_B9",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB1|XD2_B9",
+        "N_BIAS1|XD2_B9",
+        1
+      ],
+      [
+        "D2FF_FIG11_PROTO",
+        "IB2|XD2_B9",
+        "N_BIAS2|XD2_B9",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_RESULT_B9",
+        "1|XJTL_RESULT_B9",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB1|XRESULT_B9",
+        "3|XRESULT_B9",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB2|XRESULT_B9",
+        "7|XRESULT_B9",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB3|XRESULT_B9",
+        "12|XRESULT_B9",
+        1
+      ],
+      [
+        "THMITLL_DFF",
+        "IB4|XRESULT_B9",
+        "16|XRESULT_B9",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_OUT_B9",
+        "1|XJTL_OUT_B9",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_READ_B9",
+        "4|XDC_READ_B9",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_READ_B9",
+        "9|XDC_READ_B9",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_READ_B9",
+        "1|XJTL_READ_B9",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB01|XDC_SAMPLE_B9",
+        "4|XDC_SAMPLE_B9",
+        1
+      ],
+      [
+        "DCSFQ2",
+        "IB02|XDC_SAMPLE_B9",
+        "9|XDC_SAMPLE_B9",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SAMPLE_B9",
+        "1|XJTL_SAMPLE_B9",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SHIFT_B9",
+        "1|XJTL_SHIFT_B9",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_DONE_B9",
+        "1|XJTL_DONE_B9",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_SPILL",
+        "1|XJTL_SPILL",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_OVF1",
+        "1|XJTL_OVF1",
+        1
+      ],
+      [
+        "JTL2",
+        "IB01|XJTL_OVF2",
+        "1|XJTL_OVF2",
+        1
+      ],
+      [
+        "WL",
+        "I_WL_R0",
+        "WL_R0",
+        1
+      ],
+      [
+        "WL",
+        "I_WL_R1",
+        "WL_R1",
+        1
+      ],
+      [
+        "WL",
+        "I_WL_R2",
+        "WL_R2",
+        1
+      ],
+      [
+        "WL",
+        "I_WL_R3",
+        "WL_R3",
+        1
+      ],
+      [
+        "BL",
+        "I_BL_C0",
+        "BL_C0",
+        1
+      ],
+      [
+        "BL",
+        "I_BL_C1",
+        "BL_C1",
+        1
+      ],
+      [
+        "BL",
+        "I_BL_C2",
+        "BL_C2",
+        1
+      ],
+      [
+        "BL",
+        "I_BL_C3",
+        "BL_C3",
+        1
+      ],
+      [
+        "SE",
+        "I_SE_R0",
+        "SE_R0",
+        1
+      ],
+      [
+        "SE",
+        "I_SE_R1",
+        "SE_R1",
+        1
+      ],
+      [
+        "SE",
+        "I_SE_R2",
+        "SE_R2",
+        1
+      ],
+      [
+        "SE",
+        "I_SE_R3",
+        "SE_R3",
+        1
+      ],
+      [
+        "BIAS1",
+        "V_BIAS1_B0",
+        "BIAS1_B0",
+        -1
+      ],
+      [
+        "BIAS2",
+        "V_BIAS2_B0",
+        "BIAS2_B0",
+        -1
+      ],
+      [
+        "BIAS3",
+        "V_BIAS3_B0",
+        "BIAS3_B0",
+        -1
+      ],
+      [
+        "BIAS1",
+        "V_BIAS1_B1",
+        "BIAS1_B1",
+        -1
+      ],
+      [
+        "BIAS2",
+        "V_BIAS2_B1",
+        "BIAS2_B1",
+        -1
+      ],
+      [
+        "BIAS3",
+        "V_BIAS3_B1",
+        "BIAS3_B1",
+        -1
+      ],
+      [
+        "BIAS1",
+        "V_BIAS1_B2",
+        "BIAS1_B2",
+        -1
+      ],
+      [
+        "BIAS2",
+        "V_BIAS2_B2",
+        "BIAS2_B2",
+        -1
+      ],
+      [
+        "BIAS3",
+        "V_BIAS3_B2",
+        "BIAS3_B2",
+        -1
+      ],
+      [
+        "BIAS1",
+        "V_BIAS1_B3",
+        "BIAS1_B3",
+        -1
+      ],
+      [
+        "BIAS2",
+        "V_BIAS2_B3",
+        "BIAS2_B3",
+        -1
+      ],
+      [
+        "BIAS3",
+        "V_BIAS3_B3",
+        "BIAS3_B3",
+        -1
+      ],
+      [
+        "BIAS1",
+        "V_BIAS1_B4",
+        "BIAS1_B4",
+        -1
+      ],
+      [
+        "BIAS2",
+        "V_BIAS2_B4",
+        "BIAS2_B4",
+        -1
+      ],
+      [
+        "BIAS3",
+        "V_BIAS3_B4",
+        "BIAS3_B4",
+        -1
+      ],
+      [
+        "BIAS1",
+        "V_BIAS1_B5",
+        "BIAS1_B5",
+        -1
+      ],
+      [
+        "BIAS2",
+        "V_BIAS2_B5",
+        "BIAS2_B5",
+        -1
+      ],
+      [
+        "BIAS3",
+        "V_BIAS3_B5",
+        "BIAS3_B5",
+        -1
+      ],
+      [
+        "BIAS1",
+        "V_BIAS1_B6",
+        "BIAS1_B6",
+        -1
+      ],
+      [
+        "BIAS2",
+        "V_BIAS2_B6",
+        "BIAS2_B6",
+        -1
+      ],
+      [
+        "BIAS3",
+        "V_BIAS3_B6",
+        "BIAS3_B6",
+        -1
+      ],
+      [
+        "BIAS1",
+        "V_BIAS1_B7",
+        "BIAS1_B7",
+        -1
+      ],
+      [
+        "BIAS2",
+        "V_BIAS2_B7",
+        "BIAS2_B7",
+        -1
+      ],
+      [
+        "BIAS3",
+        "V_BIAS3_B7",
+        "BIAS3_B7",
+        -1
+      ],
+      [
+        "BIAS1",
+        "V_BIAS1_B8",
+        "BIAS1_B8",
+        -1
+      ],
+      [
+        "BIAS2",
+        "V_BIAS2_B8",
+        "BIAS2_B8",
+        -1
+      ],
+      [
+        "BIAS3",
+        "V_BIAS3_B8",
+        "BIAS3_B8",
+        -1
+      ],
+      [
+        "BIAS1",
+        "V_BIAS1_B9",
+        "BIAS1_B9",
+        -1
+      ],
+      [
+        "BIAS2",
+        "V_BIAS2_B9",
+        "BIAS2_B9",
+        -1
+      ],
+      [
+        "BIAS3",
+        "V_BIAS3_B9",
+        "BIAS3_B9",
+        -1
+      ],
+      [
+        "READ",
+        "V_READ_SHARED",
+        "CTRL_READ_RAW",
+        -1
+      ],
+      [
+        "SHIFT",
+        "V_SHIFT_SHARED",
+        "CTRL_SHIFT_RAW",
+        -1
+      ],
+      [
+        "DONE",
+        "V_DONE_SHARED",
+        "CTRL_DONE_RAW",
+        -1
+      ],
+      [
+        "SAMPLE",
+        "V_SAMPLE_SHARED",
+        "CTRL_SAMPLE_RAW",
+        -1
+      ]
+    ],
+    "metrics": {
+      "version": "SQB-20261230-v1",
+      "raw_units": "s V A rad",
+      "phi0_Wb": 2.067833848e-15,
+      "area_phi0": 0.2,
+      "residual_turns": 0.03,
+      "settled_range_turns": 0.05,
+      "screen_mV": 0.3,
+      "output_mV": 0.5,
+      "tail_uA": 1.0,
+      "kcl_uA": 0.01,
+      "energy_relative_recheck": 1e-05,
+      "centers_uA": {
+        "BVM": [
+          -43.6297,
+          43.6297
+        ],
+        "T1": [
+          20.274,
+          191.4931
+        ],
+        "D2": [
+          119.7835,
+          423.5666
+        ],
+        "Result": [
+          25.5903,
+          201.6009
+        ]
+      },
+      "band_halfwidth": "center separation / 3 inclusive, every sample",
+      "strict_local": {
+        "min_turns": 1.0,
+        "upper_turns": 1.5,
+        "retrap_p2p_turns": 0.25
+      },
+      "time": "half-open actual native samples. For energy boundary sample shared. Skip gap, no interpolation.",
+      "gating": "fixed-dt exploration only. Separate strict monotonic local JJ, integer transport signatures, T1 and output. No formal acceptance."
+    },
+    "read_only_review": {
+      "authorized": "SCIENTIFIC_REVIEW_AUTHORIZED",
+      "raw_mutation": false,
+      "launch_solver": false,
+      "circuit_change": false,
+      "change_timing": false,
+      "parameter_change": false,
+      "scope": "registered run of this case only"
+    },
+    "perturbation_basis": ""
+  },
+  "input_sha256": {
+    "deck.cir": "bf8d546bcc84c361ac5bd70c13ecd61eaa5898404ff672487fb54aad13f4874f",
+    "stimulus.inc": "7f8b2666f7b327780e8b87d3a6ac50fd0ba51c286cbab25ea69c143203c879c6",
+    "run.sh": "96d4801d7388f7fe114377e1ebb4250475028bab46b7593cc080b1be1ce99ee0",
+    "SOURCE_MANIFEST.json": "30e1cb24069992ab3c59241c7cc29ca9c2d3eb1f66de19b7cd4f46b3788eb50a",
+    "PLOT_GROUPS.json": "2a55599b40f37f61513263abff2177af94f8bd7b1678406f8c4bb0d1ecf10a0e",
+    "PROBE_MAP.csv": "3fd64367ebe7891a1535c1b70132a76df004d58c325468f3b34f15b7d612bbef",
+    "EVENT_INDEX.csv": "eb1ccb8a7f6214efdf0fd323b94fd235a559c764dfc85d6aa414448478a3690a",
+    "WRITE_INDEX.csv": "468d390e7aca8d939219a6743327bbf305b54b3143c0031bf4d29b54b05c1ca5"
+  }
+}

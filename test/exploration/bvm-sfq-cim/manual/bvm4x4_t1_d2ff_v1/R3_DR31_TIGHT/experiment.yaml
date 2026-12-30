@@ -1,0 +1,12 @@
+{
+  "experiment_id": "R3_DR31_TIGHT",
+  "run_set": [
+    "R3_DR31_TIGHT"
+  ],
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "question": "R1 TIGHT at 270 ps. Identical major topology. Ordinary COUNT to READ 155, READ to A OUT 75, A to B 70, B to R_READ 120, R_READ to next A 80 ps. Changes only on separately labeled diagnostic transactions. Real CB data on bits 0..5. Bit6 only via carry. No output bank on R7.\nContinuous stream False. Order ['MAX', 'ZERO', 'MIX1140']. When streaming, two context tags may coexist until old R terminal consumed. Bank release 90 ps after OUT (75 minimum for tight), R ownership held through physical delivery and until 90 ps after RR (80 tight). No next injection before release. Same checker DR31-V1. No extrapolation beyond loads and tested synthetic cases.",
+  "timing": ".tran 0.01p 4390p 0 0.01p 0",
+  "expected_qa": "PREFLIGHT.md",
+  "human_gate": "AWAITING_SCIENTIFIC_REVIEW"
+}

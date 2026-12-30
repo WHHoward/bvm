@@ -1,0 +1,19 @@
+{
+  "experiment_id": "R3_LP_FINE",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "question": "Six T1 and one bank of six full D2FF. Carry sJTL 5/5/7/1/1.\nNo Result DFF, SAMPLE, SHIFT feedback link or SHIFT CB. Retain silent\nCLK_SHIFT JTL. Six separate Q_SHIFT -> jtl2 -> 12 ohm monitor loads,\nbits 0..3 on OUT_B6..9 (R3 gallery monitor channels, NOT payload),\nbits 4..5 on SPILL_B4..5. C5 goes to original two-stage OVF termination.\nEach Q_OUT drives one jtl2 and a 12 ohm terminal OUT_B0..5. No extra register.\nres_result_state shows receiver voltage only. DONE means OUT. Testbench\ncontrols tags. Additional capture markers are first positive 0.30 mV\nactivity at A_D2 and last T1.C activity >=0.24 mV before READ. These are\ntiming screens, not stored-state release or counts. Verify JTL_SUM,\nJTL_SPILL, carry stages and T1 with direct signed P/V and order.\n\nBounded refinement within the ALL_MAX coarse screen. Four continuous\ntransactions. 1 COUNT to READ 118/115/112/109 ps. 2 READ to next COUNT\n56/52/48 ps with OUT offset 120. 3 READ to OUT 58/56/54/52 ps.\n4 sustained four planes at II 270 ps with COUNT to READ 180, READ to\nnext COUNT 90, READ to OUT 180 and OUT to next READ 90 ps. No shared edge\nof READ and OUT. Separate conservative window from numerical word. Check\npre_COUNT and pre_transfer from the latest relevant prior command.\nFor gap <90 use [end-0.45*gap,end-0.12*gap), including post READ and\npost OUT. Native storage-band violations remain flags even if all output\nwords match. A gap can support the schedule only if both tests agree.\nIntervals are source reservations, not absolute internal recovery times.",
+  "run_set": [
+    "R3_LP_FINE"
+  ],
+  "timing": ".tran 0.01p 5220p 0 0.01p 0",
+  "inputs": [
+    "deck.cir",
+    "stimulus.inc",
+    "PROBE_MAP.csv",
+    "EVENT_INDEX.csv",
+    "WRITE_INDEX.csv"
+  ],
+  "expected_qa": "PREFLIGHT.md",
+  "human_gate": "AWAITING_SCIENTIFIC_REVIEW"
+}

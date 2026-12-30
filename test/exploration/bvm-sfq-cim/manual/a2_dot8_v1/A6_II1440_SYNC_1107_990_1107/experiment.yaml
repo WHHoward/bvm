@@ -1,0 +1,90 @@
+{
+  "experiment_id": "A6_II1440_SYNC_1107_990_1107",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "source_class": "exploratory",
+  "question": "Does each Local keep the old Result word separate from the new arithmetic at II 1440 ps?",
+  "run_set": [
+    {
+      "condition": "A6_II1440_SYNC_1107_990_1107",
+      "transient_count": 1,
+      "continuous": true
+    }
+  ],
+  "pair": [
+    "A6_II1440_SYNC_1107_990_1107",
+    "A6_II1440_D50_1107_990_1107"
+  ],
+  "source": "SOURCE_MANIFEST.json",
+  "changed": [
+    "II",
+    "sample/read offset",
+    "stop"
+  ],
+  "frozen": [
+    "A2 topology",
+    "weights",
+    "A4 S3 vectors",
+    "devices",
+    "loads",
+    "bias",
+    "pulse shapes",
+    "time step",
+    "324 probes"
+  ],
+  "timing_ps": {
+    "first": 400,
+    "interval": 1440,
+    "offset": 0,
+    "step": 0.01,
+    "start": 0,
+    "stop": 5920
+  },
+  "windows": [
+    "EVENT_INDEX.csv",
+    "PLOT_GROUPS.json"
+  ],
+  "probes": [
+    "PROBE_MAP.csv"
+  ],
+  "expected_qa": [
+    "frozen closure",
+    "polarity",
+    "labels",
+    "grid",
+    "PWL",
+    "finite",
+    "plateau roundtrip",
+    "hashes",
+    "registration"
+  ],
+  "scientific_review_authorization": "SCIENTIFIC_REVIEW_AUTHORIZED",
+  "authority_boundary": "raw plus preregistered screens under fixed load only",
+  "visual_authority": {
+    "renderer": "scripts/josim-plot2.py",
+    "layout": "stacked",
+    "color": "dark",
+    "phase": "2pi",
+    "paired_ps": [
+      [
+        1650,
+        2440
+      ],
+      [
+        3090,
+        3880
+      ]
+    ]
+  },
+  "interpretation_ceiling": "Bounded state and terminal diagnostics, no transmission or physical clearance",
+  "prohibited_followups": [
+    "rerun",
+    "sweep",
+    "circuit change",
+    "acceptance"
+  ],
+  "human_gate": {
+    "state": "AWAITING_SCIENTIFIC_REVIEW",
+    "next_step_authorized": false
+  }
+}

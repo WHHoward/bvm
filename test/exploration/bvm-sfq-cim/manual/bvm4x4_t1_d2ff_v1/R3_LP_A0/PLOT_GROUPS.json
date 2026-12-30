@@ -1,0 +1,331 @@
+{
+  "default_pages": [
+    "res_t1_state.html",
+    "res_d2ff_state.html",
+    "res_result_state.html",
+    "res_word1.html",
+    "res_word2.html",
+    "res_word3.html",
+    "res_word4.html",
+    "res_word5.html",
+    "res_hold1.html",
+    "res_hold3.html",
+    "res_hold4.html"
+  ],
+  "plot_groups": [
+    {
+      "filename": "res_t1_state.html",
+      "title": "t1 | selected lanes",
+      "signals": [
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B9)"
+      ],
+      "window_ps": [
+        0,
+        8850
+      ],
+      "merge_exact_plateaus": true,
+      "y_group": "t1"
+    },
+    {
+      "filename": "res_d2ff_state.html",
+      "title": "d2ff | selected lanes",
+      "signals": [
+        "I(L7|XD2_B0)",
+        "I(L7|XD2_B5)",
+        "I(L7|XD2_B9)"
+      ],
+      "window_ps": [
+        0,
+        8850
+      ],
+      "merge_exact_plateaus": true,
+      "y_group": "d2ff"
+    },
+    {
+      "filename": "res_result_state.html",
+      "title": "result | selected lanes",
+      "signals": [
+        "I(L3|XRESULT_B0)",
+        "I(L3|XRESULT_B5)",
+        "I(L3|XRESULT_B9)"
+      ],
+      "window_ps": [
+        0,
+        8850
+      ],
+      "merge_exact_plateaus": true,
+      "y_group": "result"
+    },
+    {
+      "filename": "res_word1.html",
+      "title": "ALL_MAX | expected [60, 180, 420, 900]",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(CTRL_READ_RAW)",
+        "V(CTRL_DONE_RAW)",
+        "V(CTRL_SAMPLE_RAW)"
+      ],
+      "window_ps": [
+        390,
+        1930
+      ],
+      "merge_exact_plateaus": false,
+      "y_group": "out"
+    },
+    {
+      "filename": "res_word2.html",
+      "title": "ALL_ZERO | expected [0, 0, 0, 0]",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(CTRL_READ_RAW)",
+        "V(CTRL_DONE_RAW)",
+        "V(CTRL_SAMPLE_RAW)"
+      ],
+      "window_ps": [
+        1920,
+        3460
+      ],
+      "merge_exact_plateaus": false,
+      "y_group": "out"
+    },
+    {
+      "filename": "res_word3.html",
+      "title": "CLEAR_ZERO | expected [60, 120, 255, 510]",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(CTRL_READ_RAW)",
+        "V(CTRL_DONE_RAW)",
+        "V(CTRL_SAMPLE_RAW)"
+      ],
+      "window_ps": [
+        3450,
+        4990
+      ],
+      "merge_exact_plateaus": false,
+      "y_group": "out"
+    },
+    {
+      "filename": "res_word4.html",
+      "title": "CARRY_32 | expected [0, 0, 31, 94]",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(CTRL_READ_RAW)",
+        "V(CTRL_DONE_RAW)",
+        "V(CTRL_SAMPLE_RAW)"
+      ],
+      "window_ps": [
+        5380,
+        6920
+      ],
+      "merge_exact_plateaus": false,
+      "y_group": "out"
+    },
+    {
+      "filename": "res_word5.html",
+      "title": "WEIGHT_POSITION | expected [1, 4, 12, 32]",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(CTRL_READ_RAW)",
+        "V(CTRL_DONE_RAW)",
+        "V(CTRL_SAMPLE_RAW)"
+      ],
+      "window_ps": [
+        7310,
+        8850
+      ],
+      "merge_exact_plateaus": false,
+      "y_group": "out"
+    },
+    {
+      "filename": "res_hold1.html",
+      "title": "ALL_MAX | SE / T1 / bank / clocks / load",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "I(I_SE_R0)",
+        "I(I_SE_R1)",
+        "I(I_SE_R2)",
+        "I(I_SE_R3)",
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "I(L9|XT1_B7)",
+        "I(L9|XT1_B8)",
+        "I(L9|XT1_B9)",
+        "I(L7|XD2_B0)",
+        "I(L7|XD2_B1)",
+        "I(L7|XD2_B2)",
+        "I(L7|XD2_B3)",
+        "I(L7|XD2_B4)",
+        "I(L7|XD2_B5)",
+        "I(L7|XD2_B6)",
+        "I(L7|XD2_B7)",
+        "I(L7|XD2_B8)",
+        "I(L7|XD2_B9)",
+        "V(READ_B0)",
+        "V(DONE_D2_B0)",
+        "V(SHIFT_D2_B0)"
+      ],
+      "window_ps": [
+        390,
+        1250
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_hold3.html",
+      "title": "CLEAR_ZERO | SE / T1 / bank / clocks / load",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "I(I_SE_R0)",
+        "I(I_SE_R1)",
+        "I(I_SE_R2)",
+        "I(I_SE_R3)",
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "I(L9|XT1_B7)",
+        "I(L9|XT1_B8)",
+        "I(L9|XT1_B9)",
+        "I(L7|XD2_B0)",
+        "I(L7|XD2_B1)",
+        "I(L7|XD2_B2)",
+        "I(L7|XD2_B3)",
+        "I(L7|XD2_B4)",
+        "I(L7|XD2_B5)",
+        "I(L7|XD2_B6)",
+        "I(L7|XD2_B7)",
+        "I(L7|XD2_B8)",
+        "I(L7|XD2_B9)",
+        "V(READ_B0)",
+        "V(DONE_D2_B0)",
+        "V(SHIFT_D2_B0)"
+      ],
+      "window_ps": [
+        3450,
+        4310
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_hold4.html",
+      "title": "CARRY_32 | SE / T1 / bank / clocks / load",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "I(I_SE_R0)",
+        "I(I_SE_R1)",
+        "I(I_SE_R2)",
+        "I(I_SE_R3)",
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "I(L9|XT1_B7)",
+        "I(L9|XT1_B8)",
+        "I(L9|XT1_B9)",
+        "I(L7|XD2_B0)",
+        "I(L7|XD2_B1)",
+        "I(L7|XD2_B2)",
+        "I(L7|XD2_B3)",
+        "I(L7|XD2_B4)",
+        "I(L7|XD2_B5)",
+        "I(L7|XD2_B6)",
+        "I(L7|XD2_B7)",
+        "I(L7|XD2_B8)",
+        "I(L7|XD2_B9)",
+        "V(READ_B0)",
+        "V(DONE_D2_B0)",
+        "V(SHIFT_D2_B0)"
+      ],
+      "window_ps": [
+        5380,
+        6240
+      ],
+      "merge_exact_plateaus": false
+    }
+  ]
+}

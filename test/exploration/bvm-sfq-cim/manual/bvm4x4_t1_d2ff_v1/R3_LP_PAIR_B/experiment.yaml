@@ -1,0 +1,19 @@
+{
+  "experiment_id": "R3_LP_PAIR_B",
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "question": "Six T1 and one bank of six full D2FF. Carry sJTL 5/5/7/1/1.\nNo Result DFF, SAMPLE, SHIFT feedback link or SHIFT CB. Retain silent\nCLK_SHIFT JTL. Six separate Q_SHIFT -> jtl2 -> 12 ohm monitor loads,\nbits 0..3 on OUT_B6..9 (R3 gallery monitor channels, NOT payload),\nbits 4..5 on SPILL_B4..5. C5 goes to original two-stage OVF termination.\nEach Q_OUT drives one jtl2 and a 12 ohm terminal OUT_B0..5. No extra register.\nres_result_state shows receiver voltage only. DONE means OUT. Testbench\ncontrols tags. Additional capture markers are first positive 0.30 mV\nactivity at A_D2 and last T1.C activity >=0.24 mV before READ. These are\ntiming screens, not stored-state release or counts. Verify JTL_SUM,\nJTL_SPILL, carry stages and T1 with direct signed P/V and order.\n\nTwo independent electrical fixtures on a common absolute stimulus timeline.\nOne leg per V2 run. PAIR_A covers k0..3, PAIR_B k4..7. Same owner and plane.\nA has CLEAR_ZERO, B has CARRY_32. No electrical summing junction or R11.\nB COUNT/READ 60 ps late. A/B command gaps 180/135/120/90 then reversed.\nGrant OUT only after old data accepted and hold is complete. Check by\nmatched tag, absolute sample and port. Reduction only in separate software.",
+  "run_set": [
+    "R3_LP_PAIR_B"
+  ],
+  "timing": ".tran 0.01p 4660p 0 0.01p 0",
+  "inputs": [
+    "deck.cir",
+    "stimulus.inc",
+    "PROBE_MAP.csv",
+    "EVENT_INDEX.csv",
+    "WRITE_INDEX.csv"
+  ],
+  "expected_qa": "PREFLIGHT.md",
+  "human_gate": "AWAITING_SCIENTIFIC_REVIEW"
+}

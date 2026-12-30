@@ -66,7 +66,16 @@ def voltage_slots(rows):
 def extract(frame, m, rows, qa, meta):
     case=meta["case"]
     rules=m["diagnostics"]
-    need(case in A4 and rules["phi0_Wb"]==PHI0 and rules["raw_mutation"] is False,"A4_SCOPE")
+    from vault import A6
+    scope="Six directed cases only"
+    if case in A6:
+        # Only after V2 registration. No new solver call or change of A4 screens.
+        from a6_ii1440 import check_review
+        check_review(m,rows,qa,meta)
+        scope=rules["scope"]
+    else:
+        need(case in A4,"A4_SCOPE")
+    need(rules["phi0_Wb"]==PHI0 and rules["raw_mutation"] is False,"A4_SCOPE")
     times=frame.time.to_numpy()
     ps=(times*1e12).round(9)
     need(len(frame)==qa["rows"] and frame.shape[1]==325 and qa["nonfinite"]==0,"A4_COVERAGE")
@@ -262,7 +271,7 @@ def extract(frame, m, rows, qa, meta):
         raw_path=f"{case}/results/{meta['server_run']}/raw.csv",
         method="A4-v1, signed node-to-ground native trapezoids. Activity regions are not SFQ counts.",
         units_and_direction="Frozen PROBE_MAP.csv. Rows counted from one after header. Windows [lo,hi) ps.",
-        authorization="SCIENTIFIC_REVIEW_AUTHORIZED, diagnostics only",scope="Six directed cases only",
+        authorization="SCIENTIFIC_REVIEW_AUTHORIZED, diagnostics only",scope=scope,
         physical_review="PENDING",evidence="DERIVED",solver_by_analysis=False,raw_mutation=False,
         transformations=[],area_threshold_phi0=rules["area_tolerance_phi0"],
         unknown=["individual QB activity","same-JJ phase/area","SFQ transmission","mechanism",

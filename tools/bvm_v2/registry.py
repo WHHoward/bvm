@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from vault import (BASE, A1, A3, A4, A5, TS, DUAL, A1_STATES, series_for, STORE, M207, PAGE, JS, Denied, need, valid, pieces,
+from vault import (BASE, A1, A3, A4, A5, A6, A6_STATES, TS, DUAL, A1_STATES, series_for, STORE, M207, PAGE, JS, Denied, need, valid, pieces,
                    sha, fetch, encode, identify, opened, store_new, record, record_path)
 
 INPUTS = ('CASE_MANIFEST.json','SOURCE_MANIFEST.json','EVENT_INDEX.csv','PROBE_MAP.csv',
@@ -83,8 +83,10 @@ def register(root, c, rid, group, legacy=False):
                     'PREFLIGHT.md':'acceptance/PREFLIGHT.md' if legacy else audit+'/PREFLIGHT.md',
                     'RESULT_BRIEF.md':'RESULT_BRIEF.md' if legacy else audit+'/RESULT_BRIEF.md',
                     'run.log':'run.log' if legacy else audit+'/run.log'})
-    if c in A3+A4+A5+TS:
+    if c in A3+A4+A5+TS+A6:
         entries['PREDICTION.json']=audit+'/PREDICTION.json'
+    if c in A6:
+        entries['experiment.yaml']=audit+'/experiment.yaml'
     if c in A4[:3]:
         from a4_diagnostics import TABLES
         for filename in TABLES:
@@ -96,14 +98,19 @@ def register(root, c, rid, group, legacy=False):
     plot_names = [JS,'PLOT_GROUPS.json','plot.log','PROBE_MAP.csv','EVENT_INDEX.csv',*pages]
     for name in qa['states']:
         allowed = tuple(x+'.csv' for x in A1_STATES) if c==A1 or c in DUAL else ('res_t1_state.csv','res_d2ff_state.csv','res_result_state.csv')
+        if c in A6:
+            allowed=tuple(x+'.csv' for x in A6_STATES)
         need(name in allowed)
         plot_names.append(name)
     for n in plot_names:
         entries[group+'/'+n] = run+'/'+group+'/'+n
     with _pool() as pool:
         files = dict(zip(entries, pool.map(lambda path: identify(root,path), entries.values())))
-    if c in A3+A4+A5+TS:
+    if c in A3+A4+A5+TS+A6:
         need(files['PREDICTION.json']['sha256']==meta['prediction_sha256'],'A3_SNAPSHOT')
+    if c in A6:
+        need(files['experiment.yaml']['sha256']==meta['experiment_sha256'],'A6_RECIPE')
+        need(set(qa['states'])=={n+'.csv' for n in A6_STATES},'A6_STATE_SET')
     if c in A4[:3]:
         for n in TABLES[:-1]:
             need(summary['data_sha256'][n]==files['a4/'+n]['sha256'],'A4_DIAGNOSTIC_HASH')

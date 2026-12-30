@@ -1,5 +1,5 @@
 """Local operator only. The Bridge never imports or invokes this module.
-R3, A1, A2, A3, A4 and A5 use the same immutable run_full_state.sh.
+R3, A1, A2, A3, A4, A5 and A6 use the same immutable run_full_state.sh.
 """
 import argparse
 import csv
@@ -11,7 +11,7 @@ import re
 import subprocess as sp
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from vault import (BASE, STORE, SERIES, A1, A2, A3, A4, A5, TS, CT, DUAL, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
+from vault import (BASE, STORE, SERIES, A1, A2, A3, A4, A5, A6, A6_STATES, TS, CT, DUAL, A1_STATES, series_for, CASE, GROUP, RUN, PAGE, directory, need, sha, encode,
                    fetch, identify, opened, store_new, pieces, Denied)
 from registry import INPUTS, register, publish, verify, filemap, plot_files
 from index_run import emit
@@ -43,7 +43,7 @@ def preflight(root,c,head):
     need((case/'run.sh').is_symlink() and os.readlink(case/'run.sh')==link,'RUNNER')
     manifest=json.loads((case/'CASE_MANIFEST.json').read_bytes())
     src=json.loads((case/'SOURCE_MANIFEST.json').read_bytes())
-    need(manifest['case']==c and manifest['revision']==('CT' if c in CT else 'TS' if c in TS else 'A5' if c in A5 else 'A4' if c in A4 else 'A3' if c in A3 else 'A2' if c in A2 else 'A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
+    need(manifest['case']==c and manifest['revision']==('A6' if c in A6 else 'CT' if c in CT else 'TS' if c in TS else 'A5' if c in A5 else 'A4' if c in A4 else 'A3' if c in A3 else 'A2' if c in A2 else 'A1' if c==A1 else 'R3') and manifest['dt_ps']>0 and manifest['stop_ps']>0)
     need(manifest['columns']==manifest['signals']+1)
     sources={'sources_work/'+f:v['sha256'] for f,v in src['sources'].items()}
     need(set(sources)=={'sources_work/'+x.name for x in (case/'sources_work').iterdir()})
@@ -73,6 +73,8 @@ def preflight(root,c,head):
     states=['res_t1_state.html','res_d2ff_state.html','res_result_state.html']
     if c==A1 or c in DUAL:
         states=[n+'.html' for n in A1_STATES]
+    if c in A6:
+        states=[n+'.html' for n in A6_STATES]
     if c in A5+CT:
         states=[]
     need((3 if c in CT else 4)<=len(pages)<=(30 if c in TS[4:] else 26 if c in TS[2:] else 24 if c in TS else 16) and len(set(pages))==len(pages) and set(states)<=set(pages))
@@ -90,8 +92,12 @@ def preflight(root,c,head):
         from a2_dot8 import check_case
         check_case(case,manifest,header,pages,spec)
     extra={}
-    if c in A3+A4+A5+TS:
-        if c in TS:
+    if c in A3+A4+A5+TS+A6:
+        if c in A6:
+            from a6_ii1440 import check_case
+            need(re.findall('^diagnostic_authorization: (.+)$',text,re.M)==['SCIENTIFIC_REVIEW_AUTHORIZED'], 'A6_SCOPE')
+            extra['experiment_sha256']=identify(root,'active/'+rel+'/experiment.yaml')['sha256']
+        elif c in TS:
             from time_separation import check_case
         elif c in A5:
             from a5 import check_case
@@ -112,6 +118,9 @@ def preflight(root,c,head):
         need(re.fullmatch(PAGE,page) and page in spec and set(spec[page]['signals'])<=set(header))
         if page in states:
             need(spec[page].get('merge_exact_plateaus') and spec[page]['window_ps']==[0,manifest['stop_ps']])
+        elif c in A6 and page in ('res_join_1.html','res_join_2.html'):
+            # The precise state traces and windows are also pinned by check_case.
+            need(len(spec[page]['signals'])==7 and not spec[page].get('merge_exact_plateaus'),'A6_JOIN')
         elif c!=A1 and c not in A5+TS+CT:
             need(all(f'V(OUT_B{i})' in spec[page]['signals'] for i in range(10)),'NON_OUTPUT_DEFAULT')
     return dict(case=c,execution_head=head,input_sha256=hashes,delivery='server-local',
@@ -256,10 +265,10 @@ def visual_qa(root,run,group,qa,meta,reference=None):
             check_overlay(g,traces,layout)
             traces=traces[:-2]
         need([a['name'] for a in traces]==cols[1:],'PLOT_LABELS')
-        selector=g.get('a3_markers','all') if meta['case'] in A3+A4+A5+TS else 'all'
+        selector=g.get('a3_markers','all') if meta['case'] in A3+A4+A5+TS+A6 else 'all'
         markers=[float(e['source_start_ps']) for e in events if e['source_start_ps'] and start<=float(e['source_start_ps'])<end
                  and (selector=='all' or selector==e['module'])]
-        if meta['case'] in A3+A4+A5+TS:
+        if meta['case'] in A3+A4+A5+TS+A6:
             markers=list(dict.fromkeys(markers))
         need([float(a['x0']) for a in layout.get('shapes',[])]==markers,'SOURCE_MARKERS')
         for trace in traces:
@@ -313,10 +322,14 @@ def execute(root,c,head):
     pre=fetch(root,'active/'+series_for(c)+'/'+c+'/PREFLIGHT.md')
     need(sha(pre)==plan['preflight_sha256'] and git(tree,'rev-parse','HEAD')==head)
     store_new(root,audit+'/PREFLIGHT.md',pre)
-    if c in A3+A4+A5+TS:
+    if c in A3+A4+A5+TS+A6:
         prediction=fetch(root,'active/'+series_for(c)+'/'+c+'/PREDICTION.json')
         need(sha(prediction)==plan['prediction_sha256'],'A3_PREDICTION_CHANGED')
         store_new(root,audit+'/PREDICTION.json',prediction)
+    if c in A6:
+        recipe=fetch(root,'active/'+series_for(c)+'/'+c+'/experiment.yaml')
+        need(sha(recipe)==plan['experiment_sha256'],'A6_RECIPE_CHANGED')
+        store_new(root,audit+'/experiment.yaml',recipe)
     solver_log=fetch(root,run+'/josim.log').decode()
     ver=re.search(r'(?m)^v[0-9.]+[a-zA-Z0-9.-]*',solver_log)
     need(ver,'MISSING_SOLVER_ID')

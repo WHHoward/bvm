@@ -1,0 +1,295 @@
+{
+  "default_pages": [
+    "res_dff_a_state.html",
+    "res_dff_b_state.html",
+    "res_t1_state.html",
+    "res_a_t1_state.html",
+    "res_a_d2ff_state.html",
+    "res_b_t1_state.html",
+    "res_b_d2ff_state.html",
+    "res_first.html",
+    "res_second.html",
+    "res_third.html",
+    "res_join_1.html",
+    "res_join_2.html"
+  ],
+  "plot_groups": [
+    {
+      "filename": "res_dff_a_state.html",
+      "title": "Local A · Result DFF 存储电流",
+      "signals": [
+        "I(L3|XLA_RESULT_B0)",
+        "I(L3|XLA_RESULT_B1)",
+        "I(L3|XLA_RESULT_B2)",
+        "I(L3|XLA_RESULT_B3)",
+        "I(L3|XLA_RESULT_B4)",
+        "I(L3|XLA_RESULT_B5)",
+        "I(L3|XLA_RESULT_B6)",
+        "I(L3|XLA_RESULT_B7)",
+        "I(L3|XLA_RESULT_B8)",
+        "I(L3|XLA_RESULT_B9)"
+      ],
+      "y_group": "local_result",
+      "window_ps": [
+        0,
+        5970
+      ],
+      "merge_exact_plateaus": true,
+      "a3_markers": "ResultA"
+    },
+    {
+      "filename": "res_dff_b_state.html",
+      "title": "Local B · Result DFF 存储电流",
+      "signals": [
+        "I(L3|XLB_RESULT_B0)",
+        "I(L3|XLB_RESULT_B1)",
+        "I(L3|XLB_RESULT_B2)",
+        "I(L3|XLB_RESULT_B3)",
+        "I(L3|XLB_RESULT_B4)",
+        "I(L3|XLB_RESULT_B5)",
+        "I(L3|XLB_RESULT_B6)",
+        "I(L3|XLB_RESULT_B7)",
+        "I(L3|XLB_RESULT_B8)",
+        "I(L3|XLB_RESULT_B9)"
+      ],
+      "y_group": "local_result",
+      "window_ps": [
+        0,
+        5970
+      ],
+      "merge_exact_plateaus": true,
+      "a3_markers": "ResultB"
+    },
+    {
+      "filename": "res_t1_state.html",
+      "title": "Reducer · 11 位 T1 存储电流",
+      "signals": [
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "I(L9|XT1_B7)",
+        "I(L9|XT1_B8)",
+        "I(L9|XT1_B9)",
+        "I(L9|XT1_B10)"
+      ],
+      "y_group": "reducer",
+      "window_ps": [
+        0,
+        5970
+      ],
+      "merge_exact_plateaus": true,
+      "a3_markers": "Reducer"
+    },
+    {
+      "filename": "res_a_t1_state.html",
+      "title": "Local A · t1_state",
+      "signals": [
+        "I(L9|XLA_T1_B0)",
+        "I(L9|XLA_T1_B1)",
+        "I(L9|XLA_T1_B2)",
+        "I(L9|XLA_T1_B3)",
+        "I(L9|XLA_T1_B4)",
+        "I(L9|XLA_T1_B5)",
+        "I(L9|XLA_T1_B6)",
+        "I(L9|XLA_T1_B7)",
+        "I(L9|XLA_T1_B8)",
+        "I(L9|XLA_T1_B9)"
+      ],
+      "y_group": "t1_state",
+      "window_ps": [
+        0,
+        5970
+      ],
+      "merge_exact_plateaus": true,
+      "a3_markers": "LocalA"
+    },
+    {
+      "filename": "res_a_d2ff_state.html",
+      "title": "Local A · d2ff_state",
+      "signals": [
+        "I(L7|XLA_D2_B0)",
+        "I(L7|XLA_D2_B1)",
+        "I(L7|XLA_D2_B2)",
+        "I(L7|XLA_D2_B3)",
+        "I(L7|XLA_D2_B4)",
+        "I(L7|XLA_D2_B5)",
+        "I(L7|XLA_D2_B6)",
+        "I(L7|XLA_D2_B7)",
+        "I(L7|XLA_D2_B8)",
+        "I(L7|XLA_D2_B9)"
+      ],
+      "y_group": "d2ff_state",
+      "window_ps": [
+        0,
+        5970
+      ],
+      "merge_exact_plateaus": true,
+      "a3_markers": "LocalA"
+    },
+    {
+      "filename": "res_b_t1_state.html",
+      "title": "Local B · t1_state",
+      "signals": [
+        "I(L9|XLB_T1_B0)",
+        "I(L9|XLB_T1_B1)",
+        "I(L9|XLB_T1_B2)",
+        "I(L9|XLB_T1_B3)",
+        "I(L9|XLB_T1_B4)",
+        "I(L9|XLB_T1_B5)",
+        "I(L9|XLB_T1_B6)",
+        "I(L9|XLB_T1_B7)",
+        "I(L9|XLB_T1_B8)",
+        "I(L9|XLB_T1_B9)"
+      ],
+      "y_group": "t1_state",
+      "window_ps": [
+        0,
+        5970
+      ],
+      "merge_exact_plateaus": true,
+      "a3_markers": "LocalB"
+    },
+    {
+      "filename": "res_b_d2ff_state.html",
+      "title": "Local B · d2ff_state",
+      "signals": [
+        "I(L7|XLB_D2_B0)",
+        "I(L7|XLB_D2_B1)",
+        "I(L7|XLB_D2_B2)",
+        "I(L7|XLB_D2_B3)",
+        "I(L7|XLB_D2_B4)",
+        "I(L7|XLB_D2_B5)",
+        "I(L7|XLB_D2_B6)",
+        "I(L7|XLB_D2_B7)",
+        "I(L7|XLB_D2_B8)",
+        "I(L7|XLB_D2_B9)"
+      ],
+      "y_group": "d2ff_state",
+      "window_ps": [
+        0,
+        5970
+      ],
+      "merge_exact_plateaus": true,
+      "a3_markers": "LocalB"
+    },
+    {
+      "filename": "res_first.html",
+      "title": "TX1 REDUCE_READ / theory 1107",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(OUT_B10)",
+        "V(REDUCE_READ_B0)"
+      ],
+      "y_group": "outputs",
+      "window_ps": [
+        2630,
+        2750
+      ],
+      "merge_exact_plateaus": false,
+      "a3_markers": "Reducer"
+    },
+    {
+      "filename": "res_second.html",
+      "title": "TX2 REDUCE_READ / theory 990",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(OUT_B10)",
+        "V(REDUCE_READ_B0)"
+      ],
+      "y_group": "outputs",
+      "window_ps": [
+        4070,
+        4190
+      ],
+      "merge_exact_plateaus": false,
+      "a3_markers": "Reducer"
+    },
+    {
+      "filename": "res_third.html",
+      "title": "TX3 REDUCE_READ / theory 1107",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(OUT_B7)",
+        "V(OUT_B8)",
+        "V(OUT_B9)",
+        "V(OUT_B10)",
+        "V(REDUCE_READ_B0)"
+      ],
+      "y_group": "outputs",
+      "window_ps": [
+        5510,
+        5630
+      ],
+      "merge_exact_plateaus": false,
+      "a3_markers": "Reducer"
+    },
+    {
+      "filename": "res_join_1.html",
+      "title": "TX1 to TX2 | bit 2 | Reducer markers",
+      "window_ps": [
+        1650,
+        2440
+      ],
+      "signals": [
+        "I(L9|XLA_T1_B2)",
+        "I(L7|XLA_D2_B2)",
+        "I(L3|XLA_RESULT_B2)",
+        "I(L9|XLB_T1_B2)",
+        "I(L7|XLB_D2_B2)",
+        "I(L3|XLB_RESULT_B2)",
+        "I(L9|XT1_B2)"
+      ],
+      "y_group": "handoff",
+      "merge_exact_plateaus": false,
+      "a3_markers": "Reducer"
+    },
+    {
+      "filename": "res_join_2.html",
+      "title": "TX2 to TX3 | bit 2 | Reducer markers",
+      "window_ps": [
+        3090,
+        3880
+      ],
+      "signals": [
+        "I(L9|XLA_T1_B2)",
+        "I(L7|XLA_D2_B2)",
+        "I(L3|XLA_RESULT_B2)",
+        "I(L9|XLB_T1_B2)",
+        "I(L7|XLB_D2_B2)",
+        "I(L3|XLB_RESULT_B2)",
+        "I(L9|XT1_B2)"
+      ],
+      "y_group": "handoff",
+      "merge_exact_plateaus": false,
+      "a3_markers": "Reducer"
+    }
+  ]
+}

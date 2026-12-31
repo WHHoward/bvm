@@ -1,0 +1,12 @@
+{
+  "experiment_id": "R3_DR31_II340",
+  "run_set": [
+    "R3_DR31_II340"
+  ],
+  "experiment_risk_level": "NORMAL",
+  "delivery": "server-local",
+  "question": "External timing study II340 at 340 ps. No physical changes. R3_DR31_NOM deck fixed except .tran stop, exact cell closure and loaded R7. COUNT to READ 160, READ to A OUT 75, A to B 80, B to R_READ 180, R_READ to next A 80 ps. Local T1 next COUNT after 180 ps in ordinary steady operation. R7 occupied until R_READ+80 ps. Bank held through OUT+90 ps. Grants at OUT-5 are prearranged reservations, no injection before release.\nContinuous stream False. Order ['MAX', 'ZERO', 'MIX1140', 'MIX604', 'C31_1', 'C31_1X', 'C31_33', 'C31_33X', 'C60_4']. Directed only: C31_1 and reversed use late B and late A +50 ps. MIX1140 delays first A to READ+540 ps with next COUNT after 90 ps, holds both T1s, then delays second R_READ by 450 ps while the next bank waits. Reservations never inferred from data. Fixed weight version within each transaction; continuous cases have one programming epoch and no drains between owners.\nKeep all previous DR31-V1 native checks. Numerical validity, full stable-window and 64-plane qualification separate. Reject point as nominal if any mandatory guard fails. No post-hoc relabel. Review code SHA256 3ed6f6f62bd8762adcb4d5dfff9dd18b6fab38e75fb6a08f35176bd7994b7f8b.",
+  "timing": ".tran 0.01p 18650p 0 0.01p 0",
+  "expected_qa": "PREFLIGHT.md",
+  "human_gate": "AWAITING_SCIENTIFIC_REVIEW"
+}

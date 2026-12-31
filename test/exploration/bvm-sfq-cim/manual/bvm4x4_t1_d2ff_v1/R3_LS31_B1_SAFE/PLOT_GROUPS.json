@@ -1,0 +1,341 @@
+{
+  "default_pages": [
+    "res_t1_state.html",
+    "res_d2ff_state.html",
+    "res_result_state.html",
+    "res_max.html",
+    "res_cross.html",
+    "res_inputs.html",
+    "res_count.html",
+    "res_long.html",
+    "res_hold.html",
+    "res_array_a.html",
+    "res_array_b.html"
+  ],
+  "plot_groups": [
+    {
+      "filename": "res_t1_state.html",
+      "title": "All T1 | SE references",
+      "signals": [
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "I(I_SE_A_R0)",
+        "I(I_SE_B_R0)",
+        "I(I_SE_A_R1)"
+      ],
+      "window_ps": [
+        350,
+        2070
+      ],
+      "merge_exact_plateaus": true
+    },
+    {
+      "filename": "res_d2ff_state.html",
+      "title": "Only DFF bank L3 | T1 references",
+      "signals": [
+        "I(L3|XBANK_B0)",
+        "I(L3|XBANK_B1)",
+        "I(L3|XBANK_B2)",
+        "I(L3|XBANK_B3)",
+        "I(L3|XBANK_B4)",
+        "I(L3|XBANK_B5)",
+        "I(L3|XBANK_B6)",
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)"
+      ],
+      "window_ps": [
+        3735,
+        6300
+      ],
+      "merge_exact_plateaus": true
+    },
+    {
+      "filename": "res_result_state.html",
+      "title": "Carry into high bits | bank + T1",
+      "signals": [
+        "I(L3|XBANK_B2)",
+        "I(L3|XBANK_B3)",
+        "I(L3|XBANK_B4)",
+        "I(L3|XBANK_B5)",
+        "I(L3|XBANK_B6)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)"
+      ],
+      "window_ps": [
+        10460,
+        11420
+      ],
+      "merge_exact_plateaus": true
+    },
+    {
+      "filename": "res_max.html",
+      "title": "safe MAX p3 | expected 120",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(CTRL_READ_RAW)",
+        "V(CTRL_OUT_RAW)",
+        "V(OVF_OUT)"
+      ],
+      "window_ps": [
+        630,
+        880
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_cross.html",
+      "title": "safe C31_33 p3 | expected 64",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(CTRL_READ_RAW)",
+        "V(CTRL_OUT_RAW)",
+        "V(OVF_OUT)"
+      ],
+      "window_ps": [
+        10730,
+        10980
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_inputs.html",
+      "title": "Array SE and per-column links | MAX",
+      "signals": [
+        "I(I_SE_A_R0)",
+        "I(I_SE_B_R0)",
+        "V(A_LINK_3_C0)",
+        "V(A_LINK_3_C1)",
+        "V(A_LINK_3_C2)",
+        "V(A_LINK_3_C3)",
+        "V(B_LINK_3_C0)",
+        "V(B_LINK_3_C1)",
+        "V(B_LINK_3_C2)",
+        "V(B_LINK_3_C3)"
+      ],
+      "window_ps": [
+        390,
+        720
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_count.html",
+      "title": "T1.I and carry pins | MAX",
+      "signals": [
+        "V(T1_I_B0)",
+        "V(T1_I_B1)",
+        "V(T1_I_B2)",
+        "V(T1_I_B3)",
+        "V(T1_I_B4)",
+        "V(T1_I_B5)",
+        "V(T1_I_B6)",
+        "V(C_B0)",
+        "V(C_B1)",
+        "V(C_B2)",
+        "V(C_B3)",
+        "V(C_B4)",
+        "V(C_B5)",
+        "V(C_B6)"
+      ],
+      "window_ps": [
+        390,
+        720
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_long.html",
+      "title": "31+33 | T1 input and carry",
+      "signals": [
+        "I(I_SE_A_R0)",
+        "I(I_SE_B_R0)",
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "V(T1_I_B0)",
+        "V(C_B4)",
+        "V(C_B5)",
+        "V(READ_B6)",
+        "V(DATA_B6)",
+        "V(CLK_B6)",
+        "V(OUT_B6)"
+      ],
+      "window_ps": [
+        10490,
+        10960
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_hold.html",
+      "title": "Blocked delivery | storage and clocks",
+      "signals": [
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "I(L3|XBANK_B0)",
+        "I(L3|XBANK_B1)",
+        "I(L3|XBANK_B2)",
+        "I(L3|XBANK_B3)",
+        "I(L3|XBANK_B4)",
+        "I(L3|XBANK_B5)",
+        "I(L3|XBANK_B6)",
+        "V(CTRL_READ_RAW)",
+        "V(CTRL_OUT_RAW)",
+        "V(OUT_B0)"
+      ],
+      "window_ps": [
+        3990,
+        5080
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_array_a.html",
+      "title": "A | 16 BVM SL, BQ input and output junction voltages",
+      "signals": [
+        "V(A_SL_R0C0)",
+        "V(BJ1|XA_BQ_R0C0)",
+        "V(BJ3|XA_BQ_R0C0)",
+        "V(A_SL_R0C1)",
+        "V(BJ1|XA_BQ_R0C1)",
+        "V(BJ3|XA_BQ_R0C1)",
+        "V(A_SL_R0C2)",
+        "V(BJ1|XA_BQ_R0C2)",
+        "V(BJ3|XA_BQ_R0C2)",
+        "V(A_SL_R0C3)",
+        "V(BJ1|XA_BQ_R0C3)",
+        "V(BJ3|XA_BQ_R0C3)",
+        "V(A_SL_R1C0)",
+        "V(BJ1|XA_BQ_R1C0)",
+        "V(BJ3|XA_BQ_R1C0)",
+        "V(A_SL_R1C1)",
+        "V(BJ1|XA_BQ_R1C1)",
+        "V(BJ3|XA_BQ_R1C1)",
+        "V(A_SL_R1C2)",
+        "V(BJ1|XA_BQ_R1C2)",
+        "V(BJ3|XA_BQ_R1C2)",
+        "V(A_SL_R1C3)",
+        "V(BJ1|XA_BQ_R1C3)",
+        "V(BJ3|XA_BQ_R1C3)",
+        "V(A_SL_R2C0)",
+        "V(BJ1|XA_BQ_R2C0)",
+        "V(BJ3|XA_BQ_R2C0)",
+        "V(A_SL_R2C1)",
+        "V(BJ1|XA_BQ_R2C1)",
+        "V(BJ3|XA_BQ_R2C1)",
+        "V(A_SL_R2C2)",
+        "V(BJ1|XA_BQ_R2C2)",
+        "V(BJ3|XA_BQ_R2C2)",
+        "V(A_SL_R2C3)",
+        "V(BJ1|XA_BQ_R2C3)",
+        "V(BJ3|XA_BQ_R2C3)",
+        "V(A_SL_R3C0)",
+        "V(BJ1|XA_BQ_R3C0)",
+        "V(BJ3|XA_BQ_R3C0)",
+        "V(A_SL_R3C1)",
+        "V(BJ1|XA_BQ_R3C1)",
+        "V(BJ3|XA_BQ_R3C1)",
+        "V(A_SL_R3C2)",
+        "V(BJ1|XA_BQ_R3C2)",
+        "V(BJ3|XA_BQ_R3C2)",
+        "V(A_SL_R3C3)",
+        "V(BJ1|XA_BQ_R3C3)",
+        "V(BJ3|XA_BQ_R3C3)"
+      ],
+      "window_ps": [
+        385,
+        550
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_array_b.html",
+      "title": "B | 16 BVM SL, BQ input and output junction voltages",
+      "signals": [
+        "V(B_SL_R0C0)",
+        "V(BJ1|XB_BQ_R0C0)",
+        "V(BJ3|XB_BQ_R0C0)",
+        "V(B_SL_R0C1)",
+        "V(BJ1|XB_BQ_R0C1)",
+        "V(BJ3|XB_BQ_R0C1)",
+        "V(B_SL_R0C2)",
+        "V(BJ1|XB_BQ_R0C2)",
+        "V(BJ3|XB_BQ_R0C2)",
+        "V(B_SL_R0C3)",
+        "V(BJ1|XB_BQ_R0C3)",
+        "V(BJ3|XB_BQ_R0C3)",
+        "V(B_SL_R1C0)",
+        "V(BJ1|XB_BQ_R1C0)",
+        "V(BJ3|XB_BQ_R1C0)",
+        "V(B_SL_R1C1)",
+        "V(BJ1|XB_BQ_R1C1)",
+        "V(BJ3|XB_BQ_R1C1)",
+        "V(B_SL_R1C2)",
+        "V(BJ1|XB_BQ_R1C2)",
+        "V(BJ3|XB_BQ_R1C2)",
+        "V(B_SL_R1C3)",
+        "V(BJ1|XB_BQ_R1C3)",
+        "V(BJ3|XB_BQ_R1C3)",
+        "V(B_SL_R2C0)",
+        "V(BJ1|XB_BQ_R2C0)",
+        "V(BJ3|XB_BQ_R2C0)",
+        "V(B_SL_R2C1)",
+        "V(BJ1|XB_BQ_R2C1)",
+        "V(BJ3|XB_BQ_R2C1)",
+        "V(B_SL_R2C2)",
+        "V(BJ1|XB_BQ_R2C2)",
+        "V(BJ3|XB_BQ_R2C2)",
+        "V(B_SL_R2C3)",
+        "V(BJ1|XB_BQ_R2C3)",
+        "V(BJ3|XB_BQ_R2C3)",
+        "V(B_SL_R3C0)",
+        "V(BJ1|XB_BQ_R3C0)",
+        "V(BJ3|XB_BQ_R3C0)",
+        "V(B_SL_R3C1)",
+        "V(BJ1|XB_BQ_R3C1)",
+        "V(BJ3|XB_BQ_R3C1)",
+        "V(B_SL_R3C2)",
+        "V(BJ1|XB_BQ_R3C2)",
+        "V(BJ3|XB_BQ_R3C2)",
+        "V(B_SL_R3C3)",
+        "V(BJ1|XB_BQ_R3C3)",
+        "V(BJ3|XB_BQ_R3C3)"
+      ],
+      "window_ps": [
+        465,
+        630
+      ],
+      "merge_exact_plateaus": false
+    }
+  ]
+}

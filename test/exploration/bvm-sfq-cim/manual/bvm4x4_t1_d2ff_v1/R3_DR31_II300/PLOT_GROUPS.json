@@ -1,0 +1,402 @@
+{
+  "default_pages": [
+    "res_t1_state.html",
+    "res_d2ff_state.html",
+    "res_result_state.html",
+    "res_output.html",
+    "res_path0.html",
+    "res_path1.html",
+    "res_path2.html",
+    "res_path3.html",
+    "res_path4.html",
+    "res_carry0.html",
+    "res_carry1.html",
+    "res_carry2.html",
+    "res_carry3.html",
+    "res_carry4.html"
+  ],
+  "plot_groups": [
+    {
+      "filename": "res_t1_state.html",
+      "title": "Local T1 + SE | A",
+      "signals": [
+        "I(L9|XA_T1_B0)",
+        "I(L9|XA_T1_B1)",
+        "I(L9|XA_T1_B2)",
+        "I(L9|XA_T1_B3)",
+        "I(L9|XA_T1_B4)",
+        "I(L9|XA_T1_B5)",
+        "I(I_SE_A_R0)",
+        "I(I_SE_A_R1)",
+        "I(I_SE_A_R2)",
+        "I(I_SE_A_R3)"
+      ],
+      "window_ps": [
+        3280,
+        4980
+      ],
+      "merge_exact_plateaus": true
+    },
+    {
+      "filename": "res_d2ff_state.html",
+      "title": "DFF single bank A + T1 reference",
+      "signals": [
+        "I(L3|XA_BANK_B0)",
+        "I(L3|XA_BANK_B1)",
+        "I(L3|XA_BANK_B2)",
+        "I(L3|XA_BANK_B3)",
+        "I(L3|XA_BANK_B4)",
+        "I(L3|XA_BANK_B5)",
+        "I(L9|XA_T1_B0)",
+        "I(L9|XA_T1_B1)",
+        "I(L9|XA_T1_B2)",
+        "I(L9|XA_T1_B3)"
+      ],
+      "window_ps": [
+        3280,
+        4980
+      ],
+      "merge_exact_plateaus": true
+    },
+    {
+      "filename": "res_result_state.html",
+      "title": "R7 + B bank",
+      "signals": [
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "I(L3|XB_BANK_B0)",
+        "I(L3|XB_BANK_B1)",
+        "I(L3|XB_BANK_B2)"
+      ],
+      "window_ps": [
+        3280,
+        4980
+      ],
+      "merge_exact_plateaus": true
+    },
+    {
+      "filename": "res_output.html",
+      "title": "Loaded terminal | expected 105",
+      "signals": [
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)",
+        "V(REDUCE_READ_B0)"
+      ],
+      "window_ps": [
+        4140,
+        4380
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_path0.html",
+      "title": "owner 1 p3 | MAX | word 120",
+      "signals": [
+        "V(A_READ_B2)",
+        "V(A_DATA_B2)",
+        "V(A_CLK_B2)",
+        "V(A_Q_OUT_B2)",
+        "I(L3|XA_BANK_B2)",
+        "V(A_B2)",
+        "V(B_B2)",
+        "V(T1_I_B2)",
+        "V(CARRY_MID_B6)",
+        "V(REDUCE_READ_B6)",
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)"
+      ],
+      "window_ps": [
+        500,
+        1950
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_path1.html",
+      "title": "owner 7 p3 | C31_33 | word 64",
+      "signals": [
+        "V(A_READ_B0)",
+        "V(A_DATA_B0)",
+        "V(A_CLK_B0)",
+        "V(A_Q_OUT_B0)",
+        "I(L3|XA_BANK_B0)",
+        "V(A_B0)",
+        "V(B_B0)",
+        "V(T1_I_B0)",
+        "V(CARRY_MID_B6)",
+        "V(REDUCE_READ_B6)",
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)"
+      ],
+      "window_ps": [
+        12155,
+        13605
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_path2.html",
+      "title": "owner 3 p3 | MIX1140 | word 105",
+      "signals": [
+        "V(A_READ_B2)",
+        "V(A_DATA_B2)",
+        "V(A_CLK_B2)",
+        "V(A_Q_OUT_B2)",
+        "I(L3|XA_BANK_B2)",
+        "V(A_B2)",
+        "V(B_B2)",
+        "V(T1_I_B2)",
+        "V(CARRY_MID_B6)",
+        "V(REDUCE_READ_B6)",
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)"
+      ],
+      "window_ps": [
+        3410,
+        4860
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_path3.html",
+      "title": "owner 3 p2 | MIX1140 | word 45",
+      "signals": [
+        "V(A_READ_B0)",
+        "V(A_DATA_B0)",
+        "V(A_CLK_B0)",
+        "V(A_Q_OUT_B0)",
+        "I(L3|XA_BANK_B0)",
+        "V(A_B0)",
+        "V(B_B0)",
+        "V(T1_I_B0)",
+        "V(CARRY_MID_B6)",
+        "V(REDUCE_READ_B6)",
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)"
+      ],
+      "window_ps": [
+        4110,
+        5560
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_path4.html",
+      "title": "owner 9 p0 | C60_4 | word 64",
+      "signals": [
+        "V(A_READ_B2)",
+        "V(A_DATA_B2)",
+        "V(A_CLK_B2)",
+        "V(A_Q_OUT_B2)",
+        "I(L3|XA_BANK_B2)",
+        "V(A_B2)",
+        "V(B_B2)",
+        "V(T1_I_B2)",
+        "V(CARRY_MID_B6)",
+        "V(REDUCE_READ_B6)",
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)"
+      ],
+      "window_ps": [
+        15770,
+        17220
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_carry0.html",
+      "title": "C31_1 | p3 | Q 32 | R guard",
+      "signals": [
+        "V(A_B0)",
+        "V(B_B0)",
+        "V(B_B5)",
+        "V(CARRY_MID_B5)",
+        "V(CARRY_MID_B6)",
+        "V(T1_I_B6)",
+        "V(REDUCE_READ_B6)",
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)"
+      ],
+      "window_ps": [
+        8180,
+        8620
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_carry1.html",
+      "title": "C31_33 | p3 | Q 64 | R guard",
+      "signals": [
+        "V(A_B0)",
+        "V(B_B0)",
+        "V(B_B5)",
+        "V(CARRY_MID_B5)",
+        "V(CARRY_MID_B6)",
+        "V(T1_I_B6)",
+        "V(REDUCE_READ_B6)",
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)"
+      ],
+      "window_ps": [
+        12240,
+        12680
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_carry2.html",
+      "title": "C31_33X | p3 | Q 64 | R guard",
+      "signals": [
+        "V(A_B0)",
+        "V(B_B0)",
+        "V(B_B5)",
+        "V(CARRY_MID_B5)",
+        "V(CARRY_MID_B6)",
+        "V(T1_I_B6)",
+        "V(REDUCE_READ_B6)",
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)"
+      ],
+      "window_ps": [
+        14095,
+        14535
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_carry3.html",
+      "title": "C60_4 | p3 | Q 64 | R guard",
+      "signals": [
+        "V(A_B0)",
+        "V(B_B0)",
+        "V(B_B5)",
+        "V(CARRY_MID_B5)",
+        "V(CARRY_MID_B6)",
+        "V(T1_I_B6)",
+        "V(REDUCE_READ_B6)",
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)"
+      ],
+      "window_ps": [
+        15950,
+        16390
+      ],
+      "merge_exact_plateaus": false
+    },
+    {
+      "filename": "res_carry4.html",
+      "title": "MIX604 | p0 | Q 32 | R guard",
+      "signals": [
+        "V(A_B0)",
+        "V(B_B0)",
+        "V(B_B5)",
+        "V(CARRY_MID_B5)",
+        "V(CARRY_MID_B6)",
+        "V(T1_I_B6)",
+        "V(REDUCE_READ_B6)",
+        "I(L9|XT1_B0)",
+        "I(L9|XT1_B1)",
+        "I(L9|XT1_B2)",
+        "I(L9|XT1_B3)",
+        "I(L9|XT1_B4)",
+        "I(L9|XT1_B5)",
+        "I(L9|XT1_B6)",
+        "V(OUT_B0)",
+        "V(OUT_B1)",
+        "V(OUT_B2)",
+        "V(OUT_B3)",
+        "V(OUT_B4)",
+        "V(OUT_B5)",
+        "V(OUT_B6)"
+      ],
+      "window_ps": [
+        7175,
+        7615
+      ],
+      "merge_exact_plateaus": false
+    }
+  ]
+}

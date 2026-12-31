@@ -133,6 +133,10 @@ def preflight(root,c,head):
     header=[s['signal'] for s in signals]
     need(header[0]=='time' and len(header)==manifest['columns']==len(set(header)))
     spec={x['filename']:x for x in groups['plot_groups']}
+    ls31 = c.startswith('R3_LS31_')
+    if ls31:
+        from ls31 import check_case
+        check_case(case,manifest,header,spec)
     dr = c.startswith('R3_DR31_')
     if dr:
         dr_preflight(case,manifest,header,spec)
@@ -171,11 +175,11 @@ def preflight(root,c,head):
     for page in pages:
         need(re.fullmatch(PAGE,page) and page in spec and set(spec[page]['signals'])<=set(header))
         if page in states:
-            need(spec[page].get('merge_exact_plateaus') and (dr or spec[page]['window_ps']==[0,manifest['stop_ps']]))
+            need(spec[page].get('merge_exact_plateaus') and (dr or ls31 or spec[page]['window_ps']==[0,manifest['stop_ps']]))
         elif c in A6 and page in ('res_join_1.html','res_join_2.html'):
             # The precise state traces and windows are also pinned by check_case.
             need(len(spec[page]['signals'])==7 and not spec[page].get('merge_exact_plateaus'),'A6_JOIN')
-        elif not dr and c!=A1 and c not in A5+TS+CT:
+        elif not dr and not ls31 and c!=A1 and c not in A5+TS+CT:
             need(all(f'V(OUT_B{i})' in spec[page]['signals'] for i in range(10)),'NON_OUTPUT_DEFAULT')
     return dict(case=c,execution_head=head,input_sha256=hashes,delivery='server-local',
         experiment_risk_level='NORMAL',execution_host='remote_lab',physical_review='PENDING',
@@ -212,6 +216,9 @@ def raw_qa(root,run,meta,*,plot_data=None,diagnostic_frame=None):
             pwl[key]=(times,amps)
     if ct:
         need(set(pwl)==set(manifest['sources_V']),'CT_DRIVES')
+    elif meta['case'].startswith('R3_LS31_'):
+        from ls31 import array_drives
+        need(set(pwl)==array_drives(manifest['rows']), 'LS_RAW_DRIVES')
     elif meta['case'].startswith('R3_DR31_'):
         need(set(pwl)==dr_drives(manifest['reducer_bits']!=0),'DR_RAW_DRIVES')
     elif meta['case'] in DUAL:
